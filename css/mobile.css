@@ -1,0 +1,164 @@
+/* =====================================================================
+   Expérience mobile (téléphones, tablettes en portrait, téléphones en paysage)
+   Chargé après les autres feuilles : ne change rien au-delà de 860 px avec une souris.
+   « M » = (max-width:860px), ou (max-height:500px) avec un écran tactile (paysage).
+   ===================================================================== */
+
+/* ---------- barre de navigation inférieure ---------- */
+.tabbar{display:none}
+
+@media (max-width:860px),(max-height:500px) and (pointer:coarse){
+  :root{--tab-h:60px;--tab-total:calc(var(--tab-h) + env(safe-area-inset-bottom,0px))}
+
+  .tabbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));
+    background:rgba(8,11,26,.74);border-top:1px solid rgba(160,180,255,.16);
+    -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+    view-transition-name:tabbar;transition:transform .25s var(--ease,ease),opacity .2s}
+  .tb-in{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--tab-h);max-width:560px;margin:0 auto}
+  .tabbar a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-width:44px;min-height:44px;color:#9aa3c7;text-decoration:none;font:600 12px/1.15 Inter,system-ui,sans-serif;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .2s}
+  html[lang=ar] .tabbar a{font-family:"Noto Sans Arabic",sans-serif;font-size:12px}
+  .tabbar svg{width:24px;height:24px;transition:transform .3s var(--ease,ease)}
+  .tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+  .tabbar a[aria-current=page]{color:#fff}
+  .tabbar a[aria-current=page] svg{transform:translateY(-1px) scale(1.06)}
+  .tabbar a:active svg{transform:scale(.9)}
+  .tabbar a:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px;border-radius:14px}
+  /* indicateur : une pastille glisse sous l'icône de la page active (et se transforme d'une page à l'autre) */
+  .tb-ind{position:absolute;top:6px;inset-inline-start:0;width:20%;height:30px;pointer-events:none;
+    transform:translateX(calc(var(--i,0) * 100% * var(--dir,1)));transition:transform .38s cubic-bezier(.3,1.4,.5,1),opacity .2s;
+    view-transition-name:tab-ind}
+  .tb-ind::before{content:"";position:absolute;left:50%;top:0;width:56px;height:30px;margin-left:-28px;border-radius:99px;
+    background:linear-gradient(180deg,rgba(103,232,249,.26),rgba(79,140,255,.18));box-shadow:inset 0 0 0 1px rgba(103,232,249,.42),0 4px 16px rgba(79,140,255,.25)}
+  html[dir=rtl] .tb-ind{--dir:-1}
+  .tabbar:not([data-i]) .tb-ind{opacity:0}
+
+  /* le contenu n'est jamais caché derrière la barre */
+  body{padding-bottom:var(--tab-total)}
+  .tabbar-off .tabbar,body[data-page=universe] .tabbar,body.pseudo-fs .tabbar,body.kb-open .tabbar,body.menu-open .tabbar{transform:translateY(110%);opacity:0;pointer-events:none}
+  body[data-page=universe],body.pseudo-fs{padding-bottom:0}
+  html{scroll-padding-bottom:calc(var(--tab-total) + 12px)}
+
+  /* barre du haut plus compacte : logo, recherche, menu secondaire */
+  #nav{min-height:56px;padding-top:max(6px,env(safe-area-inset-top,0px));padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+
+  /* ---------- zones tactiles (au moins 44 × 44 px) ---------- */
+  .btn,.pill,.cvpill,.chip,.linkbtn{min-height:44px}
+  .ibtn,.burger,.m-search{min-width:44px;min-height:44px}
+  .langsw button,.modesw button{min-height:44px;min-width:44px}
+  .quick a,.quick .pill{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+  .hero .cockpit>a,.hero .cockpit>button{min-height:44px;height:auto}
+  #nav .brand,.foot .brand{min-height:44px;display:inline-flex;align-items:center}
+  #astro .astro-ctl button{width:44px;height:44px}
+  .pfilters button,.mfilters button,.jr-cats button,#jrCats button,.filters button{min-height:44px}
+  .foot nav a,.foot .linkbtn,.foot-made a{display:inline-flex;align-items:center;min-height:44px}
+  .crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .links .sub a{min-height:48px}
+  .btns{gap:10px}
+  /* laboratoires et simulations */
+  .lab-tools .btn,.mc-btns .btn,.dl-play .btn,.dl-acts .btn,.ide-bar button,.ide-ex button,#ideTabs button,.pg-ctl select,.pg-ctl button,
+  .dl-ptabs button,.seg button,.uni-top .btn,.codebox button,#tform input,.mc select,.dl-f select{min-height:44px}
+  .codebox button{min-width:44px}
+  input[type=range],.dl-f input,.dl-f select,.dl-f input[type=range]{min-height:44px}
+  .mc .lv,.mc .pr{font-size:12px}
+  label.sw{min-height:44px;min-width:44px}
+  /* liens de navigation présentés en ligne (précédent / suivant, fichiers, coordonnées) */
+  .lab-next a,.st-meta a,b>a[href]{display:inline-flex;align-items:center;min-height:44px}
+  .mc small,.mc time,.mc .tid,.mc pre,.mc code{font-size:12px}
+  /* textes jamais trop petits */
+  .small,small{font-size:max(13px,.85em)}
+
+  /* les simulations en plein écran passent au-dessus de tout */
+  .is-fs{padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+
+  /* ---------- astronaute : plus petit, au-dessus de la barre, hors des boutons ---------- */
+  #astro,#astro[data-side=right]{inset:auto max(8px,env(safe-area-inset-right,0px)) calc(var(--tab-total) + 10px) auto;transition:opacity .25s,inset .35s var(--ease,ease)}
+  #astro[data-side=left]{inset:auto auto calc(var(--tab-total) + 10px) max(8px,env(safe-area-inset-left,0px))}
+  #astro .astro-btn,#astro[data-side=left] .astro-btn,#astro.mini .astro-btn{width:44px;height:52px;transform:none;opacity:1}
+  #astro .astro-tag{display:block;font-size:9px;padding:1px 5px;top:-2px}
+  /* pendant le défilement ou la saisie, il s'efface pour ne jamais couvrir un bouton */
+  body.scrolling #astro,body.kb-open #astro,body.astro-dodge #astro{opacity:0;pointer-events:none}
+  #bubble{display:none}
+}
+
+/* ---------- accordéons des contenus longs (créés par js/mobile.js) ---------- */
+details.m-acc{border:1px solid var(--line);border-radius:18px;background:rgba(11,16,38,.55);margin:10px 0;overflow:hidden}
+details.m-acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details.m-acc>summary::-webkit-details-marker{display:none}
+details.m-acc>summary>*{margin:0!important}
+details.m-acc>summary::after{content:"";flex:none;width:10px;height:10px;border-inline-end:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
+details.m-acc[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.m-acc>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px;border-radius:16px}
+details.m-acc>.m-acc-body{padding:0 16px 14px}
+details.m-acc.sem-acc{padding:0;margin:0;border:0;background:none;border-radius:0}
+.sem:has(>.sem-acc){padding:2px 4px}
+details.m-acc.sem-acc>summary{padding:8px 10px}
+details.m-acc.sem-acc>.m-acc-body{padding:0 10px 10px}
+details.m-acc.sem-acc>summary header{display:flex;flex:1;align-items:center;justify-content:space-between;gap:10px;margin:0}
+
+/* ---------- accueil mobile : identité, métier et actions d'abord, la planète ensuite ---------- */
+@media (max-width:860px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:14px max(16px,env(safe-area-inset-left,0px)) 8px max(16px,env(safe-area-inset-right,0px))}
+  .hero .hero-txt{display:contents}
+  .hero .badge{order:1;align-self:flex-start;margin:0 0 12px;padding:6px 12px;font-size:13.5px;gap:8px}
+  .hero h1{order:2;font-size:clamp(27px,8.4vw,44px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+  .hero .rec-hero{order:2}
+  .hero .role{order:3;font-size:clamp(16px,4.6vw,20px);min-height:1.45em;margin:0 0 8px}
+  .hero .lead.x-only{order:4;font-size:15.5px;line-height:1.5;margin:0 0 16px;max-width:60ch}
+  .hero .btns.x-only{order:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+  .hero .btns.x-only .btn{width:100%;min-height:48px;margin:0;justify-content:center;text-align:center;padding-inline:12px}
+  .hero .btns.x-only .btn.gold{order:-1;grid-column:1/-1}
+  .hero .hero-side{order:6;margin:22px 0 0}
+  .hero #pw{max-width:min(320px,78vw)}
+  .hero .quick{order:7;margin-top:18px}
+  .hero .cockpit{order:8}
+  .rec-hero .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rec-hero .btns .btn{width:100%;justify-content:center;margin:0}
+  .rec-hero .btns .btn.gold{grid-column:1/-1}
+
+  /* cartes et sections : pleine largeur, moins de vide vertical */
+  .band{padding-top:44px;padding-bottom:44px}
+  .band.page-top{padding-top:20px}
+  .wrap{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+  .glass{border-radius:20px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  h2{font-size:clamp(24px,6.6vw,32px)}
+  .lead{font-size:16px}
+}
+@media (max-width:360px){
+  .hero h1{font-size:26px}
+  .hero .lead.x-only{font-size:15px}
+}
+/* téléphone en paysage : la planète reste à côté du texte, sans occuper la hauteur */
+@media (max-height:500px) and (pointer:coarse) and (min-width:561px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+  .hero .hero-txt{display:block}
+  .hero .hero-side{margin:0}
+  .hero #pw{max-width:240px}
+}
+
+/* bouton « masquer l'astronaute » dans l'assistant (toutes tailles) */
+.ai-hide{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(20,24,52,.8);color:var(--soft);cursor:pointer;display:grid;place-items:center;padding:0}
+.ai-hide svg{width:19px;height:19px}
+.ai-hide:hover{color:var(--ink);border-color:var(--ice)}
+
+/* ---------- assistant et réglages : panneaux mobiles (bas de l'écran, au-dessus du clavier) ---------- */
+@media (max-width:860px),(max-height:500px) and (pointer:coarse){
+  .ai-panel,html[dir=rtl] .ai-panel{width:100vw;max-width:100vw;margin:auto auto var(--kb,0px)}
+  .ai-box{height:min(calc(var(--vvh,100dvh) - 10px),680px);border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);transition:transform .25s var(--ease,ease)}
+  body.kb-open .ai-box{padding-bottom:0}
+  .ai-head{position:relative;padding-top:18px;touch-action:none}
+  .ai-head::before,.sheet-head::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(200,210,255,.35)}
+  .sheet-head{position:relative;touch-action:none;padding-top:22px}
+  dialog.sheet{width:100vw;max-width:100vw;margin:auto auto 0;border-radius:24px 24px 0 0;border-bottom:0;max-height:calc(var(--vvh,100dvh) - 16px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .ai-clear{min-height:44px}
+  .sets .seg label{min-height:44px}
+  .sets .seg label span{min-height:44px;display:inline-flex;align-items:center}
+  .ai-chips button,.ai-links a{min-height:44px}
+  .ai-log{padding:12px}
+  .ai-msg{max-width:92%}
+}
+
+@media print{.tabbar{display:none!important}body{padding-bottom:0!important}}

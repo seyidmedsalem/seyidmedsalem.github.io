@@ -2,7 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architecture Lab | Seyid Ahmedsalem Cheikh</title>
 <meta name="description" content="Architecture Lab : suivez une mesure ESP32 jusqu&#x27;au tableau de bord via MQTT et WebSocket, ou une requête HTTP à travers une architecture Spring Cloud.">
 <meta name="author" content="Seyid Ahmedsalem Cheikh">
@@ -36,14 +36,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/global.css?v=20261220192153">
-<link rel="stylesheet" href="/css/sections.css?v=20261220192153">
-<link rel="stylesheet" href="/css/v3.css?v=20261220192153">
+<link rel="stylesheet" href="/css/global.css?v=20261220194917">
+<link rel="stylesheet" href="/css/sections.css?v=20261220194917">
+<link rel="stylesheet" href="/css/v3.css?v=20261220194917">
+<link rel="stylesheet" href="/css/mobile.css?v=20261220194917">
 
-<link rel="stylesheet" href="/css/print.css?v=20261220192153" media="print">
+<link rel="stylesheet" href="/css/print.css?v=20261220194917" media="print">
 </head>
 <body data-page="lab-arch" data-sec="labs" data-title="page.labArch">
-<script src="/js/boot.js?v=20261220192153"></script>
+<script src="/js/boot.js?v=20261220194917"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label">
@@ -126,6 +127,17 @@
   </div>
 </footer>
 
+<nav class="tabbar" aria-label="Navigation rapide" data-i18n-aria="tab.label">
+  <div class="tb-in">
+    <span class="tb-ind" aria-hidden="true"></span>
+    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span data-i18n="nav.home">Accueil</span></a>
+    <a href="/projets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span data-i18n="nav.projects">Projets</span></a>
+    <a href="/laboratoires/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.2 15h9.6"/></svg><span data-i18n="tab.labs">Labos</span></a>
+    <a href="/parcours/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span data-i18n="nav.journey">Parcours</span></a>
+    <a href="/contact/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg><span data-i18n="nav.contact">Contact</span></a>
+  </div>
+</nav>
+
 <div id="astro" data-side="right">
   <button type="button" class="astro-btn" aria-label="Ouvrir l'assistant SEYID AI" data-i18n-aria="ai.open"><svg viewBox="0 0 80 100" aria-hidden="true">
   <defs><linearGradient id="vis" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67E8F9"/><stop offset=".5" stop-color="#2b3a8a"/><stop offset="1" stop-color="#FF6F61"/></linearGradient><radialGradient id="suit" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0e0"/></radialGradient></defs>
@@ -135,7 +147,7 @@
   <rect x="32" y="58" width="16" height="9" rx="2" fill="#2b3a8a"/><circle cx="36" cy="62.5" r="2" fill="#FF6F61"/><circle cx="43" cy="62.5" r="2" fill="#8fe3b0"/>
   <circle cx="40" cy="28" r="22" fill="url(#suit)"/><rect x="25" y="17" width="30" height="22" rx="11" fill="url(#vis)"/>
   <path d="M30 22 q4 -4 10 -3" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/><path d="M40 6 v-4" stroke="#b9c0e0" stroke-width="2"/><circle cx="40" cy="2" r="2.5" fill="#FF6F61"/>
-  </svg><span class="astro-tag">AI</span></button>
+  </svg><span class="astro-tag" aria-hidden="true">AI</span></button>
   <div class="astro-ctl"><button type="button" data-astro="side" data-i18n-aria="ai.move" aria-label="Changer de côté"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></button><button type="button" data-astro="hide" data-i18n-aria="ai.hide" aria-label="Masquer l'astronaute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </div>
 <div id="bubble" role="status"></div>
@@ -164,17 +176,18 @@
 <div id="zoom" hidden aria-hidden="true"><i></i></div>
 <noscript><style>#sky,#astro{display:none}</style></noscript>
 
-<script src="/js/i18n.js?v=20261220192153" defer></script>
-<script src="/js/content-extra.js?v=20261220192153" defer></script>
-<script src="/js/content-v3.js?v=20261220192153" defer></script>
+<script src="/js/i18n.js?v=20261220194917" defer></script>
+<script src="/js/content-extra.js?v=20261220194917" defer></script>
+<script src="/js/content-v3.js?v=20261220194917" defer></script>
 
-<script src="/js/core.js?v=20261220192153" defer></script>
-<script src="/js/features.js?v=20261220192153" defer></script>
-<script src="/js/astro.js?v=20261220192153" defer></script>
-<script src="/js/search-boot.js?v=20261220192153" defer></script>
-<script src="/js/simulations/iot-engine.js?v=20261220192153" defer></script>
-<script src="/js/simulations/microservices-engine.js?v=20261220192153" defer></script>
-<script src="/js/architecture-lab.js?v=20261220192153" defer></script>
-<script src="/js/lab-page.js?v=20261220192153" defer></script>
+<script src="/js/core.js?v=20261220194917" defer></script>
+<script src="/js/features.js?v=20261220194917" defer></script>
+<script src="/js/astro.js?v=20261220194917" defer></script>
+<script src="/js/search-boot.js?v=20261220194917" defer></script>
+<script src="/js/mobile.js?v=20261220194917" defer></script>
+<script src="/js/simulations/iot-engine.js?v=20261220194917" defer></script>
+<script src="/js/simulations/microservices-engine.js?v=20261220194917" defer></script>
+<script src="/js/architecture-lab.js?v=20261220194917" defer></script>
+<script src="/js/lab-page.js?v=20261220194917" defer></script>
 </body>
 </html>

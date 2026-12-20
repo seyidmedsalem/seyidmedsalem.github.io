@@ -182,6 +182,7 @@
     input.placeholder = L(UI.ph); input.setAttribute('aria-label', L(UI.ph));
     dlg.querySelector('.ai-send').setAttribute('aria-label', L(UI.send));
     dlg.querySelector('.ai-x').setAttribute('aria-label', L(UI.close));
+    const hb = dlg.querySelector('.ai-hide'); hb.setAttribute('aria-label', A.t('ai.hide')); hb.title = A.t('ai.hide');
     dlg.querySelector('.ai-clear').textContent = L(UI.clear);
     log.setAttribute('aria-label', L(UI.log));
     chipsBox.setAttribute('aria-label', L(UI.sugg));
@@ -192,7 +193,7 @@
     dlg.className = 'ai-panel';
     dlg.innerHTML = `<div class="ai-box">
       <header class="ai-head"><span class="ai-dot" aria-hidden="true"></span><div><h2>SEYID AI</h2><p class="ai-sub small"></p></div>
-        <button type="button" class="ai-clear small"></button><button type="button" class="ai-x">✕</button></header>
+        <button type="button" class="ai-clear small"></button><button type="button" class="ai-hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4.1M6.6 6.6C4.3 8 2.7 10.2 2 12c1 2.5 5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="ai-x">✕</button></header>
       <ul class="ai-log" role="log" aria-live="polite"></ul>
       <div class="ai-chips" role="group"></div>
       <form class="ai-form"><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send"><button type="submit" class="ai-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></form></div>`;
@@ -201,6 +202,8 @@
     dlg.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const q = input.value; input.value = ''; ask(q); });
     chipsBox.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) ask(b.textContent, b.dataset.k); });
     dlg.querySelector('.ai-x').addEventListener('click', close);
+    /* masquer l'astronaute (il revient avec « Afficher l'astronaute » en bas de page ou dans Réglages) */
+    dlg.querySelector('.ai-hide').addEventListener('click', () => { close(); A.setAstro && A.setAstro('hidden'); });
     dlg.querySelector('.ai-clear').addEventListener('click', () => { log.innerHTML = ''; bubble('bot', R.hello().text); input.focus(); });
     dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
     dlg.addEventListener('close', () => { if (lastFocus && lastFocus.focus) lastFocus.focus(); });

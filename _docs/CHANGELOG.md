@@ -1,5 +1,18 @@
 # Historique des versions
 
+## 3.4 — 20 décembre 2026 : expérience mobile
+
+- Accueil mobile réorganisé : disponibilité, nom, métier, présentation, puis CV, projets et contact ; la planète vient ensuite.
+- Barre de navigation inférieure (Accueil, Projets, Labos, Parcours, Contact) : fond translucide, pastille animée,
+  zones sûres des iPhone ; le menu ☰ reste pour le reste.
+- Bouton retour du téléphone : ferme d'abord le menu, les réglages, la recherche, l'assistant, le plein écran ou le jeu.
+- Toucher le fond ou glisser vers le bas ferme l'assistant et les réglages, présentés en panneaux par le bas.
+- Zones tactiles d'au moins 44 px (boutons, filtres, curseurs, liens de navigation) ; textes d'au moins 12 px.
+- Semestres du Master en accordéons sur petit écran.
+- Astronaute plus petit, au-dessus de la barre ; il s'efface pendant le défilement, la saisie, ou s'il recouvre un bouton ;
+  bouton « Masquer l'astronaute » dans l'assistant.
+- Plein écran de l'éditeur du Playground utilisable sur iPhone (repli sans API plein écran).
+
 ## 3.3 — 20 décembre 2026 (non publiée)
 
 - **Univers** (`/univers/`) : vaisseau en 3D, 8 destinations reliées aux vraies pages, clavier, souris, écran tactile

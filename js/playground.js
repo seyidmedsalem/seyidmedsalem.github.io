@@ -337,7 +337,9 @@ public void run(){
     host.querySelector('.ide-ex').onclick = e => { const b = e.target.closest('[data-d]'); if (b) open(b.dataset.d); };
     $('#ideRun').onclick = play; $('#idePause').onclick = pause; $('#ideStep').onclick = () => { pause(); inst && inst.step && inst.step(); };
     $('#ideReset').onclick = () => { pause(); inst && inst.reset && inst.reset(); $('#ideCon').innerHTML = ''; };
-    $('#ideFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (host.requestFullscreen) host.requestFullscreen().catch(() => {}); };
+    /* sans API plein écran (iPhone) : on passe par le bouton de la page, qui a un repli en CSS */
+    const pageFs = () => { const b = document.querySelector('[data-fullscreen]'); if (b) b.click(); };
+    $('#ideFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.body.classList.contains('pseudo-fs')) pageFs(); else if (host.requestFullscreen) host.requestFullscreen().catch(pageFs); else pageFs(); };
     document.addEventListener('fullscreenchange', () => { const b = $('#ideFull'); if (b) { const on = document.fullscreenElement === host; b.setAttribute('aria-pressed', on); b.textContent = '⤢ ' + ui(on ? 'exitFull' : 'full'); } });
     $('#ideTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { tab = +b.dataset.t; paintCode(); } };
   }
