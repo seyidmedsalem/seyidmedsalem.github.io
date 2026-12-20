@@ -218,7 +218,7 @@ main,nav,footer{transition:opacity .8s}
     <div>
       <h2>Développeur full-stack, du capteur jusqu'à l'écran</h2>
       <p class="lead">Étudiant en Master Génie Logiciel &amp; Décisionnel à l'Université Mohammed V de Rabat, je construis des applications complètes : microservices Java/Spring, API Node.js, dashboards React, objets connectés ESP32 et apps iOS. Je cherche un stage de fin d'études (PFE).</p>
-      <div class="btns"><a class="btn" href="https://github.com/seyidmedsalem">Mon GitHub</a><a class="btn alt" href="#contact">Me contacter</a></div>
+      <div class="btns"><a class="btn" href="https://github.com/seyidmedsalem">Mon GitHub</a><a class="btn alt" href="https://www.linkedin.com/in/seyid-cheikh/">Mon LinkedIn</a></div>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -288,7 +288,7 @@ main,nav,footer{transition:opacity .8s}
       <div class="legend">
         <div>E-mail<b style="font-size:16px;font-family:Inter,sans-serif"><a href="mailto:seyidahmedsalem@gmail.com">seyidahmedsalem@gmail.com</a></b></div>
         <div>GitHub<b style="font-size:16px;font-family:Inter,sans-serif"><a href="https://github.com/seyidmedsalem">github.com/seyidmedsalem</a></b></div>
-        <div>LinkedIn<b style="font-size:16px;font-family:Inter,sans-serif">Seyid Cheikh</b></div>
+        <div>LinkedIn<b style="font-size:16px;font-family:Inter,sans-serif"><a href="https://www.linkedin.com/in/seyid-cheikh/">linkedin.com/in/seyid-cheikh</a></b></div>
       </div>
     </div>
     <form id="form" class="glass">
@@ -614,7 +614,7 @@ jusqu'au dashboard React, en passant par des microservices Spring.`,
  competences:()=>skills.map(([n,,,d])=>`<span class="c">${esc(n).padEnd(16)}</span>${esc(d)}`).join('\n'),
  contact:()=>`E-mail    <a href="mailto:seyidahmedsalem@gmail.com">seyidahmedsalem@gmail.com</a>
 GitHub    <a href="https://github.com/seyidmedsalem">github.com/seyidmedsalem</a>
-LinkedIn  Seyid Cheikh`,
+LinkedIn  <a href="https://www.linkedin.com/in/seyid-cheikh/">linkedin.com/in/seyid-cheikh</a>`,
  constellation:()=>{constellation();return 'Alignement des étoiles en cours… regardez le ciel.'},
  ciel:a=>{const k=skies.findIndex(x=>a&&x.startsWith(a));setSky(k>=0?k:skyMode+1);return `Ciel réglé sur : <span class="g">${skies[skyMode]}</span>   (options : ${skies.join(', ')})`},
  hyperespace:()=>{$('#warp').click();return 'Accrochez-vous… saut en cours !'},
