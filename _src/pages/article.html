@@ -1,0 +1,12 @@
+<section class="band page-top">
+  <div class="wrap art-wrap">
+    <nav class="crumbs" aria-label="Fil d'Ariane" data-i18n-aria="nav.crumbs"><a href="/" data-i18n="nav.home"></a><span aria-hidden="true">/</span><a href="/journal/" data-i18n="nav.journal"></a><span aria-hidden="true">/</span><span aria-current="page">{{title}}</span></nav>
+    {{draft}}
+    <article class="art" id="article" data-slug="{{slug}}" lang="{{lang}}">
+      <header><p class="kicker">{{cat}} · <time datetime="{{date}}">{{date}}</time> · <span data-min="{{min}}">{{min}} min</span></p><h1>{{title}}</h1><p class="lead">{{desc}}</p><ul class="art-tags">{{tags}}</ul>
+        <p class="art-acts"><button type="button" class="btn alt" data-share><span data-i18n="jr.share"></span></button></p></header>
+      <div class="art-grid"><aside class="art-toc"><p data-i18n="jr.toc"></p><ol>{{toc}}</ol></aside><div class="art-body">{{html}}</div></div>
+      <footer><div id="jrRelated"></div><nav class="pm-foot" aria-label="Articles">{{nav}}</nav></footer>
+    </article>
+  </div>
+</section>

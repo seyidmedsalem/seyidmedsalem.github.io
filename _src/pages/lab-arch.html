@@ -1,0 +1,19 @@
+<section class="band page-top lab-page" id="lab">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d'Ariane" data-i18n-aria="nav.crumbs"><a href="/" data-i18n="nav.home"></a><span aria-hidden="true">/</span><a href="/laboratoires/" data-i18n="nav.labs"></a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="nav.lab"></span></nav>
+    <div class="lab-head">
+      <div><h1 data-i18n="lab.title"></h1><p class="lead" data-i18n="lab.lead"></p></div>
+      <div class="lab-tools"><button type="button" class="btn alt" data-guide><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg><span data-i18n="lab.guide"></span></button><button type="button" class="btn alt" data-fullscreen="labFull"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-i18n="lab.fs"></span></button></div>
+    </div>
+    <div class="lab-full" id="labFull">
+    <p class="truth"><span class="tag-real" data-i18n="lab.real"></span><span class="tag-sim" data-i18n="lab.sim"></span></p>
+    <div class="lab-tabs" role="tablist" data-i18n-aria="lab.title">
+      <button type="button" role="tab" id="labTabIot" aria-controls="labIot" aria-selected="true" data-i18n="lab.tabIot"></button>
+      <button type="button" role="tab" id="labTabMs" aria-controls="labMs" aria-selected="false" data-i18n="lab.tabMs"></button>
+    </div>
+    <div class="mc" id="labIot" role="tabpanel" aria-labelledby="labTabIot"><p class="loading" data-i18n="lab.loading"></p></div>
+    <div class="mc" id="labMs" role="tabpanel" aria-labelledby="labTabMs" hidden></div>
+    </div>
+    <p class="lab-next"><a href="/laboratoires/playground/" data-i18n="lab.nextPlay"></a> · <a href="/laboratoires/data/" data-i18n="lab.nextData"></a></p>
+  </div>
+</section>

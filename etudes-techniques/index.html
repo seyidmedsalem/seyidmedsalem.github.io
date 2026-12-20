@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment je résous les problèmes | Seyid Ahmedsalem Cheikh</title>
+<meta name="description" content="Comment je résous les problèmes : décisions techniques tirées du code de mes projets (MQTT, Feign, concurrence Java, temps réel, erreurs REST).">
+<meta name="author" content="Seyid Ahmedsalem Cheikh">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://seyidmedsalem.github.io/etudes-techniques/">
+<link rel="alternate" hreflang="fr" href="https://seyidmedsalem.github.io/etudes-techniques/">
+<link rel="alternate" hreflang="en" href="https://seyidmedsalem.github.io/etudes-techniques/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://seyidmedsalem.github.io/etudes-techniques/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://seyidmedsalem.github.io/etudes-techniques/">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seyid Ahmedsalem Cheikh">
+<meta property="og:title" content="Comment je résous les problèmes | Seyid Ahmedsalem Cheikh">
+<meta property="og:description" content="Comment je résous les problèmes : décisions techniques tirées du code de mes projets (MQTT, Feign, concurrence Java, temps réel, erreurs REST).">
+<meta property="og:image" content="https://seyidmedsalem.github.io/assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT">
+<meta property="og:url" content="https://seyidmedsalem.github.io/etudes-techniques/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="ar_MA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Comment je résous les problèmes | Seyid Ahmedsalem Cheikh">
+<meta name="twitter:description" content="Comment je résous les problèmes : décisions techniques tirées du code de mes projets (MQTT, Feign, concurrence Java, temps réel, erreurs REST).">
+<meta name="twitter:image" content="https://seyidmedsalem.github.io/assets/brand/og.png">
+<meta name="theme-color" content="#05060c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Comment je résous les problèmes | Seyid Ahmedsalem Cheikh", "url": "https://seyidmedsalem.github.io/etudes-techniques/", "isPartOf": {"@type": "WebSite", "name": "Seyid Ahmedsalem Cheikh", "url": "https://seyidmedsalem.github.io/"}, "author": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "url": "https://seyidmedsalem.github.io/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css?v=20261220192153">
+<link rel="stylesheet" href="/css/sections.css?v=20261220192153">
+<link rel="stylesheet" href="/css/v3.css?v=20261220192153">
+
+<link rel="stylesheet" href="/css/print.css?v=20261220192153" media="print">
+</head>
+<body data-page="stories" data-sec="more" data-title="page.stories">
+<script src="/js/boot.js?v=20261220192153"></script>
+<a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label">
+  <a class="brand" href="/"><svg class="logo-sac" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg#sac"/></svg><span class="bn">Seyid Cheikh</span><span class="sr-only">, <span data-i18n="nav.home">Accueil</span></span></a>
+  <div class="menu" id="menu">
+    <ul class="links" id="links">
+      <li><a href="/" data-sec="home" data-i18n="nav.home">Accueil</a></li>
+      <li><a href="/#apropos" data-i18n="nav.about">À propos</a></li>
+      <li><a href="/projets/" data-sec="projects" data-i18n="nav.projects">Projets</a></li>
+      <li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-labs"><span data-i18n="nav.labs">Laboratoires</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="sub" id="dd-labs" hidden>
+          <li><a href="/laboratoires/architecture/"><b>IoT · µs</b><span data-i18n="nav.lab">Architecture Lab</span></a></li>
+          <li><a href="/laboratoires/playground/"><b>&lt;/&gt;</b><span data-i18n="nav.play">Code Playground</span></a></li>
+          <li><a href="/laboratoires/data/"><b>ML · BI</b><span data-i18n="nav.data">Data Lab</span></a></li>
+          <li class="sep"><a href="/laboratoires/"><b>→</b><span data-i18n="nav.labsAll">Tous les laboratoires</span></a></li>
+        </ul></li>
+      <li><a href="/parcours/" data-sec="journey" data-i18n="nav.journey">Parcours</a></li>
+      <li class="dd"><button type="button" aria-expanded="false" aria-controls="dd-more"><span data-i18n="nav.more">Plus</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="sub" id="dd-more" hidden>
+          <li><a href="/competences/"><span data-i18n="nav.skills">Compétences</span></a></li>
+          <li><a href="/parcours/#formation"><span data-i18n="nav.edu">Formation</span></a></li>
+          <li><a href="/competences/#activite"><span data-i18n="nav.github">Activité GitHub</span></a></li>
+          <li><a href="/etudes-techniques/"><span data-i18n="nav.stories">Comment je résous les problèmes</span></a></li>
+          <li><a href="/journal/"><span data-i18n="nav.journal">Journal de bord</span></a></li>
+          <li><a href="/documents/"><span data-i18n="nav.docs">Documents</span></a></li>
+          <li><a href="/terminal/"><span data-i18n="nav.terminal">Terminal</span></a></li>
+          <li class="sep"><a href="/univers/"><span data-i18n="nav.universe">Explorer mon univers</span></a></li>
+        </ul></li>
+      <li><a class="hl" href="/contact/" data-sec="contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="tools" id="navTools">
+      <a class="pill cvpill" href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span data-i18n="nav.cv">CV</span></a>
+      <div class="modesw" role="group" data-i18n-aria="ctl.mode" aria-label="Mode d'affichage">
+        <button type="button" data-mode="explore" aria-pressed="true" data-i18n-title="ctl.exploreT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 15c-1.5 1.3-2 4-2 6 2 0 4.7-.5 6-2M9 15l-3-3a12 12 0 0 1 12-9 12 12 0 0 1-9 12Z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg><span data-i18n="ctl.explore">Exploration</span></button><button type="button" data-mode="rec" aria-pressed="false" data-i18n-title="ctl.recruiterT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span data-i18n="ctl.recruiterS">Recruteur</span></button>
+      </div>
+      <div class="langsw" role="group" data-i18n-aria="ctl.lang" aria-label="Langue">
+        <button type="button" data-lang="fr" lang="fr" aria-label="FR, Français">FR</button><button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button><button type="button" data-lang="ar" lang="ar" aria-label="ع، العربية">ع</button>
+      </div>
+      <button type="button" class="ibtn" data-search data-i18n-aria="nav.search" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd class="kbd">⌘K</kbd></button>
+      <button type="button" class="ibtn" data-settings data-i18n-aria="nav.settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+    </div>
+  </div>
+  <button type="button" class="ibtn m-search" data-search data-i18n-aria="nav.search" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="nav.menu" aria-label="Ouvrir le menu"><span></span></button>
+  <div id="prog"></div>
+</nav>
+<div id="cur" aria-hidden="true"></div>
+
+<main id="main" tabindex="-1">
+<section class="band page-top" id="methode">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d'Ariane" data-i18n-aria="nav.crumbs"><a href="/" data-i18n="nav.home">Accueil</a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="nav.stories">Comment je résous les problèmes</span></nav>
+    <h1 data-i18n="st.title">Comment je résous les problèmes</h1>
+    <p class="lead" data-i18n="st.lead">Des décisions techniques tirées du code de mes dépôts : le contexte, les options, le choix retenu, ses limites et ce que j'améliorerais.</p>
+    <p class="truth"><span class="tag-real" data-i18n="st.realTag">Code réel : la solution est dans le dépôt indiqué</span></p>
+    <nav class="st-toc" id="stToc" data-i18n-aria="st.toc"></nav>
+    <div id="stories" class="stories"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <a class="brand" href="/"><svg class="logo-sac" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg#sac"/></svg><span>Seyid Ahmedsalem Cheikh</span></a>
+    <nav aria-label="Pied de page" data-i18n-aria="foot.nav">
+      <a href="/projets/" data-i18n="nav.projects">Projets</a><a href="/laboratoires/" data-i18n="nav.labs">Laboratoires</a><a href="/parcours/" data-i18n="nav.journey">Parcours</a><a href="/journal/" data-i18n="nav.journal">Journal de bord</a><a href="/contact/" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <p class="foot-tools"><button type="button" class="linkbtn" data-settings data-i18n="nav.settings">Réglages</button> · <button type="button" class="linkbtn astro-show" data-astro-show data-i18n="ai.show">Afficher l'astronaute</button> · <button type="button" class="linkbtn fx" data-game data-i18n="foot.game">Mini-jeu</button></p>
+    <p class="foot-made"><span data-i18n="foot.made">Conçu et codé par moi, sans framework</span> · <a data-mail href="mailto:seyidahmedsalem@gmail.com">seyidahmedsalem@gmail.com</a> · <a href="https://github.com/seyidmedsalem" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/seyid-cheikh/" rel="me">LinkedIn</a></p>
+  </div>
+</footer>
+
+<div id="astro" data-side="right">
+  <button type="button" class="astro-btn" aria-label="Ouvrir l'assistant SEYID AI" data-i18n-aria="ai.open"><svg viewBox="0 0 80 100" aria-hidden="true">
+  <defs><linearGradient id="vis" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67E8F9"/><stop offset=".5" stop-color="#2b3a8a"/><stop offset="1" stop-color="#FF6F61"/></linearGradient><radialGradient id="suit" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0e0"/></radialGradient></defs>
+  <rect x="18" y="40" width="44" height="36" rx="12" fill="#8c94bd"/><rect x="22" y="44" width="36" height="40" rx="14" fill="url(#suit)"/>
+  <rect x="8" y="50" width="16" height="11" rx="5.5" fill="url(#suit)" transform="rotate(-30 16 55)"/><rect x="56" y="48" width="16" height="11" rx="5.5" fill="url(#suit)" transform="rotate(40 64 53)"/>
+  <rect x="26" y="78" width="11" height="16" rx="5" fill="url(#suit)"/><rect x="43" y="78" width="11" height="16" rx="5" fill="url(#suit)"/>
+  <rect x="32" y="58" width="16" height="9" rx="2" fill="#2b3a8a"/><circle cx="36" cy="62.5" r="2" fill="#FF6F61"/><circle cx="43" cy="62.5" r="2" fill="#8fe3b0"/>
+  <circle cx="40" cy="28" r="22" fill="url(#suit)"/><rect x="25" y="17" width="30" height="22" rx="11" fill="url(#vis)"/>
+  <path d="M30 22 q4 -4 10 -3" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/><path d="M40 6 v-4" stroke="#b9c0e0" stroke-width="2"/><circle cx="40" cy="2" r="2.5" fill="#FF6F61"/>
+  </svg><span class="astro-tag">AI</span></button>
+  <div class="astro-ctl"><button type="button" data-astro="side" data-i18n-aria="ai.move" aria-label="Changer de côté"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></button><button type="button" data-astro="hide" data-i18n-aria="ai.hide" aria-label="Masquer l'astronaute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+</div>
+<div id="bubble" role="status"></div>
+
+<dialog id="settings" class="sheet" aria-labelledby="setTitle">
+  <div class="sheet-head"><h2 id="setTitle" data-i18n="set.title">Réglages</h2><button type="button" class="ibtn" data-close data-i18n-aria="m.close" aria-label="Fermer">✕</button></div>
+  <form method="dialog" class="sets">
+    <fieldset><legend data-i18n="ctl.lang">Langue</legend><div class="seg"><label><input type="radio" name="s-lang" value="fr"><span>Français</span></label><label><input type="radio" name="s-lang" value="en"><span>English</span></label><label><input type="radio" name="s-lang" value="ar"><span>العربية</span></label></div></fieldset>
+    <fieldset><legend data-i18n="ctl.mode">Mode d'affichage</legend><div class="seg"><label><input type="radio" name="s-mode" value="explore"><span data-i18n="ctl.explore">Exploration</span></label><label><input type="radio" name="s-mode" value="rec"><span data-i18n="ctl.recruiterS">Recruteur</span></label></div></fieldset>
+    <fieldset><legend data-i18n="set.anim">Animations</legend><div class="seg"><label><input type="radio" name="s-anim" value="full"><span data-i18n="set.animFull">Complètes</span></label><label><input type="radio" name="s-anim" value="calm"><span data-i18n="set.animCalm">Réduites</span></label></div><p class="s-recnote small" data-i18n="set.recNote" hidden>Le mode recruteur réduit toujours les animations.</p></fieldset>
+    <fieldset><legend data-i18n="set.quality">Qualité graphique</legend><div class="seg"><label><input type="radio" name="s-q" value="eco"><span data-i18n="set.qEco">Économique</span></label><label><input type="radio" name="s-q" value="standard"><span data-i18n="set.qStd">Standard</span></label><label><input type="radio" name="s-q" value="high"><span data-i18n="set.qHigh">Haute</span></label></div></fieldset>
+    <fieldset><legend data-i18n="set.astro">Astronaute</legend><div class="seg"><label><input type="radio" name="s-astro" value="right"><span data-i18n="set.right">À droite</span></label><label><input type="radio" name="s-astro" value="left"><span data-i18n="set.left">À gauche</span></label><label><input type="radio" name="s-astro" value="hidden"><span data-i18n="set.hidden">Masqué</span></label></div></fieldset>
+    <fieldset><legend data-i18n="set.sound">Son</legend><label class="sw"><input type="checkbox" name="s-snd"><span data-i18n="set.soundOn">Effets sonores</span></label></fieldset>
+    <p class="small" data-i18n="set.saved">Vos choix sont enregistrés dans ce navigateur uniquement.</p>
+    <div class="btns"><button type="button" class="btn alt" id="sReset" data-i18n="set.reset">Réinitialiser</button><button class="btn" data-close data-i18n="set.done">Terminé</button></div>
+  </form>
+</dialog>
+
+<div id="game" hidden role="dialog" aria-modal="true" data-i18n-aria="game.label">
+  <div class="box">
+    <div class="top"><span><span data-i18n="game.score">Score</span> <b id="gs">0</b></span><span><span data-i18n="game.best">Record</span> <b id="gb">0</b></span><button class="x" id="gx" type="button" data-i18n-aria="game.close">✕</button></div>
+    <canvas id="gc"></canvas>
+    <div class="hint" data-i18n="game.hint">Flèches ← →, souris ou doigt pour piloter. Espace ou toucher pour rejouer.</div>
+  </div>
+</div>
+<div id="zoom" hidden aria-hidden="true"><i></i></div>
+<noscript><style>#sky,#astro{display:none}</style></noscript>
+
+<script src="/js/i18n.js?v=20261220192153" defer></script>
+<script src="/js/content-extra.js?v=20261220192153" defer></script>
+<script src="/js/content-v3.js?v=20261220192153" defer></script>
+
+<script src="/js/core.js?v=20261220192153" defer></script>
+<script src="/js/features.js?v=20261220192153" defer></script>
+<script src="/js/astro.js?v=20261220192153" defer></script>
+<script src="/js/search-boot.js?v=20261220192153" defer></script>
+<script src="/js/content-stories.js?v=20261220192153" defer></script>
+<script src="/js/stories.js?v=20261220192153" defer></script>
+</body>
+</html>

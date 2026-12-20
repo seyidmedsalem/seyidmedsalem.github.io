@@ -1,0 +1,19 @@
+/* Version imprimable (bouton « Version imprimable » du mode recruteur, ou Ctrl/Cmd + P). */
+@page{margin:14mm}
+html,body{background:#fff!important;color:#111!important}
+*{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+#sky,#cur,#floats,nav,#astro,#bubble,#launch,#game,#presStop,#zoom,.fx,.bgc,.cockpit,#pw,.quick .pill,#lab,#playground,#activite,#terminal,.voy,#pfilters,.rec-more,.rec-tools,#form,.proj .art,.proj .acts,.tilt,#solar,.hob,.about .stats,footer a,.skip-link,dialog{display:none!important}
+main{display:block!important}
+.band,.hero{padding:0 0 8mm!important;min-height:0!important;page-break-inside:avoid}
+.hero{display:block!important}
+h1,h2,h3{color:#0B1026!important;-webkit-text-fill-color:#0B1026!important;background:none!important}
+h2{font-size:18pt!important;border-bottom:1px solid #ccd;padding-bottom:2mm;margin-top:6mm}
+p,li,dd,dt,span,b,small,time,a{color:#111!important}
+a{text-decoration:none}
+.quick a[href^="mailto"]::after,.quick a[href*="linkedin"]::after,.quick a[href*="github"]::after{content:" (" attr(href) ")";font-size:9pt}
+.glass,.proj,.exp,.edu,.tov>div,#recap{background:#fff!important;border:1px solid #ccd!important;backdrop-filter:none!important;color:#111!important}
+.grid,.exps,.edus{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4mm!important}
+.proj{transform:none!important;page-break-inside:avoid}
+.tags span,.badge{border:1px solid #99a!important;background:#fff!important;color:#111!important}
+.logo{background:#111!important}
+body:not(.rec) .rec-only{display:none!important}

@@ -1,0 +1,46 @@
+# Historique des versions
+
+## 3.3 — 20 décembre 2026 (non publiée)
+
+- **Univers** (`/univers/`) : vaisseau en 3D, 8 destinations reliées aux vraies pages, clavier, souris, écran tactile
+  (joystick), pilote automatique, visite guidée, mini-carte, liste de secours sans WebGL.
+- **Journal de bord** (`/journal/`) : articles en Markdown, recherche, catégories, sommaire, copie du code, partage,
+  articles liés. 7 brouillons rédigés à partir du code des dépôts, **non publiés**.
+- Le générateur supprime les anciennes pages d'articles : un brouillon ne peut plus rester dans la version publique.
+- Performance : en qualité « Économique » (défaut sur téléphone), l'accueil garde la planète SVG et ne charge plus
+  Three.js. Accueil mobile Lighthouse : 34 → 79.
+- Stabilité de la mise en page : planète alignée en haut, place réservée au Data Lab, hauteur minimale du contenu.
+- Accessibilité : nom accessible du logo cohérent avec le texte visible ; titres des cartes projets en `h2` sur /projets/.
+- Documentation : README, 5 guides, liste des fichiers à fournir.
+
+## 3.2
+
+- **SEYID AI** : assistant local en FR/EN/AR qui répond uniquement à partir des données du site. Aucun appel réseau,
+  rien n'est enregistré.
+- **Carte holographique** : recto/verso, QR code généré dans le navigateur (vers le site), vCard sans téléphone.
+- **Recherche** (Ctrl/⌘ K ou bouton loupe) : pages, projets, laboratoires, études techniques et commandes.
+- Profils de visite sur l'accueil (recruteur, technique, curieux).
+
+## 3.1
+
+- **Data Lab** (`/laboratoires/data/`) : 7 modules interactifs (K-Means, régression, arbre de décision, etc.).
+- **Études techniques** (`/etudes-techniques/`) : 6 décisions réelles tirées des dépôts, en 10 parties, avec extraits de code.
+- Galerie des projets prête (`_src/media.json`) : masquée tant qu'aucune vraie capture n'est fournie.
+- Pages des laboratoires séparées (IoT, architecture, playground).
+
+## 3.0
+
+- Passage en **multipage** : une adresse par section et par projet, générées par `_tools/build.py`.
+- Menu qui se replie selon la place, fil d'Ariane, page 404 avec redirection des anciennes adresses.
+- **Formulaire de contact** : validation, anti-spam, envoi Formspree ou FormSubmit, solution de repli par e-mail.
+- Mise en page vérifiée de 320 px à 1920 px, en FR/EN/AR (droite à gauche) et dans les deux modes.
+- Trois niveaux de qualité d'affichage, mode calme, chargement différé des effets.
+- Page Documents (CV en français sans numéro de téléphone).
+
+## 2.0
+
+- Mode recruteur, logo SAC, carte du monde réelle, compétences avec logos, impression du CV.
+
+## 1.0 — commit 1134b5a (en ligne)
+
+- Site d'une seule page avec thème spatial, planète 3D, projets, parcours et contact.

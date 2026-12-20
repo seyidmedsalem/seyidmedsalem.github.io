@@ -1,0 +1,11 @@
+<section class="band page-top" id="p404">
+  <div class="wrap">
+    <h1 data-i18n="e404.title"></h1>
+    <p class="lead" data-i18n="e404.lead"></p>
+    <div class="btns"><a class="btn" href="/" data-i18n="nav.home"></a><a class="btn alt" href="/projets/" data-i18n="nav.projects"></a><button type="button" class="btn alt" data-search><span data-i18n="nav.search"></span></button></div>
+  </div>
+</section>
+<script>
+/* anciens chemins éventuels : /projet/<slug> ou /projects/<slug> vers /projets/<slug>/ */
+(function(){var m=location.pathname.match(/^\/(?:projet|projects?)\/([\w-]+)\/?$/);if(m)location.replace('/projets/'+m[1]+'/'+location.search);})();
+</script>
