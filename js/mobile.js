@@ -155,6 +155,13 @@
   }
   /* filtrer les modules par domaine : on ouvre tous les semestres pour montrer le résultat */
   document.addEventListener('click', e => { if (e.target.closest('#mfilters button')) document.querySelectorAll('#sems details.m-acc').forEach(d => { d.open = true; }); });
+  /* Data Lab : la mention « démonstrations pédagogiques » est raccourcie sur mobile, un toucher l'affiche en entier */
+  const tr = document.querySelector('#datalab-page .truth');
+  if (tr) {
+    tr.setAttribute('tabindex', '0'); tr.setAttribute('role', 'button'); tr.setAttribute('aria-expanded', 'false');
+    const tg = () => { if (!M.matches) return; const o = tr.classList.toggle('open'); tr.setAttribute('aria-expanded', o); };
+    tr.addEventListener('click', tg); tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } });
+  }
   const main = document.getElementById('main');
   let at = 0;
   if (main) new MutationObserver(() => { clearTimeout(at); at = setTimeout(applyAcc, 60); }).observe(main, { childList: true, subtree: true });

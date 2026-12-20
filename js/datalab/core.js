@@ -11,7 +11,7 @@
   const UI = {
     run: T('Lancer', 'Run', 'تشغيل'), pause: T('Pause', 'Pause', 'إيقاف مؤقت'), step: T('Pas à pas', 'Step', 'خطوة'), reset: T('Réinitialiser', 'Reset', 'إعادة'),
     speed: T('Vitesse', 'Speed', 'السرعة'), explain: T('Explication', 'Explanation', 'الشرح'), pseudo: T('Pseudo-code', 'Pseudo-code', 'شيفرة زائفة'), python: T('Python', 'Python', 'Python'),
-    copy: T('Copier', 'Copy', 'نسخ'), copied: T('Copié', 'Copied', 'تم النسخ'), modules: T('Modules du Data Lab', 'Data Lab modules', 'وحدات مختبر البيانات'),
+    copy: T('Copier', 'Copy', 'نسخ'), copied: T('Copié', 'Copied', 'تم النسخ'), modules: T('Modules du Data Lab', 'Data Lab modules', 'وحدات مختبر البيانات'), pick: T('Démonstration', 'Demo', 'العرض'), more: T('Explication, pseudo-code et Python', 'Explanation, pseudo-code and Python', 'الشرح والشيفرة الوصفية وبايثون'),
     done: T('Terminé', 'Done', 'انتهى'), ready: T('Prêt', 'Ready', 'جاهز'), running: T('En cours…', 'Running…', 'جارٍ…'), loading: T('Chargement du module…', 'Loading module…', 'جارٍ تحميل الوحدة…'),
     loadErr: T('Le module n\'a pas pu se charger.', 'The module could not load.', 'تعذّر تحميل الوحدة.'), status: T('État', 'Status', 'الحالة'),
     fake: T('Données fictives générées dans votre navigateur', 'Fictitious data generated in your browser', 'بيانات وهمية مولّدة في متصفحك'),
@@ -77,7 +77,8 @@
     { id: 'bi', c: '#f472b6', t: T('Mini tableau de bord BI', 'Mini BI dashboard', 'لوحة ذكاء أعمال مصغّرة'), s: T('Indicateurs, tendances, export', 'KPIs, trends, export', 'مؤشرات واتجاهات وتصدير') },
   ];
 
-  root.innerHTML = `<div class="dl-tabs" role="tablist"></div>
+  root.innerHTML = `<label class="dl-pick"><span id="dlPickL"></span><select id="dlPick"></select></label>
+  <div class="dl-tabs" role="tablist"></div>
   <div class="dl-body">
     <div class="dl-main">
       <div class="dl-head"><h2 id="dlTitle"></h2><p class="small" id="dlSub"></p></div>
@@ -91,8 +92,10 @@
       <div class="dl-kpi sim-kpi" id="dlKpi" aria-live="polite"></div>
     </div>
     <aside class="dl-side">
+      <details class="dl-more" open><summary id="dlMoreS"></summary>
       <div class="dl-ptabs" role="tablist"><button type="button" role="tab" data-p="explain"></button><button type="button" role="tab" data-p="pseudo"></button><button type="button" role="tab" data-p="python"></button></div>
       <div class="dl-pane" id="dlPane" role="tabpanel"></div>
+      </details>
     </aside>
   </div>`;
   const tabs = root.querySelector('.dl-tabs'), stage = $('#dlStage'), ctlBox = $('#dlCtl'), kpi = $('#dlKpi'), bar = $('#dlBar'), pane = $('#dlPane'), status = root.querySelector('.dl-status'), speed = $('#dlSpeed');
@@ -100,8 +103,14 @@
 
   function drawTabs() {
     tabs.setAttribute('aria-label', L3(UI.modules));
+    /* sélecteur compact des 7 modules (affiché sur mobile à la place des onglets) */
+    const pick = $('#dlPick'); $('#dlPickL').textContent = L3(UI.pick); $('#dlMoreS').textContent = L3(UI.more);
+    pick.innerHTML = MODS.map(m => `<option value="${m.id}"${m.id === cur ? ' selected' : ''}>${esc(L3(m.t))} · ${esc(L3(m.s))}</option>`).join('');
     tabs.innerHTML = MODS.map(m => `<button type="button" role="tab" id="dlt-${m.id}" aria-selected="${m.id === cur}" tabindex="${m.id === cur ? 0 : -1}" style="--c:${m.c}"><b>${esc(L3(m.t))}</b><small>${esc(L3(m.s))}</small></button>`).join('');
   }
+  $('#dlPick').addEventListener('change', e => open(e.target.value, true));
+  /* sur petit écran, l'explication et le code sont repliés au départ */
+  if (matchMedia('(max-width:860px)').matches) root.querySelector('.dl-more').open = false;
   tabs.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) open(b.id.slice(4), true); });
   tabs.addEventListener('keydown', e => {
     if (!/Arrow(Left|Right)|Home|End/.test(e.key)) return; e.preventDefault();

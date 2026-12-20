@@ -1,0 +1,4 @@
+{
+  "_aide": "Collez ici l'adresse fournie par Formspree (https://formspree.io/f/xxxxxxxx). Vide = le formulaire prépare un e-mail dans la messagerie du visiteur. Voir _docs/GUIDE-formulaire.md.",
+  "endpoint": ""
+}

@@ -57,7 +57,7 @@
     'uni.pilot': 'Piloter', 'uni.tour': 'Visite automatique', 'uni.keys': 'Clavier : ZQSD, WASD ou flèches pour avancer et tourner, Maj pour accélérer, souris pour regarder, molette pour zoomer. Mobile : joystick à l\'écran.',
     'uni.dests': 'Destinations', 'uni.go': 'Y aller', 'uni.open': 'Ouvrir', 'uni.dist': 'Destination : {d} · {k} unités', 'uni.near': 'Vous approchez de {d}', 'uni.stop': 'Arrêter la visite',
     'uni.noGL': 'Votre navigateur ne peut pas afficher la 3D (WebGL indisponible). Voici les destinations en liste :',
-    'dl.title': 'Data Lab', 'dl.lead': 'Sept démonstrations de data science et de business intelligence, calculées en direct dans votre navigateur, avec le pseudo-code et l\'équivalent Python.',
+    'dl.leadShort': '7 démonstrations calculées dans votre navigateur.', 'dl.title': 'Data Lab', 'dl.lead': 'Sept démonstrations de data science et de business intelligence, calculées en direct dans votre navigateur, avec le pseudo-code et l\'équivalent Python.',
     'dl.truth': 'Démonstrations pédagogiques : elles illustrent les notions de mon Master (data science, machine learning, BI). Ce ne sont pas des projets académiques livrés. Les jeux de données sont fictifs et générés ici.',
   }, {
     'meta.title': 'Seyid Ahmedsalem Cheikh | Full-Stack & IoT Developer',
@@ -112,7 +112,7 @@
     'uni.pilot': 'Fly', 'uni.tour': 'Automatic tour', 'uni.keys': 'Keyboard: WASD, ZQSD or arrows to move and turn, Shift to boost, mouse to look around, wheel to zoom. Mobile: on-screen joystick.',
     'uni.dests': 'Destinations', 'uni.go': 'Go', 'uni.open': 'Open', 'uni.dist': 'Destination: {d} · {k} units', 'uni.near': 'Approaching {d}', 'uni.stop': 'Stop the tour',
     'uni.noGL': 'Your browser cannot display 3D (WebGL unavailable). Here are the destinations as a list:',
-    'dl.title': 'Data Lab', 'dl.lead': 'Seven data science and business intelligence demos, computed live in your browser, with pseudo-code and the Python equivalent.',
+    'dl.leadShort': '7 demos computed in your browser.', 'dl.title': 'Data Lab', 'dl.lead': 'Seven data science and business intelligence demos, computed live in your browser, with pseudo-code and the Python equivalent.',
     'dl.truth': 'Teaching demos: they illustrate topics from my Master (data science, machine learning, BI). They are not delivered academic projects. Datasets are fictitious and generated here.',
   }, {
     'meta.title': 'سيد أحمد سالم الشيخ | مطوّر Full-Stack وإنترنت الأشياء',
@@ -167,7 +167,7 @@
     'uni.pilot': 'القيادة', 'uni.tour': 'جولة تلقائية', 'uni.keys': 'لوحة المفاتيح: WASD أو ZQSD أو الأسهم للتحرك والدوران، Shift للتسريع، الفأرة للنظر، العجلة للتكبير. الهاتف: عصا التحكم على الشاشة.',
     'uni.dests': 'الوجهات', 'uni.go': 'انطلق', 'uni.open': 'فتح', 'uni.dist': 'الوجهة: {d} · {k} وحدة', 'uni.near': 'تقترب من {d}', 'uni.stop': 'إيقاف الجولة',
     'uni.noGL': 'لا يستطيع متصفحك عرض الأبعاد الثلاثة (WebGL غير متاح). هذه الوجهات في قائمة:',
-    'dl.title': 'مختبر البيانات', 'dl.lead': 'سبعة عروض في علم البيانات وذكاء الأعمال تُحسب مباشرة في متصفحك، مع الشيفرة الزائفة ومقابلها بلغة Python.',
+    'dl.leadShort': '7 عروض تُحسب في متصفحك.', 'dl.title': 'مختبر البيانات', 'dl.lead': 'سبعة عروض في علم البيانات وذكاء الأعمال تُحسب مباشرة في متصفحك، مع الشيفرة الزائفة ومقابلها بلغة Python.',
     'dl.truth': 'عروض تعليمية توضّح مفاهيم الماستر (علم البيانات، التعلّم الآلي، ذكاء الأعمال). ليست مشاريع أكاديمية مُسلَّمة. البيانات وهمية ومولّدة هنا.',
   });
 

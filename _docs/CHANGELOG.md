@@ -1,5 +1,17 @@
 # Historique des versions
 
+## 3.5 — 20 décembre 2026 : corrections après vérification
+
+- Page Laboratoires : les 3 cartes étaient vides (le script qui les crée n'était chargé que sur l'accueil).
+  Elles sont maintenant écrites en HTML au build (liens utilisables sans JavaScript) et le script est chargé sur la page.
+- Accueil ordinateur : nom plus compact (3 lignes au lieu de 4), ombres adoucies, planète centrée face au texte.
+- Data Lab mobile : introduction courte, sélecteur compact des 7 modules, explications et code repliés,
+  résultats juste sous la simulation.
+- Accueil mobile raccourci (9 400 → 6 200 px à 390 px) : projets, laboratoires, parcours, études techniques
+  et profils en carrousels horizontaux ; fonctions secondaires sur une ligne défilante.
+- Formulaire de contact : adresse du service réglée dans `_config/contact.json`, vérifiée au build, envoi possible
+  sans JavaScript ; testé avec un service local (réussite et échec).
+
 ## 3.4 — 20 décembre 2026 : expérience mobile
 
 - Accueil mobile réorganisé : disponibilité, nom, métier, présentation, puis CV, projets et contact ; la planète vient ensuite.

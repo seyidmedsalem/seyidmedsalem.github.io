@@ -28,7 +28,7 @@ def write(rel, s):
 FR = json.loads(subprocess.run(['node', '-e', '''
 global.window = {};
 require(process.argv[1] + '/js/i18n.js'); require(process.argv[1] + '/js/content-extra.js'); require(process.argv[1] + '/js/content-v3.js');
-process.stdout.write(JSON.stringify({fr: window.I18N.fr, projects: window.CONTENT.projects.map(p => ({slug: p.slug, id: p.id, t: p.t.fr || p.t, d: p.d.fr || p.d, repo: p.repo || null, tags: p.tags})), docs: window.CONTENT.documents || []}));
+process.stdout.write(JSON.stringify({fr: window.I18N.fr, projects: window.CONTENT.projects.map(p => ({slug: p.slug, id: p.id, t: p.t.fr || p.t, d: p.d.fr || p.d, repo: p.repo || null, tags: p.tags})), docs: window.CONTENT.documents || [], labs: window.CONTENT.labs.map(l => ({url: l.url, c: l.c, t: l.t.fr, d: l.d.fr, tags: l.tags, real: !!l.real}))}));
 ''', ROOT], capture_output=True, text=True, check=True).stdout)
 T = FR['fr']
 
@@ -141,7 +141,7 @@ PAGES = [
   # chemin, fragment, page, section (menu), clé du titre, description, scripts avant le noyau, scripts après
   ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT, étudiant en Master 2 à l'Université Mohammed V de Rabat. Projets Java/Spring Boot, microservices, ESP32 et data. Recherche un stage PFE en 2027.", S('github-data.js', 'media.js'), S('home.js', 'holo-card.js')),
   ('/projets/', 'projects', 'projects', 'projects', 'page.projects', "Les six projets de Seyid Ahmedsalem Cheikh : arrosage intelligent IoT, microservices Spring Boot, ascenseur multithread en Java, et deux stages en entreprise.", '', ''),
-  ('/laboratoires/', 'labs', 'labs', 'labs', 'page.labs', "Trois laboratoires interactifs : Architecture Lab (IoT et microservices simulés), Code Playground et Data Lab (machine learning et BI).", '', ''),
+  ('/laboratoires/', 'labs', 'labs', 'labs', 'page.labs', "Trois laboratoires interactifs : Architecture Lab (IoT et microservices simulés), Code Playground et Data Lab (machine learning et BI).", '', S('home.js')),
   ('/laboratoires/architecture/', 'lab-arch', 'lab-arch', 'labs', 'page.labArch', "Architecture Lab : suivez une mesure ESP32 jusqu'au tableau de bord via MQTT et WebSocket, ou une requête HTTP à travers une architecture Spring Cloud.", '', S('simulations/iot-engine.js', 'simulations/microservices-engine.js', 'architecture-lab.js', 'lab-page.js')),
   ('/laboratoires/playground/', 'lab-play', 'lab-play', 'labs', 'page.labPlay', "Code Playground : ascenseur concurrent, algorithmes de tri, client REST et structures de données, en démonstrations contrôlées.", '', S('simulations/iot-engine.js', 'playground.js', 'lab-page.js')),
   ('/laboratoires/data/', 'lab-data', 'lab-data', 'labs', 'page.labData', "Data Lab : K-Means, KNN, régression linéaire, arbres de décision, matrice de confusion, Apriori et mini tableau de bord BI, calculés dans le navigateur.", '', S('datalab/core.js', 'lab-page.js')),
@@ -169,9 +169,28 @@ def render(path, content, page, sec, tkey, desc, pre, post, *, title=None, robot
     write(rel, prefill(out))
     return rel
 
+# ---------- formulaire de contact : service d'envoi réglé dans _config/contact.json ----------
+FORM_EP = ''
+_cf = os.path.join(ROOT, '_config', 'contact.json')
+if os.path.exists(_cf):
+    FORM_EP = (json.load(open(_cf, encoding='utf-8')).get('endpoint') or '').strip()
+    if FORM_EP and not (re.fullmatch(r'https://formspree\.io/f/[A-Za-z0-9]{6,12}', FORM_EP) or re.fullmatch(r'https://formsubmit\.co/ajax/[A-Za-z0-9]{20,64}', FORM_EP)
+                        or ('--test-form' in sys.argv and FORM_EP.startswith('http://localhost:'))):
+        sys.exit("_config/contact.json : adresse non reconnue. Attendu https://formspree.io/f/<identifiant> "
+                 "ou https://formsubmit.co/ajax/<jeton aléatoire> (jamais l'adresse e-mail en clair).")
+FORM_ATTR = f'data-endpoint="{html.escape(FORM_EP)}" action="{html.escape(FORM_EP)}" method="post"' if FORM_EP else 'data-endpoint=""'
+
+# cartes des laboratoires écrites en HTML : les liens marchent même si le JavaScript échoue
+E = lambda x: html.escape(x, quote=True)
+LABCARDS = ''.join(f'<a class="labcard glass" href="{l["url"]}" style="--c:{l["c"]}"><span class="lc-ico" aria-hidden="true"></span><h3>{E(l["t"])}</h3><p>{E(l["d"])}</p>'
+                   f'<ul class="tags">{"".join(f"<li>{E(x)}</li>" for x in l["tags"])}</ul><span class="tag-{"real" if l["real"] else "sim"} small">{E(T["lab.real"] if l["real"] else T["dl.truthShort"])}</span>'
+                   f'<span class="go">{E(T["labs.open"])} →</span></a>' for l in FR['labs'])
+
 built, sitemap = [], []
 for path, frag, page, sec, tkey, desc, pre, post in PAGES:
-    built.append(render(path, read(f'_src/pages/{frag}.html'), page, sec, tkey, desc, pre, post)); sitemap.append(path)
+    body = read(f'_src/pages/{frag}.html').replace('id="labcards"></div>', f'id="labcards">{LABCARDS}</div>').replace('novalidate data-endpoint=""', 'novalidate ' + FORM_ATTR)
+    built.append(render(path, body, page, sec, tkey, desc, pre, post)); sitemap.append(path)
+assert all('id="labcards"></div>' not in read(f'_src/pages/{f}.html').replace('id="labcards"></div>', 'X') for _, f, *_ in PAGES)
 
 # fiches projets : une page par projet
 CASE = read('_src/pages/case.html')
