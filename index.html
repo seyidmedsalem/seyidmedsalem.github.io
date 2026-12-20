@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon site personnel</title>
-<meta name="claude:search" content="Portfolio d'un développeur full-stack sur le thème de l'univers : ciel étoilé animé qui suit la souris, étoiles filantes, planète 3D à anneaux qu'on fait tourner à la souris, objets flottants en profondeur, écran de décollage avec compte à rebours, nom écrit en constellation, ambiances aurore boréale et éclipse, terminal interactif et mini-jeu secret de fusée. On y voit une présentation, un système solaire des compétences, les contributions GitHub en constellation, des projets GitHub en planètes, les langages du code et les contacts. Un CV en ligne spatial, galaxie, cosmos.">
+<meta name="claude:search" content="Portfolio d'un développeur full-stack sur le thème de l'univers : ciel étoilé animé qui suit la souris, étoiles filantes, planète 3D à anneaux qu'on fait tourner à la souris, objets flottants en profondeur, écran de décollage avec compte à rebours, nom écrit en constellation, ambiances aurore boréale et éclipse, terminal interactif, mini-jeu secret de fusée, trou noir et galaxie spirale animés, cartes holographiques, timeline de parcours, astronaute qui parle et mode présentation. On y voit une présentation, un système solaire des compétences, les contributions GitHub en constellation, des projets GitHub en planètes, les langages du code et les contacts. Un CV en ligne spatial, galaxie, cosmos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3'%3E%3Cstop offset='0' stop-color='%23ffb08a'/%3E%3Cstop offset='.6' stop-color='%23e2556a'/%3E%3Cstop offset='1' stop-color='%233a1748'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='18' fill='url(%23g)'/%3E%3Cellipse cx='32' cy='32' rx='30' ry='8' fill='none' stroke='%239fdcff' stroke-width='3.5' transform='rotate(-20 32 32)'/%3E%3Cpath d='M14 26 A18 18 0 0 1 50 26' fill='url(%23g)' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
+<link rel="artifact-thumbnail" href="og.png">
+<meta name="description" content="Portfolio de Seyid Ahmedsalem Cheikh, développeur full-stack (Java/Spring, IoT, React, iOS) en Master à Rabat, en recherche de stage PFE.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seyid Ahmedsalem Cheikh · Développeur full-stack">
+<meta property="og:description" content="Mon portfolio dans l'univers : projets, compétences et parcours. En recherche de stage PFE.">
+<meta property="og:image" content="https://seyidmedsalem.github.io/og.png">
+<meta property="og:url" content="https://seyidmedsalem.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05060c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -159,6 +169,35 @@ main,nav,footer{transition:opacity .8s}
 #gc{display:block;width:100%;aspect-ratio:4/5;max-height:70vh;touch-action:none;background:#05060c}
 #game .hint{padding:10px 14px;font-size:14px;color:var(--soft)}
 #game .x{min-height:44px;min-width:44px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer}
+/* fonds animés de section */
+.bgsec{position:relative}
+.bgc{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+/* hologramme */
+.proj{position:relative}
+.proj::after{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.2),transparent 42%),linear-gradient(115deg,transparent 18%,rgba(255,111,97,.2) 32%,rgba(255,196,107,.2) 40%,rgba(143,227,176,.2) 48%,rgba(159,220,255,.22) 56%,rgba(199,166,255,.2) 64%,transparent 80%);
+ background-size:100% 100%,260% 260%;background-position:0 0,var(--hx,50%) var(--hy,50%);transform:translateZ(50px)}
+.proj:hover::after{opacity:1}
+/* trajectoire */
+.traj{position:relative;list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.traj::before{content:"";position:absolute;left:4%;right:4%;top:26px;border-top:2px dashed rgba(159,220,255,.35)}
+.traj li{position:relative;padding-top:68px}
+.traj .dot{position:absolute;top:4px;left:0;width:46px;height:46px;border-radius:50%;box-shadow:0 0 24px currentColor;transition:transform .3s}
+.traj li:hover .dot{transform:scale(1.15)}
+.traj time{display:block;color:var(--gold);font-weight:700;font-size:15px}
+.traj h3{font-size:20px;margin:.2em 0 .3em}
+.traj p{margin:0;color:var(--soft);font-size:15px}
+.traj li.next h3{color:var(--coral)}
+#trocket{position:absolute;top:8px;left:0;width:38px;height:38px;transform:translateX(-50%) rotate(90deg);transition:left .2s linear,top .2s linear;filter:drop-shadow(0 0 8px rgba(255,196,107,.7))}
+@media(max-width:860px){.traj{grid-template-columns:minmax(0,1fr);gap:26px;padding-left:66px}.traj::before{left:22px;right:auto;top:10px;bottom:10px;border-top:0;border-left:2px dashed rgba(159,220,255,.35)}.traj li{padding-top:0}.traj .dot{left:-66px;top:0}#trocket{left:23px;transform:translate(-50%,0) rotate(180deg)}}
+/* astronaute */
+#astro{position:fixed;left:0;top:0;width:74px;z-index:40;cursor:pointer;will-change:transform;touch-action:manipulation}
+#astro svg{display:block;width:100%;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+#bubble{position:fixed;z-index:41;max-width:230px;background:var(--ink);color:#05060c;padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none}
+#bubble.on{opacity:1}
+/* présentation */
+#presStop{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media(max-width:760px){.hero,.about,.sk,.tm,.contact{grid-template-columns:minmax(0,1fr)}.hero{padding-top:24px}#planet{max-width:340px}nav b{display:none}}
 @media(max-width:1100px){nav b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -169,7 +208,7 @@ main,nav,footer{transition:opacity .8s}
 <nav>
   <b>Seyid Ahmedsalem Cheikh<i>✦</i></b>
   <div class="links">
-    <a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#activite">Activité</a><a href="#projets">Projets</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
+    <a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#activite">Activité</a><a href="#trajectoire">Parcours</a><a href="#projets">Projets</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
   </div>
   <div id="prog"></div>
 </nav>
@@ -188,6 +227,8 @@ main,nav,footer{transition:opacity .8s}
     <div class="cockpit">
       <button type="button" id="consBtn">Écrire mon nom dans les étoiles</button>
       <button type="button" id="skyBtn">Ciel : espace profond</button>
+      <button type="button" id="presBtn">Mode présentation</button>
+      <button type="button" id="sndBtn" aria-pressed="false">Son : coupé</button>
     </div>
     <div class="sample">Rabat, Maroc · En recherche de stage PFE · Cliquez dans le ciel pour lancer une étoile filante.</div>
   </div>
@@ -224,6 +265,14 @@ main,nav,footer{transition:opacity .8s}
   </div>
 </section>
 
+<section class="band" id="trajectoire" style="padding-top:0">
+  <div class="wrap">
+    <h2>Ma trajectoire</h2>
+    <p class="lead">Les étapes de mon voyage, de mes premiers dépôts jusqu'au stage que je prépare.</p>
+    <ol class="traj" id="traj"></ol>
+  </div>
+</section>
+
 <section class="band" id="terminal" style="padding-top:0">
   <div class="wrap">
     <h2>Explorez-moi en ligne de commande</h2>
@@ -237,7 +286,7 @@ main,nav,footer{transition:opacity .8s}
   </div>
 </section>
 
-<section class="band" id="competences">
+<section class="band bgsec" id="competences"><canvas class="bgc" id="galaxy" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2>Mon système solaire de compétences</h2>
     <p class="lead">Les domaines où je travaille, tirés de mes projets. Survolez une planète pour l'arrêter.</p>
@@ -269,7 +318,7 @@ main,nav,footer{transition:opacity .8s}
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="langages">
   <div class="wrap tm">
     <svg id="donut" viewBox="0 0 360 360" role="img" aria-label="Répartition du temps"></svg>
     <div>
@@ -280,7 +329,7 @@ main,nav,footer{transition:opacity .8s}
   </div>
 </section>
 
-<section class="band" id="contact">
+<section class="band bgsec" id="contact"><canvas class="bgc" id="bh" aria-hidden="true"></canvas>
   <div class="wrap contact">
     <div>
       <h2>Envoyez un signal</h2>
@@ -314,6 +363,21 @@ main,nav,footer{transition:opacity .8s}
   </div>
   <button class="btn alt" id="skip" type="button">Passer</button>
 </div>
+<div id="astro" role="button" tabindex="0" aria-label="Astronaute : cliquez pour un message"><svg viewBox="0 0 80 100" aria-hidden="true">
+  <defs><linearGradient id="vis" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset=".5" stop-color="#2b3a8a"/><stop offset="1" stop-color="#ff6f61"/></linearGradient><radialGradient id="suit" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0e0"/></radialGradient></defs>
+  <rect x="18" y="40" width="44" height="36" rx="12" fill="#8c94bd"/>
+  <rect x="22" y="44" width="36" height="40" rx="14" fill="url(#suit)"/>
+  <rect x="8" y="50" width="16" height="11" rx="5.5" fill="url(#suit)" transform="rotate(-30 16 55)"/>
+  <rect x="56" y="48" width="16" height="11" rx="5.5" fill="url(#suit)" transform="rotate(40 64 53)"/>
+  <rect x="26" y="78" width="11" height="16" rx="5" fill="url(#suit)"/><rect x="43" y="78" width="11" height="16" rx="5" fill="url(#suit)"/>
+  <rect x="32" y="58" width="16" height="9" rx="2" fill="#2b3a8a"/><circle cx="36" cy="62.5" r="2" fill="#ff6f61"/><circle cx="43" cy="62.5" r="2" fill="#8fe3b0"/>
+  <circle cx="40" cy="28" r="22" fill="url(#suit)"/>
+  <rect x="25" y="17" width="30" height="22" rx="11" fill="url(#vis)"/>
+  <path d="M30 22 q4 -4 10 -3" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M40 6 v-4" stroke="#b9c0e0" stroke-width="2"/><circle cx="40" cy="2" r="2.5" fill="#ff6f61"/>
+</svg></div>
+<div id="bubble" role="status"></div>
+<button class="btn" id="presStop" type="button" hidden>Arrêter la présentation</button>
 <div id="game" hidden role="dialog" aria-label="Mini-jeu : la fusée et les astéroïdes">
   <div class="box">
     <div class="top"><span>Score <b id="gs">0</b></span><span>Record <b id="gb">0</b></span><button class="x" id="gx" type="button" aria-label="Fermer le jeu">✕</button></div>
@@ -345,6 +409,8 @@ document.querySelector('.hero').addEventListener('click',e=>{if(!e.target.closes
 let t=0;
 function frame(){t+=.016;speed+=(target-speed)*.05;form+=(formT-form)*.045;
   cx.fillStyle='#05060c';cx.fillRect(0,0,W,H);cx.drawImage(nebula,0,0);
+  {const de=document.documentElement,pr=Math.min(1,Math.max(0,scrollY/Math.max(1,de.scrollHeight-H))),st=[[30,50,140],[140,40,120],[170,100,40],[20,110,130]],f=pr*(st.length-1),k=Math.min(st.length-2,Math.floor(f)),u=f-k,c=st[k].map((v,i)=>Math.round(v+(st[k+1][i]-v)*u));
+   const tg=cx.createRadialGradient(W*.5,H*1.1,0,W*.5,H*1.1,Math.max(W,H)*1.1);tg.addColorStop(0,`rgba(${c},.32)`);tg.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=tg;cx.fillRect(0,0,W,H)}
   if(skyMode===1){cx.save();cx.globalCompositeOperation='lighter';
     [[.0,'rgba(80,255,170,','rgba(60,140,255,'],[2.1,'rgba(150,255,200,','rgba(200,120,255,'],[4.2,'rgba(60,220,200,','rgba(60,90,255,']].forEach(([k,c1,c2],n)=>{
       const len=H*.45,gr=cx.createLinearGradient(0,0,0,len);gr.addColorStop(0,c2+'0)');gr.addColorStop(.35,c1+'.2)');gr.addColorStop(.75,c1+'.09)');gr.addColorStop(1,c1+'0)');cx.fillStyle=gr;
@@ -550,9 +616,9 @@ $('#skyBtn').addEventListener('click',()=>setSky(skyMode+1));
 
 /* écran de décollage */
 {const L=$('#launch');let seen=false;try{seen=sessionStorage.getItem('decollage')==='1';sessionStorage.setItem('decollage','1')}catch(e){}
- const end=()=>{L.classList.add('out');setTimeout(()=>L.remove(),700)};
+ const end=()=>{if(!L.isConnected)return;L.classList.add('out');setTimeout(()=>L.remove(),700)};
  $('#skip').addEventListener('click',end);
- if(seen||reduce)L.remove();else{const n=$('#lnum'),seq=['3','2','1','Décollage !'];seq.forEach((v,k)=>setTimeout(()=>{n.textContent=v;n.classList.toggle('go',k===3);if(k===3){$('#rocket').classList.add('up');target=3;setTimeout(()=>target=0,1400)}},k*750));setTimeout(end,3400)}}
+ if(seen||reduce)L.remove();else{const n=$('#lnum'),seq=['3','2','1','Décollage !'];seq.forEach((v,k)=>setTimeout(()=>{if(!L.isConnected)return;n.textContent=v;n.classList.toggle('go',k===3);if(k===3){$('#rocket').classList.add('up');target=3;setTimeout(()=>target=0,1400)}},k*750));setTimeout(end,3400)}}
 
 /* mini-jeu */
 const G=$('#game'),gc=$('#gc'),gx=gc.getContext('2d');let gw=0,gh=0,ship,rocks,gstars,score,alive,gRaf=0,keys={},best=0,gt=0;
@@ -639,6 +705,99 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 print(`Bienvenue dans la console de <span class="g">Seyid</span>, pilote de cette galaxie.
 Tapez <span class="c">aide</span> pour voir les commandes.`);
 run('whoami');
+
+
+/* ---------- sons spatiaux ---------- */
+let AC=null,sound=false;
+const tone=(f1,f2,d,v=.05,type='sine')=>{if(!sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.02)};
+const rumble=(d=1.6)=>{if(!sound||!AC)return;const n=AC.currentTime,b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;const src=AC.createBufferSource(),lp=AC.createBiquadFilter(),g=AC.createGain();src.buffer=b;lp.type='lowpass';lp.frequency.setValueAtTime(120,n);lp.frequency.linearRampToValueAtTime(600,n+d*.6);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.35,n+.3);g.gain.exponentialRampToValueAtTime(.0001,n+d);src.connect(lp).connect(g).connect(AC.destination);src.start(n)};
+const chime=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f*1.01,.6,.04,'triangle'),i*120));
+$('#sndBtn').addEventListener('click',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}sound=!sound&&!!AC;$('#sndBtn').textContent='Son : '+(sound?'activé':'coupé');$('#sndBtn').setAttribute('aria-pressed',sound);if(sound)chime()});
+let lastBlip=0,lastEl=null;
+document.addEventListener('pointerover',e=>{const el=e.target.closest?.('a,button,.proj,.traj li');if(!el||el===lastEl)return;lastEl=el;const n=performance.now();if(n-lastBlip<90)return;lastBlip=n;tone(880,1500,.07,.03)});
+$('#warp').addEventListener('click',()=>rumble(2));
+$('#consBtn').addEventListener('click',chime);
+document.querySelector('.hero').addEventListener('click',e=>{if(!e.target.closest('a,button'))tone(1800,300,.5,.025,'triangle')});
+
+/* ---------- galaxie spirale ---------- */
+{const c=$('#galaxy'),g=c.getContext('2d');let w=0,h=0,rot=0,on=false,P=[];
+ const cols=['#ffe6b0','#9fdcff','#ff9ec7','#c7a6ff'];
+ const build=()=>{const d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);const R=Math.min(w*.42,h*.62);P=[];
+   for(let i=0;i<2600;i++){const arm=i%3,r=Math.pow(Math.random(),.7)*R,th=arm*2.094+r/R*5.2+(Math.random()-.5)*(0.9-r/R*.5),core=r<R*.15;P.push({r,th,z:(Math.random()-.5)*R*.08*(1-r/R),c:core?0:1+((i>>2)%3),s:core?1.6:Math.random()*1.4+.5})}};
+ const draw=()=>{if(!on)return;g.clearRect(0,0,w,h);const cx0=w*.72,cy0=h*.52,tilt=.42;rot+=.0016;
+   const cg=g.createRadialGradient(cx0,cy0,0,cx0,cy0,Math.min(w,h)*.22);cg.addColorStop(0,'rgba(255,230,180,.55)');cg.addColorStop(1,'rgba(255,230,180,0)');g.fillStyle=cg;g.fillRect(0,0,w,h);
+   for(let k=0;k<4;k++){g.fillStyle=cols[k];g.globalAlpha=k?.7:.9;for(const p of P){if(p.c!==k)continue;const a=p.th+rot*(1.4-p.r/300);const x=cx0+Math.cos(a)*p.r,y=cy0+Math.sin(a)*p.r*tilt+p.z;g.fillRect(x,y,p.s,p.s)}}
+   g.globalAlpha=1;if(!reduce)requestAnimationFrame(draw)};
+ const ro=new ResizeObserver(()=>{build();if(reduce){on=true;draw();on=false}});ro.observe(c);
+ const io=new IntersectionObserver(es=>{const was=on;on=es[0].isIntersecting;if(on&&!was)draw()});io.observe(c)}
+
+/* ---------- trou noir ---------- */
+{const c=$('#bh'),g=c.getContext('2d');let w=0,h=0,on=false,D=[],F=[],t=0;
+ const build=()=>{const d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);D=[];F=[];
+   for(let i=0;i<1400;i++)D.push({a:Math.random()*6.283,r:1.25+Math.pow(Math.random(),1.6)*2.6,s:Math.random()*1.6+.6});
+   for(let i=0;i<120;i++)F.push({a:Math.random()*6.283,r:4+Math.random()*6})};
+ const draw=()=>{if(!on)return;t+=.016;g.clearRect(0,0,w,h);
+   const narrow=w<760,ox=narrow?w*.5:w*.24,oy=narrow?h*.82:h*.6,R0=Math.min(w,h)*(narrow?.07:.09),tilt=.26;
+   const halo=g.createRadialGradient(ox,oy,R0,ox,oy,R0*6);halo.addColorStop(0,'rgba(255,140,80,.25)');halo.addColorStop(1,'rgba(255,111,97,0)');g.fillStyle=halo;g.fillRect(0,0,w,h);
+   for(const f of F){f.r-=.012*(8/f.r);f.a+=.02/f.r*4;if(f.r<1.1){f.r=4+Math.random()*6;f.a=Math.random()*6.283}const st=Math.max(1,3/f.r);const x=ox+Math.cos(f.a)*f.r*R0,y=oy+Math.sin(f.a)*f.r*R0*.9;g.save();g.translate(x,y);g.rotate(f.a+1.57);g.fillStyle=`rgba(238,242,255,${Math.min(1,.2+1/f.r)})`;g.fillRect(-st*1.5,-.6,st*3,1.2);g.restore()}
+   const ring=(front)=>{for(const p of D){p.a+=.018/Math.pow(p.r,1.5);const s=Math.sin(p.a);if((s>0)!==front)continue;const x=ox+Math.cos(p.a)*p.r*R0,y=oy+s*p.r*R0*tilt,heat=1-(p.r-1.25)/2.6;
+     g.fillStyle=`rgba(255,${Math.round(150+heat*100)},${Math.round(80+heat*150)},${.35+heat*.6})`;g.fillRect(x,y,p.s,p.s)}};
+   ring(false);
+   const lens=g.createRadialGradient(ox,oy-R0*.25,R0*.9,ox,oy-R0*.25,R0*1.9);lens.addColorStop(0,'rgba(255,210,150,0)');lens.addColorStop(.25,'rgba(255,210,150,.55)');lens.addColorStop(1,'rgba(255,111,97,0)');
+   g.fillStyle=lens;g.beginPath();g.ellipse(ox,oy-R0*.25,R0*1.9,R0*1.5,0,Math.PI,0);g.fill();
+   g.fillStyle='#000';g.beginPath();g.arc(ox,oy,R0,0,7);g.fill();
+   g.strokeStyle=`rgba(255,236,200,${.75+.2*Math.sin(t*2)})`;g.lineWidth=2;g.beginPath();g.arc(ox,oy,R0*1.04,0,7);g.stroke();
+   ring(true);
+   if(!reduce)requestAnimationFrame(draw)};
+ const ro=new ResizeObserver(()=>{build();if(reduce){on=true;draw();on=false}});ro.observe(c);
+ const io=new IntersectionObserver(es=>{const was=on;on=es[0].isIntersecting;if(on&&!was)draw()});io.observe(c)}
+
+/* ---------- hologramme sur les cartes ---------- */
+document.querySelectorAll('.proj').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%');el.style.setProperty('--hx',(x*100)+'%');el.style.setProperty('--hy',(y*100)+'%')}));
+
+/* ---------- titres qui se décodent ---------- */
+{const glyph='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/*#+=';
+ const decode=h=>{const txt=h.dataset.t||(h.dataset.t=h.textContent);if(reduce)return;const t0=performance.now(),dur=900;
+   const f=n=>{const p=Math.min(1,(n-t0)/dur);h.textContent=[...txt].map((ch,i)=>ch===' '||i/txt.length<p?ch:glyph[Math.random()*glyph.length|0]).join('');if(p<1)requestAnimationFrame(f);else h.textContent=txt};requestAnimationFrame(f)};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);decode(e.target)}}),{threshold:.6});
+ document.querySelectorAll('main h2').forEach(h=>io.observe(h))}
+
+/* ---------- trajectoire ---------- */
+const steps=[
+ ['2024','Premiers pas sur GitHub','Création de mon compte et de mes premiers dépôts.','#9fdcff'],
+ ['Février 2026','Microservices Spring Boot','Deux plateformes, tournois sportifs et e-commerce, avec Eureka, Gateway et Docker.','#ffc46b'],
+ ['Novembre 2026','IoT et Java','Arrosage intelligent de bout en bout (ESP32, MQTT, React) et simulation d\'ascenseur intelligent.','#8fe3b0'],
+ ['Aujourd\'hui','Master Génie Logiciel & Décisionnel','À l\'Université Mohammed V de Rabat.','#c7a6ff'],
+ ['Prochaine étape','Stage de fin d\'études (PFE)','Je cherche un stage pour mettre tout ça en orbite. Votre équipe ?','#ff6f61']];
+$('#traj').innerHTML=steps.map(([d,t,p,c],i)=>`<li class="${i===steps.length-1?'next':''}"><span class="dot" style="color:${c};background:radial-gradient(circle at 32% 30%,#fff 0,${c} 30%,#14183a 100%)"></span><time>${d}</time><h3>${t}</h3><p>${p}</p></li>`).join('')+
+ `<svg id="trocket" viewBox="0 0 90 190" aria-hidden="true"><path d="M33 140 Q45 190 57 140Z" fill="#ffc46b"/><path d="M45 5 C70 30 72 90 64 140 H26 C18 90 20 30 45 5Z" fill="#eef2ff"/><path d="M26 100 L8 135 L26 132Z M64 100 L82 135 L64 132Z" fill="#ff6f61"/><circle cx="45" cy="62" r="12" fill="#1e3f7a" stroke="#ff6f61" stroke-width="4"/></svg>`;
+{const tr=$('#traj'),rk=$('#trocket');const move=()=>{const r=tr.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(r.height+innerHeight*.3)));
+  if(innerWidth>860){rk.style.top='8px';rk.style.left=(4+p*92)+'%'}else{rk.style.left='23px';rk.style.top=(p*92)+'%'}};
+ addEventListener('scroll',move,{passive:true});addEventListener('resize',move);move()}
+
+/* ---------- astronaute ---------- */
+{const A=$('#astro'),B=$('#bubble'),fine=matchMedia('(pointer:fine)').matches;let ax=innerWidth-110,ay=innerHeight-150,tx=ax,ty=ay,mi=0,bt=0;
+ const msgs=['Salut ! Je suis l\'astronaute de Seyid.','Psst… tape « fusee » sur ton clavier pour jouer.','Essaie la commande « constellation » dans le terminal.','Seyid cherche un stage PFE. Tu recrutes ?','Change le ciel : l\'éclipse est magnifique.'];
+ if(fine)addEventListener('pointermove',e=>{tx=e.clientX-110;ty=e.clientY+40});
+ const loop=()=>{if(!fine){tx=innerWidth-96;ty=innerHeight-140}tx=Math.max(8,Math.min(innerWidth-82,tx));ty=Math.max(70,Math.min(innerHeight-110,ty));ax+=(tx-ax)*.025;ay+=(ty-ay)*.025;A.style.transform=`translate(${ax}px,${ay}px) rotate(${(tx-ax)*.03}deg)`;
+   if(B.classList.contains('on')){B.style.left=Math.min(innerWidth-240,ax+70)+'px';B.style.top=Math.max(8,ay-44)+'px'}
+   if(!reduce)requestAnimationFrame(loop)};loop();
+ const talk=()=>{B.textContent=msgs[mi++%msgs.length];B.classList.add('on');B.style.left=Math.min(innerWidth-240,ax+70)+'px';B.style.top=Math.max(8,ay-44)+'px';tone(660,990,.15,.04,'triangle');clearTimeout(bt);bt=setTimeout(()=>B.classList.remove('on'),3500)};
+ A.addEventListener('click',talk);A.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();talk()}});
+ setTimeout(()=>{if(!document.querySelector('#launch'))talk()},4200)}
+
+/* ---------- mode présentation ---------- */
+{const order=['#top','#apropos','#trajectoire','#terminal','#competences','#activite','#projets','#langages','#contact'];let idx=0,tm=0,live=false;
+ const stopBtn=$('#presStop'),startBtn=$('#presBtn');
+ const stop=()=>{if(!live)return;live=false;clearTimeout(tm);stopBtn.hidden=true;startBtn.textContent='Mode présentation';document.documentElement.style.scrollBehavior=''};
+ const next=()=>{if(!live)return;if(idx>=order.length){constellation();chime();stop();return}const id=order[idx++],el=$(id);
+   el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+   if(id==='#top'){setTimeout(()=>$('#warp').click(),600)}
+   if(id==='#terminal'){setTimeout(()=>run('projets'),1200)}
+   tm=setTimeout(next,id==='#top'?3200:4600)};
+ startBtn.addEventListener('click',e=>{e.stopPropagation();if(live)return stop();live=true;idx=0;stopBtn.hidden=false;startBtn.textContent='Présentation en cours…';next()});
+ stopBtn.addEventListener('click',stop);
+ for(const ev of['wheel','touchstart','keydown'])addEventListener(ev,()=>stop(),{passive:true})}
 
 /* formulaire */
 $('#form').addEventListener('submit',e=>{e.preventDefault();$('#ok').textContent='Signal reçu ! (Démo : ajoutez votre propre service d\'envoi pour recevoir les messages.)';e.target.reset();for(let k=0;k<5;k++)setTimeout(()=>addShoot(),k*150)});
