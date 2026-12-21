@@ -87,7 +87,7 @@ public void run(){
   function demoElevator(vis, con) {
     const E = { floor: 0, dir: 1, cabin: [], free: 4, queues: [[], [], [], [], []], served: 0, id: 0, doors: false, log: m => con(m) };
     let autoGen = true, genT = 0;
-    const COL = ['#67E8F9', '#8FE3B0', '#FFC46B', '#A78BFA', '#FF6F61'];
+    const COL = ['var(--cyan)', 'var(--mint)', 'var(--gold)', 'var(--violet)', 'var(--coral)'];
     const add = (from, dest) => { if (dest === from) return; const p = { id: ++E.id, from, dest }; E.queues[from].push(p); con(`P${p.id} appelle à l'étage ${from} → ${dest}`, 'info'); draw(); };
     const rnd = () => { const d = Math.random() * 5 | 0; let x; do x = Math.random() * 5 | 0; while (x === d); add(d, x); };
     vis.innerHTML = `<div class="pg-ctl"><label>${esc(ui('floor'))} <select id="elFrom">${[0, 1, 2, 3, 4].map(i => `<option>${i}</option>`).join('')}</select></label> → <select id="elTo" aria-label="${esc(ui('floor'))} →">${[0, 1, 2, 3, 4].map(i => `<option${i === 4 ? ' selected' : ''}>${i}</option>`).join('')}</select>
@@ -101,14 +101,14 @@ public void run(){
       const fy = i => 290 - i * 64, y = fy(E.floor);
       cabY = A.motion() ? cabY + (y - cabY) * .5 : y;
       let s = '';
-      for (let i = 0; i < 5; i++) { s += `<line x1="20" x2="400" y1="${fy(i) + 26}" y2="${fy(i) + 26}" stroke="rgba(103,232,249,.15)"/><text x="24" y="${fy(i) + 6}" fill="#8b93b8" font-size="13" font-family="monospace">${i}</text>`;
+      for (let i = 0; i < 5; i++) { s += `<line x1="20" x2="400" y1="${fy(i) + 26}" y2="${fy(i) + 26}" stroke="rgb(var(--r-cyan)/.15)"/><text x="24" y="${fy(i) + 6}" fill="var(--dim)" font-size="13" font-family="monospace">${i}</text>`;
         s += `<circle cx="64" cy="${fy(i)}" r="9" fill="${E.queues[i].length ? COL[i] : 'none'}" stroke="${COL[i]}"/>`;
-        E.queues[i].slice(0, 8).forEach((p, k) => s += `<g transform="translate(${300 - k * 22} ${fy(i) - 6})"><circle r="8" fill="${COL[p.dest]}"/><text y="4" text-anchor="middle" font-size="9" fill="#05060c" font-weight="700">${p.dest}</text></g>`); }
-      s += `<rect x="120" y="14" width="96" height="300" rx="6" fill="rgba(11,16,38,.6)" stroke="rgba(103,232,249,.2)"/>`;
+        E.queues[i].slice(0, 8).forEach((p, k) => s += `<g transform="translate(${300 - k * 22} ${fy(i) - 6})"><circle r="8" fill="${COL[p.dest]}"/><text y="4" text-anchor="middle" font-size="9" fill="var(--on)" font-weight="700">${p.dest}</text></g>`); }
+      s += `<rect x="120" y="14" width="96" height="300" rx="6" fill="rgb(var(--r-panel)/.6)" stroke="rgb(var(--r-cyan)/.2)"/>`;
       const dw = E.doors ? 30 : 0;
-      s += `<g transform="translate(124 ${cabY - 26})"><rect width="88" height="52" rx="6" fill="#111737" stroke="#67E8F9"/>${E.cabin.map((p, k) => `<circle cx="${14 + k * 20}" cy="26" r="8" fill="${COL[p.dest]}"/><text x="${14 + k * 20}" y="30" text-anchor="middle" font-size="9" fill="#05060c" font-weight="700">${p.dest}</text>`).join('')}
-        <rect x="0" width="${44 - dw}" height="52" fill="#2a3170" opacity=".85"/><rect x="${44 + dw}" width="${44 - dw}" height="52" fill="#2a3170" opacity=".85"/></g>`;
-      s += `<text x="168" y="12" text-anchor="middle" font-size="16" fill="#FFC46B">${E.dir === 1 ? '▲' : '▼'}</text>`;
+      s += `<g transform="translate(124 ${cabY - 26})"><rect width="88" height="52" rx="6" fill="var(--s2)" stroke="var(--cyan)"/>${E.cabin.map((p, k) => `<circle cx="${14 + k * 20}" cy="26" r="8" fill="${COL[p.dest]}"/><text x="${14 + k * 20}" y="30" text-anchor="middle" font-size="9" fill="var(--on)" font-weight="700">${p.dest}</text>`).join('')}
+        <rect x="0" width="${44 - dw}" height="52" fill="var(--s3)" opacity=".85"/><rect x="${44 + dw}" width="${44 - dw}" height="52" fill="var(--s3)" opacity=".85"/></g>`;
+      s += `<text x="168" y="12" text-anchor="middle" font-size="16" fill="var(--gold)">${E.dir === 1 ? '▲' : '▼'}</text>`;
       $('#elSvg').innerHTML = s;
       $('#elStats').innerHTML = [[ui('floor'), E.floor], [ui('dir'), E.dir === 1 ? '▲ +1' : '▼ −1'], [ui('cabin'), `${E.cabin.length}/4`], [ui('queue'), E.queues.reduce((a, b) => a + b.length, 0)], [ui('doors'), ui(E.doors ? 'open' : 'closed')], [ui('served'), E.served]].map(([a, b]) => `<div>${esc(a)}<b>${esc(String(b))}</b></div>`).join('');
     }
@@ -295,14 +295,14 @@ public void run(){
     const layout = (n, d, x0, x1, out = []) => { if (!n) return out; const x = (x0 + x1) / 2; out.push({ n, x, y: 30 + d * 52, d }); layout(n.l, d + 1, x0, x, out); layout(n.r, d + 1, x, x1, out); return out; };
     function draw() {
       let s = '';
-      const box = (x, y, v, on) => `<g transform="translate(${x} ${y})"><rect x="-24" y="-18" width="48" height="36" rx="8" fill="${on ? '#67E8F9' : '#111737'}" stroke="#67E8F9"/><text y="5" text-anchor="middle" font-family="monospace" font-size="14" fill="${on ? '#05060c' : '#F8FAFC'}">${v}</text></g>`;
-      if (kind === 'stack') { items.slice(-6).forEach((v, i) => s += box(240, 230 - i * 40, v, mark.includes(i + Math.max(0, items.length - 6)))); s += `<text x="300" y="${235 - (Math.min(items.length, 6) - 1) * 40}" fill="#FFC46B" font-size="12">← top</text>`; }
-      else if (kind === 'fifo' || kind === 'list') { items.slice(0, 8).forEach((v, i) => { s += box(40 + i * 56, 130, v, mark.includes(i)); if (kind === 'list' && i) s += `<path d="M${40 + (i - 1) * 56 + 24} 130 H${40 + i * 56 - 26}" stroke="#A78BFA" stroke-width="2" marker-end="url(#dsa)"/>`; });
-        s = `<defs><marker id="dsa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A78BFA"/></marker></defs>` + s;
-        if (items.length) s += `<text x="16" y="100" fill="#FFC46B" font-size="12">${kind === 'fifo' ? 'front' : 'head'}</text>${kind === 'fifo' ? `<text x="${40 + (Math.min(items.length, 8) - 1) * 56 - 12}" y="170" fill="#FFC46B" font-size="12">back</text>` : ''}`; }
-      else { const L = layout(root, 0, 0, 480); L.forEach(o => { [o.n.l, o.n.r].forEach(c => { const q = L.find(z => z.n === c); if (q) s += `<line x1="${o.x}" y1="${o.y}" x2="${q.x}" y2="${q.y}" stroke="rgba(103,232,249,.35)"/>`; }); });
-        L.forEach(o => s += `<g transform="translate(${o.x} ${o.y})"><circle r="18" fill="${mark.includes(o.n.v) ? '#67E8F9' : '#111737'}" stroke="#67E8F9"/><text y="5" text-anchor="middle" font-family="monospace" font-size="13" fill="${mark.includes(o.n.v) ? '#05060c' : '#F8FAFC'}">${o.n.v}</text></g>`); }
-      if (!s.includes('<g')) s += `<text x="240" y="130" text-anchor="middle" fill="#8b93b8" font-size="14">${esc(ui('empty'))}</text>`;
+      const box = (x, y, v, on) => `<g transform="translate(${x} ${y})"><rect x="-24" y="-18" width="48" height="36" rx="8" fill="${on ? 'var(--cyan)' : 'var(--s2)'}" stroke="var(--cyan)"/><text y="5" text-anchor="middle" font-family="monospace" font-size="14" fill="${on ? 'var(--on)' : 'var(--ink)'}">${v}</text></g>`;
+      if (kind === 'stack') { items.slice(-6).forEach((v, i) => s += box(240, 230 - i * 40, v, mark.includes(i + Math.max(0, items.length - 6)))); s += `<text x="300" y="${235 - (Math.min(items.length, 6) - 1) * 40}" fill="var(--gold)" font-size="12">← top</text>`; }
+      else if (kind === 'fifo' || kind === 'list') { items.slice(0, 8).forEach((v, i) => { s += box(40 + i * 56, 130, v, mark.includes(i)); if (kind === 'list' && i) s += `<path d="M${40 + (i - 1) * 56 + 24} 130 H${40 + i * 56 - 26}" stroke="var(--violet)" stroke-width="2" marker-end="url(#dsa)"/>`; });
+        s = `<defs><marker id="dsa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--violet)"/></marker></defs>` + s;
+        if (items.length) s += `<text x="16" y="100" fill="var(--gold)" font-size="12">${kind === 'fifo' ? 'front' : 'head'}</text>${kind === 'fifo' ? `<text x="${40 + (Math.min(items.length, 8) - 1) * 56 - 12}" y="170" fill="var(--gold)" font-size="12">back</text>` : ''}`; }
+      else { const L = layout(root, 0, 0, 480); L.forEach(o => { [o.n.l, o.n.r].forEach(c => { const q = L.find(z => z.n === c); if (q) s += `<line x1="${o.x}" y1="${o.y}" x2="${q.x}" y2="${q.y}" stroke="rgb(var(--r-cyan)/.35)"/>`; }); });
+        L.forEach(o => s += `<g transform="translate(${o.x} ${o.y})"><circle r="18" fill="${mark.includes(o.n.v) ? 'var(--cyan)' : 'var(--s2)'}" stroke="var(--cyan)"/><text y="5" text-anchor="middle" font-family="monospace" font-size="13" fill="${mark.includes(o.n.v) ? 'var(--on)' : 'var(--ink)'}">${o.n.v}</text></g>`); }
+      if (!s.includes('<g')) s += `<text x="240" y="130" text-anchor="middle" fill="var(--dim)" font-size="14">${esc(ui('empty'))}</text>`;
       $('#dsSvg').innerHTML = s;
     }
     const v = () => { const x = parseInt($('#dsV').value, 10); return isFinite(x) ? Math.max(-999, Math.min(999, x)) : 0; };
@@ -328,7 +328,7 @@ public void run(){
   const host = $('#ide');
   let cur = null, inst = null, timer = 0, playing = false, files = [], tab = 0;
   function shell() {
-    host.innerHTML = `<div class="ide-bar"><span class="dots"><i style="background:#FF6F61"></i><i style="background:#FFC46B"></i><i style="background:#8FE3B0"></i></span><span class="title" id="ideTitle"></span>
+    host.innerHTML = `<div class="ide-bar"><span class="dots"><i style="background:var(--coral)"></i><i style="background:var(--gold)"></i><i style="background:var(--mint)"></i></span><span class="title" id="ideTitle"></span>
       <button type="button" class="run" id="ideRun">▶ ${esc(ui('run'))}</button><button type="button" id="idePause">❚❚ ${esc(ui('pause'))}</button><button type="button" id="ideStep">⏭ ${esc(ui('step'))}</button><button type="button" id="ideReset">↺ ${esc(ui('reset'))}</button><button type="button" id="ideFull" aria-pressed="false">⤢ ${esc(ui('full'))}</button></div>
       <nav class="ide-ex" aria-label="${esc(ui('explorer'))}"><p class="ide-h">${esc(ui('explorer'))}</p>${DEMOS.map(d => `<button type="button" data-d="${d.id}">${ICON}${esc(ui(d.k))}</button>`).join('')}</nav>
       <div class="ide-main"><div class="ide-tabs" role="tablist" id="ideTabs"></div><p class="ide-note" id="ideNote"></p>

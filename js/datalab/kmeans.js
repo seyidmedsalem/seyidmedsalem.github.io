@@ -1,6 +1,7 @@
 /* Data Lab · K-Means : affectation puis mise à jour des centroïdes, inertie réelle, convergence et méthode du coude. */
 (() => {
   const { T, L3, rng, gauss, fmt, PAL, canvas, plot, el, range, seg, button } = DL;
+  const A = window.APP;
   const dist = (a, b, m) => m === 'man' ? Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) : Math.hypot(a[0] - b[0], a[1] - b[1]);
   /* l'inertie est toujours la somme des carrés des distances euclidiennes au centroïde (définition de K-Means) */
   const sq = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
@@ -155,9 +156,9 @@ for k in range(1, 9):
             g.fillStyle = PAL[b % PAL.length] + '14'; g.fillRect(x, y, s, s);
           }
         }
-        pts.forEach((p, i) => { g.beginPath(); g.arc(P.x(p[0]), P.y(p[1]), 4.2, 0, 7); g.fillStyle = lab[i] >= 0 ? PAL[lab[i] % PAL.length] : '#c7cee8'; g.fill(); });
-        moved.forEach((m, j) => { if (!C[j]) return; g.strokeStyle = 'rgba(248,250,252,.5)'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(P.x(m[0]), P.y(m[1])); g.lineTo(P.x(C[j][0]), P.y(C[j][1])); g.stroke(); g.setLineDash([]); });
-        C.forEach((c, j) => { const X = P.x(c[0]), Y = P.y(c[1]); g.lineWidth = 3; g.strokeStyle = '#05060c'; g.fillStyle = PAL[j % PAL.length]; g.beginPath(); g.moveTo(X - 9, Y - 9); g.lineTo(X + 9, Y + 9); g.moveTo(X + 9, Y - 9); g.lineTo(X - 9, Y + 9); g.stroke(); g.lineWidth = 3; g.strokeStyle = PAL[j % PAL.length]; g.beginPath(); g.moveTo(X - 7, Y - 7); g.lineTo(X + 7, Y + 7); g.moveTo(X + 7, Y - 7); g.lineTo(X - 7, Y + 7); g.stroke(); g.lineWidth = 1; });
+        pts.forEach((p, i) => { g.beginPath(); g.arc(P.x(p[0]), P.y(p[1]), 4.2, 0, 7); g.fillStyle = lab[i] >= 0 ? PAL[lab[i] % PAL.length] : A.c('soft'); g.fill(); });
+        moved.forEach((m, j) => { if (!C[j]) return; g.strokeStyle = A.c('ink',.5); g.setLineDash([4, 4]); g.beginPath(); g.moveTo(P.x(m[0]), P.y(m[1])); g.lineTo(P.x(C[j][0]), P.y(C[j][1])); g.stroke(); g.setLineDash([]); });
+        C.forEach((c, j) => { const X = P.x(c[0]), Y = P.y(c[1]); g.lineWidth = 3; g.strokeStyle = A.c('bg'); g.fillStyle = PAL[j % PAL.length]; g.beginPath(); g.moveTo(X - 9, Y - 9); g.lineTo(X + 9, Y + 9); g.moveTo(X + 9, Y - 9); g.lineTo(X - 9, Y + 9); g.stroke(); g.lineWidth = 3; g.strokeStyle = PAL[j % PAL.length]; g.beginPath(); g.moveTo(X - 7, Y - 7); g.lineTo(X + 7, Y + 7); g.moveTo(X + 7, Y - 7); g.lineTo(X - 7, Y + 7); g.stroke(); g.lineWidth = 1; });
         o.cv.setAttribute('aria-label', L3(T(`${pts.length} points, ${C.length} centroïdes, itération ${iter}`, `${pts.length} points, ${C.length} centroids, iteration ${iter}`, `${pts.length} نقطة، ${C.length} مراكز، التكرار ${iter}`)));
       }
       const PH = { init: T('initialisation', 'initialisation', 'التهيئة'), assign: T('affectation', 'assignment', 'الإسناد'), update: T('mise à jour', 'update', 'التحديث'), done: T('convergé', 'converged', 'تقارب') };
@@ -171,10 +172,10 @@ for k in range(1, 9):
         const g = eo.g; g.clearRect(0, 0, eo.w, eo.h); if (pts.length < 8) return;
         elbow ||= Array.from({ length: 8 }, (_, i) => fullRun(pts, i + 1, met.v, seed));
         const mx = Math.max(...elbow), pad = 22, X = i => pad + i * (eo.w - pad * 2) / 7, Y = v => eo.h - pad - v / mx * (eo.h - pad * 2);
-        g.strokeStyle = 'rgba(248,250,252,.3)'; g.beginPath(); g.moveTo(pad, pad / 2); g.lineTo(pad, eo.h - pad); g.lineTo(eo.w - pad / 2, eo.h - pad); g.stroke();
-        g.strokeStyle = '#67E8F9'; g.lineWidth = 2; g.beginPath(); elbow.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke(); g.lineWidth = 1;
+        g.strokeStyle = A.c('ink',.3); g.beginPath(); g.moveTo(pad, pad / 2); g.lineTo(pad, eo.h - pad); g.lineTo(eo.w - pad / 2, eo.h - pad); g.stroke();
+        g.strokeStyle = A.c('cyan'); g.lineWidth = 2; g.beginPath(); elbow.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke(); g.lineWidth = 1;
         g.font = '11px Inter,sans-serif'; g.textAlign = 'center';
-        elbow.forEach((v, i) => { g.beginPath(); g.arc(X(i), Y(v), i + 1 === K.v ? 6 : 3.5, 0, 7); g.fillStyle = i + 1 === K.v ? '#FFD27D' : '#67E8F9'; g.fill(); g.fillStyle = '#C7CEE8'; g.fillText(String(i + 1), X(i), eo.h - 6); });
+        elbow.forEach((v, i) => { g.beginPath(); g.arc(X(i), Y(v), i + 1 === K.v ? 6 : 3.5, 0, 7); g.fillStyle = i + 1 === K.v ? A.c('gold') : A.c('cyan'); g.fill(); g.fillStyle = A.c('soft'); g.fillText(String(i + 1), X(i), eo.h - 6); });
       }
       eo.onresize = drawElbow; o.onresize = draw;
       ctx.relabel(drawElbow);

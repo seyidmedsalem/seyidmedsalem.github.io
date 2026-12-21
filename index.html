@@ -36,15 +36,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/global.css?v=20261220202330">
-<link rel="stylesheet" href="/css/sections.css?v=20261220202330">
-<link rel="stylesheet" href="/css/v3.css?v=20261220202330">
-<link rel="stylesheet" href="/css/mobile.css?v=20261220202330">
+<link rel="stylesheet" href="/css/global.css?v=20261221225429">
+<link rel="stylesheet" href="/css/sections.css?v=20261221225429">
+<link rel="stylesheet" href="/css/v3.css?v=20261221225429">
+<link rel="stylesheet" href="/css/mobile.css?v=20261221225429">
+<link rel="stylesheet" href="/css/themes.css?v=20261221225429">
 
-<link rel="stylesheet" href="/css/print.css?v=20261220202330" media="print">
+<link rel="stylesheet" href="/css/print.css?v=20261221225429" media="print">
 </head>
 <body data-page="home" data-sec="home" data-title="meta.title">
-<script src="/js/boot.js?v=20261220202330"></script>
+<script src="/js/boot.js?v=20261221225429"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label">
@@ -137,13 +138,13 @@
   <div class="hero-side">
     <div id="pw" class="fx"><canvas id="gl" data-i18n-aria="hero.planet"></canvas><svg id="planet" viewBox="0 0 560 560" aria-hidden="true">
       <defs>
-        <radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb08a"/><stop offset=".55" stop-color="#e2556a"/><stop offset="1" stop-color="#3a1748"/></radialGradient>
-        <radialGradient id="halo"><stop offset=".6" stop-color="#ff6f61" stop-opacity=".25"/><stop offset="1" stop-color="#ff6f61" stop-opacity="0"/></radialGradient>
-        <linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="#67E8F9" stop-opacity=".1"/><stop offset=".5" stop-color="#FFD27D"/><stop offset="1" stop-color="#67E8F9" stop-opacity=".1"/></linearGradient>
+        <radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="var(--p1)"/><stop offset=".55" stop-color="var(--p2)"/><stop offset="1" stop-color="var(--p3)"/></radialGradient>
+        <radialGradient id="halo"><stop offset=".6" stop-color="var(--halo)" stop-opacity=".25"/><stop offset="1" stop-color="var(--halo)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="var(--ring1)" stop-opacity=".1"/><stop offset=".5" stop-color="var(--ring2)"/><stop offset="1" stop-color="var(--ring1)" stop-opacity=".1"/></linearGradient>
         <clipPath id="pc"><circle cx="280" cy="280" r="150"/></clipPath>
       </defs>
       <g class="float"><circle cx="280" cy="280" r="230" fill="url(#halo)"/><ellipse cx="280" cy="280" rx="250" ry="58" fill="none" stroke="url(#ring)" stroke-width="18" transform="rotate(-18 280 280)" opacity=".55"/><circle cx="280" cy="280" r="150" fill="url(#pg)"/>
-        <g clip-path="url(#pc)" opacity=".35" fill="none" stroke="#fff3e6" stroke-width="10" stroke-linecap="round"><path d="M120 230 Q280 190 440 240"/><path d="M120 300 Q280 260 440 310" stroke-width="16" stroke="#3a1748"/><path d="M130 360 Q280 330 430 370"/></g>
+        <g clip-path="url(#pc)" opacity=".35" fill="none" stroke="var(--p4)" stroke-width="10" stroke-linecap="round"><path d="M120 230 Q280 190 440 240"/><path d="M120 300 Q280 260 440 310" stroke-width="16" stroke="var(--p3)"/><path d="M130 360 Q280 330 430 370"/></g>
         <path d="M280 130 A150 150 0 0 1 280 430 A120 150 0 0 0 280 130Z" fill="#05060c" opacity=".35"/><path d="M30 280 A250 58 0 0 0 530 280" transform="rotate(-18 280 280)" fill="none" stroke="url(#ring)" stroke-width="18"/></g>
     </svg></div>
     <aside id="recap" class="glass rec-only">
@@ -215,7 +216,7 @@
   <div class="wrap">
     <h2 data-i18n="labs.title">Laboratoires</h2>
     <p class="lead" data-i18n="labs.lead">Des démonstrations interactives qui tournent entièrement dans votre navigateur. Elles reprennent la logique de mes projets ou illustrent mes cours de data science.</p>
-    <div class="labcards" id="labcards"><a class="labcard glass" href="/laboratoires/architecture/" style="--c:#67E8F9"><span class="lc-ico" aria-hidden="true"></span><h3>Architecture Lab</h3><p>Suivez une mesure ESP32 jusqu&#x27;au tableau de bord (MQTT, SQLite, WebSocket) et une requête HTTP à travers Gateway, Eureka et Feign.</p><ul class="tags"><li>IoT</li><li>MQTT</li><li>Spring Cloud</li></ul><span class="tag-real small">Réel : composants, ports, topics et endpoints repris du code de mes dépôts</span><span class="go">Ouvrir le laboratoire →</span></a><a class="labcard glass" href="/laboratoires/playground/" style="--c:#A78BFA"><span class="lc-ico" aria-hidden="true"></span><h3>Code Playground</h3><p>Un environnement façon IDE : ascenseur concurrent, tris comparés, client REST sur données fictives et structures de données.</p><ul class="tags"><li>Java</li><li>Algorithmes</li><li>REST</li></ul><span class="tag-real small">Réel : composants, ports, topics et endpoints repris du code de mes dépôts</span><span class="go">Ouvrir le laboratoire →</span></a><a class="labcard glass" href="/laboratoires/data/" style="--c:#FFD27D"><span class="lc-ico" aria-hidden="true"></span><h3>Data Lab</h3><p>K-Means, KNN, régression, arbres de décision, matrice de confusion, Apriori et tableau de bord BI, avec calculs réels et code Python.</p><ul class="tags"><li>Machine Learning</li><li>BI</li><li>Python</li></ul><span class="tag-sim small">Simulation pédagogique</span><span class="go">Ouvrir le laboratoire →</span></a></div>
+    <div class="labcards" id="labcards"><a class="labcard glass" href="/laboratoires/architecture/" style="--c:var(--cyan)"><span class="lc-ico" aria-hidden="true"></span><h3>Architecture Lab</h3><p>Suivez une mesure ESP32 jusqu&#x27;au tableau de bord (MQTT, SQLite, WebSocket) et une requête HTTP à travers Gateway, Eureka et Feign.</p><ul class="tags"><li>IoT</li><li>MQTT</li><li>Spring Cloud</li></ul><span class="tag-real small">Réel : composants, ports, topics et endpoints repris du code de mes dépôts</span><span class="go">Ouvrir le laboratoire →</span></a><a class="labcard glass" href="/laboratoires/playground/" style="--c:var(--violet)"><span class="lc-ico" aria-hidden="true"></span><h3>Code Playground</h3><p>Un environnement façon IDE : ascenseur concurrent, tris comparés, client REST sur données fictives et structures de données.</p><ul class="tags"><li>Java</li><li>Algorithmes</li><li>REST</li></ul><span class="tag-real small">Réel : composants, ports, topics et endpoints repris du code de mes dépôts</span><span class="go">Ouvrir le laboratoire →</span></a><a class="labcard glass" href="/laboratoires/data/" style="--c:var(--gold)"><span class="lc-ico" aria-hidden="true"></span><h3>Data Lab</h3><p>K-Means, KNN, régression, arbres de décision, matrice de confusion, Apriori et tableau de bord BI, avec calculs réels et code Python.</p><ul class="tags"><li>Machine Learning</li><li>BI</li><li>Python</li></ul><span class="tag-sim small">Simulation pédagogique</span><span class="go">Ouvrir le laboratoire →</span></a></div>
   </div>
 </section>
 
@@ -305,6 +306,13 @@
 <dialog id="settings" class="sheet" aria-labelledby="setTitle">
   <div class="sheet-head"><h2 id="setTitle" data-i18n="set.title">Réglages</h2><button type="button" class="ibtn" data-close data-i18n-aria="m.close" aria-label="Fermer">✕</button></div>
   <form method="dialog" class="sets">
+    <fieldset><legend data-i18n="set.theme">Thème</legend><div class="themes">
+      <label class="th-auto"><input type="radio" name="s-theme" value="auto"><span class="th"><span class="th-prev" aria-hidden="true"><b data-theme="lunar"></b><b data-theme="deep"></b></span><span class="th-name"><span><span data-i18n="set.thAuto">Automatique</span><small data-i18n="set.thAutoD">Suit le mode clair ou sombre de votre appareil.</small></span><i></i></span></span></label>
+      <label><input type="radio" name="s-theme" value="deep"><span class="th"><span class="th-prev" data-theme="deep"><svg viewBox="0 0 200 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="var(--ink)" opacity=".5"><circle cx="16" cy="14" r="1"/><circle cx="96" cy="10" r="1.2"/><circle cx="84" cy="66" r="1"/><circle cx="12" cy="58" r="1.2"/><circle cx="108" cy="74" r="1"/></g><circle cx="50" cy="42" r="21" fill="var(--p2)"/><path d="M29 42a21 21 0 0 1 42 0q-21 9-42 0Z" fill="var(--p1)"/><path d="M33 54q17 8 34 0a21 21 0 0 1-34 0Z" fill="var(--p3)"/><ellipse cx="50" cy="42" rx="35" ry="8" fill="none" stroke="var(--ring2)" stroke-width="3" transform="rotate(-16 50 42)"/><path d="M29 42a21 21 0 0 1 42 0Z" fill="var(--p1)"/><rect x="108" y="12" width="80" height="60" rx="9" fill="var(--panel)" stroke="var(--line)"/><rect x="117" y="21" width="44" height="6" rx="3" fill="var(--ink)"/><rect x="117" y="32" width="58" height="4" rx="2" fill="var(--dim)"/><g><rect x="117" y="52" width="6" height="12" rx="2" fill="var(--k1)"/><rect x="126" y="46" width="6" height="18" rx="2" fill="var(--k2)"/><rect x="135" y="49" width="6" height="15" rx="2" fill="var(--k3)"/></g><rect x="149" y="50" width="30" height="14" rx="7" fill="var(--ice)"/></svg></span><span class="th-name"><span>Deep Space</span><i></i></span></span></label>
+      <label><input type="radio" name="s-theme" value="lunar"><span class="th"><span class="th-prev" data-theme="lunar"><svg viewBox="0 0 200 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="var(--ink)" opacity=".5"><circle cx="16" cy="14" r="1"/><circle cx="96" cy="10" r="1.2"/><circle cx="84" cy="66" r="1"/><circle cx="12" cy="58" r="1.2"/><circle cx="108" cy="74" r="1"/></g><circle cx="50" cy="42" r="21" fill="var(--p2)"/><path d="M29 42a21 21 0 0 1 42 0q-21 9-42 0Z" fill="var(--p1)"/><path d="M33 54q17 8 34 0a21 21 0 0 1-34 0Z" fill="var(--p3)"/><ellipse cx="50" cy="42" rx="35" ry="8" fill="none" stroke="var(--ring2)" stroke-width="3" transform="rotate(-16 50 42)"/><path d="M29 42a21 21 0 0 1 42 0Z" fill="var(--p1)"/><rect x="108" y="12" width="80" height="60" rx="9" fill="var(--panel)" stroke="var(--line)"/><rect x="117" y="21" width="44" height="6" rx="3" fill="var(--ink)"/><rect x="117" y="32" width="58" height="4" rx="2" fill="var(--dim)"/><g><rect x="117" y="52" width="6" height="12" rx="2" fill="var(--k1)"/><rect x="126" y="46" width="6" height="18" rx="2" fill="var(--k2)"/><rect x="135" y="49" width="6" height="15" rx="2" fill="var(--k3)"/></g><rect x="149" y="50" width="30" height="14" rx="7" fill="var(--ice)"/></svg></span><span class="th-name"><span>Lunar Light</span><i></i></span></span></label>
+      <label><input type="radio" name="s-theme" value="aurora"><span class="th"><span class="th-prev" data-theme="aurora"><svg viewBox="0 0 200 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="var(--ink)" opacity=".5"><circle cx="16" cy="14" r="1"/><circle cx="96" cy="10" r="1.2"/><circle cx="84" cy="66" r="1"/><circle cx="12" cy="58" r="1.2"/><circle cx="108" cy="74" r="1"/></g><circle cx="50" cy="42" r="21" fill="var(--p2)"/><path d="M29 42a21 21 0 0 1 42 0q-21 9-42 0Z" fill="var(--p1)"/><path d="M33 54q17 8 34 0a21 21 0 0 1-34 0Z" fill="var(--p3)"/><ellipse cx="50" cy="42" rx="35" ry="8" fill="none" stroke="var(--ring2)" stroke-width="3" transform="rotate(-16 50 42)"/><path d="M29 42a21 21 0 0 1 42 0Z" fill="var(--p1)"/><rect x="108" y="12" width="80" height="60" rx="9" fill="var(--panel)" stroke="var(--line)"/><rect x="117" y="21" width="44" height="6" rx="3" fill="var(--ink)"/><rect x="117" y="32" width="58" height="4" rx="2" fill="var(--dim)"/><g><rect x="117" y="52" width="6" height="12" rx="2" fill="var(--k1)"/><rect x="126" y="46" width="6" height="18" rx="2" fill="var(--k2)"/><rect x="135" y="49" width="6" height="15" rx="2" fill="var(--k3)"/></g><rect x="149" y="50" width="30" height="14" rx="7" fill="var(--ice)"/></svg></span><span class="th-name"><span>Aurora</span><i></i></span></span></label>
+      <label><input type="radio" name="s-theme" value="mars"><span class="th"><span class="th-prev" data-theme="mars"><svg viewBox="0 0 200 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="var(--ink)" opacity=".5"><circle cx="16" cy="14" r="1"/><circle cx="96" cy="10" r="1.2"/><circle cx="84" cy="66" r="1"/><circle cx="12" cy="58" r="1.2"/><circle cx="108" cy="74" r="1"/></g><circle cx="50" cy="42" r="21" fill="var(--p2)"/><path d="M29 42a21 21 0 0 1 42 0q-21 9-42 0Z" fill="var(--p1)"/><path d="M33 54q17 8 34 0a21 21 0 0 1-34 0Z" fill="var(--p3)"/><ellipse cx="50" cy="42" rx="35" ry="8" fill="none" stroke="var(--ring2)" stroke-width="3" transform="rotate(-16 50 42)"/><path d="M29 42a21 21 0 0 1 42 0Z" fill="var(--p1)"/><rect x="108" y="12" width="80" height="60" rx="9" fill="var(--panel)" stroke="var(--line)"/><rect x="117" y="21" width="44" height="6" rx="3" fill="var(--ink)"/><rect x="117" y="32" width="58" height="4" rx="2" fill="var(--dim)"/><g><rect x="117" y="52" width="6" height="12" rx="2" fill="var(--k1)"/><rect x="126" y="46" width="6" height="18" rx="2" fill="var(--k2)"/><rect x="135" y="49" width="6" height="15" rx="2" fill="var(--k3)"/></g><rect x="149" y="50" width="30" height="14" rx="7" fill="var(--ice)"/></svg></span><span class="th-name"><span>Mars</span><i></i></span></span></label>
+    </div></fieldset>
     <fieldset><legend data-i18n="ctl.lang">Langue</legend><div class="seg"><label><input type="radio" name="s-lang" value="fr"><span>Français</span></label><label><input type="radio" name="s-lang" value="en"><span>English</span></label><label><input type="radio" name="s-lang" value="ar"><span>العربية</span></label></div></fieldset>
     <fieldset><legend data-i18n="ctl.mode">Mode d'affichage</legend><div class="seg"><label><input type="radio" name="s-mode" value="explore"><span data-i18n="ctl.explore">Exploration</span></label><label><input type="radio" name="s-mode" value="rec"><span data-i18n="ctl.recruiterS">Recruteur</span></label></div></fieldset>
     <fieldset><legend data-i18n="set.anim">Animations</legend><div class="seg"><label><input type="radio" name="s-anim" value="full"><span data-i18n="set.animFull">Complètes</span></label><label><input type="radio" name="s-anim" value="calm"><span data-i18n="set.animCalm">Réduites</span></label></div><p class="s-recnote small" data-i18n="set.recNote" hidden>Le mode recruteur réduit toujours les animations.</p></fieldset>
@@ -326,17 +334,18 @@
 <div id="zoom" hidden aria-hidden="true"><i></i></div>
 <noscript><style>#sky,#astro{display:none}</style></noscript>
 
-<script src="/js/i18n.js?v=20261220202330" defer></script>
-<script src="/js/content-extra.js?v=20261220202330" defer></script>
-<script src="/js/content-v3.js?v=20261220202330" defer></script>
-<script src="/js/github-data.js?v=20261220202330" defer></script>
-<script src="/js/media.js?v=20261220202330" defer></script>
-<script src="/js/core.js?v=20261220202330" defer></script>
-<script src="/js/features.js?v=20261220202330" defer></script>
-<script src="/js/astro.js?v=20261220202330" defer></script>
-<script src="/js/search-boot.js?v=20261220202330" defer></script>
-<script src="/js/mobile.js?v=20261220202330" defer></script>
-<script src="/js/home.js?v=20261220202330" defer></script>
-<script src="/js/holo-card.js?v=20261220202330" defer></script>
+<script src="/js/i18n.js?v=20261221225429" defer></script>
+<script src="/js/content-extra.js?v=20261221225429" defer></script>
+<script src="/js/content-v3.js?v=20261221225429" defer></script>
+<script src="/js/github-data.js?v=20261221225429" defer></script>
+<script src="/js/media.js?v=20261221225429" defer></script>
+<script src="/js/themes.js?v=20261221225429" defer></script>
+<script src="/js/core.js?v=20261221225429" defer></script>
+<script src="/js/features.js?v=20261221225429" defer></script>
+<script src="/js/astro.js?v=20261221225429" defer></script>
+<script src="/js/search-boot.js?v=20261221225429" defer></script>
+<script src="/js/mobile.js?v=20261221225429" defer></script>
+<script src="/js/home.js?v=20261221225429" defer></script>
+<script src="/js/holo-card.js?v=20261221225429" defer></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
    Le jeu de transactions est fictif, écrit pour la démonstration. */
 (() => {
   const { T, L3, fmt, PAL, canvas, el, range, button } = DL, esc = window.APP.esc;
+  const A = window.APP;
   const ITEMS = [T('Pain', 'Bread', 'خبز'), T('Lait', 'Milk', 'حليب'), T('Beurre', 'Butter', 'زبدة'), T('Café', 'Coffee', 'قهوة'), T('Sucre', 'Sugar', 'سكر'), T('Thé', 'Tea', 'شاي'), T('Œufs', 'Eggs', 'بيض'), T('Fromage', 'Cheese', 'جبن')];
   const BASE = [[0, 1, 2], [0, 2], [3, 4], [0, 1, 2, 6], [5, 4, 0], [3, 4, 1], [0, 2, 7], [1, 6], [0, 1, 2], [5, 4], [3, 1], [0, 2, 6], [3, 4, 0], [5, 4, 2], [0, 1, 7], [3, 4, 1, 0]];
   const key = s => s.join(',');
@@ -143,13 +144,13 @@ print(rules[["antecedents", "consequents", "support", "confidence", "lift"]])`,
           const hi = sel === -1 || sel === i; g.globalAlpha = hi ? .25 + .75 * r.conf : .06;
           r.X.forEach(a => r.Y.forEach(b => {
             const [x1, y1] = pos[a], [x2, y2] = pos[b], ang = Math.atan2(y2 - y1, x2 - x1), ex = x2 - Math.cos(ang) * 22, ey = y2 - Math.sin(ang) * 22;
-            g.strokeStyle = r.lift > 1 ? '#67E8F9' : '#FF6F61'; g.lineWidth = Math.min(8, 1 + r.lift * 1.6);
+            g.strokeStyle = r.lift > 1 ? A.c('cyan') : A.c('coral'); g.lineWidth = Math.min(8, 1 + r.lift * 1.6);
             g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(cx + (x1 + x2 - 2 * cx) * .15, cy + (y1 + y2 - 2 * cy) * .15, ex, ey); g.stroke();
             g.fillStyle = g.strokeStyle; g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex - 10 * Math.cos(ang - .4), ey - 10 * Math.sin(ang - .4)); g.lineTo(ex - 10 * Math.cos(ang + .4), ey - 10 * Math.sin(ang + .4)); g.fill();
           }));
         });
         g.globalAlpha = 1; g.lineWidth = 1; g.font = '600 12px Inter,"Noto Sans Arabic",sans-serif'; g.textAlign = 'center';
-        ITEMS.forEach((it, i) => { const s = support([i]), [x, y] = pos[i]; g.beginPath(); g.arc(x, y, 8 + s * 30, 0, 7); g.fillStyle = s >= sup.v / 100 ? '#1b2a55' : '#12142a'; g.fill(); g.strokeStyle = s >= sup.v / 100 ? PAL[0] : 'rgba(199,206,232,.35)'; g.lineWidth = 2; g.stroke(); g.lineWidth = 1; g.fillStyle = '#F8FAFC'; g.fillText(L3(it), x, y + 4); });
+        ITEMS.forEach((it, i) => { const s = support([i]), [x, y] = pos[i]; g.beginPath(); g.arc(x, y, 8 + s * 30, 0, 7); g.fillStyle = s >= sup.v / 100 ? A.c('s3') : A.c('s1'); g.fill(); g.strokeStyle = s >= sup.v / 100 ? PAL[0] : A.c('soft',.35); g.lineWidth = 2; g.stroke(); g.lineWidth = 1; g.fillStyle = A.c('ink'); g.fillText(L3(it), x, y + 4); });
         o.cv.setAttribute('role', 'img'); o.cv.setAttribute('aria-label', gCap.textContent);
       }
       tBox.addEventListener('click', e => { const b = e.target.closest('.ap-cell'); if (!b) return; const r = +b.dataset.r, c = +b.dataset.c, t = tx[r]; tx[r] = t.includes(c) ? t.filter(x => x !== c) : [...t, c].sort((a, b) => a - b); compute(true); tBox.querySelector(`.ap-cell[data-r="${r}"][data-c="${c}"]`)?.focus(); });

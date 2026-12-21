@@ -4,6 +4,9 @@ if(B.dataset.page==='home'&&location.hash){var h=location.hash,m=h.match(/^#proj
  if(to){var i=to.indexOf('#');location.replace(i<0?to+location.search:to.slice(0,i)+location.search+to.slice(i));return}}
 if(['fr','en','ar'].indexOf(l)<0)l=g('lang');if(['fr','en','ar'].indexOf(l)<0)l='fr';
 d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
+/* thème : adresse (?theme=), puis choix enregistré, puis préférence du système */
+var T={deep:'#05060c',lunar:'#eef1f6',aurora:'#030f15',mars:'#150907'},th=q.get('theme');if(T[th])d.dataset.themeUrl=th;else th=g('theme');if(!T[th])th=matchMedia('(prefers-color-scheme: light)').matches?'lunar':'deep';
+d.dataset.theme=th;var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.content=T[th];
 var m2=q.get('mode'),rec=m2==='recruteur'||m2==='recruiter'||(m2!=='exploration'&&g('mode')==='rec'),c=g('calm'),calm=c==='1'||(c===null&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 if(rec)B.classList.add('rec');if(calm||rec)B.classList.add('calm');
 var a=g('astro');if(a==='hidden')B.classList.add('astro-off');if(a==='left')B.classList.add('astro-left');})();

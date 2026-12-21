@@ -8,16 +8,20 @@
   const cv = $('uniCanvas'); if (!cv) return;
   const P = id => (K.projects || []).find(p => p.id === id) || {};
   const R = id => (K.reco || {})[id] || {};
+  /* couleurs du thème (Lunar Light : la scène reste de nuit, avec des planètes argentées) */
+  const lunar = A.themes.name === 'lunar', hx = n => A.hex(n, cv);
+  const col = n => { const v = parseInt(hx(n).slice(1), 16); if (!lunar) return v; const m = (s, g) => Math.round((v >> s & 255) * .4 + g * .6); return m(16, 201) << 16 | m(8, 209) << 8 | m(0, 224); };
+  const bgc = hx('bg');
   /* destinations : uniquement des pages réelles du site */
   const DEST = [
-    { id: 'irrigation', c: 0x8fe3b0, r: 9, a: 0.2, d: 70, name: () => L(P('irrigation').t), info: () => L(P('irrigation').d), url: '/projets/arrosage-intelligent/' },
-    { id: 'tournois', c: 0xffd27d, r: 11, a: 1.1, d: 105, ring: true, name: () => L(P('tournois').t), info: () => L(P('tournois').d), url: '/projets/tournois-sportifs/' },
-    { id: 'ecommerce', c: 0xff6f61, r: 8, a: 2.0, d: 135, name: () => L(P('ecommerce').t), info: () => L(P('ecommerce').d), url: '/projets/ecommerce-microservices/' },
-    { id: 'ascenseur', c: 0xa78bfa, r: 7, a: 2.9, d: 160, name: () => L(P('ascenseur').t), info: () => L(P('ascenseur').d), url: '/projets/ascenseur-intelligent/' },
-    { id: 'datalab', c: 0x67e8f9, r: 10, a: 3.8, d: 190, ring: true, name: () => t('nav.data'), info: () => L(R('datalab').d), url: '/laboratoires/data/' },
-    { id: 'skills', c: 0x4f8cff, r: 12, a: 4.7, d: 220, name: () => t('nav.skills'), info: () => '', url: '/competences/' },
-    { id: 'journey', c: 0xf472b6, r: 9, a: 5.5, d: 250, name: () => t('nav.journey'), info: () => L(R('journey').d), url: '/parcours/' },
-    { id: 'contact', c: 0xf8fafc, r: 6, a: 0.7, d: 280, name: () => t('nav.contact'), info: () => L(R('contact').d), url: '/contact/' }
+    { id: 'irrigation', c: col('mint'), r: 9, a: 0.2, d: 70, name: () => L(P('irrigation').t), info: () => L(P('irrigation').d), url: '/projets/arrosage-intelligent/' },
+    { id: 'tournois', c: col('gold'), r: 11, a: 1.1, d: 105, ring: true, name: () => L(P('tournois').t), info: () => L(P('tournois').d), url: '/projets/tournois-sportifs/' },
+    { id: 'ecommerce', c: col('coral'), r: 8, a: 2.0, d: 135, name: () => L(P('ecommerce').t), info: () => L(P('ecommerce').d), url: '/projets/ecommerce-microservices/' },
+    { id: 'ascenseur', c: col('violet'), r: 7, a: 2.9, d: 160, name: () => L(P('ascenseur').t), info: () => L(P('ascenseur').d), url: '/projets/ascenseur-intelligent/' },
+    { id: 'datalab', c: col('cyan'), r: 10, a: 3.8, d: 190, ring: true, name: () => t('nav.data'), info: () => L(R('datalab').d), url: '/laboratoires/data/' },
+    { id: 'skills', c: col('blue'), r: 12, a: 4.7, d: 220, name: () => t('nav.skills'), info: () => '', url: '/competences/' },
+    { id: 'journey', c: col('pink'), r: 9, a: 5.5, d: 250, name: () => t('nav.journey'), info: () => L(R('journey').d), url: '/parcours/' },
+    { id: 'contact', c: col('ink'), r: 6, a: 0.7, d: 280, name: () => t('nav.contact'), info: () => L(R('contact').d), url: '/contact/' }
   ];
   /* texte de secours pour « Compétences » si aucune recommandation n'existe */
   const SKILLS_TXT = { fr: 'Java/Spring, web, IoT, cloud, data et mobile : les technologies utilisées dans les projets.', en: 'Java/Spring, web, IoT, cloud, data and mobile: the technologies used in the projects.', ar: 'Java/Spring والويب وإنترنت الأشياء والسحابة والبيانات والهاتف: التقنيات المستخدمة في المشاريع.' };
@@ -38,9 +42,9 @@
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: Q() !== 'eco', powerPreference: 'high-performance' }); }
     catch (e) { return fallback(); }
-    renderer.setClearColor(0x05060c);
+    renderer.setClearColor(bgc);
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x05060c, 0.0016);
+    scene.fog = new THREE.FogExp2(bgc, 0.0016);
     const cam = new THREE.PerspectiveCamera(60, 1, 0.5, 4000);
 
     /* lumière et soleil */
@@ -58,7 +62,7 @@
       const n = { eco: 1200, standard: 3500, high: 7000 }[Q()] || 3500, pos = new Float32Array(n * 3);
       for (let i = 0; i < n; i++) { const r = 700 + Math.random() * 1500, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1); pos.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * 0.6, r * Math.sin(ph) * Math.sin(th)], i * 3); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      stars = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xdfe8ff, size: 1.6, sizeAttenuation: false }));
+      stars = new THREE.Points(g, new THREE.PointsMaterial({ color: hx('ink'), size: 1.6, sizeAttenuation: false }));
       scene.add(stars);
     }
     makeStars();
@@ -70,7 +74,7 @@
       const m = new THREE.Mesh(new THREE.SphereGeometry(d.r, seg(), Math.round(seg() * 0.7)), new THREE.MeshStandardMaterial({ color: d.c, roughness: 0.75, metalness: 0.05, emissive: d.c, emissiveIntensity: 0.12 }));
       g.add(m);
       if (d.ring) { const ring = new THREE.Mesh(new THREE.RingGeometry(d.r * 1.4, d.r * 2.1, 64), new THREE.MeshBasicMaterial({ color: d.c, side: THREE.DoubleSide, transparent: true, opacity: 0.35 })); ring.rotation.x = Math.PI / 2.4; g.add(ring); }
-      const orbit = new THREE.Mesh(new THREE.RingGeometry(d.d - 0.25, d.d + 0.25, 128), new THREE.MeshBasicMaterial({ color: 0x4f8cff, side: THREE.DoubleSide, transparent: true, opacity: 0.16 }));
+      const orbit = new THREE.Mesh(new THREE.RingGeometry(d.d - 0.25, d.d + 0.25, 128), new THREE.MeshBasicMaterial({ color: hx('blue'), side: THREE.DoubleSide, transparent: true, opacity: 0.16 }));
       orbit.rotation.x = Math.PI / 2; scene.add(orbit);
       d.g = g; d.mesh = m; scene.add(g); d.i = i;
     });
@@ -80,9 +84,9 @@
     const ship = new THREE.Group();
     const hull = new THREE.Mesh(new THREE.ConeGeometry(1.6, 6, 12), new THREE.MeshStandardMaterial({ color: 0xe6ecff, metalness: 0.4, roughness: 0.35 }));
     hull.rotation.x = -Math.PI / 2; ship.add(hull);
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(7, 0.3, 2), new THREE.MeshStandardMaterial({ color: 0x4f8cff, metalness: 0.3, roughness: 0.5 }));
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(7, 0.3, 2), new THREE.MeshStandardMaterial({ color: hx('blue'), metalness: 0.3, roughness: 0.5 }));
     wing.position.z = 1.2; ship.add(wing);
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.9, 3, 10), new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.8 }));
+    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.9, 3, 10), new THREE.MeshBasicMaterial({ color: hx('cyan'), transparent: true, opacity: 0.8 }));
     flame.rotation.x = Math.PI / 2; flame.position.z = 4.4; ship.add(flame);
     ship.position.set(0, 10, 330); scene.add(ship);
     let yaw = 0, pitch = 0, speed = 0, camDist = 26;
@@ -144,9 +148,9 @@
     }
     function drawMap() {
       const c = map.getContext('2d'), W = map.width, s = W / 2 / 300;
-      c.clearRect(0, 0, W, W); c.fillStyle = 'rgba(11,16,38,.85)'; c.beginPath(); c.arc(W / 2, W / 2, W / 2 - 1, 0, 7); c.fill();
-      c.strokeStyle = 'rgba(79,140,255,.25)'; DEST.forEach(d => { c.beginPath(); c.arc(W / 2, W / 2, d.d * s, 0, 7); c.stroke(); });
-      c.fillStyle = '#FFD27D'; c.beginPath(); c.arc(W / 2, W / 2, 4, 0, 7); c.fill();
+      c.clearRect(0, 0, W, W); c.fillStyle = A.c('panel', .85, cv); c.beginPath(); c.arc(W / 2, W / 2, W / 2 - 1, 0, 7); c.fill();
+      c.strokeStyle = A.c('blue', .3, cv); DEST.forEach(d => { c.beginPath(); c.arc(W / 2, W / 2, d.d * s, 0, 7); c.stroke(); });
+      c.fillStyle = A.c('gold', 1, cv); c.beginPath(); c.arc(W / 2, W / 2, 4, 0, 7); c.fill();
       DEST.forEach(d => { c.fillStyle = '#' + d.c.toString(16).padStart(6, '0'); c.beginPath(); c.arc(W / 2 + d.g.position.x * s, W / 2 + d.g.position.z * s, auto === d ? 5 : 3.2, 0, 7); c.fill(); if (auto === d) { c.strokeStyle = '#fff'; c.stroke(); } });
       const x = W / 2 + ship.position.x * s, y = W / 2 + ship.position.z * s;
       c.save(); c.translate(Math.max(6, Math.min(W - 6, x)), Math.max(6, Math.min(W - 6, y))); c.rotate(-yaw);

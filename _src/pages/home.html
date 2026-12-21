@@ -41,13 +41,13 @@
   <div class="hero-side">
     <div id="pw" class="fx"><canvas id="gl" data-i18n-aria="hero.planet"></canvas><svg id="planet" viewBox="0 0 560 560" aria-hidden="true">
       <defs>
-        <radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb08a"/><stop offset=".55" stop-color="#e2556a"/><stop offset="1" stop-color="#3a1748"/></radialGradient>
-        <radialGradient id="halo"><stop offset=".6" stop-color="#ff6f61" stop-opacity=".25"/><stop offset="1" stop-color="#ff6f61" stop-opacity="0"/></radialGradient>
-        <linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="#67E8F9" stop-opacity=".1"/><stop offset=".5" stop-color="#FFD27D"/><stop offset="1" stop-color="#67E8F9" stop-opacity=".1"/></linearGradient>
+        <radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="var(--p1)"/><stop offset=".55" stop-color="var(--p2)"/><stop offset="1" stop-color="var(--p3)"/></radialGradient>
+        <radialGradient id="halo"><stop offset=".6" stop-color="var(--halo)" stop-opacity=".25"/><stop offset="1" stop-color="var(--halo)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="var(--ring1)" stop-opacity=".1"/><stop offset=".5" stop-color="var(--ring2)"/><stop offset="1" stop-color="var(--ring1)" stop-opacity=".1"/></linearGradient>
         <clipPath id="pc"><circle cx="280" cy="280" r="150"/></clipPath>
       </defs>
       <g class="float"><circle cx="280" cy="280" r="230" fill="url(#halo)"/><ellipse cx="280" cy="280" rx="250" ry="58" fill="none" stroke="url(#ring)" stroke-width="18" transform="rotate(-18 280 280)" opacity=".55"/><circle cx="280" cy="280" r="150" fill="url(#pg)"/>
-        <g clip-path="url(#pc)" opacity=".35" fill="none" stroke="#fff3e6" stroke-width="10" stroke-linecap="round"><path d="M120 230 Q280 190 440 240"/><path d="M120 300 Q280 260 440 310" stroke-width="16" stroke="#3a1748"/><path d="M130 360 Q280 330 430 370"/></g>
+        <g clip-path="url(#pc)" opacity=".35" fill="none" stroke="var(--p4)" stroke-width="10" stroke-linecap="round"><path d="M120 230 Q280 190 440 240"/><path d="M120 300 Q280 260 440 310" stroke-width="16" stroke="var(--p3)"/><path d="M130 360 Q280 330 430 370"/></g>
         <path d="M280 130 A150 150 0 0 1 280 430 A120 150 0 0 0 280 130Z" fill="#05060c" opacity=".35"/><path d="M30 280 A250 58 0 0 0 530 280" transform="rotate(-18 280 280)" fill="none" stroke="url(#ring)" stroke-width="18"/></g>
     </svg></div>
     <aside id="recap" class="glass rec-only">

@@ -11,7 +11,7 @@
   /* mini-parcours (6 étapes) */
   const mt = $('#minitraj');
   if (mt) A.onLang(() => {
-    mt.innerHTML = K.voyage.map((s, i) => `<li style="--c:${s.c || '#67E8F9'}"><a href="/parcours/#voyage" data-step="${i}"><b>${esc(s.y)}</b><span>${esc(L(s.t))}</span><small>${esc(L(K.cities[s.city].n))}</small></a></li>`).join('');
+    mt.innerHTML = K.voyage.map((s, i) => `<li style="--c:${s.c || 'var(--cyan)'}"><a href="/parcours/#voyage" data-step="${i}"><b>${esc(s.y)}</b><span>${esc(L(s.t))}</span><small>${esc(L(K.cities[s.city].n))}</small></a></li>`).join('');
   });
 
   /* aperçu des études techniques */

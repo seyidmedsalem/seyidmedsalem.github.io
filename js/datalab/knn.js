@@ -1,6 +1,7 @@
 /* Data Lab · KNN : point à classer déplaçable, K, distance euclidienne ou de Manhattan, voisins, vote et frontières de décision. */
 (() => {
   const { T, L3, rng, gauss, fmt, PAL, canvas, plot, el, range, seg, button } = DL;
+  const A = window.APP;
   const D = (a, b, m) => m === 'man' ? Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) : Math.hypot(a[0] - b[0], a[1] - b[1]);
   const CLS = [T('Classe A', 'Class A', 'الفئة A'), T('Classe B', 'Class B', 'الفئة B'), T('Classe C', 'Class C', 'الفئة C')];
   function data(seed) {
@@ -108,12 +109,12 @@ for metric in ("euclidean", "manhattan"):
         const nb = sorted().slice(0, shown);
         nb.forEach(v => { g.strokeStyle = PAL[v.p.c]; g.globalAlpha = .7; g.beginPath(); g.moveTo(P.x(q[0]), P.y(q[1])); g.lineTo(P.x(v.p.x), P.y(v.p.y)); g.stroke(); g.globalAlpha = 1; });
         /* rayon du K-ième voisin (cercle en euclidien, losange en Manhattan) */
-        if (nb.length) { const rd = nb[nb.length - 1].d, cx = P.x(q[0]), cy = P.y(q[1]), rx = rd * (o.w - P.pad * 2), ry = rd * (o.h - P.pad * 2); g.strokeStyle = 'rgba(248,250,252,.45)'; g.setLineDash([5, 5]); g.beginPath(); if (met.v === 'man') { g.moveTo(cx + rx, cy); g.lineTo(cx, cy - ry); g.lineTo(cx - rx, cy); g.lineTo(cx, cy + ry); g.closePath(); } else g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.stroke(); g.setLineDash([]); }
+        if (nb.length) { const rd = nb[nb.length - 1].d, cx = P.x(q[0]), cy = P.y(q[1]), rx = rd * (o.w - P.pad * 2), ry = rd * (o.h - P.pad * 2); g.strokeStyle = A.c('ink',.45); g.setLineDash([5, 5]); g.beginPath(); if (met.v === 'man') { g.moveTo(cx + rx, cy); g.lineTo(cx, cy - ry); g.lineTo(cx - rx, cy); g.lineTo(cx, cy + ry); g.closePath(); } else g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.stroke(); g.setLineDash([]); }
         const inNb = new Set(nb.map(v => v.p));
-        pts.forEach(p => { g.beginPath(); const X = P.x(p.x), Y = P.y(p.y); if (p.c === 0) g.arc(X, Y, 5, 0, 7); else if (p.c === 1) g.rect(X - 4.5, Y - 4.5, 9, 9); else { g.moveTo(X, Y - 6); g.lineTo(X + 5.5, Y + 4); g.lineTo(X - 5.5, Y + 4); g.closePath(); } g.fillStyle = PAL[p.c]; g.fill(); if (inNb.has(p)) { g.lineWidth = 2.5; g.strokeStyle = '#F8FAFC'; g.stroke(); g.lineWidth = 1; } });
+        pts.forEach(p => { g.beginPath(); const X = P.x(p.x), Y = P.y(p.y); if (p.c === 0) g.arc(X, Y, 5, 0, 7); else if (p.c === 1) g.rect(X - 4.5, Y - 4.5, 9, 9); else { g.moveTo(X, Y - 6); g.lineTo(X + 5.5, Y + 4); g.lineTo(X - 5.5, Y + 4); g.closePath(); } g.fillStyle = PAL[p.c]; g.fill(); if (inNb.has(p)) { g.lineWidth = 2.5; g.strokeStyle = A.c('ink'); g.stroke(); g.lineWidth = 1; } });
         const v = nb.length ? vote(nb) : null, X = P.x(q[0]), Y = P.y(q[1]);
         g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 5 : 12; g.lineTo(X + r * Math.cos(a), Y + r * Math.sin(a)); } g.closePath();
-        g.fillStyle = v && shown === K.v ? PAL[v.c] : '#F8FAFC'; g.fill(); g.strokeStyle = '#05060c'; g.lineWidth = 2; g.stroke(); g.lineWidth = 1;
+        g.fillStyle = v && shown === K.v ? PAL[v.c] : A.c('ink'); g.fill(); g.strokeStyle = A.c('bg'); g.lineWidth = 2; g.stroke(); g.lineWidth = 1;
         o.cv.setAttribute('aria-label', L3(T(`Point à classer en (${fmt(q[0])} ; ${fmt(q[1])}), ${shown} voisins affichés`, `Query point at (${fmt(q[0])}, ${fmt(q[1])}), ${shown} neighbours shown`, `النقطة المراد تصنيفها (${fmt(q[0])}، ${fmt(q[1])})، ${shown} جيران`)));
       }
       function kpis() {

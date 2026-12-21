@@ -4,7 +4,7 @@
   const A = window.APP, { esc, $ } = A;
   const W = s => (s[A.lang] ?? s.fr);
   const tr = (k, v) => { let s = W(TXT)[k] ?? TXT.fr[k] ?? k; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
-  const PROTO = { adc: '#FFC46B', gpio: '#FFC46B', mqtt: '#A78BFA', http: '#4F8CFF', ws: '#67E8F9', sql: '#8FE3B0', feign: '#FF9EC7', lookup: '#FF9EC7', register: '#FF9EC7', config: '#A78BFA', resp: '#F8FAFC' };
+  const PROTO = { adc: 'var(--gold)', gpio: 'var(--gold)', mqtt: 'var(--violet)', http: 'var(--blue)', ws: 'var(--cyan)', sql: 'var(--mint)', feign: 'var(--pink)', lookup: 'var(--pink)', register: 'var(--pink)', config: 'var(--violet)', resp: 'var(--ink)' };
   const narrow = () => innerWidth < 700;
   const pretty = o => JSON.stringify(o, null, 2);
 
@@ -38,14 +38,14 @@
 
   /* ---------- composants IoT (rôles et fichiers réels) ---------- */
   const IOT = {
-    sensor: { n: T('Capteurs', 'Sensors', 'المستشعرات'), sub: 'sol · DHT22 · niveau', c: '#FFC46B', f: 'firmware/diagram.json', d: T('Capteur d\'humidité capacitif sur l\'ADC (broche 34, moyenne de 8 lectures), DHT22 pour l\'air, flotteur pour le niveau d\'eau.', 'Capacitive moisture sensor on the ADC (pin 34, average of 8 reads), DHT22 for the air, float switch for the water level.', 'مستشعر رطوبة سعوي على ADC (المنفذ 34، متوسط 8 قراءات)، وDHT22 للهواء، وعوّامة لمستوى الماء.') },
-    esp32: { n: 'ESP32', sub: 'firmware C++', c: '#FFC46B', f: 'firmware/irrigation_esp32/irrigation_esp32.ino', d: T('Lit les capteurs toutes les 15 s, publie en MQTT, décide seul de l\'arrosage automatique et applique les sécurités (30 s max, 60 s entre deux arrosages, réservoir vide).', 'Reads the sensors every 15 s, publishes over MQTT, decides automatic watering on its own and enforces the safety rules (30 s max, 60 s between waterings, empty tank).', 'يقرأ المستشعرات كل 15 ثانية، وينشر عبر MQTT، ويقرر الري التلقائي وحده ويطبق قواعد الأمان (30 ث كحد أقصى، 60 ث بين ريّين، خزان فارغ).') },
-    pump: { n: T('Relais + pompe', 'Relay + pump', 'مرحّل + مضخة'), sub: 'GPIO 23', c: '#FFC46B', f: 'docs/schema_cablage.md', d: T('Le relais 5 V commandé par la broche 23 alimente la mini-pompe.', 'The 5 V relay driven by pin 23 powers the mini pump.', 'يغذي المرحّل 5 فولت المتحكم فيه بالمنفذ 23 المضخة الصغيرة.') },
-    broker: { n: 'Mosquitto', sub: 'MQTT :1883', c: '#A78BFA', f: 'mosquitto/config/mosquitto.conf', d: T('Broker Eclipse Mosquitto 2.0 en conteneur. Il relaie les topics irrigation/{id}/data, pump/state, status et pump/cmd, et publie le « Last Will » offline si l\'ESP32 disparaît.', 'Eclipse Mosquitto 2.0 broker in a container. It relays the irrigation/{id}/data, pump/state, status and pump/cmd topics, and publishes the offline Last Will if the ESP32 disappears.', 'وسيط Eclipse Mosquitto 2.0 في حاوية. ينقل المواضيع irrigation/{id}/data وpump/state وstatus وpump/cmd، وينشر رسالة Last Will عند اختفاء ESP32.') },
-    backend: { n: 'Node.js', sub: 'Express :5000', c: '#4F8CFF', f: 'backend/src/config/mqtt.js', d: T('API REST Express + client MQTT : enregistre les mesures, ouvre et ferme les journaux d\'arrosage, crée les alertes, relaie les commandes du dashboard.', 'Express REST API + MQTT client: stores readings, opens and closes watering logs, creates alerts, relays dashboard commands.', 'واجهة REST بـExpress وعميل MQTT: يحفظ القراءات، ويفتح سجلات الري ويغلقها، وينشئ التنبيهات، وينقل أوامر اللوحة.') },
-    db: { n: 'SQLite', sub: 'node:sqlite', c: '#8FE3B0', f: 'backend/src/config/db.js', d: T('Base SQLite (mode WAL) : tables users, devices, measurements, irrigation_logs, alerts, schedules.', 'SQLite database (WAL mode): users, devices, measurements, irrigation_logs, alerts, schedules tables.', 'قاعدة SQLite (وضع WAL): جداول users وdevices وmeasurements وirrigation_logs وalerts وschedules.') },
-    ws: { n: 'Socket.io', sub: 'WebSocket', c: '#67E8F9', f: 'backend/src/socket.js', d: T('Pousse les événements en temps réel au navigateur : measurement:new, pump:state, device:status, alert:new.', 'Pushes events to the browser in real time: measurement:new, pump:state, device:status, alert:new.', 'يدفع الأحداث إلى المتصفح في الوقت الفعلي: measurement:new وpump:state وdevice:status وalert:new.') },
-    ui: { n: 'React', sub: 'dashboard :3000', c: '#67E8F9', f: 'frontend/src/App.jsx', d: T('Dashboard React + Tailwind servi par Nginx : jauge, courbe, commande de la pompe, alertes, plannings.', 'React + Tailwind dashboard served by Nginx: gauge, chart, pump control, alerts, schedules.', 'لوحة React وTailwind يقدّمها Nginx: مقياس، منحنى، تحكم في المضخة، تنبيهات، جداول.') }
+    sensor: { n: T('Capteurs', 'Sensors', 'المستشعرات'), sub: 'sol · DHT22 · niveau', c: 'var(--gold)', f: 'firmware/diagram.json', d: T('Capteur d\'humidité capacitif sur l\'ADC (broche 34, moyenne de 8 lectures), DHT22 pour l\'air, flotteur pour le niveau d\'eau.', 'Capacitive moisture sensor on the ADC (pin 34, average of 8 reads), DHT22 for the air, float switch for the water level.', 'مستشعر رطوبة سعوي على ADC (المنفذ 34، متوسط 8 قراءات)، وDHT22 للهواء، وعوّامة لمستوى الماء.') },
+    esp32: { n: 'ESP32', sub: 'firmware C++', c: 'var(--gold)', f: 'firmware/irrigation_esp32/irrigation_esp32.ino', d: T('Lit les capteurs toutes les 15 s, publie en MQTT, décide seul de l\'arrosage automatique et applique les sécurités (30 s max, 60 s entre deux arrosages, réservoir vide).', 'Reads the sensors every 15 s, publishes over MQTT, decides automatic watering on its own and enforces the safety rules (30 s max, 60 s between waterings, empty tank).', 'يقرأ المستشعرات كل 15 ثانية، وينشر عبر MQTT، ويقرر الري التلقائي وحده ويطبق قواعد الأمان (30 ث كحد أقصى، 60 ث بين ريّين، خزان فارغ).') },
+    pump: { n: T('Relais + pompe', 'Relay + pump', 'مرحّل + مضخة'), sub: 'GPIO 23', c: 'var(--gold)', f: 'docs/schema_cablage.md', d: T('Le relais 5 V commandé par la broche 23 alimente la mini-pompe.', 'The 5 V relay driven by pin 23 powers the mini pump.', 'يغذي المرحّل 5 فولت المتحكم فيه بالمنفذ 23 المضخة الصغيرة.') },
+    broker: { n: 'Mosquitto', sub: 'MQTT :1883', c: 'var(--violet)', f: 'mosquitto/config/mosquitto.conf', d: T('Broker Eclipse Mosquitto 2.0 en conteneur. Il relaie les topics irrigation/{id}/data, pump/state, status et pump/cmd, et publie le « Last Will » offline si l\'ESP32 disparaît.', 'Eclipse Mosquitto 2.0 broker in a container. It relays the irrigation/{id}/data, pump/state, status and pump/cmd topics, and publishes the offline Last Will if the ESP32 disappears.', 'وسيط Eclipse Mosquitto 2.0 في حاوية. ينقل المواضيع irrigation/{id}/data وpump/state وstatus وpump/cmd، وينشر رسالة Last Will عند اختفاء ESP32.') },
+    backend: { n: 'Node.js', sub: 'Express :5000', c: 'var(--blue)', f: 'backend/src/config/mqtt.js', d: T('API REST Express + client MQTT : enregistre les mesures, ouvre et ferme les journaux d\'arrosage, crée les alertes, relaie les commandes du dashboard.', 'Express REST API + MQTT client: stores readings, opens and closes watering logs, creates alerts, relays dashboard commands.', 'واجهة REST بـExpress وعميل MQTT: يحفظ القراءات، ويفتح سجلات الري ويغلقها، وينشئ التنبيهات، وينقل أوامر اللوحة.') },
+    db: { n: 'SQLite', sub: 'node:sqlite', c: 'var(--mint)', f: 'backend/src/config/db.js', d: T('Base SQLite (mode WAL) : tables users, devices, measurements, irrigation_logs, alerts, schedules.', 'SQLite database (WAL mode): users, devices, measurements, irrigation_logs, alerts, schedules tables.', 'قاعدة SQLite (وضع WAL): جداول users وdevices وmeasurements وirrigation_logs وalerts وschedules.') },
+    ws: { n: 'Socket.io', sub: 'WebSocket', c: 'var(--cyan)', f: 'backend/src/socket.js', d: T('Pousse les événements en temps réel au navigateur : measurement:new, pump:state, device:status, alert:new.', 'Pushes events to the browser in real time: measurement:new, pump:state, device:status, alert:new.', 'يدفع الأحداث إلى المتصفح في الوقت الفعلي: measurement:new وpump:state وdevice:status وalert:new.') },
+    ui: { n: 'React', sub: 'dashboard :3000', c: 'var(--cyan)', f: 'frontend/src/App.jsx', d: T('Dashboard React + Tailwind servi par Nginx : jauge, courbe, commande de la pompe, alertes, plannings.', 'React + Tailwind dashboard served by Nginx: gauge, chart, pump control, alerts, schedules.', 'لوحة React وTailwind يقدّمها Nginx: مقياس، منحنى، تحكم في المضخة، تنبيهات، جداول.') }
   };
   const IOT_POS = {
     wide: { vb: '0 0 900 400', w: 138, h: 58, p: { sensor: [80, 90], esp32: [250, 90], pump: [250, 290], broker: [440, 90], backend: [630, 90], db: [630, 290], ws: [810, 90], ui: [810, 290] }, docker: [355, 30, 535, 330] },
@@ -70,8 +70,8 @@
   };
 
   const nodeSVG = (id, x, y, w, h, title, sub, col, extra = '') => `<g class="nd" data-node="${id}" tabindex="0" role="button" aria-label="${esc(title)}" transform="translate(${x - w / 2} ${y - h / 2})">
-    <rect width="${w}" height="${h}" rx="14" fill="rgba(11,16,38,.96)" stroke="${col}" stroke-width="1.6"/>
-    <circle class="led" cx="${w - 12}" cy="12" r="4.5" fill="#8FE3B0"/>
+    <rect width="${w}" height="${h}" rx="14" fill="rgb(var(--r-panel)/.96)" stroke="${col}" stroke-width="1.6"/>
+    <circle class="led" cx="${w - 12}" cy="12" r="4.5" fill="var(--mint)"/>
     <text x="${w / 2}" y="${sub ? h / 2 - 3 : h / 2 + 5}" text-anchor="middle" class="nt">${esc(title)}</text>${sub ? `<text x="${w / 2}" y="${h / 2 + 15}" text-anchor="middle" class="ns">${esc(sub)}</text>` : ''}${extra}</g>`;
 
   /* particules qui suivent un segment, ou flash simple si les animations sont réduites */
@@ -189,7 +189,7 @@
     function paintLeds() {
       const svg = $('#iotSvg'); if (!svg) return; const S = E.state;
       svg.querySelectorAll('[data-node]').forEach(g => { const k = g.dataset.node, led = g.querySelector('.led');
-        let c = '#8FE3B0'; if (k === 'esp32' && !S.online) c = '#FF6F61'; if (k === 'pump') c = S.pump ? '#67E8F9' : '#5b6390'; if (k === 'ui' && !S.online) c = '#FFC46B';
+        let c = 'var(--mint)'; if (k === 'esp32' && !S.online) c = 'var(--coral)'; if (k === 'pump') c = S.pump ? 'var(--cyan)' : 'var(--dim)'; if (k === 'ui' && !S.online) c = 'var(--gold)';
         led.setAttribute('fill', c); });
       svg.querySelectorAll('[data-link="esp32-broker"]').forEach(l => l.classList.toggle('cut', !S.online));
     }
@@ -198,10 +198,10 @@
       $('#iotSoilV').textContent = Math.round(S.soil) + ' %'; const r = $('#iotSoil'); if (document.activeElement !== r) r.value = Math.round(S.soil);
       $('#iotPump').textContent = tr(S.pump ? 'pumpOff' : 'pumpOn'); $('#iotLink').textContent = tr(S.online ? 'cut' : 'restore');
       $('#iotState').innerHTML = `<h3>${esc(tr('state'))} <span class="mono small">${clock(S.t)}</span></h3><div class="sim-kpi">
-        <div><span>${esc(tr('soil'))}</span><b style="color:${S.soil < S.th ? '#FF6F61' : '#8FE3B0'}">${S.soil.toFixed(1)} %</b><small>${esc(tr('th'))} ${S.th} %</small></div>
-        <div><span>${esc(tr('pump'))}</span><b style="color:${S.pump ? '#67E8F9' : '#c3cae8'}">${esc(tr(S.pump ? 'on' : 'off'))}</b><small>${S.pump ? Math.max(0, Math.ceil(Math.min(S.runFor, 30) - (S.t - S.runStart))) + ' s' : ''}</small></div>
-        <div><span>${esc(tr('tank'))}</span><b style="color:${S.tank < 15 ? '#FF6F61' : '#F8FAFC'}">${Math.round(S.tank)} %</b><small>waterLevelOk: ${S.tank > 3}</small></div>
-        <div><span>${esc(tr('link'))}</span><b style="color:${S.online ? '#8FE3B0' : '#FF6F61'}">${esc(tr(S.online ? 'online' : 'offline'))}</b><small>${esc(tr('cool'))} ${Math.ceil(S.cool)} s</small></div></div>`;
+        <div><span>${esc(tr('soil'))}</span><b style="color:${S.soil < S.th ? 'var(--coral)' : 'var(--mint)'}">${S.soil.toFixed(1)} %</b><small>${esc(tr('th'))} ${S.th} %</small></div>
+        <div><span>${esc(tr('pump'))}</span><b style="color:${S.pump ? 'var(--cyan)' : 'var(--soft)'}">${esc(tr(S.pump ? 'on' : 'off'))}</b><small>${S.pump ? Math.max(0, Math.ceil(Math.min(S.runFor, 30) - (S.t - S.runStart))) + ' s' : ''}</small></div>
+        <div><span>${esc(tr('tank'))}</span><b style="color:${S.tank < 15 ? 'var(--coral)' : 'var(--ink)'}">${Math.round(S.tank)} %</b><small>waterLevelOk: ${S.tank > 3}</small></div>
+        <div><span>${esc(tr('link'))}</span><b style="color:${S.online ? 'var(--mint)' : 'var(--coral)'}">${esc(tr(S.online ? 'online' : 'offline'))}</b><small>${esc(tr('cool'))} ${Math.ceil(S.cool)} s</small></div></div>`;
       paintLeds();
     }
     function chart() {
@@ -209,13 +209,14 @@
       if (c.width !== Math.round(w * d)) { c.width = w * d; c.height = h * d; }
       const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
       const S = E.state, H = S.history, span = 600, t1 = Math.max(span, S.t), t0 = t1 - span, X = t => 34 + (t - t0) / span * (w - 44), Y = v => 10 + (1 - v / 100) * (h - 30);
-      g.font = '11px Inter,sans-serif'; g.fillStyle = '#8b93b8'; g.strokeStyle = 'rgba(159,220,255,.12)';
+      g.font = '11px Inter,sans-serif'; g.fillStyle = A.c('dim'); g.strokeStyle = A.c('ice',.12);
       [0, 25, 50, 75, 100].forEach(v => { g.beginPath(); g.moveTo(34, Y(v)); g.lineTo(w - 10, Y(v)); g.stroke(); g.fillText(v + '%', 2, Y(v) + 4); });
-      g.strokeStyle = '#FF6F61'; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(34, Y(S.th)); g.lineTo(w - 10, Y(S.th)); g.stroke(); g.setLineDash([]);
-      g.fillStyle = 'rgba(103,232,249,.14)'; for (let i = 1; i < H.length; i++) if (H[i - 1][2]) g.fillRect(X(H[i - 1][0]), 10, X(H[i][0]) - X(H[i - 1][0]), h - 30);
-      g.strokeStyle = '#4F8CFF'; g.lineWidth = 2; g.beginPath(); H.filter(p => p[0] >= t0).forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); g.lineWidth = 1;
-      const lp = H[H.length - 1]; if (lp) { g.fillStyle = '#F8FAFC'; g.beginPath(); g.arc(X(lp[0]), Y(lp[1]), 3.5, 0, 7); g.fill(); }
+      g.strokeStyle = A.c('coral'); g.setLineDash([5, 5]); g.beginPath(); g.moveTo(34, Y(S.th)); g.lineTo(w - 10, Y(S.th)); g.stroke(); g.setLineDash([]);
+      g.fillStyle = A.c('cyan',.14); for (let i = 1; i < H.length; i++) if (H[i - 1][2]) g.fillRect(X(H[i - 1][0]), 10, X(H[i][0]) - X(H[i - 1][0]), h - 30);
+      g.strokeStyle = A.c('blue'); g.lineWidth = 2; g.beginPath(); H.filter(p => p[0] >= t0).forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); g.lineWidth = 1;
+      const lp = H[H.length - 1]; if (lp) { g.fillStyle = A.c('ink'); g.beginPath(); g.arc(X(lp[0]), Y(lp[1]), 3.5, 0, 7); g.fill(); }
     }
+    addEventListener('themechange', chart);
     /* horloge de simulation : avance seulement quand la section est visible et l'onglet actif */
     let raf = 0;
     const loop = n => { raf = requestAnimationFrame(loop); if (!visible || document.hidden) { last = n; return; }
@@ -287,7 +288,7 @@
     }
     function onStep(s, i, n, elapsed) {
       const svg = $('#msSvg'); if (!svg) return;
-      particle(svg, s.from, s.to, s.fail ? '#FF6F61' : PROTO[s.kind], A.motion() ? 800 / speeds[sp] : 1, s.method || (s.kind === 'resp' ? String(s.code) : s.kind === 'sql' ? 'SQL' : ''));
+      particle(svg, s.from, s.to, s.fail ? 'var(--coral)' : PROTO[s.kind], A.motion() ? 800 / speeds[sp] : 1, s.method || (s.kind === 'resp' ? String(s.code) : s.kind === 'sql' ? 'SQL' : ''));
       const nd = svg.querySelector(`[data-node="${s.to}"]`); if (nd) nd.classList.toggle('down', !!s.fail);
       $('#msInfo').innerHTML = `<p><b>${i}/${n}</b> · ${esc(W(s.d))}</p>${understand && NODE_TECH[s.to] ? `<p class="small">${esc(W(TECH[NODE_TECH[s.to]]))}</p>` : ''}`;
       req(s, elapsed); stepsList(i);

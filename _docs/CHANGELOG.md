@@ -1,5 +1,17 @@
 # Historique des versions
 
+## 3.6 — 21 décembre 2026 : quatre thèmes visuels
+
+- Thèmes Deep Space (amélioré), Lunar Light, Aurora et Mars : fonds, planètes, boutons, cartes, graphiques, terminal,
+  éditeur et laboratoires. Palettes dans `css/themes.css`, scènes dessinées (ciel, planète, trou noir) dans `js/themes.js`.
+- Réglages : sélecteur avec aperçu dessiné aux vraies couleurs de chaque thème, et option « Automatique »
+  (suit le mode clair ou sombre de l'appareil, même en cours de visite). Choix mémorisé, appliqué avant l'affichage.
+- `?theme=lunar` (ou deep, aurora, mars) dans l'adresse montre un thème sans changer le choix enregistré.
+- Contraste renforcé si le système le demande. Séries de graphiques contrôlées pour le daltonisme.
+- Lunar Light : le globe, l'univers, le décollage et le mini-jeu restent en nuit pour rester lisibles.
+- Arbre de décision : « Classe A / Classe B » au lieu de noms de couleurs, qui changent avec le thème.
+- Pour ajouter une couleur : créer une variable dans les quatre thèmes, ne jamais l'écrire en dur dans un composant.
+
 ## 3.5 — 20 décembre 2026 : corrections après vérification
 
 - Page Laboratoires : les 3 cartes étaient vides (le script qui les crée n'était chargé que sur l'accueil).

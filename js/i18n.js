@@ -257,41 +257,41 @@ stats: [
   {n: 3, fr: "langues parlées", en: "languages spoken", ar: "لغات أتحدثها"}
 ],
 skills: [
-  {c: "#ffc46b", n: {fr: "Java & Spring", en: "Java & Spring", ar: "Java وSpring"}, d: {fr: "Spring Boot, Spring Cloud, Eureka, Gateway, OpenFeign", en: "Spring Boot, Spring Cloud, Eureka, Gateway, OpenFeign", ar: "Spring Boot وSpring Cloud وEureka وGateway وOpenFeign"}},
-  {c: "#9fdcff", n: {fr: "Web", en: "Web", ar: "الويب"}, d: {fr: "JavaScript, React, Node.js, PHP, Laravel, XML", en: "JavaScript, React, Node.js, PHP, Laravel, XML", ar: "JavaScript وReact وNode.js وPHP وLaravel وXML"}},
-  {c: "#8fe3b0", n: {fr: "IoT", en: "IoT", ar: "إنترنت الأشياء"}, d: {fr: "ESP32, MQTT, C++", en: "ESP32, MQTT, C++", ar: "ESP32 وMQTT وC++"}},
-  {c: "#ff6f61", n: {fr: "Cloud & sécurité", en: "Cloud & security", ar: "السحابة والأمن"}, d: {fr: "Docker, microservices, cloud computing, sécurité web et mobile", en: "Docker, microservices, cloud computing, web and mobile security", ar: "Docker والخدمات المصغّرة والحوسبة السحابية وأمن الويب والهاتف"}},
-  {c: "#c7a6ff", n: {fr: "Data & IA", en: "Data & AI", ar: "البيانات والذكاء الاصطناعي"}, d: {fr: "Python, Django, Big Data, machine learning, BI et data mining", en: "Python, Django, Big Data, machine learning, BI and data mining", ar: "Python وDjango والبيانات الضخمة والتعلّم الآلي وذكاء الأعمال والتنقيب في البيانات"}},
-  {c: "#ff9ec7", n: {fr: "Mobile", en: "Mobile", ar: "الهاتف المحمول"}, d: {fr: "Swift, Xcode, applications mobiles", en: "Swift, Xcode, mobile apps", ar: "Swift وXcode وتطبيقات الهاتف"}}
+  {c: "var(--gold)", n: {fr: "Java & Spring", en: "Java & Spring", ar: "Java وSpring"}, d: {fr: "Spring Boot, Spring Cloud, Eureka, Gateway, OpenFeign", en: "Spring Boot, Spring Cloud, Eureka, Gateway, OpenFeign", ar: "Spring Boot وSpring Cloud وEureka وGateway وOpenFeign"}},
+  {c: "var(--ice)", n: {fr: "Web", en: "Web", ar: "الويب"}, d: {fr: "JavaScript, React, Node.js, PHP, Laravel, XML", en: "JavaScript, React, Node.js, PHP, Laravel, XML", ar: "JavaScript وReact وNode.js وPHP وLaravel وXML"}},
+  {c: "var(--mint)", n: {fr: "IoT", en: "IoT", ar: "إنترنت الأشياء"}, d: {fr: "ESP32, MQTT, C++", en: "ESP32, MQTT, C++", ar: "ESP32 وMQTT وC++"}},
+  {c: "var(--coral)", n: {fr: "Cloud & sécurité", en: "Cloud & security", ar: "السحابة والأمن"}, d: {fr: "Docker, microservices, cloud computing, sécurité web et mobile", en: "Docker, microservices, cloud computing, web and mobile security", ar: "Docker والخدمات المصغّرة والحوسبة السحابية وأمن الويب والهاتف"}},
+  {c: "var(--violet)", n: {fr: "Data & IA", en: "Data & AI", ar: "البيانات والذكاء الاصطناعي"}, d: {fr: "Python, Django, Big Data, machine learning, BI et data mining", en: "Python, Django, Big Data, machine learning, BI and data mining", ar: "Python وDjango والبيانات الضخمة والتعلّم الآلي وذكاء الأعمال والتنقيب في البيانات"}},
+  {c: "var(--pink)", n: {fr: "Mobile", en: "Mobile", ar: "الهاتف المحمول"}, d: {fr: "Swift, Xcode, applications mobiles", en: "Swift, Xcode, mobile apps", ar: "Swift وXcode وتطبيقات الهاتف"}}
 ],
 steps: [
-  {c: "#9fdcff", d: {fr: "2022 – 2025", en: "2022 – 2025", ar: "2022 – 2025"}, t: {fr: "Licence Informatique et Gestion", en: "Bachelor's in Computer Science and Management", ar: "إجازة في المعلوميات والتسيير"}, p: {fr: "À l'ISCAE, l'Institut Supérieur de Comptabilité et d'Administration des Entreprises.", en: "At ISCAE, the Higher Institute of Accounting and Business Administration.", ar: "في ISCAE، المعهد العالي للمحاسبة وإدارة المقاولات."}},
-  {c: "#ffd9b0", d: {fr: "2023", en: "2023", ar: "2023"}, t: {fr: "Stage chez NIC.mr", en: "Internship at NIC.mr", ar: "تدريب في NIC.mr"}, p: {fr: "Registre des noms de domaine de la Mauritanie : infrastructure, fiabilité et sécurité des services en ligne.", en: "Mauritania's domain name registry: infrastructure, reliability and security of online services.", ar: "سجل أسماء النطاقات في موريتانيا: البنية التحتية وموثوقية الخدمات الرقمية وأمنها."}},
-  {c: "#ffc46b", d: {fr: "Mai – août 2024", en: "May – Aug 2024", ar: "ماي – غشت 2024"}, t: {fr: "Stage chez Syskat", en: "Internship at Syskat", ar: "تدريب في Syskat"}, p: {fr: "Développement d'une application de gestion de pharmacie au sein de l'équipe technique.", en: "Building a pharmacy management application within the technical team.", ar: "تطوير تطبيق لتسيير صيدلية ضمن الفريق التقني."}},
-  {c: "#c7a6ff", d: {fr: "2025", en: "2025", ar: "2025"}, t: {fr: "Master à Rabat", en: "Master's in Rabat", ar: "الماستر في الرباط"}, p: {fr: "Ingénierie du Développement Logiciel et Décisionnel : microservices, Big Data, machine learning, cloud, BI.", en: "Software and Decision-Support Engineering: microservices, Big Data, machine learning, cloud, BI.", ar: "هندسة تطوير البرمجيات ودعم القرار: الخدمات المصغّرة، البيانات الضخمة، التعلّم الآلي، السحابة، ذكاء الأعمال."}},
-  {c: "#ff9ec7", d: {fr: "Février 2026", en: "February 2026", ar: "فبراير 2026"}, t: {fr: "Microservices Spring Boot", en: "Spring Boot microservices", ar: "خدمات مصغّرة بـSpring Boot"}, p: {fr: "Deux plateformes, tournois sportifs et e-commerce, avec Eureka, Gateway et Docker.", en: "Two platforms, sports tournaments and e-commerce, with Eureka, Gateway and Docker.", ar: "منصّتان، للبطولات الرياضية وللتجارة الإلكترونية، باستخدام Eureka وGateway وDocker."}},
-  {c: "#8fe3b0", d: {fr: "Novembre 2026", en: "November 2026", ar: "نونبر 2026"}, t: {fr: "IoT et Java", en: "IoT and Java", ar: "إنترنت الأشياء وJava"}, p: {fr: "Arrosage intelligent de bout en bout (ESP32, MQTT, React) et ascenseur intelligent multithread.", en: "End-to-end smart irrigation (ESP32, MQTT, React) and a multithreaded smart elevator.", ar: "نظام ري ذكي متكامل (ESP32 وMQTT وReact) ومصعد ذكي متعدد الخيوط."}},
-  {c: "#ff6f61", next: 1, d: {fr: "Juin 2027", en: "June 2027", ar: "يونيو 2027"}, t: {fr: "Stage PFE et diplôme", en: "Final internship and degree", ar: "تدريب نهاية الدراسة والتخرّج"}, p: {fr: "Je cherche un stage de fin d'études pour finir mon Master en beauté. Votre équipe ?", en: "I'm looking for a final-year internship to complete my Master's. Your team?", ar: "أبحث عن تدريب نهاية الدراسة لأختم الماستر بأفضل صورة. هل يكون مع فريقكم؟"}}
+  {c: "var(--ice)", d: {fr: "2022 – 2025", en: "2022 – 2025", ar: "2022 – 2025"}, t: {fr: "Licence Informatique et Gestion", en: "Bachelor's in Computer Science and Management", ar: "إجازة في المعلوميات والتسيير"}, p: {fr: "À l'ISCAE, l'Institut Supérieur de Comptabilité et d'Administration des Entreprises.", en: "At ISCAE, the Higher Institute of Accounting and Business Administration.", ar: "في ISCAE، المعهد العالي للمحاسبة وإدارة المقاولات."}},
+  {c: "var(--peach)", d: {fr: "2023", en: "2023", ar: "2023"}, t: {fr: "Stage chez NIC.mr", en: "Internship at NIC.mr", ar: "تدريب في NIC.mr"}, p: {fr: "Registre des noms de domaine de la Mauritanie : infrastructure, fiabilité et sécurité des services en ligne.", en: "Mauritania's domain name registry: infrastructure, reliability and security of online services.", ar: "سجل أسماء النطاقات في موريتانيا: البنية التحتية وموثوقية الخدمات الرقمية وأمنها."}},
+  {c: "var(--gold)", d: {fr: "Mai – août 2024", en: "May – Aug 2024", ar: "ماي – غشت 2024"}, t: {fr: "Stage chez Syskat", en: "Internship at Syskat", ar: "تدريب في Syskat"}, p: {fr: "Développement d'une application de gestion de pharmacie au sein de l'équipe technique.", en: "Building a pharmacy management application within the technical team.", ar: "تطوير تطبيق لتسيير صيدلية ضمن الفريق التقني."}},
+  {c: "var(--violet)", d: {fr: "2025", en: "2025", ar: "2025"}, t: {fr: "Master à Rabat", en: "Master's in Rabat", ar: "الماستر في الرباط"}, p: {fr: "Ingénierie du Développement Logiciel et Décisionnel : microservices, Big Data, machine learning, cloud, BI.", en: "Software and Decision-Support Engineering: microservices, Big Data, machine learning, cloud, BI.", ar: "هندسة تطوير البرمجيات ودعم القرار: الخدمات المصغّرة، البيانات الضخمة، التعلّم الآلي، السحابة، ذكاء الأعمال."}},
+  {c: "var(--pink)", d: {fr: "Février 2026", en: "February 2026", ar: "فبراير 2026"}, t: {fr: "Microservices Spring Boot", en: "Spring Boot microservices", ar: "خدمات مصغّرة بـSpring Boot"}, p: {fr: "Deux plateformes, tournois sportifs et e-commerce, avec Eureka, Gateway et Docker.", en: "Two platforms, sports tournaments and e-commerce, with Eureka, Gateway and Docker.", ar: "منصّتان، للبطولات الرياضية وللتجارة الإلكترونية، باستخدام Eureka وGateway وDocker."}},
+  {c: "var(--mint)", d: {fr: "Novembre 2026", en: "November 2026", ar: "نونبر 2026"}, t: {fr: "IoT et Java", en: "IoT and Java", ar: "إنترنت الأشياء وJava"}, p: {fr: "Arrosage intelligent de bout en bout (ESP32, MQTT, React) et ascenseur intelligent multithread.", en: "End-to-end smart irrigation (ESP32, MQTT, React) and a multithreaded smart elevator.", ar: "نظام ري ذكي متكامل (ESP32 وMQTT وReact) ومصعد ذكي متعدد الخيوط."}},
+  {c: "var(--coral)", next: 1, d: {fr: "Juin 2027", en: "June 2027", ar: "يونيو 2027"}, t: {fr: "Stage PFE et diplôme", en: "Final internship and degree", ar: "تدريب نهاية الدراسة والتخرّج"}, p: {fr: "Je cherche un stage de fin d'études pour finir mon Master en beauté. Votre équipe ?", en: "I'm looking for a final-year internship to complete my Master's. Your team?", ar: "أبحث عن تدريب نهاية الدراسة لأختم الماستر بأفضل صورة. هل يكون مع فريقكم؟"}}
 ],
 experiences: [
-  {org: "Syskat", when: {fr: "Mai – août 2024", en: "May – Aug 2024", ar: "ماي – غشت 2024"}, role: {fr: "Stagiaire en développement", en: "Development intern", ar: "متدرّب في التطوير"}, c: "#ffc46b",
+  {org: "Syskat", when: {fr: "Mai – août 2024", en: "May – Aug 2024", ar: "ماي – غشت 2024"}, role: {fr: "Stagiaire en développement", en: "Development intern", ar: "متدرّب في التطوير"}, c: "var(--gold)",
    pts: {fr: ["Participation au développement d'une application de gestion de pharmacie au sein de l'équipe technique", "Mise en pratique des langages et frameworks web en contexte professionnel", "Collaboration avec l'équipe dans le respect des délais et des bonnes pratiques"],
          en: ["Contributed to building a pharmacy management application within the technical team", "Applied web languages and frameworks in a professional setting", "Worked with the team while meeting deadlines and following good practices"],
          ar: ["المشاركة في تطوير تطبيق لتسيير صيدلية ضمن الفريق التقني", "تطبيق لغات وأطر الويب في سياق مهني", "التعاون مع الفريق مع احترام الآجال والممارسات الجيدة"]}},
-  {org: "NIC.mr", sub: {fr: "Registre des noms de domaine de la Mauritanie", en: "Mauritania's domain name registry", ar: "سجل أسماء النطاقات في موريتانيا"}, when: {fr: "2023", en: "2023", ar: "2023"}, role: {fr: "Stagiaire", en: "Intern", ar: "متدرّب"}, c: "#9fdcff",
+  {org: "NIC.mr", sub: {fr: "Registre des noms de domaine de la Mauritanie", en: "Mauritania's domain name registry", ar: "سجل أسماء النطاقات في موريتانيا"}, when: {fr: "2023", en: "2023", ar: "2023"}, role: {fr: "Stagiaire", en: "Intern", ar: "متدرّب"}, c: "var(--ice)",
    pts: {fr: ["Immersion dans la gestion des noms de domaine et de l'infrastructure associée", "Contribution aux tâches techniques et applicatives liées aux services du registre", "Découverte des enjeux de fiabilité, de sécurité et de disponibilité des services en ligne"],
          en: ["Hands-on exposure to domain name management and the related infrastructure", "Contributed to technical and application tasks for the registry's services", "Learned about reliability, security and availability of online services"],
          ar: ["الانغماس في تسيير أسماء النطاقات والبنية التحتية المرتبطة بها", "المساهمة في المهام التقنية والتطبيقية المرتبطة بخدمات السجل", "اكتشاف رهانات الموثوقية والأمن والتوفّر للخدمات الرقمية"]}}
 ],
 education: [
-  {c: "#c7a6ff", when: {fr: "2025 – juin 2027", en: "2025 – June 2027", ar: "2025 – يونيو 2027"}, t: {fr: "Master Ingénierie du Développement Logiciel et Décisionnel", en: "Master's in Software and Decision-Support Engineering", ar: "ماستر هندسة تطوير البرمجيات ودعم القرار"}, o: {fr: "Faculté des Sciences, Université Mohammed V de Rabat", en: "Faculty of Sciences, Mohammed V University, Rabat", ar: "كلية العلوم، جامعة محمد الخامس بالرباط"}},
-  {c: "#9fdcff", when: {fr: "2022 – 2025", en: "2022 – 2025", ar: "2022 – 2025"}, t: {fr: "Licence en Informatique et Gestion", en: "Bachelor's in Computer Science and Management", ar: "إجازة في المعلوميات والتسيير"}, o: {fr: "ISCAE, Institut Supérieur de Comptabilité et d'Administration des Entreprises", en: "ISCAE, Higher Institute of Accounting and Business Administration", ar: "ISCAE، المعهد العالي للمحاسبة وإدارة المقاولات"}}
+  {c: "var(--violet)", when: {fr: "2025 – juin 2027", en: "2025 – June 2027", ar: "2025 – يونيو 2027"}, t: {fr: "Master Ingénierie du Développement Logiciel et Décisionnel", en: "Master's in Software and Decision-Support Engineering", ar: "ماستر هندسة تطوير البرمجيات ودعم القرار"}, o: {fr: "Faculté des Sciences, Université Mohammed V de Rabat", en: "Faculty of Sciences, Mohammed V University, Rabat", ar: "كلية العلوم، جامعة محمد الخامس بالرباط"}},
+  {c: "var(--ice)", when: {fr: "2022 – 2025", en: "2022 – 2025", ar: "2022 – 2025"}, t: {fr: "Licence en Informatique et Gestion", en: "Bachelor's in Computer Science and Management", ar: "إجازة في المعلوميات والتسيير"}, o: {fr: "ISCAE, Institut Supérieur de Comptabilité et d'Administration des Entreprises", en: "ISCAE, Higher Institute of Accounting and Business Administration", ar: "ISCAE، المعهد العالي للمحاسبة وإدارة المقاولات"}}
 ],
 doms: {
-  dev: {c: "#9fdcff", fr: "Développement", en: "Development", ar: "التطوير"},
-  data: {c: "#ffc46b", fr: "Data & IA", en: "Data & AI", ar: "البيانات والذكاء الاصطناعي"},
-  sys: {c: "#ff6f61", fr: "Systèmes, sécurité & cloud", en: "Systems, security & cloud", ar: "الأنظمة والأمن والسحابة"},
-  hum: {c: "#c7a6ff", fr: "Langues & soft skills", en: "Languages & soft skills", ar: "اللغات والمهارات الشخصية"}
+  dev: {c: "var(--ice)", fr: "Développement", en: "Development", ar: "التطوير"},
+  data: {c: "var(--gold)", fr: "Data & IA", en: "Data & AI", ar: "البيانات والذكاء الاصطناعي"},
+  sys: {c: "var(--coral)", fr: "Systèmes, sécurité & cloud", en: "Systems, security & cloud", ar: "الأنظمة والأمن والسحابة"},
+  hum: {c: "var(--violet)", fr: "Langues & soft skills", en: "Languages & soft skills", ar: "اللغات والمهارات الشخصية"}
 },
 sems: [
   {n: "S1", st: "done", lab: {fr: "Étudié", en: "Completed", ar: "مُنجز"}, mods: [
@@ -322,9 +322,9 @@ sems: [
     ["PFE", "dev", {fr: "Stage et mémoire de fin d'études", en: "Final internship and thesis", ar: "تدريب ومذكرة نهاية الدراسة"}]]}
 ],
 langs: [
-  {v: 100, c: "#ffc46b", n: {fr: "Arabe", en: "Arabic", ar: "العربية"}, l: {fr: "Langue maternelle", en: "Native", ar: "اللغة الأم"}},
-  {v: 88, c: "#9fdcff", n: {fr: "Français", en: "French", ar: "الفرنسية"}, l: {fr: "Courant", en: "Fluent", ar: "بطلاقة"}},
-  {v: 68, c: "#ff9ec7", n: {fr: "Anglais", en: "English", ar: "الإنجليزية"}, l: {fr: "B2", en: "B2", ar: "B2"}}
+  {v: 100, c: "var(--gold)", n: {fr: "Arabe", en: "Arabic", ar: "العربية"}, l: {fr: "Langue maternelle", en: "Native", ar: "اللغة الأم"}},
+  {v: 88, c: "var(--ice)", n: {fr: "Français", en: "French", ar: "الفرنسية"}, l: {fr: "Courant", en: "Fluent", ar: "بطلاقة"}},
+  {v: 68, c: "var(--pink)", n: {fr: "Anglais", en: "English", ar: "الإنجليزية"}, l: {fr: "B2", en: "B2", ar: "B2"}}
 ],
 hobbies: {fr: ["Technologie", "Football", "Lecture", "Voyages"], en: ["Technology", "Football", "Reading", "Travel"], ar: ["التكنولوجيا", "كرة القدم", "القراءة", "السفر"]},
 skies: {fr: ["espace profond", "aurore boréale", "éclipse", "pluie de météores"], en: ["deep space", "northern lights", "eclipse", "meteor shower"], ar: ["الفضاء العميق", "الشفق القطبي", "الكسوف", "زخّة شهب"]},
@@ -334,7 +334,7 @@ astro: {
   ar: ["مرحبًا! أنا رائد فضاء سيد.", "همسة… اكتب «fusee» على لوحة المفاتيح لتلعب.", "افتح كوكب مشروع: يوجد محاكي للري.", "يبحث سيد عن تدريب نهاية الدراسة سنة 2027. هل توظّفون؟", "غيّر السماء: الكسوف رائع."]
 },
 projects: [
-  {id: "irrigation", repo: "irrigation-project", c: ["#8fe3b0", "#1f6b5a"], ring: false, sim: true,
+  {id: "irrigation", repo: "irrigation-project", c: ["var(--mint)", "#1f6b5a"], ring: false, sim: true,
    t: {fr: "Arrosage intelligent", en: "Smart irrigation", ar: "الري الذكي"},
    d: {fr: "Système d'arrosage IoT de bout en bout : capteurs ESP32, MQTT, API Node.js avec WebSockets et dashboard React.", en: "End-to-end IoT irrigation system: ESP32 sensors, MQTT, a Node.js API with WebSockets and a React dashboard.", ar: "نظام ري متكامل بإنترنت الأشياء: مستشعرات ESP32 وMQTT وواجهة Node.js مع WebSockets ولوحة تحكم React."},
    tags: ["ESP32", "MQTT", "Node.js", "React", "Docker"],
@@ -350,7 +350,7 @@ projects: [
      {fr: ["Afficher les mesures en temps réel sans surcharger le microcontrôleur.", "MQTT, léger et en pub/sub, côté objet ; WebSockets côté navigateur."], en: ["Showing measurements in real time without overloading the microcontroller.", "Lightweight pub/sub MQTT on the device side; WebSockets on the browser side."], ar: ["عرض القياسات فوريًا دون إثقال المتحكّم الدقيق.", "MQTT الخفيف بنمط النشر والاشتراك من جهة الجهاز، وWebSockets من جهة المتصفح."]},
      {fr: ["Tester sans disposer du matériel.", "Circuit virtuel Wokwi et simulateur Node.js qui injecte des variations d'humidité."], en: ["Testing without the hardware.", "A Wokwi virtual circuit and a Node.js simulator that injects moisture changes."], ar: ["الاختبار دون توفّر العتاد.", "دارة افتراضية على Wokwi ومحاكي Node.js يضخّ تغيّرات في الرطوبة."]}],
    run: "git clone https://github.com/seyidmedsalem/irrigation-project.git\ncd irrigation-project\ndocker compose up --build"},
-  {id: "tournois", repo: "tournois-microservices-springboot", c: ["#ffc46b", "#b8562e"], ring: true,
+  {id: "tournois", repo: "tournois-microservices-springboot", c: ["var(--gold)", "#b8562e"], ring: true,
    t: {fr: "Tournois sportifs", en: "Sports tournaments", ar: "البطولات الرياضية"},
    d: {fr: "Plateforme de tournois en microservices avec configuration centralisée, découverte de services et passerelle.", en: "A microservices tournament platform with centralised configuration, service discovery and a gateway.", ar: "منصة بطولات بالخدمات المصغّرة مع إعدادات مركزية واكتشاف للخدمات وبوابة موحّدة."},
    tags: ["Spring Boot", "Spring Cloud", "Eureka", "OpenFeign", "Docker"],
@@ -366,7 +366,7 @@ projects: [
      {fr: ["Ne pas coder en dur les adresses des services.", "Découverte par Eureka et routage dynamique par la Gateway."], en: ["Not hard-coding service addresses.", "Discovery through Eureka and dynamic routing by the Gateway."], ar: ["عدم تثبيت عناوين الخدمات في الشيفرة.", "الاكتشاف عبر Eureka والتوجيه الديناميكي عبر البوابة."]}],
    demo: "# Via la Gateway\ncurl http://localhost:8888/api/equipes\ncurl http://localhost:8888/api/tournois\ncurl http://localhost:8888/api/matchs\n\n# Match enrichi par OpenFeign\nGET /matchs/{id}/detail  ->  { match, equipe1, equipe2, tournoi }",
    run: "git clone https://github.com/seyidmedsalem/tournois-microservices-springboot.git\ncd tournois-microservices-springboot\ndocker compose up --build -d"},
-  {id: "ecommerce", repo: "ecommerce-microservices-springboot", c: ["#c7a6ff", "#4a2c8a"], ring: false,
+  {id: "ecommerce", repo: "ecommerce-microservices-springboot", c: ["var(--violet)", "#4a2c8a"], ring: false,
    t: {fr: "E-commerce microservices", en: "E-commerce microservices", ar: "تجارة إلكترونية بالخدمات المصغّرة"},
    d: {fr: "Services produits, clients et commandes qui communiquent entre eux, derrière une passerelle.", en: "Product, customer and order services talking to each other behind a gateway.", ar: "خدمات للمنتجات والعملاء والطلبات تتواصل فيما بينها خلف بوابة."},
    tags: ["Spring Boot", "OpenFeign", "Gateway", "Docker"],
@@ -382,7 +382,7 @@ projects: [
      {fr: ["Garder une configuration cohérente entre services.", "Spring Cloud Config en profil natif, avec un dossier config-repo partagé."], en: ["Keeping configuration consistent across services.", "Spring Cloud Config with the native profile and a shared config-repo folder."], ar: ["الحفاظ على إعدادات متّسقة بين الخدمات.", "Spring Cloud Config بالملف المحلي مع مجلد config-repo مشترك."]}],
    demo: "# Créer un produit\ncurl -X POST http://localhost:8080/products-service/api/products \\\n  -H \"Content-Type: application/json\" -d '{\"name\":\"Tablet\",\"price\":350}'\n\n# Créer un client\ncurl -X POST http://localhost:8080/customers-service/api/customers \\\n  -H \"Content-Type: application/json\" -d '{\"name\":\"Alice\",\"email\":\"alice@example.com\"}'\n\n# Créer une commande (Feign appelle products et customers)\ncurl -X POST http://localhost:8080/orders-service/api/orders \\\n  -H \"Content-Type: application/json\" -d '{\"productId\":1,\"customerId\":1,\"quantity\":2}'",
    run: "git clone https://github.com/seyidmedsalem/ecommerce-microservices-springboot.git\ncd ecommerce-microservices-springboot\ndocker-compose up --build"},
-  {id: "ascenseur", repo: "ascenseur-intelligent", c: ["#ff9e8a", "#8a2a4a"], ring: true, elev: true,
+  {id: "ascenseur", repo: "ascenseur-intelligent", c: ["var(--peach)", "#8a2a4a"], ring: true, elev: true,
    t: {fr: "Ascenseur intelligent", en: "Smart elevator", ar: "المصعد الذكي"},
    d: {fr: "Simulation multithread d'un ascenseur qui dessert 5 étages, affichée en temps réel dans une interface Swing.", en: "A multithreaded simulation of an elevator serving 5 floors, shown in real time in a Swing interface.", ar: "محاكاة متعددة الخيوط لمصعد يخدم 5 طوابق، تُعرض فوريًا في واجهة Swing."},
    tags: ["Java", "Threads", "Semaphore", "Swing"],
@@ -397,13 +397,13 @@ projects: [
      {fr: ["Limiter la cabine à 4 personnes.", "Un Semaphore(4) : tryAcquire() à l'entrée, release() à la sortie."], en: ["Limiting the car to 4 people.", "A Semaphore(4): tryAcquire() on entry, release() on exit."], ar: ["حصر المقصورة في 4 أشخاص.", "سيمافور Semaphore(4)‎: tryAcquire()‎ عند الدخول وrelease()‎ عند الخروج."]},
      {fr: ["Mettre à jour l'interface depuis d'autres threads sans la bloquer.", "SwingUtilities.invokeLater et un javax.swing.Timer dans le thread graphique."], en: ["Updating the interface from other threads without freezing it.", "SwingUtilities.invokeLater and a javax.swing.Timer on the UI thread."], ar: ["تحديث الواجهة من خيوط أخرى دون تجميدها.", "SwingUtilities.invokeLater وjavax.swing.Timer داخل خيط الواجهة."]}],
    run: "git clone https://github.com/seyidmedsalem/ascenseur-intelligent.git\ncd ascenseur-intelligent\njavac *.java\njava Main"},
-  {id: "pharmacie", repo: "", c: ["#8fe3b0", "#2b5c9e"], ring: false, ent: true,
+  {id: "pharmacie", repo: "", c: ["var(--mint)", "#2b5c9e"], ring: false, ent: true,
    t: {fr: "Gestion de pharmacie", en: "Pharmacy management", ar: "تسيير صيدلية"},
    d: {fr: "Stage chez Syskat (2024) : application de gestion des stocks, des ventes et des fournisseurs, développée avec l'équipe technique.", en: "Internship at Syskat (2024): an application for managing stock, sales and suppliers, built with the technical team.", ar: "تدريب في Syskat (2024): تطبيق لتسيير المخزون والمبيعات والموردين، طُوّر مع الفريق التقني."},
    tags: ["Web", "Entreprise"],
    ctx: {fr: "Stage en développement chez Syskat, de mai à août 2024, au sein de l'équipe technique.", en: "Development internship at Syskat, May to August 2024, within the technical team.", ar: "تدريب في التطوير لدى Syskat من ماي إلى غشت 2024 ضمن الفريق التقني."},
    feats: {fr: ["Gestion des stocks", "Gestion des ventes", "Gestion des fournisseurs"], en: ["Stock management", "Sales management", "Supplier management"], ar: ["تسيير المخزون", "تسيير المبيعات", "تسيير الموردين"]}},
-  {id: "nicmr", repo: "", c: ["#9fdcff", "#5a2a7a"], ring: true, ent: true,
+  {id: "nicmr", repo: "", c: ["var(--ice)", "#5a2a7a"], ring: true, ent: true,
    t: {fr: "Suivi des domaines .mr", en: ".mr domain monitoring", ar: "تتبّع نطاقات ‎.mr"},
    d: {fr: "Stage chez NIC.mr (2023) : application web de suivi de l'état des noms de domaine, avec tableau de bord.", en: "Internship at NIC.mr (2023): a web app to monitor the status of domain names, with a dashboard.", ar: "تدريب في NIC.mr (2023): تطبيق ويب لتتبّع حالة أسماء النطاقات مع لوحة تحكم."},
    tags: ["Web", "Dashboard"],

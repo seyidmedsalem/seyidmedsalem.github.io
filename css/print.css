@@ -17,3 +17,4 @@ a{text-decoration:none}
 .tags span,.badge{border:1px solid #99a!important;background:#fff!important;color:#111!important}
 .logo{background:#111!important}
 body:not(.rec) .rec-only{display:none!important}
+.btn{background:#fff!important;border:1px solid #99a!important}

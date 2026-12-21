@@ -16,7 +16,7 @@
     'nav.search': 'Rechercher', 'nav.settings': 'Réglages', 'foot.nav': 'Pied de page', 'foot.made': 'Conçu et codé par moi, sans framework', 'foot.game': 'Mini-jeu',
     'ctl.recruiterS': 'Recruteur', 'ctl.exploreT': 'Mode exploration : univers 3D, effets et démonstrations', 'ctl.recruiterT': 'Mode recruteur : lecture rapide et professionnelle',
     'set.title': 'Réglages', 'set.anim': 'Animations', 'set.animFull': 'Complètes', 'set.animCalm': 'Réduites', 'set.recNote': 'Le mode recruteur réduit toujours les animations.',
-    'set.quality': 'Qualité graphique', 'set.qEco': 'Économique', 'set.qStd': 'Standard', 'set.qHigh': 'Haute', 'set.astro': 'Astronaute', 'set.right': 'À droite', 'set.left': 'À gauche', 'set.hidden': 'Masqué',
+    'set.theme': 'Thème', 'set.thAuto': 'Automatique', 'set.thAutoD': 'Suit le mode clair ou sombre de votre appareil.', 'set.quality': 'Qualité graphique', 'set.qEco': 'Économique', 'set.qStd': 'Standard', 'set.qHigh': 'Haute', 'set.astro': 'Astronaute', 'set.right': 'À droite', 'set.left': 'À gauche', 'set.hidden': 'Masqué',
     'set.sound': 'Son', 'set.soundOn': 'Effets sonores', 'set.saved': 'Vos choix sont enregistrés dans ce navigateur uniquement.', 'set.reset': 'Tout réinitialiser', 'set.done': 'Terminé',
     'hero.universe': 'Explorer mon univers',
     'home.projLead': 'Trois projets représentatifs : objets connectés, microservices et Java concurrent.', 'home.projLead.rec': 'Les trois projets les plus représentatifs de mon profil.',
@@ -71,7 +71,7 @@
     'nav.search': 'Search', 'nav.settings': 'Settings', 'foot.nav': 'Footer', 'foot.made': 'Designed and coded by me, no framework', 'foot.game': 'Mini-game',
     'ctl.recruiterS': 'Recruiter', 'ctl.exploreT': 'Exploration mode: 3D universe, effects and demos', 'ctl.recruiterT': 'Recruiter mode: quick, professional reading',
     'set.title': 'Settings', 'set.anim': 'Animations', 'set.animFull': 'Full', 'set.animCalm': 'Reduced', 'set.recNote': 'Recruiter mode always reduces animations.',
-    'set.quality': 'Graphics quality', 'set.qEco': 'Economy', 'set.qStd': 'Standard', 'set.qHigh': 'High', 'set.astro': 'Astronaut', 'set.right': 'Right', 'set.left': 'Left', 'set.hidden': 'Hidden',
+    'set.theme': 'Theme', 'set.thAuto': 'Automatic', 'set.thAutoD': 'Follows your device\'s light or dark mode.', 'set.quality': 'Graphics quality', 'set.qEco': 'Economy', 'set.qStd': 'Standard', 'set.qHigh': 'High', 'set.astro': 'Astronaut', 'set.right': 'Right', 'set.left': 'Left', 'set.hidden': 'Hidden',
     'set.sound': 'Sound', 'set.soundOn': 'Sound effects', 'set.saved': 'Your choices are stored in this browser only.', 'set.reset': 'Reset everything', 'set.done': 'Done',
     'hero.universe': 'Explore my universe',
     'home.projLead': 'Three representative projects: connected devices, microservices and concurrent Java.', 'home.projLead.rec': 'The three projects that best represent my profile.',
@@ -126,7 +126,7 @@
     'nav.search': 'بحث', 'nav.settings': 'الإعدادات', 'foot.nav': 'تذييل الصفحة', 'foot.made': 'صمّمته وبرمجته بنفسي، دون إطار عمل', 'foot.game': 'لعبة صغيرة',
     'ctl.recruiterS': 'مُوظِّف', 'ctl.exploreT': 'وضع الاستكشاف: كون ثلاثي الأبعاد ومؤثرات وعروض', 'ctl.recruiterT': 'وضع المُوظِّف: قراءة سريعة ومهنية',
     'set.title': 'الإعدادات', 'set.anim': 'الحركة', 'set.animFull': 'كاملة', 'set.animCalm': 'مخفّفة', 'set.recNote': 'وضع المُوظِّف يخفّف الحركة دائمًا.',
-    'set.quality': 'جودة الرسوم', 'set.qEco': 'اقتصادية', 'set.qStd': 'عادية', 'set.qHigh': 'عالية', 'set.astro': 'رائد الفضاء', 'set.right': 'يمينًا', 'set.left': 'يسارًا', 'set.hidden': 'مخفي',
+    'set.theme': 'المظهر', 'set.thAuto': 'تلقائي', 'set.thAutoD': 'يتبع الوضع الفاتح أو الداكن لجهازك.', 'set.quality': 'جودة الرسوم', 'set.qEco': 'اقتصادية', 'set.qStd': 'عادية', 'set.qHigh': 'عالية', 'set.astro': 'رائد الفضاء', 'set.right': 'يمينًا', 'set.left': 'يسارًا', 'set.hidden': 'مخفي',
     'set.sound': 'الصوت', 'set.soundOn': 'المؤثرات الصوتية', 'set.saved': 'تُحفظ اختياراتك في هذا المتصفح فقط.', 'set.reset': 'إعادة ضبط الكل', 'set.done': 'تم',
     'hero.universe': 'استكشف كوني',
     'home.projLead': 'ثلاثة مشاريع تمثّلني: أجهزة متصلة وخدمات مصغّرة وجافا متزامنة.', 'home.projLead.rec': 'المشاريع الثلاثة الأكثر تمثيلًا لملفي.',
@@ -173,13 +173,13 @@
 
   /* ---------- laboratoires ---------- */
   K.labs = [
-    { id: 'arch', url: '/laboratoires/architecture/', c: '#67E8F9', t: { fr: 'Architecture Lab', en: 'Architecture Lab', ar: 'مختبر البنيات' },
+    { id: 'arch', url: '/laboratoires/architecture/', c: 'var(--cyan)', t: { fr: 'Architecture Lab', en: 'Architecture Lab', ar: 'مختبر البنيات' },
       d: { fr: 'Suivez une mesure ESP32 jusqu\'au tableau de bord (MQTT, SQLite, WebSocket) et une requête HTTP à travers Gateway, Eureka et Feign.', en: 'Follow an ESP32 reading to the dashboard (MQTT, SQLite, WebSocket) and an HTTP request through Gateway, Eureka and Feign.', ar: 'تتبّع قراءة ESP32 حتى لوحة التحكم (MQTT وSQLite وWebSocket) وطلب HTTP عبر Gateway وEureka وFeign.' },
       tags: ['IoT', 'MQTT', 'Spring Cloud'], real: true },
-    { id: 'play', url: '/laboratoires/playground/', c: '#A78BFA', t: { fr: 'Code Playground', en: 'Code Playground', ar: 'ساحة الأكواد' },
+    { id: 'play', url: '/laboratoires/playground/', c: 'var(--violet)', t: { fr: 'Code Playground', en: 'Code Playground', ar: 'ساحة الأكواد' },
       d: { fr: 'Un environnement façon IDE : ascenseur concurrent, tris comparés, client REST sur données fictives et structures de données.', en: 'An IDE-like space: concurrent elevator, sorting compared side by side, a REST client on fake data and data structures.', ar: 'بيئة تشبه محرر الأكواد: مصعد متزامن ومقارنة خوارزميات الترتيب وعميل REST على بيانات وهمية وبنى المعطيات.' },
       tags: ['Java', 'Algorithmes', 'REST'], real: true },
-    { id: 'data', url: '/laboratoires/data/', c: '#FFD27D', t: { fr: 'Data Lab', en: 'Data Lab', ar: 'مختبر البيانات' },
+    { id: 'data', url: '/laboratoires/data/', c: 'var(--gold)', t: { fr: 'Data Lab', en: 'Data Lab', ar: 'مختبر البيانات' },
       d: { fr: 'K-Means, KNN, régression, arbres de décision, matrice de confusion, Apriori et tableau de bord BI, avec calculs réels et code Python.', en: 'K-Means, KNN, regression, decision trees, confusion matrix, Apriori and a BI dashboard, with real computations and Python code.', ar: 'K-Means وKNN والانحدار وأشجار القرار ومصفوفة الالتباس وApriori ولوحة ذكاء أعمال، بحسابات حقيقية وشيفرة Python.' },
       tags: ['Machine Learning', 'BI', 'Python'], real: false },
   ];

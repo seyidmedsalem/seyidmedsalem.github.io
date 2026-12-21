@@ -37,9 +37,9 @@
     const draw = () => {
       const s = STEPS[cur], on = s.city;
       box.innerHTML = `<p class="small" style="margin:0 0 6px;color:var(--soft)">${esc(A.t(lite ? 'voy.eco' : 'voy.noGL'))}${lite ? ` <button type="button" class="btn alt voy-3d" data-show3d>${esc(A.t('voy.show3d'))}</button>` : ''}</p><svg viewBox="0 0 400 300" role="img" aria-label="${esc(A.t('voy.canvas'))}">
-        <rect width="400" height="300" rx="16" fill="#0B1026"/>${[...Array(7)].map((_, i) => `<line x1="${i * 66}" y1="0" x2="${i * 66}" y2="300" stroke="rgba(103,232,249,.08)"/><line x1="0" y1="${i * 50}" x2="400" y2="${i * 50}" stroke="rgba(103,232,249,.08)"/>`).join('')}
-        <path d="M${a[0]} ${a[1]} Q ${(a[0] + b[0]) / 2 - 60} ${(a[1] + b[1]) / 2} ${b[0]} ${b[1]}" fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-dasharray="${PROG[cur] >= 1 ? '0' : '6 6'}"/>
-        ${[['nkc', a], ['rba', b]].map(([k, p]) => `<circle cx="${p[0]}" cy="${p[1]}" r="${k === on ? 9 : 6}" fill="${k === on ? STEPS[cur].c : '#4F8CFF'}"/><text x="${k === 'rba' ? p[0] - 14 : p[0] + 14}" y="${p[1] + 5}" direction="ltr" text-anchor="${k === 'rba' ? 'end' : 'start'}" fill="#F8FAFC" font-size="14">${esc(A.L(C[k].n))}</text>`).join('')}</svg>`;
+        <rect width="400" height="300" rx="16" fill="var(--deep)"/>${[...Array(7)].map((_, i) => `<line x1="${i * 66}" y1="0" x2="${i * 66}" y2="300" stroke="rgb(var(--r-cyan)/.08)"/><line x1="0" y1="${i * 50}" x2="400" y2="${i * 50}" stroke="rgb(var(--r-cyan)/.08)"/>`).join('')}
+        <path d="M${a[0]} ${a[1]} Q ${(a[0] + b[0]) / 2 - 60} ${(a[1] + b[1]) / 2} ${b[0]} ${b[1]}" fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-dasharray="${PROG[cur] >= 1 ? '0' : '6 6'}"/>
+        ${[['nkc', a], ['rba', b]].map(([k, p]) => `<circle cx="${p[0]}" cy="${p[1]}" r="${k === on ? 9 : 6}" fill="${k === on ? STEPS[cur].c : 'var(--blue)'}"/><text x="${k === 'rba' ? p[0] - 14 : p[0] + 14}" y="${p[1] + 5}" direction="ltr" text-anchor="${k === 'rba' ? 'end' : 'start'}" fill="var(--ink)" font-size="14">${esc(A.L(C[k].n))}</text>`).join('')}</svg>`;
     };
     const on3d = e => { if (!e.target.closest('[data-show3d]')) return; box.removeEventListener('click', on3d); show3d(); };
     if (lite) box.addEventListener('click', on3d);
@@ -88,18 +88,18 @@
       gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); disposables.push(t); return t; })();
     const pins = {};
     Object.keys(C).forEach(k => {
-      const p = ll(C[k].lat, C[k].lon, 1.006), m = new THREE.SpriteMaterial({ map: glowTex, color: 0x67e8f9, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+      const p = ll(C[k].lat, C[k].lon, 1.006), m = new THREE.SpriteMaterial({ map: glowTex, color: A.hex('cyan', cv), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
       const s = new THREE.Sprite(m); s.position.copy(p); s.scale.setScalar(.05); world.add(s); disposables.push(m);
-      const rg = new THREE.RingGeometry(.016, .02, 40), rm = new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+      const rg = new THREE.RingGeometry(.016, .02, 40), rm = new THREE.MeshBasicMaterial({ color: A.hex('cyan', cv), transparent: true, side: THREE.DoubleSide, depthWrite: false });
       const ring = new THREE.Mesh(rg, rm); ring.position.copy(p); ring.lookAt(p.clone().multiplyScalar(2)); world.add(ring); disposables.push(rg, rm);
       pins[k] = { s, ring, m, rm, p };
     });
     /* arc lumineux : grand cercle surélevé entre les deux villes */
     const a = ll(C.nkc.lat, C.nkc.lon), b = ll(C.rba.lat, C.rba.lon), pts = [];
     for (let i = 0; i <= 80; i++) { const t = i / 80, v = new THREE.Vector3().copy(a).lerp(b, t).normalize(); v.multiplyScalar(1.004 + Math.sin(Math.PI * t) * .1); pts.push(v); }
-    const curve = new THREE.CatmullRomCurve3(pts), tg = new THREE.TubeGeometry(curve, 120, .0055, 8, false), tm = new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: .95 });
+    const curve = new THREE.CatmullRomCurve3(pts), tg = new THREE.TubeGeometry(curve, 120, .0055, 8, false), tm = new THREE.MeshBasicMaterial({ color: A.hex('cyan', cv), transparent: true, opacity: .95 });
     const tube = new THREE.Mesh(tg, tm); world.add(tube); disposables.push(tg, tm);
-    const ghost = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color: 0x4f8cff, transparent: true, opacity: .18 })); world.add(ghost); disposables.push(ghost.material);
+    const ghost = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color: A.hex('blue', cv), transparent: true, opacity: .18 })); world.add(ghost); disposables.push(ghost.material);
     const IDX = tg.index.count;
     /* petit satellite original : corps + deux panneaux solaires */
     const sat = new THREE.Group();
@@ -115,7 +115,7 @@
     const wrap = (v, ref) => { while (v - ref > Math.PI) v -= 2 * Math.PI; while (v - ref < -Math.PI) v += 2 * Math.PI; return v; };
     function focus(i) {
       const s = STEPS[i], [ya, pi] = aim(s.city); yawT = wrap(ya + (s.city === 'rba' && PROG[i] >= 1 ? .08 : 0), yaw); pitchT = pi - .05; progT = PROG[i]; distT = small ? 3.6 : 3.2; idleSpin = false;
-      Object.keys(pins).forEach(k => { const on = k === s.city; pins[k].m.color.set(on ? s.c : '#67E8F9'); pins[k].rm.color.set(on ? s.c : '#67E8F9'); });
+      Object.keys(pins).forEach(k => { const on = k === s.city; pins[k].m.color.set(A.hex(on ? s.c : 'cyan', cv)); pins[k].rm.color.set(A.hex(on ? s.c : 'cyan', cv)); });
       if (!A.motion()) { yaw = yawT; pitch = pitchT; prog = progT; dist = distT; }
       kick();
     }
@@ -159,6 +159,7 @@
       if (e.key === '+' || e.key === '=') { distT = Math.max(1.7, distT * .9); kick(); } if (e.key === '-') { distT = Math.min(5, distT * 1.1); kick(); } });
     fit(); focus(cur); yaw = yawT - .9; pitch = pitchT; dist = 3.6; kick();
     return {
+      theme() { tm.color.set(A.hex('cyan', cv)); ghost.material.color.set(A.hex('blue', cv)); Object.keys(pins).forEach(k => { const h = A.hex(k === STEPS[cur].city ? STEPS[cur].c : 'cyan', cv); pins[k].m.color.set(h); pins[k].rm.color.set(h); }); kick(); },
       focus, rerender() { render(); }, kick,
       dispose() { cancelAnimationFrame(raf); raf = 0; disposables.forEach(d => d.dispose && d.dispose()); R.dispose(); R.forceContextLoss && R.forceContextLoss(); R = null; }
     };
@@ -170,6 +171,7 @@
     $('#voyFallback').hidden = true; $('#earth').hidden = false;
     G = (window.THREE && globe()) || fallback(); if (G.focus) G.focus(cur);
   }
+  addEventListener('themechange', () => G && G.theme && G.theme());
   addEventListener('qualitychange', () => { if (G && G.lite && A.quality !== 'eco') show3d(); });
   /* la Terre (texture + géométrie, ~1 s de calcul sur téléphone) est construite après le chargement,
      quand le navigateur est libre : la page devient utilisable tout de suite */

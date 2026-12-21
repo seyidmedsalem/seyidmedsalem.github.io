@@ -1,6 +1,7 @@
 /* Data Lab · Régression linéaire : moindres carrés (solution exacte) et descente de gradient pas à pas. */
 (() => {
   const { T, L3, rng, gauss, fmt, canvas, plot, el, range, seg, button } = DL;
+  const A = window.APP;
   /* x et y vivent dans [0,10] ; l'affichage les ramène à [0,1] */
   const S = 10;
   function data(seed) { const r = rng(seed), a = .4 + r() * .6, b = 1 + r() * 3; return Array.from({ length: 14 }, () => { const x = .5 + r() * 9; return [x, Math.min(9.8, Math.max(.2, a * x + b + gauss(r) * 1.1))]; }); }
@@ -150,26 +151,26 @@ print(f"Descente de gradient : w={w:.3f} b={b:.3f}")`,
       }
       function draw() {
         const g = o.g; g.clearRect(0, 0, o.w, o.h); P.grid(g);
-        g.fillStyle = '#C7CEE8'; g.font = '11px Inter,sans-serif'; g.textAlign = 'center'; for (let i = 0; i <= 10; i += 2) g.fillText(String(i), P.x(i / S), o.h - 10); g.textAlign = 'end'; for (let i = 0; i <= 10; i += 2) g.fillText(String(i), P.pad - 6, P.y(i / S) + 4);
+        g.fillStyle = A.c('soft'); g.font = '11px Inter,sans-serif'; g.textAlign = 'center'; for (let i = 0; i <= 10; i += 2) g.fillText(String(i), P.x(i / S), o.h - 10); g.textAlign = 'end'; for (let i = 0; i <= 10; i += 2) g.fillText(String(i), P.pad - 6, P.y(i / S) + 4);
         const m = cur(), clip = v => Math.min(S * 3, Math.max(-S * 3, v));
         g.save(); g.beginPath(); g.rect(P.x(0), P.y(1), P.x(1) - P.x(0), P.y(0) - P.y(1)); g.clip();
-        if (mode.v === 'gd') { const o2 = ols(pts); if (o2) { g.strokeStyle = 'rgba(248,250,252,.25)'; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(P.x(0), P.y(clip(o2.b) / S)); g.lineTo(P.x(1), P.y(clip(o2.w * S + o2.b) / S)); g.stroke(); g.setLineDash([]); } }
+        if (mode.v === 'gd') { const o2 = ols(pts); if (o2) { g.strokeStyle = A.c('ink',.25); g.setLineDash([6, 6]); g.beginPath(); g.moveTo(P.x(0), P.y(clip(o2.b) / S)); g.lineTo(P.x(1), P.y(clip(o2.w * S + o2.b) / S)); g.stroke(); g.setLineDash([]); } }
         if (m && Number.isFinite(m.w)) {
-          if (res.v === 'on') pts.forEach(([x, y]) => { g.strokeStyle = 'rgba(255,111,97,.75)'; g.beginPath(); g.moveTo(P.x(x / S), P.y(y / S)); g.lineTo(P.x(x / S), P.y(clip(m.w * x + m.b) / S)); g.stroke(); });
-          g.strokeStyle = '#FFD27D'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(P.x(0), P.y(clip(m.b) / S)); g.lineTo(P.x(1), P.y(clip(m.w * S + m.b) / S)); g.stroke(); g.lineWidth = 1;
-          const yh = m.w * px.v + m.b; g.fillStyle = '#A78BFA'; g.beginPath(); g.arc(P.x(px.v / S), P.y(clip(yh) / S), 6, 0, 7); g.fill();
+          if (res.v === 'on') pts.forEach(([x, y]) => { g.strokeStyle = A.c('coral',.75); g.beginPath(); g.moveTo(P.x(x / S), P.y(y / S)); g.lineTo(P.x(x / S), P.y(clip(m.w * x + m.b) / S)); g.stroke(); });
+          g.strokeStyle = A.c('gold'); g.lineWidth = 2.5; g.beginPath(); g.moveTo(P.x(0), P.y(clip(m.b) / S)); g.lineTo(P.x(1), P.y(clip(m.w * S + m.b) / S)); g.stroke(); g.lineWidth = 1;
+          const yh = m.w * px.v + m.b; g.fillStyle = A.c('violet'); g.beginPath(); g.arc(P.x(px.v / S), P.y(clip(yh) / S), 6, 0, 7); g.fill();
         }
         g.restore();
-        pts.forEach(([x, y]) => { g.beginPath(); g.arc(P.x(x / S), P.y(y / S), 5, 0, 7); g.fillStyle = '#67E8F9'; g.fill(); });
+        pts.forEach(([x, y]) => { g.beginPath(); g.arc(P.x(x / S), P.y(y / S), 5, 0, 7); g.fillStyle = A.c('cyan'); g.fill(); });
         o.cv.setAttribute('aria-label', L3(T(`${pts.length} points et la droite de régression`, `${pts.length} points and the regression line`, `${pts.length} نقطة ومستقيم الانحدار`)));
       }
       function drawLoss() {
         lt.textContent = L3(T('Évolution de la MSE (descente de gradient)', 'MSE over time (gradient descent)', 'تطوّر MSE (الانحدار التدرّجي)'));
-        const g = lo.g; g.clearRect(0, 0, lo.w, lo.h); const pad = 22; g.strokeStyle = 'rgba(248,250,252,.3)'; g.beginPath(); g.moveTo(pad, 6); g.lineTo(pad, lo.h - pad); g.lineTo(lo.w - 6, lo.h - pad); g.stroke();
+        const g = lo.g; g.clearRect(0, 0, lo.w, lo.h); const pad = 22; g.strokeStyle = A.c('ink',.3); g.beginPath(); g.moveTo(pad, 6); g.lineTo(pad, lo.h - pad); g.lineTo(lo.w - 6, lo.h - pad); g.stroke();
         const hs = hist.filter(Number.isFinite); if (mode.v !== 'gd' || hs.length < 2) return;
         const mx = Math.max(...hs), opt = metrics(pts, ols(pts)).mse, X = i => pad + i * (lo.w - pad - 8) / (hs.length - 1), Y = v => lo.h - pad - Math.min(1, v / mx) * (lo.h - pad - 10);
-        g.strokeStyle = 'rgba(248,250,252,.35)'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(pad, Y(opt)); g.lineTo(lo.w - 6, Y(opt)); g.stroke(); g.setLineDash([]);
-        g.strokeStyle = '#FFD27D'; g.lineWidth = 2; g.beginPath(); hs.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke(); g.lineWidth = 1;
+        g.strokeStyle = A.c('ink',.35); g.setLineDash([4, 4]); g.beginPath(); g.moveTo(pad, Y(opt)); g.lineTo(lo.w - 6, Y(opt)); g.stroke(); g.setLineDash([]);
+        g.strokeStyle = A.c('gold'); g.lineWidth = 2; g.beginPath(); hs.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke(); g.lineWidth = 1;
       }
       function kpis() {
         const m = cur(), M = metrics(pts, m), o2 = ols(pts);

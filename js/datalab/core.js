@@ -22,7 +22,8 @@
   const gauss = r => { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   const fmt = (x, d = 2) => Number.isFinite(x) ? x.toLocaleString(A.locale(), { minimumFractionDigits: d, maximumFractionDigits: d }) : '–';
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const PAL = ['#67E8F9', '#FF6F61', '#FFD27D', '#A78BFA', '#8fe3b0', '#4F8CFF', '#f472b6', '#fb923c'];
+  /* séries des graphiques : --k1…--k8 du thème (tableau modifié sur place, partagé par les modules) */
+  const PAL = A.themes.series();
 
   /* canevas net (haute densité), coordonnées logiques en pixels CSS, redimensionné automatiquement */
   function canvas(host, ratio = .62, min = 260, max = 520) {
@@ -42,7 +43,7 @@
     return {
       x: v => pad + v * (o.w - pad * 2), y: v => o.h - pad - v * (o.h - pad * 2),
       ix: px => (px - pad) / (o.w - pad * 2), iy: py => (o.h - pad - py) / (o.h - pad * 2), pad,
-      grid(g) { g.strokeStyle = 'rgba(103,232,249,.08)'; g.lineWidth = 1; for (let i = 0; i <= 10; i++) { const X = this.x(i / 10), Y = this.y(i / 10); g.beginPath(); g.moveTo(X, this.y(0)); g.lineTo(X, this.y(1)); g.moveTo(this.x(0), Y); g.lineTo(this.x(1), Y); g.stroke(); } g.strokeStyle = 'rgba(248,250,252,.35)'; g.strokeRect(this.x(0), this.y(1), this.x(1) - this.x(0), this.y(0) - this.y(1)); }
+      grid(g) { g.strokeStyle = A.c('cyan', .1); g.lineWidth = 1; for (let i = 0; i <= 10; i++) { const X = this.x(i / 10), Y = this.y(i / 10); g.beginPath(); g.moveTo(X, this.y(0)); g.lineTo(X, this.y(1)); g.moveTo(this.x(0), Y); g.lineTo(this.x(1), Y); g.stroke(); } g.strokeStyle = A.c('ink', .35); g.strokeRect(this.x(0), this.y(1), this.x(1) - this.x(0), this.y(0) - this.y(1)); }
     };
   }
   function el(tag, attrs = {}, html = '') { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k === 'class' ? e.className = v : e.setAttribute(k, v); if (html) e.innerHTML = html; return e; }
@@ -68,13 +69,13 @@
 
   /* ---------- liste des modules ---------- */
   const MODS = [
-    { id: 'kmeans', c: '#67E8F9', t: T('K-Means', 'K-Means', 'K-Means'), s: T('Regroupement non supervisé', 'Unsupervised clustering', 'تجميع غير مُوجَّه') },
-    { id: 'knn', c: '#A78BFA', t: T('KNN', 'KNN', 'KNN'), s: T('Classification par voisinage', 'Nearest-neighbour classification', 'تصنيف بالجيران') },
-    { id: 'linreg', c: '#FFD27D', t: T('Régression linéaire', 'Linear regression', 'الانحدار الخطي'), s: T('Moindres carrés et descente de gradient', 'Least squares and gradient descent', 'المربعات الصغرى والانحدار التدرّجي') },
-    { id: 'tree', c: '#8fe3b0', t: T('Arbre de décision', 'Decision tree', 'شجرة القرار'), s: T('Gini, entropie et surapprentissage', 'Gini, entropy and overfitting', 'جيني والإنتروبيا والإفراط في التعلّم') },
-    { id: 'confusion', c: '#FF6F61', t: T('Matrice de confusion', 'Confusion matrix', 'مصفوفة الالتباس'), s: T('Précision, rappel, F1', 'Precision, recall, F1', 'الدقة والاستدعاء وF1') },
-    { id: 'apriori', c: '#4F8CFF', t: T('Apriori', 'Apriori', 'Apriori'), s: T('Règles d\'association', 'Association rules', 'قواعد الارتباط') },
-    { id: 'bi', c: '#f472b6', t: T('Mini tableau de bord BI', 'Mini BI dashboard', 'لوحة ذكاء أعمال مصغّرة'), s: T('Indicateurs, tendances, export', 'KPIs, trends, export', 'مؤشرات واتجاهات وتصدير') },
+    { id: 'kmeans', c: 'var(--k1)', t: T('K-Means', 'K-Means', 'K-Means'), s: T('Regroupement non supervisé', 'Unsupervised clustering', 'تجميع غير مُوجَّه') },
+    { id: 'knn', c: 'var(--k2)', t: T('KNN', 'KNN', 'KNN'), s: T('Classification par voisinage', 'Nearest-neighbour classification', 'تصنيف بالجيران') },
+    { id: 'linreg', c: 'var(--k3)', t: T('Régression linéaire', 'Linear regression', 'الانحدار الخطي'), s: T('Moindres carrés et descente de gradient', 'Least squares and gradient descent', 'المربعات الصغرى والانحدار التدرّجي') },
+    { id: 'tree', c: 'var(--k4)', t: T('Arbre de décision', 'Decision tree', 'شجرة القرار'), s: T('Gini, entropie et surapprentissage', 'Gini, entropy and overfitting', 'جيني والإنتروبيا والإفراط في التعلّم') },
+    { id: 'confusion', c: 'var(--k5)', t: T('Matrice de confusion', 'Confusion matrix', 'مصفوفة الالتباس'), s: T('Précision, rappel, F1', 'Precision, recall, F1', 'الدقة والاستدعاء وF1') },
+    { id: 'apriori', c: 'var(--k6)', t: T('Apriori', 'Apriori', 'Apriori'), s: T('Règles d\'association', 'Association rules', 'قواعد الارتباط') },
+    { id: 'bi', c: 'var(--k7)', t: T('Mini tableau de bord BI', 'Mini BI dashboard', 'لوحة ذكاء أعمال مصغّرة'), s: T('Indicateurs, tendances, export', 'KPIs, trends, export', 'مؤشرات واتجاهات وتصدير') },
   ];
 
   root.innerHTML = `<label class="dl-pick"><span id="dlPickL"></span><select id="dlPick"></select></label>
@@ -182,6 +183,7 @@
   }
 
   A.onLang(() => { drawTabs(); labels(); if (cur) { const meta = MODS.find(m => m.id === cur); $('#dlTitle').textContent = L3(meta.t); $('#dlSub').textContent = L3(meta.s); drawPane(); relabels.forEach(f => f()); inst?.lang?.(); } });
+  addEventListener('themechange', () => { PAL.splice(0, 8, ...A.themes.series()); inst?.lang?.(); });
   A.mods.datalab = { focus: id => open(id) };
   open(A.qs.get('module') || 'kmeans');
 

@@ -2,8 +2,9 @@
    précision sur les données d'entraînement et de test pour illustrer le surapprentissage. */
 (() => {
   const { T, L3, rng, gauss, fmt, PAL, canvas, plot, el, range, seg, button, esc } = { ...DL, esc: window.APP.esc };
-  const NAMES = [T('Rouge', 'Red', 'أحمر'), T('Cyan', 'Cyan', 'سماوي')];
-  const COL = [PAL[1], PAL[0]];
+  const A = window.APP;
+  const NAMES = [T('Classe A', 'Class A', 'الفئة أ'), T('Classe B', 'Class B', 'الفئة ب')];
+  const COL = { get 0() { return PAL[1]; }, get 1() { return PAL[0]; } };
   /* deux classes imbriquées + 12 % d'étiquettes bruitées : un arbre profond finit par « apprendre le bruit » */
   function data(seed) {
     const r = rng(seed), out = [];
@@ -131,10 +132,10 @@ print(export_text(DecisionTreeClassifier(max_depth=3).fit(X_tr, y_tr), feature_n
         const g = o.g; g.clearRect(0, 0, o.w, o.h);
         const paint = n => { if (n.f) { paint(n.l); paint(n.r); return; } const [x0, x1, y0, y1] = n.box; g.fillStyle = COL[n.c] + '26'; g.fillRect(P.x(x0), P.y(y1), P.x(x1) - P.x(x0), P.y(y0) - P.y(y1)); };
         paint(root); P.grid(g);
-        const lines = n => { if (!n.f) return; const [x0, x1, y0, y1] = n.box; g.strokeStyle = 'rgba(248,250,252,.7)'; g.lineWidth = 1.5; g.beginPath(); if (n.f === 'x') { g.moveTo(P.x(n.t), P.y(y0)); g.lineTo(P.x(n.t), P.y(y1)); } else { g.moveTo(P.x(x0), P.y(n.t)); g.lineTo(P.x(x1), P.y(n.t)); } g.stroke(); g.lineWidth = 1; lines(n.l); lines(n.r); };
+        const lines = n => { if (!n.f) return; const [x0, x1, y0, y1] = n.box; g.strokeStyle = A.c('ink',.7); g.lineWidth = 1.5; g.beginPath(); if (n.f === 'x') { g.moveTo(P.x(n.t), P.y(y0)); g.lineTo(P.x(n.t), P.y(y1)); } else { g.moveTo(P.x(x0), P.y(n.t)); g.lineTo(P.x(x1), P.y(n.t)); } g.stroke(); g.lineWidth = 1; lines(n.l); lines(n.r); };
         lines(root);
         pts.forEach(p => { g.beginPath(); g.arc(P.x(p.x), P.y(p.y), 4, 0, 7); if (p.test) { g.strokeStyle = COL[p.c]; g.lineWidth = 1.8; g.stroke(); g.lineWidth = 1; } else { g.fillStyle = COL[p.c]; g.fill(); } });
-        if (obs) { const X = P.x(obs.x), Y = P.y(obs.y); g.fillStyle = '#FFD27D'; g.strokeStyle = '#05060c'; g.lineWidth = 2; g.beginPath(); g.moveTo(X, Y - 9); g.lineTo(X + 8, Y); g.lineTo(X, Y + 9); g.lineTo(X - 8, Y); g.closePath(); g.fill(); g.stroke(); g.lineWidth = 1; }
+        if (obs) { const X = P.x(obs.x), Y = P.y(obs.y); g.fillStyle = A.c('gold'); g.strokeStyle = A.c('bg'); g.lineWidth = 2; g.beginPath(); g.moveTo(X, Y - 9); g.lineTo(X + 8, Y); g.lineTo(X, Y + 9); g.lineTo(X - 8, Y); g.closePath(); g.fill(); g.stroke(); g.lineWidth = 1; }
         o.cv.setAttribute('aria-label', L3(T(`Arbre de profondeur ${depth}, ${leaves(root)} feuilles`, `Tree of depth ${depth}, ${leaves(root)} leaves`, `شجرة بعمق ${depth} و${leaves(root)} أوراق`)));
       }
       function drawTree() {
@@ -147,10 +148,10 @@ print(export_text(DecisionTreeClassifier(max_depth=3).fit(X_tr, y_tr), feature_n
         ct.textContent = L3(T('Précision selon la profondeur (● entraînement, ○ test)', 'Accuracy by depth (● training, ○ test)', 'الدقة حسب العمق (● تدريب، ○ اختبار)'));
         curve ||= Array.from({ length: 10 }, (_, i) => { const r = build(train(), 0, i + 1, crit.v); return [acc(r, train()), acc(r, test())]; });
         const g = co.g; g.clearRect(0, 0, co.w, co.h); const pad = 26, X = i => pad + i * (co.w - pad - 10) / 9, Y = v => co.h - pad - (v - .5) / .5 * (co.h - pad - 10);
-        g.strokeStyle = 'rgba(248,250,252,.3)'; g.beginPath(); g.moveTo(pad, 6); g.lineTo(pad, co.h - pad); g.lineTo(co.w - 6, co.h - pad); g.stroke();
-        g.font = '11px Inter,sans-serif'; g.fillStyle = '#C7CEE8'; g.textAlign = 'end'; ['50%', '75%', '100%'].forEach((s, i) => g.fillText(s, pad - 4, Y(.5 + i * .25) + 4)); g.textAlign = 'center';
-        [[0, '#67E8F9'], [1, '#FF6F61']].forEach(([k, c]) => { g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); curve.forEach((v, i) => i ? g.lineTo(X(i), Y(v[k])) : g.moveTo(X(i), Y(v[k]))); g.stroke(); g.lineWidth = 1; curve.forEach((v, i) => { g.beginPath(); g.arc(X(i), Y(v[k]), i + 1 === depth ? 5 : 3, 0, 7); if (k) { g.strokeStyle = c; g.stroke(); } else { g.fillStyle = c; g.fill(); } }); });
-        curve.forEach((_, i) => { g.fillStyle = i + 1 === depth ? '#FFD27D' : '#C7CEE8'; g.fillText(String(i + 1), X(i), co.h - 8); });
+        g.strokeStyle = A.c('ink',.3); g.beginPath(); g.moveTo(pad, 6); g.lineTo(pad, co.h - pad); g.lineTo(co.w - 6, co.h - pad); g.stroke();
+        g.font = '11px Inter,sans-serif'; g.fillStyle = A.c('soft'); g.textAlign = 'end'; ['50%', '75%', '100%'].forEach((s, i) => g.fillText(s, pad - 4, Y(.5 + i * .25) + 4)); g.textAlign = 'center';
+        [[0, A.c('cyan')], [1, A.c('coral')]].forEach(([k, c]) => { g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); curve.forEach((v, i) => i ? g.lineTo(X(i), Y(v[k])) : g.moveTo(X(i), Y(v[k]))); g.stroke(); g.lineWidth = 1; curve.forEach((v, i) => { g.beginPath(); g.arc(X(i), Y(v[k]), i + 1 === depth ? 5 : 3, 0, 7); if (k) { g.strokeStyle = c; g.stroke(); } else { g.fillStyle = c; g.fill(); } }); });
+        curve.forEach((_, i) => { g.fillStyle = i + 1 === depth ? A.c('gold') : A.c('soft'); g.fillText(String(i + 1), X(i), co.h - 8); });
       }
       function kpis() {
         const lf = obs ? leaf(root, obs).at(-1) : null;
