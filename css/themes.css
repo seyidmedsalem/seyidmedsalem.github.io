@@ -6,7 +6,7 @@
    --p1…p4 : planète de l'accueil
    [data-theme] peut aussi être posé sur un élément : c'est ainsi que les aperçus des réglages sont dessinés.
    Dans Lunar Light, les scènes spatiales (globe, univers, jeu, décollage) restent en nuit pour rester lisibles. */
-:root,[data-theme=deep],[data-theme=lunar] :is(.voy-stage,.uni,#launch,#game .box){
+:root,[data-theme=deep],[data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box){
   color-scheme:dark;
   --r-bg:5 6 12;--r-panel:12 17 40;--r-panel2:21 26 56;--r-ink:248 250 252;--r-soft:203 210 236;--r-dim:150 159 196;
   --r-cyan:103 232 249;--r-ice:159 220 255;--r-blue:88 146 255;--r-coral:255 120 106;--r-gold:255 210 125;--r-mint:143 227 176;--r-violet:176 149 252;--r-shade:0 0 0;
@@ -48,11 +48,11 @@
 
 /* Contraste élevé demandé par le système : textes secondaires et bordures renforcés */
 @media(prefers-contrast:more){
-  :root,[data-theme=deep],[data-theme=lunar] :is(.voy-stage,.uni,#launch,#game .box),[data-theme=aurora],[data-theme=mars]{--r-soft:236 240 250;--r-dim:214 220 238;--card-a:.96;--line-a:.55}
+  :root,[data-theme=deep],[data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box),[data-theme=aurora],[data-theme=mars]{--r-soft:236 240 250;--r-dim:214 220 238;--card-a:.96;--line-a:.55}
   [data-theme=lunar]{--r-soft:26 36 64;--r-dim:44 54 84;--card-a:1;--line-a:.6}}
 
 /* variables dérivées : redéclarées partout où un thème est posé */
-:root,[data-theme],[data-theme=lunar] :is(.voy-stage,.uni,#launch,#game .box){
+:root,[data-theme],[data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box){
   --bg:rgb(var(--r-bg));--panel:rgb(var(--r-panel));--ink:rgb(var(--r-ink));--soft:rgb(var(--r-soft));--dim:rgb(var(--r-dim));
   --cyan:rgb(var(--r-cyan));--ice:rgb(var(--r-ice));--blue:rgb(var(--r-blue));--coral:rgb(var(--r-coral));--gold:rgb(var(--r-gold));--mint:rgb(var(--r-mint));--violet:rgb(var(--r-violet));
   --card:rgb(var(--r-panel)/var(--card-a));--line:rgb(var(--r-cyan)/var(--line-a));--line2:rgb(var(--r-ink)/.1)}
@@ -60,8 +60,10 @@
 /* ---------- ajustements propres au thème clair ---------- */
 :root[data-theme=lunar] :is(h1,h2,.hero h1){text-shadow:none}
 :root[data-theme=lunar] .glass{box-shadow:0 10px 30px -22px rgb(var(--r-shade)/.55)}
-[data-theme=lunar] :is(.voy-stage,.uni,#launch,#game .box){color:var(--ink)}
+[data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box){color:var(--ink)}
 :root[data-theme=lunar]{--logo:#0E1730}
+:root[data-theme=lunar] .cine{--logo:#F8FAFC}
+:root[data-theme=lunar] .cine .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--on)}
 :root[data-theme=lunar] :is(.btn.gold,.cvpill){background:var(--ink);border-color:var(--ink)}
 :root[data-theme=lunar] :is(.holo-role,.holo-seek){color:var(--ink)}
 .ai-send{color:var(--on)}

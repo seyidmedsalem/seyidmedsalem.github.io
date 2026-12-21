@@ -675,3 +675,13 @@ html[lang=ar] .mc h2{font-family:"Noto Sans Arabic",sans-serif}
   .hero-side{align-self:center;margin-top:0}
   .hero-side #pw{margin-inline:auto}
 }
+
+/* ---------- bouton de la présentation « 30 secondes » (accueil) ---------- */
+.cine-btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;margin-top:14px;padding:5px 22px 5px 6px;border-radius:99px;border:1px solid rgb(var(--r-cyan)/.55);background:rgb(var(--r-panel2)/.6);color:var(--ink);font:700 16px Inter,sans-serif;text-align:start;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+html[dir=rtl] .cine-btn{padding:5px 6px 5px 22px}
+html[lang=ar] .cine-btn{font-family:"Noto Sans Arabic",Inter,sans-serif}
+.cine-btn:hover{border-color:var(--cyan);box-shadow:0 8px 28px -10px rgb(var(--r-cyan)/.8)}
+.cine-btn .ci{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--cyan),var(--violet));color:var(--on)}
+.cine-btn .ci svg{width:22px;height:22px}
+.cine-btn[aria-busy=true]{opacity:.7;cursor:progress}
+@media (max-width:860px){.hero .cine-btn{order:5;width:100%;justify-content:center;margin-top:10px;font-size:14.5px;gap:10px;padding-inline:6px 14px}.cine-btn .ci{width:38px;height:38px}}

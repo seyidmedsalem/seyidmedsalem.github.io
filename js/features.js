@@ -398,6 +398,10 @@ if($('#out')){
   A.onLang(termWelcome);
 }
 
+/* ---------- présentation « 30 secondes » : chargée et lancée au clic seulement ---------- */
+{let busy=false;document.addEventListener('click',e=>{const b=e.target.closest('[data-cinema]');if(!b||busy)return;busy=true;b.setAttribute('aria-busy','true');
+  A.load('/js/cinema.js').then(()=>window.Cinema.open()).catch(e=>console.error(e)).finally(()=>{busy=false;b.removeAttribute('aria-busy')})})}
+
 /* ---------- mode présentation (accueil) ---------- */
 if($('#presBtn')){
   {const order=['#top','#apropos','#projets','#labos','#parcours','#methode','#contact'];let idx=0,tm=0,live=false;

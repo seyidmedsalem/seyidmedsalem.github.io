@@ -1,5 +1,16 @@
 # Historique des versions
 
+## 3.7 — 21 décembre 2026 : « Découvrir mon parcours en 30 secondes »
+
+- Bouton sur l'accueil (et commande dans la recherche) : présentation interactive en six scènes de cinq secondes
+  (logo, identité, voyage Nouakchott → Rabat sur la Terre 3D, technologies, projets, stage PFE 2027).
+- Jamais lancée au chargement : `js/cinema.js` et `css/cinema.css` ne sont téléchargés qu'au clic.
+- Pause et reprise, barre de progression, Passer, plein écran, sous-titres FR / EN / AR ou désactivés,
+  son synthétisé coupé par défaut, mise en page verticale sur téléphone.
+- Contenu repris de `js/i18n.js` et `js/content-extra.js` ; les textes des sous-titres sont dans `SUBS` (`js/cinema.js`).
+- Projets : schéma d'architecture réel, remplacé par la capture principale dès qu'elle existe dans `assets/projets/`.
+- Carte plate sans WebGL, en économie de données ou en qualité « Économique » choisie ; scènes fixes en animations réduites.
+
 ## 3.6 — 21 décembre 2026 : quatre thèmes visuels
 
 - Thèmes Deep Space (amélioré), Lunar Light, Aurora et Mars : fonds, planètes, boutons, cartes, graphiques, terminal,
