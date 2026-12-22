@@ -81,7 +81,7 @@ const caseURL=p=>`/projets/${p.slug}/`;
 if($('#projs')){
   const projs=$('#projs'),limit=projs.dataset.limit;
   let pFilter=A.qs.get('filtre')||'all';
-  const PF=['all','java','iot','web','micro','desktop','pro'];
+  const PF=['all','java','iot','web','mobile','micro','desktop','pro'];
   const visibleProjects=()=>limit==='featured'?K.featured.map(id=>K.projects.find(p=>p.id===id)):K.projects.filter(p=>pFilter==='all'||(p.cats||[]).includes(pFilter));
   function renderFilters(){const f=$('#pfilters');if(!f)return;const n=x=>x==='all'?K.projects.length:K.projects.filter(p=>(p.cats||[]).includes(x)).length;f.innerHTML=PF.map(x=>`<button type="button" class="chip" data-f="${x}" aria-pressed="${x===pFilter}">${esc(t('pf.'+x))} <small>${n(x)}</small></button>`).join('');
     /* téléphone : le même filtre dans un seul sélecteur */
@@ -153,6 +153,7 @@ if($('#case')){
     if(p.arch)h+=sec('m.arch',archSVG(p));
     h+=sec('m.results',ul(p.res));
     if(gh)h+=sec('m.code4',`<p><a class="tlink" href="${gh}">github.com/seyidmedsalem/${p.repo} <i aria-hidden="true">→</i></a></p>${p.run?acc('m.run',codeBox(p.run)):''}`);
+    else if(p.priv)h+=sec('m.code4',`<p>${esc(t('m.priv2'))}</p>`);
     const more=(p.prob?acc('m.context',para(p.ctx)):'')+acc('m.goals',ul(p.goals))+(p.ch?acc('m.challenges',`<div class="ch">${p.ch.map(c=>{const [q,a]=L(c);return`<div><b class="q">${esc(t('m.challenge'))}</b><p>${esc(q)}</p><b class="a">${esc(t('m.solution'))}</b><p>${esc(a)}</p></div>`}).join('')}</div>`):'')+acc('m.learn',ul(p.learn))+acc('m.next',ul(p.next));
     if(more||story)h+=sec('m.more',more+(story?`<p><a class="tlink" href="/etudes-techniques/#${story.id}">${esc(t('m.stories'))} <i aria-hidden="true">→</i></a></p>`:''));
     h+=`<nav class="pm-foot" aria-label="${esc(t('nav.projects'))}"><a class="tlink" href="${caseURL(prev)}" rel="prev"><i aria-hidden="true">←</i> ${esc(L(prev.t))}</a><a class="tlink" href="${caseURL(next)}" rel="next">${esc(L(next.t))} <i aria-hidden="true">→</i></a></nav>`;
@@ -310,7 +311,7 @@ if($('#out')){
    aide:()=>`<span class="g">${h_('title')}</span>\n`+['whoami','apropos','projets','fiche','simulateur','lab','playground','data','voyage','univers','journal','experiences','competences','master','langues','contact','cv','recruteur','langue','constellation','ciel','hyperespace','jeu','date','effacer'].map(k=>`  <span class="c">${k.padEnd(14)}</span>${esc(h_(k))}`).join('\n'),
    whoami:()=>`<span class="g">Seyid Ahmedsalem Cheikh</span>\n${esc(t('hero.pitch'))}\n${esc(t('rec.locV'))} · ${esc(t('hero.badge'))}`,
    apropos:()=>K.education.map(x=>`<span class="c">${esc(L(x.when))}</span>  ${esc(L(x.t))}\n  ${esc(L(x.o))}`).join('\n')+`\n${esc(t('rec.expV'))}`,
-   projets:()=>K.projects.map(p=>`<span class="c">▸ ${esc(L(p.t))}</span>  <span class="g">[fiche ${p.id}]</span>  ${esc(p.tags.join(', '))}\n  ${p.repo?`<a href="https://github.com/seyidmedsalem/${esc(p.repo)}">github.com/seyidmedsalem/${esc(p.repo)}</a>`:esc(h_('ent'))}`).join('\n'),
+   projets:()=>K.projects.map(p=>`<span class="c">▸ ${esc(L(p.t))}</span>  <span class="g">[fiche ${p.id}]</span>  ${esc(p.tags.join(', '))}\n  ${p.repo?`<a href="https://github.com/seyidmedsalem/${esc(p.repo)}">github.com/seyidmedsalem/${esc(p.repo)}</a>`:esc(p.priv?t('m.priv2'):h_('ent'))}`).join('\n'),
    fiche:a=>{const p=findProj(a);if(!p)return`<span class="r">${h_('notfound')}</span> ${K.projects.map(x=>x.id).join(', ')}`;setTimeout(()=>go('/projets/'+p.slug+'/'),250);return`${h_('open')} <span class="g">${esc(L(p.t))}</span>`},
    simulateur:()=>{setTimeout(()=>go('/laboratoires/architecture/?scn=iot#lab'),250);return h_('simulateur')},
    lab:()=>{setTimeout(()=>go('/laboratoires/architecture/?scn=tournois#lab'),250);return h_('lab')},

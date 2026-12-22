@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 4.7 — 22 décembre 2026 : trois applications
+
+- Nouvelles fiches en trois langues : Bibliothèque des odeurs, Exam AI, Mes Dépenses, avec captures réelles
+  (données fictives ou cours d'exemple). Le code d'Exam AI et de Mes Dépenses reste privé : aucun lien.
+- Projets : catégorie « Applications mobiles ». Accueil : la Bibliothèque des odeurs remplace l'e-commerce parmi les trois cartes.
+- Galerie : écrans verticaux côte à côte sur ordinateur, carrousel sur téléphone, points de 44 px au toucher.
+
 ## 4.6.1 — 22 décembre 2026
 
 - Contact : le résumé « Vérifiez les champs » disparaît dès que tous les champs sont corrigés.

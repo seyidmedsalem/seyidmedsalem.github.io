@@ -436,3 +436,15 @@ html[dir=rtl] .pjv-t{text-align:right}.pjv .btns{display:flex;flex-wrap:wrap}.pj
 }
 .row>i{flex:none}
 @media(max-width:480px){.tlink{max-width:100%;overflow-wrap:anywhere}.tlink>i{flex:none}}
+
+/* 4.7 : captures d'applications (écrans verticaux). Côte à côte sur ordinateur, carrousel sur téléphone */
+.gal.tall .gal-item img{aspect-ratio:1206/2622;max-height:min(72vh,600px);background:none}
+.gal.tall .gal-item button{background:none;border-radius:var(--rad)}
+@media(min-width:700px){
+  .gal.tall .gal-track{justify-content:center;gap:var(--s-5)}.gal.tall .gal-item{flex:0 1 250px}
+  .gal.tall .gal-item img{max-height:none;border:1px solid var(--line);border-radius:24px}.gal.tall .gal-item button{border-radius:24px}
+  .gal.tall .gal-arrow,.gal.tall .gal-nav{display:none}
+}
+/* points de la galerie : zone de toucher de 44 px autour du point visible */
+.gal-nav{gap:0;margin-top:0}.gal-nav button,.gal-nav button[aria-current=true]{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--rad);background:none}
+.gal-nav button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ctl)}.gal-nav button[aria-current=true]::before{background:var(--cyan)}

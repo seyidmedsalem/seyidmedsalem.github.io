@@ -9,7 +9,7 @@
   T('tournois', 'Tournois sportifs en microservices', 'Sports tournaments in microservices', 'بطولات رياضية بالخدمات المصغّرة');
   T('ecommerce', 'E-commerce en microservices', 'E-commerce in microservices', 'تجارة إلكترونية بالخدمات المصغّرة');
   /* trois technologies principales, dans l'ordre affiché */
-  const MAIN = { irrigation: ['ESP32', 'MQTT', 'React'], tournois: ['Spring Boot', 'Spring Cloud', 'Docker'], ecommerce: ['Spring Boot', 'OpenFeign', 'Docker'], ascenseur: ['Java', 'Threads', 'Swing'], pharmacie: ['Web'], nicmr: ['Web', 'Dashboard'] };
+  const MAIN = { irrigation: ['ESP32', 'MQTT', 'React'], odeurs: ['FastAPI', 'Random Forest', 'SwiftUI'], examai: ['SwiftUI', 'Kotlin', 'Cloudflare'], depenses: ['SwiftUI', 'SwiftData', 'Swift Charts'], tournois: ['Spring Boot', 'Spring Cloud', 'Docker'], ecommerce: ['Spring Boot', 'OpenFeign', 'Docker'], ascenseur: ['Java', 'Threads', 'Swing'], pharmacie: ['Web'], nicmr: ['Web', 'Dashboard'] };
   K.projects.forEach(p => { p.main = MAIN[p.id] || p.tags.slice(0, 3); ['fr', 'en', 'ar'].forEach(l => { I[l]['pjt.' + p.id] = p.t[l]; }); });
 
   add({
@@ -19,6 +19,9 @@
     'hero.mail': 'E-mail',
     'home.projT': 'Mes projets', 'home.projS': 'Trois projets personnels, avec leur code sur GitHub.', 'home.discover': 'Découvrir le projet', 'home.allP': 'Voir tous mes projets',
     'pjs.irrigation': 'Système IoT qui surveille l\'humidité du sol et automatise l\'arrosage.',
+    'pjs.odeurs': 'Nez électronique qui reconnaît les odeurs, sur iPhone, Watch et web.',
+    'pjs.examai': 'Transforme un cours en résumé, QCM, cartes mémoire et examen blanc.',
+    'pjs.depenses': 'Suivi des dépenses et des budgets sur iPhone, avec statistiques.',
     'pjs.tournois': 'Gestion de tournois en services indépendants, derrière une passerelle.',
     'pjs.ecommerce': 'Produits, clients et commandes en services qui communiquent.',
     'pjs.ascenseur': 'Simulation multithread d\'un ascenseur de cinq étages, en temps réel.',
@@ -61,6 +64,9 @@
     'hero.mail': 'Email',
     'home.projT': 'My projects', 'home.projS': 'Three personal projects, with their code on GitHub.', 'home.discover': 'See the project', 'home.allP': 'See all my projects',
     'pjs.irrigation': 'IoT system that monitors soil moisture and automates watering.',
+    'pjs.odeurs': 'Electronic nose that recognises smells, on iPhone, Watch and web.',
+    'pjs.examai': 'Turns a course into a summary, quiz, flashcards and mock exam.',
+    'pjs.depenses': 'Expense and budget tracking on iPhone, with statistics.',
     'pjs.tournois': 'Tournament management split into independent services.',
     'pjs.ecommerce': 'Products, customers and orders as services that communicate.',
     'pjs.ascenseur': 'Real-time multithreaded simulation of a five-floor elevator.',
@@ -103,6 +109,9 @@
     'hero.mail': 'البريد',
     'home.projT': 'مشاريعي', 'home.projS': 'ثلاثة مشاريع شخصية، وشيفرتها على GitHub.', 'home.discover': 'اكتشف المشروع', 'home.allP': 'عرض كل مشاريعي',
     'pjs.irrigation': 'نظام إنترنت أشياء يراقب رطوبة التربة ويؤتمت الري عن بُعد.',
+    'pjs.odeurs': 'أنف إلكتروني يتعرّف على الروائح، على iPhone وWatch والويب.',
+    'pjs.examai': 'يحوّل الدرس إلى ملخّص واختبار وبطاقات ذاكرة وامتحان تجريبي.',
+    'pjs.depenses': 'متابعة المصاريف والميزانيات على iPhone مع إحصاءات.',
     'pjs.tournois': 'منصة لتسيير البطولات مقسّمة إلى خدمات مستقلة خلف بوابة واحدة.',
     'pjs.ecommerce': 'خدمات للمنتجات والعملاء والطلبات تتواصل فيما بينها خلف بوابة.',
     'pjs.ascenseur': 'محاكاة متعددة الخيوط لمصعد من خمسة طوابق تُعرض فوريًا.',
@@ -148,6 +157,9 @@
   const node = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--panel)"/>`;
   const art = {
     irrigation: `<g ${o}><path d="M104 138h112"/><path d="M160 138V96"/><path d="M160 112c-4-16-18-22-32-21 1 14 13 24 32 21Z"/><path d="M160 104c3-18 17-27 33-26 0 16-13 28-33 26Z"/></g><g ${a}><path d="M160 30c9 12 14 19 14 26a14 14 0 0 1-28 0c0-7 5-14 14-26Z"/><path d="M196 44a24 24 0 0 1 0 26M208 35a40 40 0 0 1 0 44"/></g>`,
+    odeurs: `<g ${o}><path d="M172 34c-4 22-22 38-30 58-5 13 2 26 16 27 5 11 19 13 27 5"/><path d="M185 124c4 8 4 14 2 20"/></g><g ${a}><path d="M66 74c12-10 22 10 34 0s16-6 20-2M58 96c12-10 22 10 34 0s22 10 32 1M70 118c12-10 22 10 34 0s18 6 26 4"/><circle cx="214" cy="80" r="5"/><circle cx="244" cy="62" r="5"/><circle cx="246" cy="100" r="5"/><path d="m219 77 20-12M219 83l22 14"/></g>`,
+    examai: `<g ${o}><rect x="126" y="24" width="68" height="132" rx="12"/><path d="M150 34h20M140 104h40M140 118h28"/><path d="M92 60h18M92 74h18M92 88h12"/><rect x="82" y="46" width="44" height="58" rx="6"/></g><g ${a}><path d="m138 66 22-10 22 10-22 10Z" fill="var(--panel)"/><path d="M147 71v12c8 6 18 6 26 0V71"/><rect x="208" y="58" width="44" height="32" rx="6"/><path d="m220 74 7 7 13-14"/></g>`,
+    depenses: `<g ${o}><rect x="126" y="24" width="68" height="132" rx="12"/><path d="M150 34h20M140 112h40M140 126h26"/><path d="M212 122V98M228 122V84M244 122V68M204 122h48"/></g><g ${a}><circle cx="160" cy="74" r="20" fill="var(--panel)"/><path d="M160 54v20l15 13"/><circle cx="92" cy="90" r="17"/><path d="M92 81v18M86 86h9a4 4 0 0 1 0 8h-9"/></g>`,
     tournois: `<g ${o}><path d="M72 46h40v28h32M72 74h40M72 106h40v28h32M72 134h40"/><path d="M248 46h-40v28h-32M248 74h-40M248 106h-40v28h-32M248 134h-40"/></g><g ${a}><circle cx="160" cy="90" r="17" fill="var(--panel)"/><path d="m153 90 5 5 9-10"/></g>`,
     ecommerce: `<g ${o}><path d="M160 72v20M160 92H92v14M160 92h68v14M160 92v14"/>${node(64, 106, 56, 34)}${node(132, 106, 56, 34)}${node(200, 106, 56, 34)}<path d="M80 123h24M148 123h24M216 123h24"/></g><g ${a}>${node(122, 38, 76, 34)}<path d="M138 55h44m-7-6 7 6-7 6"/></g>`,
     ascenseur: `<g ${o}><rect x="116" y="26" width="88" height="128" rx="6"/><path d="M116 58h26M116 90h26M116 122h26M178 58h26M178 90h26M178 122h26M160 26v38"/></g><g ${a}><rect x="142" y="64" width="36" height="42" rx="5" fill="var(--panel)"/><path d="M160 64v42M222 78l8-10 8 10M222 102l8 10 8-10"/></g>`,

@@ -113,5 +113,110 @@
   }
  ],
  "gestion-pharmacie-syskat": [],
- "nic-mr": []
+ "nic-mr": [],
+ "exam-ai": [
+  {
+   "src": "/assets/projets/exam-ai/cours.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Le cours d'exemple intégré : résumé, QCM, cartes et examen blanc",
+    "en": "The built-in sample course: summary, quiz, cards and mock exam",
+    "ar": "الدرس النموذجي المدمج: ملخّص واختبار وبطاقات وامتحان تجريبي"
+   },
+   "main": true,
+   "tall": true
+  },
+  {
+   "src": "/assets/projets/exam-ai/qcm.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Une question de QCM corrigée, avec son explication",
+    "en": "A marked quiz question with its explanation",
+    "ar": "سؤال اختبار مصحَّح مع شرحه"
+   },
+   "tall": true
+  },
+  {
+   "src": "/assets/projets/exam-ai/cartes.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Une carte mémoire : la réponse choisie fixe la date de la prochaine révision",
+    "en": "A flashcard: the chosen answer sets the next review date",
+    "ar": "بطاقة ذاكرة: الإجابة المختارة تحدد موعد المراجعة القادمة"
+   },
+   "tall": true
+  }
+ ],
+ "mes-depenses": [
+  {
+   "src": "/assets/projets/mes-depenses/accueil.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Solde, budgets et paiements à venir (données fictives)",
+    "en": "Balance, budgets and upcoming payments (made-up data)",
+    "ar": "الرصيد والميزانيات والدفعات القادمة (بيانات وهمية)"
+   },
+   "main": true,
+   "tall": true
+  },
+  {
+   "src": "/assets/projets/mes-depenses/statistiques.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Dépenses par catégorie et évolution sur six mois (données fictives)",
+    "en": "Spending by category and six-month trend (made-up data)",
+    "ar": "المصاريف حسب الفئة وتطورها على ستة أشهر (بيانات وهمية)"
+   },
+   "tall": true
+  },
+  {
+   "src": "/assets/projets/mes-depenses/operations.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Liste des opérations du mois (données fictives)",
+    "en": "List of the month's entries (made-up data)",
+    "ar": "قائمة عمليات الشهر (بيانات وهمية)"
+   },
+   "tall": true
+  }
+ ],
+ "bibliotheque-odeurs": [
+  {
+   "src": "/assets/projets/bibliotheque-odeurs/web-fuite-gaz.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Site web : fuite de gaz reconnue pendant la démonstration (mesures simulées)",
+    "en": "Website: gas leak recognised during the demo (simulated readings)",
+    "ar": "موقع الويب: التعرّف على تسرّب غاز أثناء العرض (قياسات محاكاة)"
+   },
+   "main": true
+  },
+  {
+   "src": "/assets/projets/bibliotheque-odeurs/web-resultats.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Résultats sur de vraies mesures publiques (jeu de données UCI)",
+    "en": "Results on real public measurements (UCI dataset)",
+    "ar": "النتائج على قياسات عامة حقيقية (مجموعة بيانات UCI)"
+   }
+  },
+  {
+   "src": "/assets/projets/bibliotheque-odeurs/watch.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Apple Watch, sur simulateur : café reconnu, puis alerte de danger",
+    "en": "Apple Watch, on a simulator: coffee recognised, then a danger alert",
+    "ar": "Apple Watch على المحاكي: التعرّف على القهوة ثم تنبيه بالخطر"
+   }
+  },
+  {
+   "src": "/assets/projets/bibliotheque-odeurs/ios-widget.webp",
+   "type": "image",
+   "alt": {
+    "fr": "Widget iPhone et Dynamic Island pendant l'alerte (mesures simulées)",
+    "en": "iPhone widget and Dynamic Island during the alert (simulated readings)",
+    "ar": "أداة iPhone وDynamic Island أثناء التنبيه (قياسات محاكاة)"
+   }
+  }
+ ]
 }

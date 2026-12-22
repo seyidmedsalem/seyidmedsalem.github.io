@@ -8,9 +8,10 @@
   add({
     'nav.home': 'Accueil', 'nav.lab': 'Architecture Lab', 'nav.play': 'Code Playground', 'nav.voyage': 'Voyage et expériences', 'nav.more': 'Plus',
     'ctl.mode': 'Mode d\'affichage', 'ctl.explore': 'Exploration', 'ctl.copyMail': 'Copier l\'e-mail', 'ctl.copied': 'E-mail copié', 'ctl.print': 'Version imprimable',
-    'pf.label': 'Filtrer les projets', 'pf.all': 'Tous', 'pf.java': 'Java & Spring Boot', 'pf.iot': 'IoT', 'pf.web': 'Web', 'pf.micro': 'Microservices', 'pf.desktop': 'Applications desktop', 'pf.pro': 'Expériences professionnelles', 'pf.all2': 'Voir tous les projets', 'pf.count': '{n} projet(s)',
+    'pf.label': 'Filtrer les projets', 'pf.all': 'Tous', 'pf.java': 'Java & Spring Boot', 'pf.iot': 'IoT', 'pf.web': 'Web', 'pf.micro': 'Microservices', 'pf.mobile': 'Applications mobiles', 'pf.desktop': 'Applications desktop', 'pf.pro': 'Expériences professionnelles', 'pf.all2': 'Voir tous les projets', 'pf.count': '{n} projet(s)',
     'm.problem': 'Problème', 'm.goals': 'Objectifs', 'm.sol': 'Solution retenue', 'm.mine': 'Ma contribution', 'm.results': 'Résultats vérifiables', 'm.learn': 'Compétences acquises', 'm.next': 'Pistes d\'amélioration',
     'm.codeBtn': 'Voir le code', 'm.try': 'Tester la démonstration', 'm.explore': 'Explorer l\'architecture', 'm.prev': 'Projet précédent', 'm.nextP': 'Projet suivant', 'm.back': 'Retour à la galaxie',
+    'm.priv2': 'Projet personnel : le code reste privé.',
     'm.private': 'Projet réalisé en entreprise : le code est privé, aucun lien GitHub n\'est proposé et aucune donnée confidentielle n\'est montrée.',
     'm.verify': 'Vérifiable dans le dépôt public', 'm.tryNote': 'La démonstration est une simulation pédagogique qui tourne dans votre navigateur.',
     'lab.title': 'Architecture Lab', 'lab.lead': 'Le centre de contrôle de mes architectures : suivez une donnée du capteur jusqu\'à l\'écran, ou une requête HTTP de la passerelle jusqu\'à la base.',
@@ -27,9 +28,10 @@
   }, {
     'nav.home': 'Home', 'nav.lab': 'Architecture Lab', 'nav.play': 'Code Playground', 'nav.voyage': 'Journey & experience', 'nav.more': 'More',
     'ctl.mode': 'Display mode', 'ctl.explore': 'Explore', 'ctl.copyMail': 'Copy e-mail', 'ctl.copied': 'E-mail copied', 'ctl.print': 'Printable version',
-    'pf.label': 'Filter projects', 'pf.all': 'All', 'pf.java': 'Java & Spring Boot', 'pf.iot': 'IoT', 'pf.web': 'Web', 'pf.micro': 'Microservices', 'pf.desktop': 'Desktop apps', 'pf.pro': 'Professional experience', 'pf.all2': 'See all projects', 'pf.count': '{n} project(s)',
+    'pf.label': 'Filter projects', 'pf.all': 'All', 'pf.java': 'Java & Spring Boot', 'pf.iot': 'IoT', 'pf.web': 'Web', 'pf.micro': 'Microservices', 'pf.mobile': 'Mobile apps', 'pf.desktop': 'Desktop apps', 'pf.pro': 'Professional experience', 'pf.all2': 'See all projects', 'pf.count': '{n} project(s)',
     'm.problem': 'Problem', 'm.goals': 'Goals', 'm.sol': 'Chosen solution', 'm.mine': 'My contribution', 'm.results': 'Verifiable results', 'm.learn': 'Skills gained', 'm.next': 'Possible improvements',
     'm.codeBtn': 'View the code', 'm.try': 'Try the demo', 'm.explore': 'Explore the architecture', 'm.prev': 'Previous project', 'm.nextP': 'Next project', 'm.back': 'Back to the galaxy',
+    'm.priv2': 'Personal project: the code is kept private.',
     'm.private': 'Built in a company: the code is private, so there is no GitHub link and no confidential data is shown.',
     'm.verify': 'Verifiable in the public repository', 'm.tryNote': 'The demo is an educational simulation running in your browser.',
     'lab.title': 'Architecture Lab', 'lab.lead': 'Mission control for my architectures: follow one reading from the sensor to the screen, or one HTTP request from the gateway to the database.',
@@ -46,9 +48,10 @@
   }, {
     'nav.home': 'الرئيسية', 'nav.lab': 'مختبر البنيات', 'nav.play': 'ساحة الأكواد', 'nav.voyage': 'الرحلة والخبرات', 'nav.more': 'المزيد',
     'ctl.mode': 'وضع العرض', 'ctl.explore': 'استكشاف', 'ctl.copyMail': 'نسخ البريد', 'ctl.copied': 'تم نسخ البريد', 'ctl.print': 'نسخة للطباعة',
-    'pf.label': 'تصفية المشاريع', 'pf.all': 'الكل', 'pf.java': 'Java و Spring Boot', 'pf.iot': 'إنترنت الأشياء', 'pf.web': 'الويب', 'pf.micro': 'الخدمات المصغّرة', 'pf.desktop': 'تطبيقات سطح المكتب', 'pf.pro': 'خبرات مهنية', 'pf.all2': 'عرض كل المشاريع', 'pf.count': '{n} مشروع',
+    'pf.label': 'تصفية المشاريع', 'pf.all': 'الكل', 'pf.java': 'Java و Spring Boot', 'pf.iot': 'إنترنت الأشياء', 'pf.web': 'الويب', 'pf.micro': 'الخدمات المصغّرة', 'pf.mobile': 'تطبيقات الهاتف', 'pf.desktop': 'تطبيقات سطح المكتب', 'pf.pro': 'خبرات مهنية', 'pf.all2': 'عرض كل المشاريع', 'pf.count': '{n} مشروع',
     'm.problem': 'المشكلة', 'm.goals': 'الأهداف', 'm.sol': 'الحل المعتمد', 'm.mine': 'مساهمتي', 'm.results': 'نتائج قابلة للتحقق', 'm.learn': 'المهارات المكتسبة', 'm.next': 'تحسينات ممكنة',
     'm.codeBtn': 'عرض الكود', 'm.try': 'تجربة العرض', 'm.explore': 'استكشاف البنية', 'm.prev': 'المشروع السابق', 'm.nextP': 'المشروع التالي', 'm.back': 'العودة إلى المجرة',
+    'm.priv2': 'مشروع شخصي: الشيفرة تبقى خاصة.',
     'm.private': 'مشروع أُنجز داخل شركة: الكود خاص، فلا يوجد رابط GitHub ولا تُعرض أي بيانات سرية.',
     'm.verify': 'قابل للتحقق في المستودع العام', 'm.tryNote': 'العرض محاكاة تعليمية تعمل داخل متصفحك.',
     'lab.title': 'مختبر البنيات', 'lab.lead': 'مركز التحكم في بنياتي: تابع قراءة واحدة من المستشعر إلى الشاشة، أو طلب HTTP من البوابة إلى قاعدة البيانات.',
@@ -86,7 +89,7 @@
     ['ops', [['Docker', 'docker']]],
     ['mobile', [['Swift', 'swift']]]
   ];
-  K.logo = { 'ESP32 (C++)': 'espressif', 'MQTT Mosquitto': 'mqtt', 'Node.js': 'nodedotjs', 'React': 'react', 'Docker Compose': 'docker', 'Java 17': 'openjdk', 'Java': 'openjdk', 'Spring Boot': 'spring', 'Spring Boot 3.2.6': 'spring' };
+  K.logo = { 'ESP32-S3 (C++)': 'espressif', 'Python': 'python', 'Swift': 'swift', 'SwiftUI': 'swift', 'ESP32 (C++)': 'espressif', 'MQTT Mosquitto': 'mqtt', 'Node.js': 'nodedotjs', 'React': 'react', 'Docker Compose': 'docker', 'Java 17': 'openjdk', 'Java': 'openjdk', 'Spring Boot': 'spring', 'Spring Boot 3.2.6': 'spring' };
 
   /* Études de cas : champs ajoutés aux projets existants. */
   const X = {
@@ -142,6 +145,6 @@
     }
   };
   K.projects.forEach(p => Object.assign(p, X[p.id] || {}));
-  K.featured = ['irrigation', 'tournois', 'ecommerce'];
+  K.featured = ['irrigation', 'odeurs', 'tournois'];
 })();
 (function(){const I=window.I18N;I.fr['meta.title']='Seyid Ahmedsalem Cheikh | Développeur Full-Stack & IoT';I.en['meta.title']='Seyid Ahmedsalem Cheikh | Full-Stack & IoT Developer';I.ar['meta.title']='سيد أحمد سالم الشيخ | مطوّر Full-Stack وإنترنت الأشياء';})();

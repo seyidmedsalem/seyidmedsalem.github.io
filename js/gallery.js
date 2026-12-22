@@ -19,7 +19,7 @@
       if (!box || !items.length) return;
       items = [...items].sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0));
       box.hidden = false;
-      box.innerHTML = `<div class="gal"><div class="gal-track" tabindex="0" role="region" aria-roledescription="carrousel">${items.map((it, i) => `<figure class="gal-item" aria-roledescription="diapositive" aria-label="${i + 1} / ${items.length}">
+      box.innerHTML = `<div class="gal${items.every(i => i.tall) ? ' tall' : ''}"><div class="gal-track" tabindex="0" role="region" aria-roledescription="carrousel">${items.map((it, i) => `<figure class="gal-item" aria-roledescription="diapositive" aria-label="${i + 1} / ${items.length}">
         ${it.type === 'video' ? `<video src="${esc(it.src)}" controls preload="none" playsinline ${it.poster ? `poster="${esc(it.poster)}"` : ''}></video>` : `<button type="button" data-i="${i}" aria-label="${esc(t('open'))} : ${esc(it.alt)}"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy" decoding="async"></button>`}
         <figcaption>${esc(it.alt)}</figcaption></figure>`).join('')}</div>
         ${items.length > 1 ? `<button type="button" class="gal-arrow prev" aria-label="${esc(t('prev'))}">‹</button><button type="button" class="gal-arrow next" aria-label="${esc(t('next'))}">›</button>

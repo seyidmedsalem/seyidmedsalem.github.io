@@ -113,7 +113,7 @@
     who: ['qui es', 'qui est', 'presente', 'profil', 'about him', 'who is', 'who are', 'yourself', 'من هو', 'من انت', 'عرف', 'نبذه'],
     stage: ['stage', 'pfe', 'intern', 'disponib', 'available', 'embauche', 'recrut', 'hire', 'opportunit', 'تدريب', 'متاح', 'توظيف', 'تربص'],
     skills: ['competenc', 'skill', 'technolog', 'stack', 'maitris', 'outil', 'tools', 'framework', 'java', 'spring', 'react', 'python', 'django', 'laravel', 'docker', 'مهار', 'تقني', 'ادوات'],
-    projects: ['projet', 'project', 'realisation', 'portfolio', 'travaux', 'مشروع', 'مشاريع', 'انجاز'],
+    projects: ['projet', 'project', 'realisation', 'portfolio', 'travaux', 'application', 'mobile', 'iphone', 'android', 'swift', 'مشروع', 'تطبيق', 'مشاريع', 'انجاز'],
     edu: ['formation', 'master', 'licence', 'etude', 'etudi', 'stud', 'bachelor', 'university', 'cursus', 'universit', 'diplom', 'education', 'degree', 'school', 'ecole', 'iscae', 'faculte', 'ماستر', 'دراس', 'جامع', 'تكوين', 'شهاد', 'اجازه'],
     exp: ['experience', 'entreprise', 'syskat', 'nic', 'work', 'job', 'company', 'خبر', 'شرك', 'عمل'],
     langs: ['langues', 'langue parl', 'parle', 'speak', 'languages', 'anglais', 'english', 'francais', 'لغات', 'لغه', 'يتكلم', 'يتحدث'],
@@ -130,6 +130,9 @@
   };
   const PROJ = {
     irrigation: ['arrosage', 'irrigation', 'esp32', 'mqtt', 'iot', 'ري', 'سقي'],
+    odeurs: ['odeur', 'nez', 'olfact', 'smell', 'odor', 'odour', 'nose', 'رائح', 'روائح'],
+    examai: ['exam ai', 'examai', 'qcm', 'flashcard', 'quiz', 'revision'],
+    depenses: ['depense', 'budget', 'expense', 'مصاريف', 'نفقات'],
     tournois: ['tournoi', 'tournament', 'sport', 'eureka', 'feign', 'بطول'],
     ecommerce: ['ecommerce', 'e-commerce', 'commerce', 'commande', 'order', 'shop', 'تجار'],
     ascenseur: ['ascenseur', 'elevator', 'lift', 'thread', 'semaphore', 'concurren', 'مصعد'],
