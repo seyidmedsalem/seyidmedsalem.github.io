@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 4.8.5 — 22 décembre 2026
+
+- CV en anglais : proposé par défaut aux visiteurs en anglais, et sur la page Documents avec le CV français.
+- Nom du Master harmonisé sur le site anglais.
+
 ## 4.8.4 — 22 décembre 2026
 
 Test dans Safari (iPhone simulé, iOS 27) :

@@ -54,7 +54,7 @@
       return { text: L(T(`Il recherche un stage de fin d'études (PFE) en 2027, dans le cadre de son ${L(e.t)} (${L(e.when)}). Le plus simple est de lui écrire via la page Contact.`,
         `He is looking for a final-year internship (PFE) in 2027, as part of his ${L(e.t)} (${L(e.when)}). The easiest way is to write to him through the Contact page.`,
         `يبحث عن تدريب نهاية الدراسة (PFE) سنة 2027 في إطار ${L(e.t)} (${L(e.when)}). أسهل طريقة هي مراسلته عبر صفحة التواصل.`)),
-        links: [link('/contact/', t('nav.contact')), link('/cv-seyid-cheikh.pdf', t('nav.cv'))] };
+        links: [link('/contact/', t('nav.contact')), link(A.cv(), t('nav.cv'))] };
     },
     skills: () => ({ text: L(T('Ses domaines techniques : ', 'His technical areas: ', 'مجالاته التقنية: ')) + (K.skills || []).map(s => `${L(s.n)} (${L(s.d)})`).join(lg() === 'ar' ? '؛ ' : ' ; ') + '.',
       links: [link('/competences/', t('nav.skills'))] }),
@@ -75,8 +75,8 @@
       'No phone number is published on this site. The best way is to write by email or through the contact form.',
       'لا يُنشر أي رقم هاتف في هذا الموقع. الأفضل هو المراسلة عبر البريد الإلكتروني أو استمارة التواصل.')),
       links: [link('/contact/', t('nav.contact'))] }),
-    cv: () => ({ text: L(T('Le CV est disponible en PDF (en français, sans numéro de téléphone).', 'The CV is available as a PDF (in French, without phone number).', 'السيرة الذاتية متاحة بصيغة PDF (بالفرنسية، دون رقم هاتف).')),
-      links: [link('/cv-seyid-cheikh.pdf', t('nav.cv'))] }),
+    cv: () => ({ text: L(T('Le CV est disponible en PDF (en français et en anglais, sans numéro de téléphone).', 'The CV is available as a PDF (in English and French, without phone number).', 'السيرة الذاتية متاحة بصيغة PDF (بالفرنسية والإنجليزية، دون رقم هاتف).')),
+      links: [link(A.cv(), t('nav.cv'))] }),
     location: () => ({ text: L(T('Il est originaire de Mauritanie (licence à Nouakchott) et étudie actuellement à Rabat, au Maroc.',
       'He is from Mauritania (bachelor\'s in Nouakchott) and currently studies in Rabat, Morocco.',
       'هو من موريتانيا (الإجازة في نواكشوط) ويدرس حالياً في الرباط بالمغرب.')),

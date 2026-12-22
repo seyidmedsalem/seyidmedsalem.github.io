@@ -198,6 +198,9 @@ addEventListener('keyup',e=>keys[e.key]=false);
 let typed='';addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,select,dialog,[contenteditable]'))return;typed=(typed+e.key.toLowerCase()).slice(-6);if(typed.endsWith('fusee')||typed.endsWith('fusée'))openGame()});
 
 /* ---------- langue ---------- */
+/* CV : anglais pour les visiteurs en anglais, français pour les autres. La page Documents (#docs) garde les deux. */
+const cvUrl=()=>LANG==='en'?'/cv-seyid-cheikh-en.pdf':'/cv-seyid-cheikh.pdf';
+const cvLinks=()=>$$('a[href^="/cv-seyid-cheikh"]').forEach(a=>{if(a.closest('#docs'))return;a.setAttribute('href',cvUrl());if(a.getAttribute('download'))a.setAttribute('download',LANG==='en'?'CV-Seyid-Ahmedsalem-Cheikh-EN.pdf':'CV-Seyid-Ahmedsalem-Cheikh.pdf')});
 function applyTexts(){
   $$('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);delete el.dataset.t});
   $$('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
@@ -209,7 +212,7 @@ function applyTexts(){
 function applyLang(l,silent){if(!I[l])l='fr';LANG=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';if(!silent)store.set('lang',l);
   applyTexts();$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   burger.setAttribute('aria-label',t(nav.classList.contains('open')?'nav.close':'nav.menu'));
-  langCbs.forEach(f=>{try{f(l)}catch(e){console.error(e)}});syncSettings();if(!motion())drawStatics();requestAnimationFrame(fitNav)}
+  langCbs.forEach(f=>{try{f(l)}catch(e){console.error(e)}});cvLinks();syncSettings();if(!motion())drawStatics();requestAnimationFrame(fitNav)}
 $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==LANG)applyLang(b.dataset.lang)}));
 
 /* ---------- mode recruteur, animations réduites, qualité ---------- */
@@ -262,7 +265,7 @@ const VQ=(CORE_SRC.split('?')[1]||'');
 const load=src=>loaded[src]||(loaded[src]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src+(VQ&&src.startsWith('/')?(src.includes('?')?'&':'?')+VQ:'');s.onload=ok;s.onerror=()=>{delete loaded[src];ko(new Error(src))};document.head.appendChild(s)}));
 const THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const qs=new URLSearchParams(location.search);
-window.APP={c:TH.c,hex:TH.hex,themes:TH,t,L,esc,$,$$,store,loops,statics,startTicker,drawStatics,motion,isRec,coarse,fine,DPR,locale,tone,chime,rumble,addShoot,warp,constellation,setSky,openGame,closeGame,mailHref,mailAddr,load,page:PAGE,qs,
+window.APP={cv:cvUrl,c:TH.c,hex:TH.hex,themes:TH,t,L,esc,$,$$,store,loops,statics,startTicker,drawStatics,motion,isRec,coarse,fine,DPR,locale,tone,chime,rumble,addShoot,warp,constellation,setSky,openGame,closeGame,mailHref,mailAddr,load,page:PAGE,qs,
   get lang(){return LANG},get quality(){return quality},get sound(){return sound},get skyMode(){return skyMode},
   three:()=>window.THREE?Promise.resolve(window.THREE):load(THREE_URL).then(()=>window.THREE),
   onLang:f=>langCbs.add(f),onMode:f=>modeCbs.add(f),onScroll:f=>scrollCbs.add(f),mods:{},

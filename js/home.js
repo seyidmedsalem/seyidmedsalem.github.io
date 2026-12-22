@@ -18,7 +18,7 @@
   function render() {
     pf.innerHTML = IDS.map(id => `<button type="button" role="radio" aria-checked="${id === cur}" data-p="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${ICON[id]}"/></svg>${esc(t('prof.' + id))}</button>`).join('');
     if (!cur) { reco.innerHTML = `<p class="small">${esc(t('prof.none'))}</p>`; return; }
-    reco.innerHTML = `<div class="reco-grid">${K.profiles[cur].map(k => { const r = K.reco[k]; return `<a class="reco-card" href="${r.url}"${r.url.endsWith('.pdf') ? ' download' : ''}><b>${esc(L(r.t))}</b><span>${esc(L(r.d))}</span></a>`; }).join('')}</div>
+    reco.innerHTML = `<div class="reco-grid">${K.profiles[cur].map(k => { const r = K.reco[k]; return `<a class="reco-card" href="${k === 'cv' ? A.cv() : r.url}"${r.url.endsWith('.pdf') ? ' download' : ''}><b>${esc(L(r.t))}</b><span>${esc(L(r.d))}</span></a>`; }).join('')}</div>
       <p class="reco-acts"><button type="button" class="linkbtn" data-prof-share>${esc(t('prof.share'))}</button> · <button type="button" class="linkbtn" data-prof-reset>${esc(t('prof.reset'))}</button></p>`;
   }
   pf.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; cur = b.dataset.p === cur ? null : b.dataset.p; cur ? store.set('profil', cur) : store.del('profil'); render(); A.tone(700, 1100, .08, .03); });

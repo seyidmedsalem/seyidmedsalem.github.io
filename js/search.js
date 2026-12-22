@@ -42,7 +42,7 @@
     add('cmd', A.motion() ? T('Réduire les animations', 'Reduce animations', 'تقليل الحركات') : T('Réactiver les animations', 'Turn animations back on', 'إعادة تفعيل الحركات'),
       '', () => A.setCalm(A.motion()), 'animation motion calme');
     add('cmd', T('Mon parcours en 30 secondes', 'My journey in 30 seconds', 'مساري في 30 ثانية'), T('Présentation interactive', 'Interactive presentation', 'عرض تفاعلي'), () => A.load('/js/cinema.js').then(() => window.Cinema.open()), 'presentation cinema video film parcours intro 30 secondes seconds');
-    add('cmd', T('Télécharger le CV (PDF)', 'Download the CV (PDF)', 'تنزيل السيرة الذاتية (PDF)'), '', '/cv-seyid-cheikh.pdf', 'cv resume pdf curriculum');
+    add('cmd', T('Télécharger le CV (PDF)', 'Download the CV (PDF)', 'تنزيل السيرة الذاتية (PDF)'), '', A.cv(), 'cv resume pdf curriculum');
     add('cmd', T('Copier l\'adresse e-mail', 'Copy the email address', 'نسخ البريد الإلكتروني'), '', () => navigator.clipboard && navigator.clipboard.writeText(A.mailAddr()), 'mail email courriel');
     add('cmd', T('Ouvrir l\'assistant SEYID AI', 'Open the SEYID AI assistant', 'فتح المساعد SEYID AI'), T('Questions sur le profil, sans envoi de données', 'Questions about the profile, no data sent', 'أسئلة عن الملف الشخصي دون إرسال بيانات'),
       () => A.load('/js/assistant.js').then(() => window.SeyidAI && SeyidAI.open()), 'assistant ai chat question aide help');

@@ -318,7 +318,7 @@ if($('#out')){
    playground:()=>{setTimeout(()=>go('/laboratoires/playground/'),250);return h_('playground')},
    voyage:()=>{setTimeout(()=>$('#voyage').scrollIntoView({behavior:motion()?'smooth':'auto'}),250);return h_('voyage')},
    experiences:()=>K.experiences.map(x=>`<span class="c">${esc(x.org)}</span>  ${esc(L(x.when))} · ${esc(L(x.role))}\n`+L(x.pts).map(p=>`  - ${esc(p)}`).join('\n')).join('\n'),
-   cv:()=>`CV : <a href="/cv-seyid-cheikh.pdf" target="_blank" rel="noopener">cv-seyid-cheikh.pdf</a>`,
+   cv:()=>`CV : <a href="${A.cv()}" target="_blank" rel="noopener">${A.cv().slice(1)}</a>`,
    master:()=>K.sems.map(s=>`<span class="g">${s.n}</span> · ${esc(L(s.lab))}\n`+s.mods.map(([c,,tt])=>`  <span class="c">${c.padEnd(4)}</span> ${esc(L(tt))}`).join('\n')).join('\n'),
    langues:()=>K.langs.map(x=>`${esc(L(x.n)).padEnd(10)} ${esc(L(x.l))}`).join('\n'),
    competences:()=>K.skills.map(s=>`<span class="c">${esc(L(s.n)).padEnd(16)}</span>${esc(L(s.d))}`).join('\n'),

@@ -76,7 +76,7 @@
     'pjs.pharmacie': 'Stock, sales and supplier management, built with a team.',
     'pjs.nicmr': 'Web application that tracks the status of domain names.',
     'tl.title': 'My background', 'tl.all': 'See my full background',
-    'tl.1y': '2025 – 2027', 'tl.1t': 'Master\'s in Software and Decision Systems Engineering', 'tl.1o': 'Mohammed V University, Rabat',
+    'tl.1y': '2025 – 2027', 'tl.1t': 'Master\'s in Software and Decision-Support Engineering', 'tl.1o': 'Mohammed V University, Rabat',
     'tl.5y': '2026', 'tl.5t': 'Internship at NIC.mr', 'tl.5o': 'Networks and Internet services',
     'tl.2y': '2024', 'tl.2t': 'Internship at Syskat', 'tl.2o': 'Development of a pharmacy management application',
     'tl.3y': '2023', 'tl.3t': 'Internship at NIC.mr', 'tl.3o': 'Development of an application to monitor .mr domains',

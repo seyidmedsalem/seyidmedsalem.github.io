@@ -191,6 +191,11 @@
       org: { fr: 'Seyid Ahmedsalem Cheikh', en: 'Seyid Ahmedsalem Cheikh', ar: 'سيد أحمد سالم الشيخ' },
       d: { fr: 'Formation, stages, projets et compétences, sans numéro de téléphone.', en: 'Education, internships, projects and skills, without phone number.', ar: 'التكوين والتدريبات والمشاريع والمهارات، دون رقم هاتف.' },
       skills: ['Java', 'Spring Boot', 'IoT', 'React', 'Django', 'Laravel'] },
+    { id: 'cv-en', type: 'cv', file: '/cv-seyid-cheikh-en.pdf', lang: 'en',
+      t: { fr: 'Curriculum vitæ (anglais)', en: 'Résumé (English)', ar: 'السيرة الذاتية (بالإنجليزية)' },
+      org: { fr: 'Seyid Ahmedsalem Cheikh', en: 'Seyid Ahmedsalem Cheikh', ar: 'سيد أحمد سالم الشيخ' },
+      d: { fr: 'Le même CV, traduit en anglais.', en: 'The same résumé, in English.', ar: 'السيرة نفسها، بالإنجليزية.' },
+      skills: ['Java', 'Spring Boot', 'IoT', 'React', 'Django', 'Laravel'] },
   ];
 
   /* ---------- profils de visite : recommandations (aucune information nouvelle, uniquement des liens) ---------- */
