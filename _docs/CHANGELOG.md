@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.8.7 — 22 décembre 2026
+
+- « Effets spatiaux » : vrai bouton (contour, étoile, flèche) ; il ressemblait à un simple texte.
+
 ## 4.8.6 — 22 décembre 2026
 
 - Assistant : le petit astronaute est affiché par défaut sur téléphone (mode exploration), au-dessus de la barre.
