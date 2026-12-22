@@ -69,7 +69,7 @@
     ecommerce: { client: [180, 40], gateway: [180, 130], eureka: [80, 225], config: [280, 225], orders: [180, 330], dbo: [180, 420], products: [80, 530], customers: [280, 530], dbp: [80, 625], dbc: [280, 625] }
   };
 
-  const nodeSVG = (id, x, y, w, h, title, sub, col, extra = '') => `<g class="nd" data-node="${id}" tabindex="0" role="button" aria-label="${esc(title)}" transform="translate(${x - w / 2} ${y - h / 2})">
+  const nodeSVG = (id, x, y, w, h, title, sub, col, extra = '') => `<g class="nd" data-node="${id}" tabindex="0" role="button" aria-label="${esc(sub ? title + ' ' + sub : title)}" transform="translate(${x - w / 2} ${y - h / 2})">
     <rect width="${w}" height="${h}" rx="14" fill="rgb(var(--r-panel)/.96)" stroke="${col}" stroke-width="1.6"/>
     <circle class="led" cx="${w - 12}" cy="12" r="4.5" fill="var(--mint)"/>
     <text x="${w / 2}" y="${sub ? h / 2 - 3 : h / 2 + 5}" text-anchor="middle" class="nt">${esc(title)}</text>${sub ? `<text x="${w / 2}" y="${h / 2 + 15}" text-anchor="middle" class="ns">${esc(sub)}</text>` : ''}${extra}</g>`;

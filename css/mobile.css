@@ -98,26 +98,7 @@ details.m-acc.sem-acc>summary{padding:8px 10px}
 details.m-acc.sem-acc>.m-acc-body{padding:0 10px 10px}
 details.m-acc.sem-acc>summary header{display:flex;flex:1;align-items:center;justify-content:space-between;gap:10px;margin:0}
 
-/* ---------- accueil mobile : identité, métier et actions d'abord, la planète ensuite ---------- */
 @media (max-width:860px){
-  .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:14px max(16px,env(safe-area-inset-left,0px)) 8px max(16px,env(safe-area-inset-right,0px))}
-  .hero .hero-txt{display:contents}
-  .hero .badge{order:1;align-self:flex-start;margin:0 0 12px;padding:6px 12px;font-size:13.5px;gap:8px}
-  .hero h1{order:2;font-size:clamp(27px,8.4vw,44px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
-  .hero .rec-hero{order:2}
-  .hero .role{order:3;font-size:clamp(16px,4.6vw,20px);min-height:1.45em;margin:0 0 8px}
-  .hero .lead.x-only{order:4;font-size:15.5px;line-height:1.5;margin:0 0 16px;max-width:60ch}
-  .hero .btns.x-only{order:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
-  .hero .btns.x-only .btn{width:100%;min-height:48px;margin:0;justify-content:center;text-align:center;padding-inline:12px}
-  .hero .btns.x-only .btn.gold{order:-1;grid-column:1/-1}
-  .hero .hero-side{order:6;margin:22px 0 0}
-  .hero #pw{max-width:min(320px,78vw)}
-  .hero .quick{order:7;margin-top:18px}
-  .hero .cockpit{order:8}
-  .rec-hero .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rec-hero .btns .btn{width:100%;justify-content:center;margin:0}
-  .rec-hero .btns .btn.gold{grid-column:1/-1}
-
   /* cartes et sections : pleine largeur, moins de vide vertical */
   .band{padding-top:44px;padding-bottom:44px}
   .band.page-top{padding-top:20px}
@@ -191,28 +172,3 @@ details.m-acc.sem-acc>summary header{display:flex;flex:1;align-items:center;just
   .dl-kpi b{font-size:clamp(16px,4.6vw,20px);overflow-wrap:normal;hyphens:auto}
 }
 
-/* ---------- accueil mobile plus court (3.5) : carrousels horizontaux au lieu de longues colonnes ---------- */
-@media (max-width:860px){
-  #projets #projs,#labos .labcards:not(.big),#methode .stcards,#minitraj,#profiles{
-    contain:inline-size;display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
-    margin-inline:calc(-1 * max(16px,env(safe-area-inset-left)));padding:4px max(16px,env(safe-area-inset-left)) 12px;
-    scroll-padding-inline:max(16px,env(safe-area-inset-left));scrollbar-width:none}
-  #projets #projs::-webkit-scrollbar,#labos .labcards::-webkit-scrollbar,#methode .stcards::-webkit-scrollbar,#minitraj::-webkit-scrollbar,#profiles::-webkit-scrollbar{display:none}
-  #projets #projs>*,#labos .labcards:not(.big)>*,#methode .stcards>*{flex:0 0 min(84%,340px);scroll-snap-align:start;margin:0}
-  #profiles>*{flex:none;scroll-snap-align:start}
-  #minitraj{grid-template-columns:none;margin-top:12px}
-  #minitraj::before{inset-inline:max(16px,env(safe-area-inset-left)) 0;width:auto}
-  #minitraj>li{flex:0 0 150px;scroll-snap-align:start}
-  .h-hint{display:block;margin:4px 0 0;font-size:13px;color:var(--soft)}
-  #apropos .stats{margin-top:16px}
-}
-.h-hint{display:none}
-@media (max-width:860px){
-  /* fonctions secondaires de l'accueil (univers, hyperespace…) sur une seule ligne défilante */
-  /* contain:inline-size : la largeur des boutons ne doit pas élargir l'en-tête (cause du débordement) */
-  .hero .cockpit{contain:inline-size;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none;
-    margin-inline:calc(-1 * max(16px,env(safe-area-inset-left)));padding:2px max(16px,env(safe-area-inset-left)) 8px}
-  .hero .cockpit::-webkit-scrollbar{display:none}
-  .hero .cockpit>*{flex:none}
-  body[data-sec=home] .band{padding-block:36px}
-}

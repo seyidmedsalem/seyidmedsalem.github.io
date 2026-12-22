@@ -5,7 +5,7 @@ const A=window.APP,{t,L,esc,$,$$,store,loops,statics,motion,isRec,coarse,fine,DP
 const K=window.CONTENT,body=document.body,root=document.documentElement;
 const go=url=>A.go(url);
 
-/* ---------- accueil : cockpit (hyperespace, constellation, ciel, son) ---------- */
+/* ---------- effets du mode exploration (page Explorer) ---------- */
 if($('#warp')){
   $('#warp').addEventListener('click',()=>{if(!motion())return;A.warp();$('#warp').textContent=t('hero.warping');setTimeout(()=>$('#warp').textContent=t('hero.warp'),2200)});
   $('#consBtn').addEventListener('click',A.constellation);
@@ -13,15 +13,6 @@ if($('#warp')){
   $('#skyBtn').addEventListener('click',()=>A.setSky(A.skyMode+1));
   const sndLabel=()=>{$('#sndBtn').textContent=t('hero.snd')+t(A.sound?'hero.on':'hero.off');$('#sndBtn').setAttribute('aria-pressed',A.sound)};sndLabel.snd=true;A.onLang(sndLabel);
   $('#sndBtn').addEventListener('click',()=>A.setSound(!A.sound));
-  $('.hero').addEventListener('click',e=>{if(!e.target.closest('a,button,#pw,#recap,.holo'))A.addShoot(e.clientX,e.clientY)});
-}
-
-/* ---------- texte qui s'écrit ---------- */
-if($('#type')){
-  let ri=0,ci=0,del=false,typeT=0;const ty=$('#type');
-  const typeTick=()=>{clearTimeout(typeT);if(!motion()){ty.textContent=K.roles[A.lang][0];return}const w=K.roles[A.lang][ri%K.roles[A.lang].length];ty.textContent=w.slice(0,ci);
-    if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;typeT=setTimeout(typeTick,1400);return}else{del=false;ri++}typeT=setTimeout(typeTick,del?40:85)};
-  A.onLang(()=>{ri=0;ci=0;del=false;typeTick()});addEventListener('motionchange',typeTick);
 }
 
 /* ---------- objets flottants ---------- */
@@ -30,12 +21,6 @@ if($('#floats')){
   $('#floats').innerHTML=fls.map(([tp,l,sz,c,sp,d],k)=>`<div class="fl" data-s="${sp}" style="top:${tp}%;left:${Math.min(l,94)}%"><i style="width:${sz}px;height:${sz}px;background:radial-gradient(circle at 32% 30%,${c[0]},${c[1]} 70%,var(--bg));box-shadow:0 0 ${sz/2}px color-mix(in srgb,${c[0]} 20%,transparent);animation-duration:${d}s"></i>${k%2?'':`<svg width="${sz*2.2}" height="${sz*.7}" style="position:absolute;left:${-sz*.6}px;top:${sz*.15}px;transform:rotate(-18deg)"><ellipse cx="${sz*1.1}" cy="${sz*.35}" rx="${sz*1.05}" ry="${sz*.22}" fill="none" stroke="${c[0]}" stroke-opacity=".55" stroke-width="2"/></svg>`}</div>`).join('');
   const flEls=$$('.fl');
   A.onScroll(()=>{if(motion()){const y=scrollY;flEls.forEach(el=>el.style.transform=`translate3d(0,${-y*el.dataset.s}px,0)`)}});
-}
-
-/* ---------- titre en relief ---------- */
-if($('.hero h1')){
-  const h1=$('.hero h1');
-  $('.hero').addEventListener('pointermove',e=>{if(!motion()||!fine)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;h1.style.setProperty('--ry',x*16+'deg');h1.style.setProperty('--rx',-y*12+'deg')});
 }
 
 /* ---------- compteurs, résumé recruteur, langues ---------- */
@@ -52,14 +37,12 @@ if($('#recdl')){
   A.onLang(renderRecap);
 }
 if($('#lang')){
-  function renderLangs(){$('#lang').innerHTML=K.langs.map(x=>{const C=2*Math.PI*34;return`<div class="glass"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="rgb(var(--r-ice)/.15)" stroke-width="8"/><circle cx="42" cy="42" r="34" fill="none" stroke="${x.c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*x.v/100} ${C}" transform="rotate(-90 42 42)"/><circle cx="42" cy="42" r="14" fill="${x.c}" opacity=".9"/><circle cx="37" cy="37" r="4" fill="#fff" opacity=".6"/></svg><div><b>${esc(L(x.n))}</b><span>${esc(L(x.l))}</span></div></div>`}).join('');
-    if($("#hobbies"))$("#hobbies").innerHTML=K.hobbies[A.lang].map(h=>`<span>${esc(h)}</span>`).join('')}
+  function renderLangs(){$('#lang').innerHTML=K.langs.map(x=>`<div><dt>${esc(L(x.n))}</dt><dd>${esc(L(x.l))}</dd></div>`).join('');
+    if($("#hobbies"))$("#hobbies").innerHTML=esc(K.hobbies[A.lang].join(', '))}
   A.onLang(renderLangs);
 }
 
 /* ---------- projets (grille, filtres) ---------- */
-  const planetArt=(p,i,w=310,h=160,cxp=155,cyp=85,r=48)=>{let st='';for(let k=0;k<18;k++)st+=`<circle cx="${(k*73+(typeof i==='number'?i:7)*31)%w}" cy="${(k*41+(typeof i==='number'?i:7)*17)%h}" r="${k%3?.8:1.4}" fill="var(--ink)" opacity=".7"/>`;
-    return`<defs><radialGradient id="pp${i}" cx=".35" cy=".3"><stop offset="0" stop-color="${p.c[0]}"/><stop offset="1" stop-color="${p.c[1]}"/></radialGradient></defs><rect width="${w}" height="${h}" fill="var(--deep)"/>${st}<g class="pl"><circle cx="${cxp}" cy="${cyp}" r="${r}" fill="url(#pp${i})"/>${p.ring?`<ellipse cx="${cxp}" cy="${cyp}" rx="${r*1.7}" ry="${r*.33}" fill="none" stroke="${p.c[0]}" stroke-width="5" opacity=".7" transform="rotate(-14 ${cxp} ${cyp})"/>`:`<circle cx="${cxp+r*1.55}" cy="${cyp-r*.83}" r="${r*.19}" fill="#d8dcf0"/>`}</g>`};
 const logo=n=>`<i class="logo" style="--src:url(/assets/icons/${n}.svg)" aria-hidden="true"></i>`;
 const caseURL=p=>`/projets/${p.slug}/`;
 if($('#projs')){
@@ -68,15 +51,11 @@ if($('#projs')){
   const PF=['all','java','iot','web','micro','desktop','pro'];
   const visibleProjects=()=>limit==='featured'?K.featured.map(id=>K.projects.find(p=>p.id===id)):K.projects.filter(p=>pFilter==='all'||(p.cats||[]).includes(pFilter));
   function renderFilters(){const f=$('#pfilters');if(!f)return;f.innerHTML=PF.map(x=>`<button type="button" class="chip" data-f="${x}" aria-pressed="${x===pFilter}">${esc(t('pf.'+x))} <small>${x==='all'?K.projects.length:K.projects.filter(p=>(p.cats||[]).includes(x)).length}</small></button>`).join('')}
-  function renderProjects(){const list=visibleProjects();projs.innerHTML=list.map(p=>{const i=K.projects.indexOf(p);return`<article class="proj" data-slug="${p.slug}" style="--pc:${p.c[0]}">${p.lab||p.pg?`<span class="flag">${esc(t('proj.demoFlag'))}</span>`:p.ent?`<span class="flag ent">${esc(t('proj.ent'))}</span>`:''}<svg class="art" viewBox="0 0 310 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${planetArt(p,i)}</svg>
-  <div class="in"><${A.page==='projects'?'h2':'h3'} class="ptitle">${esc(L(p.t))}</${A.page==='projects'?'h2':'h3'}><p>${esc(L(p.d))}</p><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-  <div class="acts"><a class="btn" href="${caseURL(p)}">${esc(t('proj.open'))}</a>${p.repo?`<a class="btn alt" href="https://github.com/seyidmedsalem/${p.repo}">${esc(t('proj.gh'))}</a>`:''}</div></div></article>`}).join('');
+  /* une carte = un lien : illustration, nom, description courte, trois technologies */
+  const H=A.page==='projects'?'h2':'h3';
+  function renderProjects(){const list=visibleProjects();projs.innerHTML=list.map(p=>`<a class="pcard" href="${caseURL(p)}">${K.art[p.id]||''}<span class="pc-in"><${H} class="ptitle">${esc(L(p.t))}</${H}><span class="pc-d">${esc(t('pjs.'+p.id))}</span><span class="pc-t">${p.main.map(esc).join(' · ')}${p.ent?`<em>${esc(t('proj.ent'))}</em>`:''}</span><span class="go">${esc(t('home.discover'))} <i aria-hidden="true">→</i></span></span></a>`).join('');
     $$('#pfilters .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===pFilter));const c=$('#pcount');if(c)c.textContent=t('pf.count',{n:list.length})}
   $('#pfilters')?.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;pFilter=b.dataset.f;const u=new URL(location.href);pFilter==='all'?u.searchParams.delete('filtre'):u.searchParams.set('filtre',pFilter);history.replaceState(null,'',u);renderProjects()});
-  projs.addEventListener('click',e=>{const c=e.target.closest('.proj');if(!c)return;const a=e.target.closest('a');if(a&&!a.href.includes('/projets/'))return;if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(caseURL(K.projects.find(p=>p.slug===c.dataset.slug)))});
-  projs.addEventListener('pointermove',e=>{const el=e.target.closest('.proj');if(!el||!motion()||e.pointerType!=='mouse'||isRec())return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    el.style.transform=`perspective(800px) rotateY(${(x-.5)*10}deg) rotateX(${-(y-.5)*10}deg) translateY(-6px)`;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')});
-  projs.addEventListener('pointerout',e=>{const el=e.target.closest('.proj');if(el&&!el.contains(e.relatedTarget))el.style.transform=''});
   A.onLang(()=>{renderFilters();renderProjects()});A.onMode(renderProjects);
 }
 
@@ -90,7 +69,7 @@ if($('#projs')){
     const defs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ice)"/></marker></defs>`;
     const cols=['var(--mint)','var(--violet)','var(--ice)','var(--gold)','var(--pink)','var(--coral)'];let s='',vb;
     if(A.links==='chain'){if(narrow){vb='0 0 340 '+(n.length*100);n.forEach(([a,b],i)=>{s+=box(170,50+i*100,260,62,a,b,cols[i]);if(i)s+=arrow(`M170 ${50+(i-1)*100+31}V${50+i*100-33}`)})}
-      else{vb='0 0 900 150';n.forEach(([a,b],i)=>{const x=115+i*223;s+=box(x,75,190,70,a,b,cols[i]);if(i)s+=arrow(`M${x-223+95} 75H${x-97}`)})}}
+      else{vb='0 0 900 150';n.forEach(([a,b],i)=>{const x=112+i*225;s+=box(x,75,202,70,a,b,cols[i]);if(i)s+=arrow(`M${x-225+101} 75H${x-103}`)})}}
     else if(A.links==='gateway'){const cl=t('arch.client'),[g,s1,s2,s3,eu,cf]=n;
       if(narrow){vb='0 0 340 560';s+=box(170,34,150,48,cl,'',cols[5])+arrow('M170 58V84')+box(170,116,240,60,g[0],g[1],cols[3]);
         [s1,s2,s3].forEach((x,i)=>{const y=214+i*82;s+=box(150,y,220,58,x[0],x[1],cols[i]);s+=arrow(`M60 146 V${y} H38`,'var(--ice)','','',0,0,false)});
@@ -118,25 +97,28 @@ if($('#case')){
   const media=((window.MEDIA||{})[slug]||[]);
   const labURL=(scn,run)=>`/laboratoires/architecture/?scn=${scn}${run?'&run=1':''}#lab`;
   function renderCase(){if(!p)return;arrN=0;const cn=$("[data-proj-name]");if(cn)cn.textContent=L(p.t);
-    let h=`<header class="case-hero" style="--pc:${p.c[0]}"><svg class="mini" viewBox="0 0 120 120" aria-hidden="true">${planetArt(p,'m'+i,120,120,60,62,30).replace('<rect width="120" height="120" fill="var(--deep)"/>','')}</svg><div>
-      <p class="kicker"><a href="/projets/">${esc(t('nav.projects'))}</a> / ${p.ent?esc(t('proj.ent')):esc(t('proj.perso'))}</p><h1>${esc(L(p.t))}</h1><p class="lead">${esc(L(p.d))}</p>
-      ${p.stack?`<ul class="stack">${p.stack.map(x=>`<li>${K.logo[x]?logo(K.logo[x]):''}${esc(x)}</li>`).join('')}</ul>`:''}
-      <div class="pm-acts">${p.repo?`<a class="btn" href="https://github.com/seyidmedsalem/${p.repo}">${esc(t('m.codeBtn'))}</a>`:''}${p.lab?`<a class="btn alt" href="${labURL(p.lab,p.lab!=='iot')}">${esc(t('m.try'))}</a><a class="btn alt" href="${labURL(p.lab)}">${esc(t('m.explore'))}</a>`:''}${p.pg?`<a class="btn alt" href="/laboratoires/playground/?demo=${p.pg}">${esc(t('m.try'))}</a>`:''}${(K.stories||[]).some(s=>s.proj===p.id)?`<a class="btn alt" href="/etudes-techniques/#${(K.stories.find(s=>s.proj===p.id)).id}">${esc(t('m.stories'))}</a>`:''}</div></div></header>`;
-    if(p.ent)h+=`<p class="note-ent">${esc(t('m.private'))}</p>`;
-    h+=`<div class="brief">${[['m.problem',p.prob||p.ctx],['m.mine',p.mine],['m.results',p.res&&L(p.res)[0]]].filter(x=>x[1]).map(([k,v])=>`<div class="glass"><b>${esc(t(k))}</b><p>${esc(typeof v==='string'?v:L(v))}</p></div>`).join('')}</div>`;
-    if(media.length)h+=`<section class="case-sec"><h2>${esc(t('m.shots'))}</h2><div class="gal-box" data-gal hidden></div></section>`;
-    if(p.arch)h+=`<section class="case-sec"><h2>${esc(t('m.arch'))}</h2>${archSVG(p)}</section>`;
-    const acc=(k,inner,open)=>inner?`<details class="acc"${open?' open':''}><summary>${esc(t(k))}</summary><div>${inner}</div></details>`:'';
+    /* ordre de lecture : résumé, problème, solution, technologies, démonstration, architecture, résultats, code source ; le reste est replié */
+    const sec=(k,inner)=>inner?`<section class="case-sec"><h2>${esc(t(k))}</h2>${inner}</section>`:'';
+    const acc=(k,inner)=>inner?`<details class="acc"><summary>${esc(t(k))}</summary><div>${inner}</div></details>`:'';
     const ul=arr=>arr&&L(arr).length?`<ul class="feat">${L(arr).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
     const para=o=>o?`<p>${esc(L(o))}</p>`:'';
-    h+=`<section class="case-sec"><h2>${esc(t('m.details'))}</h2>`;
-    h+=acc('m.context',para(p.ctx),true)+acc('m.goals',ul(p.goals))+acc('m.sol',para(p.sol))+acc('m.features',ul(p.feats));
-    if(p.ch)h+=acc('m.challenges',`<div class="ch">${p.ch.map(c=>{const [q,a]=L(c);return`<div class="glass"><b class="q">${esc(t('m.challenge'))}</b><p>${esc(q)}</p><b class="a">${esc(t('m.solution'))}</b><p>${esc(a)}</p></div>`}).join('')}</div>`);
-    if(p.res)h+=acc('m.results',`${ul(p.res)}${p.repo?`<p class="verify">${esc(t('m.verify'))} : <a href="https://github.com/seyidmedsalem/${p.repo}">github.com/seyidmedsalem/${p.repo}</a></p>`:''}`);
-    h+=acc('m.learn',ul(p.learn))+acc('m.next',ul(p.next));
-    if(p.demo)h+=acc('m.demo',codeBox(p.demo));
-    if(p.run)h+=acc('m.run',codeBox(p.run));
-    h+=`</section><nav class="pm-foot" aria-label="${esc(t('nav.projects'))}"><a class="btn alt" href="${caseURL(prev)}" rel="prev">← ${esc(L(prev.t))}</a><a class="btn" href="/projets/">${esc(t('m.back'))}</a><a class="btn alt" href="${caseURL(next)}" rel="next">${esc(L(next.t))} →</a></nav>`;
+    const gh=p.repo?`https://github.com/seyidmedsalem/${p.repo}`:'',demo=p.lab?labURL(p.lab,p.lab!=='iot'):p.pg?`/laboratoires/playground/?demo=${p.pg}`:'';
+    const story=(K.stories||[]).find(s=>s.proj===p.id);
+    let h=`<header class="case-hero"><div><p class="kicker">${p.ent?esc(t('proj.ent')):esc(t('proj.perso'))}</p><h1>${esc(L(p.t))}</h1><p class="lead">${esc(t('pjs.'+p.id))}</p>
+      ${demo?`<div class="btns"><a class="btn" href="${demo}">${esc(t('m.openLab'))}</a></div>`:gh?`<div class="btns"><a class="btn" href="${gh}">${esc(t('m.codeBtn'))}</a></div>`:''}</div>${K.art[p.id]||''}</header>`;
+    if(p.ent)h+=`<p class="note-ent">${esc(t('m.private'))}</p>`;
+    h+=sec('m.summary',para(p.d)+para(p.mine));
+    h+=sec('m.problem',para(p.prob||p.ctx));
+    h+=sec('m.sol4',p.sol?para(p.sol)+acc('m.features',ul(p.feats)):ul(p.feats));
+    h+=sec('m.tech',`<ul class="stack">${(p.stack||p.tags).map(x=>`<li>${K.logo[x]?logo(K.logo[x]):''}${esc(x)}</li>`).join('')}</ul>`);
+    if(media.length)h+=`<section class="case-sec"><h2>${esc(t('m.shots'))}</h2><div class="gal-box" data-gal hidden></div></section>`;
+    if(demo)h+=sec('m.demoT',`<p>${esc(t(p.lab?'lab.real':'lbs.play'))}</p><p><a class="tlink" href="${p.lab?labURL(p.lab):demo}">${esc(t(p.lab?'m.explore':'m.try'))} <i aria-hidden="true">→</i></a></p>${p.demo?acc('m.demo',codeBox(p.demo)):''}`);
+    if(p.arch)h+=sec('m.arch',archSVG(p));
+    h+=sec('m.results',ul(p.res));
+    if(gh)h+=sec('m.code4',`<p><a class="tlink" href="${gh}">github.com/seyidmedsalem/${p.repo} <i aria-hidden="true">→</i></a></p>${p.run?acc('m.run',codeBox(p.run)):''}`);
+    const more=(p.prob?acc('m.context',para(p.ctx)):'')+acc('m.goals',ul(p.goals))+(p.ch?acc('m.challenges',`<div class="ch">${p.ch.map(c=>{const [q,a]=L(c);return`<div><b class="q">${esc(t('m.challenge'))}</b><p>${esc(q)}</p><b class="a">${esc(t('m.solution'))}</b><p>${esc(a)}</p></div>`}).join('')}</div>`):'')+acc('m.learn',ul(p.learn))+acc('m.next',ul(p.next));
+    if(more||story)h+=sec('m.more',more+(story?`<p><a class="tlink" href="/etudes-techniques/#${story.id}">${esc(t('m.stories'))} <i aria-hidden="true">→</i></a></p>`:''));
+    h+=`<nav class="pm-foot" aria-label="${esc(t('nav.projects'))}"><a class="tlink" href="${caseURL(prev)}" rel="prev"><i aria-hidden="true">←</i> ${esc(L(prev.t))}</a><a class="tlink" href="${caseURL(next)}" rel="next">${esc(L(next.t))} <i aria-hidden="true">→</i></a></nav>`;
     box_.innerHTML=h;
     if(media.length&&window.Gallery)Gallery.mount(box_.querySelector('[data-gal]'),media.map(m=>({...m,alt:L(m.alt)})))}
   box_.addEventListener('click',e=>{const cp=e.target.closest('[data-copy]');if(cp){const code=cp.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>{cp.textContent=t('m.copied');setTimeout(()=>cp.textContent=t('m.code'),1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(cp.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r)})}});
@@ -144,13 +126,10 @@ if($('#case')){
 }
 
 /* ---------- expériences, formation, Master, aperçu technique, compétences ---------- */
-if($('#exps')){
-  function renderExps(){$('#exps').innerHTML=K.experiences.map(x=>`<article class="exp glass" style="--c:${x.c}"><header><h3>${esc(x.org)}</h3><time>${esc(L(x.when))}</time></header><p class="role">${esc(L(x.role))}</p>${x.sub?`<span class="org">${esc(L(x.sub))}</span>`:''}<ul>${L(x.pts).map(p=>`<li>${esc(p)}</li>`).join('')}</ul></article>`).join('')}
-  A.onLang(renderExps);
-}
-if($('#edus')){
-  function renderEdu(){$('#edus').innerHTML=K.education.map(x=>`<article class="edu glass"><span class="ico" style="color:${x.c};background:radial-gradient(circle at 32% 30%,#fff 0,${x.c} 30%,var(--s2) 100%)"></span><div><time>${esc(L(x.when))}</time><h3>${esc(L(x.t))}</h3><p>${esc(L(x.o))}</p></div></article>`).join('')}
-  A.onLang(renderEdu);
+if($('#timeline')){
+  const E=K.education,X=K.experiences,rows=[{...E[0],id:'formation'},{...X[0],id:'experiences'},X[1],E[1]];
+  const renderTL=()=>{$('#timeline').innerHTML=rows.map(x=>`<li${x.id?` id="${x.id}"`:''}><time>${esc(L(x.when))}</time><div><h3 aria-level="2">${esc(x.org?`${L(x.role)}, ${x.org}`:L(x.t))}</h3><p>${esc(x.org?(x.sub?L(x.sub):''):L(x.o))}</p>${x.pts?`<ul>${L(x.pts).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}</div></li>`).join('')};
+  A.onLang(renderTL);
 }
 if($('#sems')){
   let mFilter='';
@@ -160,10 +139,6 @@ if($('#sems')){
     $('#mfilters').innerHTML=`<button type="button" class="${mFilter?'':'on'}" data-d="">${esc(t('master.all'))} (${all.length})</button>`+Object.entries(D).map(([k,v])=>`<button type="button" data-d="${k}" class="${mFilter===k?'on':''}"><i style="background:${v.c}"></i>${esc(v[A.lang])} (${all.filter(m=>m[1]===k).length})</button>`).join('')}
   $('#mfilters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mFilter=b.dataset.d;$$('#mfilters button').forEach(x=>x.classList.toggle('on',x===b));$$('#sems li').forEach(li=>li.classList.toggle('dim',!!mFilter&&li.dataset.d!==mFilter));tone(700,1100,.08,.03)});
   A.onLang(renderMaster);
-}
-if($('#techov')){
-  function renderTechov(){$('#techov').innerHTML=`<h2>${esc(t('techov.title'))}</h2><div class="tov">${K.techov.map(([g,items])=>`<div><b>${esc(t('techov.'+g))}</b><ul>${items.map(([n,ic])=>`<li>${logo(ic)}${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>`}
-  A.onLang(renderTechov);
 }
 if($('#solar')){
   function renderSkills(){$('#bars').innerHTML=K.skills.map(s=>`<div class="legend"><div><i style="background:${s.c}"></i><span><b style="margin:0;font-size:18px">${esc(L(s.n))}</b><br><span style="color:var(--soft);font-size:15px">${esc(L(s.d))}</span></span></div></div>`).join('');
@@ -241,66 +216,6 @@ if($('#line')&&GH){
   A.onLang(renderGH);
 }
 
-/* ---------- planète 3D de l'accueil (Three.js chargé seulement ici, après le premier affichage) ---------- */
-if($('#pw')){
-  let planetOn=false;
-  function initPlanet(){if(planetOn||!window.THREE||isRec())return;planetOn=true;try{
-    const T=THREE,wrap=$('#pw'),gl=$('#gl'),R=new T.WebGLRenderer({canvas:gl,alpha:true,antialias:true});
-    R.setPixelRatio(DPR());
-    const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,14);
-    const TX=A.quality==='high'?4096:2048,tc=document.createElement('canvas');tc.width=TX;tc.height=TX/2;const g=tc.getContext('2d');g.scale(TX/1024,TX/1024);
-    /* texture, anneau et lumières suivent le thème (js/themes.js, SCENES) */
-    const paintTex=S=>{
-    const gr=g.createLinearGradient(0,0,0,512);
-    [0,.14,.28,.4,.5,.6,.72,.86,1].forEach((o,i)=>gr.addColorStop(o,S.stops[i]));
-    g.fillStyle=gr;g.fillRect(0,0,1024,512);
-    for(let k=0;k<90;k++){g.fillStyle=Math.random()<.5?`rgba(${S.light},${Math.random()*.18})`:`rgba(${S.dark},${Math.random()*.2})`;const y=Math.random()*512,h=2+Math.random()*16;g.beginPath();g.moveTo(0,y);for(let x=0;x<=1024;x+=64)g.lineTo(x,y+Math.sin(x/90+k)*4);g.lineTo(1024,y+h);g.lineTo(0,y+h);g.fill()}
-    g.fillStyle=`rgba(${S.spot},.45)`;g.beginPath();g.ellipse(640,300,70,24,0,0,7);g.fill();g.fillStyle=`rgba(${S.spot2},.6)`;g.beginPath();g.ellipse(640,300,40,12,0,0,7);g.fill();
-    if(S.craters)for(let k=0;k<70;k++){const x=Math.random()*1024,y=70+Math.random()*372,r=3+Math.pow(Math.random(),3)*30,sx=r/Math.max(.35,Math.sin(y/512*Math.PI));g.fillStyle=`rgba(${S.dark},.22)`;g.beginPath();g.ellipse(x,y,sx,r,0,0,7);g.fill();g.strokeStyle=`rgba(${S.light},.4)`;g.lineWidth=Math.max(1,r*.12);g.beginPath();g.ellipse(x+r*.08,y+r*.08,sx,r,0,-.4,2.4);g.stroke()}
-    };paintTex(A.themes.scene.planet);
-    const seg=A.quality==='eco'?72:A.quality==='high'?192:128;
-    const planet=new T.Mesh(new T.SphereGeometry(1.6,seg,seg),new T.MeshStandardMaterial({map:(()=>{const tx=new T.CanvasTexture(tc);tx.anisotropy=R.capabilities.getMaxAnisotropy();return tx})(),roughness:.85,metalness:0}));
-    const atm=new T.Mesh(new T.SphereGeometry(1.78,64,64),new T.MeshBasicMaterial({color:A.themes.scene.planet.atm,transparent:true,opacity:.14,side:T.BackSide}));
-    const atm2=new T.Mesh(new T.SphereGeometry(2.05,64,64),new T.MeshBasicMaterial({color:A.themes.scene.planet.atm2,transparent:true,opacity:.05,side:T.BackSide}));
-    const rc=document.createElement('canvas');rc.width=2048;rc.height=4;const rg=rc.getContext('2d');
-    const paintRing=S=>{const lg=rg.createLinearGradient(0,0,2048,0);[[0,'B',0],[.12,'A',.75],[.3,'A',.35],[.38,'B',.1],[.5,'A',.85],[.75,'B',.45],[1,'B',0]].forEach(([o,k,a])=>lg.addColorStop(o,`rgba(${S['ring'+k]},${a})`));rg.clearRect(0,0,2048,4);rg.fillStyle=lg;rg.fillRect(0,0,2048,4)};paintRing(A.themes.scene.planet);
-    const r0=2.15,r1=3.5,rgeo=new T.RingGeometry(r0,r1,160),pos=rgeo.attributes.position,uv=rgeo.attributes.uv,v=new T.Vector3();
-    for(let k=0;k<pos.count;k++){v.fromBufferAttribute(pos,k);uv.setXY(k,(v.length()-r0)/(r1-r0),.5)}
-    const ring=new T.Mesh(rgeo,new T.MeshBasicMaterial({map:new T.CanvasTexture(rc),transparent:true,side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2.3;
-    const N=Math.round(1400*({eco:.5,standard:1,high:1.4}[A.quality])),ap=new Float32Array(N*3);for(let k=0;k<N;k++){const a=Math.random()*6.283,r=3.8+Math.random()*.7;ap[k*3]=Math.cos(a)*r;ap[k*3+1]=(Math.random()-.5)*.18;ap[k*3+2]=Math.sin(a)*r}
-    const bg=new T.BufferGeometry();bg.setAttribute('position',new T.BufferAttribute(ap,3));
-    const belt=new T.Points(bg,new T.PointsMaterial({color:A.themes.scene.planet.belt,size:.035,transparent:true,opacity:.85}));belt.rotation.x=Math.PI/2-Math.PI/2.3;
-    const sys=new T.Group();sys.add(atm2,atm,planet,ring,belt);sys.rotation.z=.32;sc.add(sys);
-    const moon=new T.Mesh(new T.SphereGeometry(.26,48,48),new T.MeshStandardMaterial({color:A.themes.scene.planet.moon,roughness:1}));sc.add(moon);
-    const sun=new T.DirectionalLight(A.themes.scene.planet.sun,A.themes.scene.planet.sunI||1.9);sun.position.set(-5,3,5);sc.add(sun);
-    const rim=new T.DirectionalLight(A.themes.scene.planet.rim,.9);rim.position.set(4,-1,-5);sc.add(rim);
-    const amb=new T.AmbientLight(A.themes.scene.planet.amb,.55);sc.add(amb);
-    const render=()=>R.render(sc,cam);
-    addEventListener('themechange',()=>{const S=A.themes.scene.planet;paintTex(S);paintRing(S);planet.material.map.needsUpdate=ring.material.map.needsUpdate=true;
-      atm.material.color.set(S.atm);atm2.material.color.set(S.atm2);belt.material.color.set(S.belt);moon.material.color.set(S.moon);sun.color.set(S.sun);sun.intensity=S.sunI||1.9;rim.color.set(S.rim);amb.color.set(S.amb);render()});
-    const fit=()=>{const w=wrap.clientWidth,h=wrap.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!motion())render()};
-    new ResizeObserver(fit).observe(wrap);fit();
-    gl.style.display='block';$('#planet').style.display='none';
-    let tx=0,ty=0,drag=null,spin=0,vis=true,a=0;
-    wrap.addEventListener('pointermove',e=>{const r=wrap.getBoundingClientRect();if(e.pointerType==='mouse'){tx=((e.clientY-r.top)/r.height-.5)*.6;ty=((e.clientX-r.left)/r.width-.5)*.9}if(drag!==null){spin+=(e.clientX-drag)*.01;drag=e.clientX;if(!motion()){planet.rotation.y+=spin*.05;spin=0;render()}}});
-    wrap.addEventListener('pointerdown',e=>{drag=e.clientX;gl.style.cursor='grabbing'});
-    addEventListener('pointerup',()=>{drag=null;gl.style.cursor='grab'});
-    wrap.addEventListener('pointerleave',()=>{tx=ty=0});
-    new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(wrap);
-    loops.add(()=>{if(!vis||isRec())return;
-      planet.rotation.y+=.0035+spin*.05;spin*=.95;belt.rotation.y+=.0012;atm.rotation.y=planet.rotation.y;
-      sys.rotation.x+=(tx-sys.rotation.x)*.05;sys.rotation.y+=(ty-sys.rotation.y)*.05;
-      const sy=Math.min(scrollY,800);sys.position.y=sy*.0025;cam.position.z=14+sy*.004;
-      a+=.008;moon.position.set(Math.cos(a)*4.6,Math.sin(a)*1.3+sys.position.y,Math.sin(a)*4.6);render()});
-    statics.add(()=>{if(isRec())return;moon.position.set(4.6,0,0);render()});
-    if(!motion()){moon.position.set(4.6,0,0);render()}
-  }catch(err){console.error(err);$('#gl').style.display='none';$('#planet').style.display=''}}
-  /* qualité « Économique » (défaut sur mobile) : on garde la planète SVG, sans charger Three.js */
-  const start=()=>{if(isRec()||!motion()||A.quality==='eco')return;A.three().then(initPlanet).catch(()=>{})};
-  addEventListener('load',()=>('requestIdleCallback' in window?requestIdleCallback(start,{timeout:2500}):setTimeout(start,800)));
-  addEventListener('motionchange',start);addEventListener('qualitychange',start);A.onMode(on=>{if(!on)start()});
-}
-
 /* ---------- galaxie spirale et trou noir ---------- */
   function sectionCanvas(id,build,draw){const c=$(id),g=c.getContext('2d');let w=0,h=0,on=false;
     const rb=()=>{const d=DPR();w=c.clientWidth;h=c.clientHeight;if(!w||!h)return;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);build(w,h);if(!motion())draw(g,w,h)};
@@ -331,12 +246,15 @@ if($('#bh')){
      ring(true)})}
 }
 
-/* ---------- écran de décollage (première visite de l'accueil) ---------- */
+/* ---------- compte à rebours : lancé seulement par un bouton (page Explorer) ---------- */
 if($('#launch')){
-  {const Ln=$('#launch');let seen=false;try{seen=sessionStorage.getItem('decollage')==='1';sessionStorage.setItem('decollage','1')}catch(e){}
-   const end=()=>{if(!Ln.isConnected)return;Ln.classList.add('out');setTimeout(()=>Ln.remove(),700)};
-   $('#skip').addEventListener('click',end);
-   if(seen||!motion()||isRec()||location.hash.length>1)Ln.remove();else{const n=$('#lnum'),seq=['3','2','1',null];seq.forEach((v,k)=>setTimeout(()=>{if(!Ln.isConnected)return;n.textContent=v??t('launch.go');n.classList.toggle('go',k===3);if(k===3){$('#rocket').classList.add('up');A.warp(1400)}},k*750));setTimeout(end,3400)}}
+  const Ln=$('#launch'),n=$('#lnum');let ts=[];
+  const end=()=>{ts.forEach(clearTimeout);ts=[];Ln.classList.add('out');setTimeout(()=>{Ln.hidden=true;$('#launchBtn')?.focus({preventScroll:true})},motion()?600:0)};
+  $('#skip').addEventListener('click',end);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!Ln.hidden)end()});
+  $('#launchBtn').addEventListener('click',()=>{if(!motion()){A.constellation();return}
+    Ln.hidden=false;Ln.classList.remove('out');$('#rocket').classList.remove('up');n.classList.remove('go');$('#skip').focus();
+    ['3','2','1',null].forEach((v,k)=>ts.push(setTimeout(()=>{n.textContent=v??t('launch.go');n.classList.toggle('go',k===3);if(k===3){$('#rocket').classList.add('up');A.warp(1400)}},k*750)));ts.push(setTimeout(end,3400))});
 }
 
 /* ---------- terminal ---------- */
@@ -402,18 +320,15 @@ if($('#out')){
 {let busy=false;document.addEventListener('click',e=>{const b=e.target.closest('[data-cinema]');if(!b||busy)return;busy=true;b.setAttribute('aria-busy','true');
   A.load('/js/cinema.js').then(()=>window.Cinema.open()).catch(e=>console.error(e)).finally(()=>{busy=false;b.removeAttribute('aria-busy')})})}
 
-/* ---------- mode présentation (accueil) ---------- */
-if($('#presBtn')){
-  {const order=['#top','#apropos','#projets','#labos','#parcours','#methode','#contact'];let idx=0,tm=0,live=false;
-   const stopBtn=$('#presStop'),startBtn=$('#presBtn');
-   const stop=()=>{if(!live)return;live=false;clearTimeout(tm);stopBtn.hidden=true;startBtn.textContent=t('hero.pres')};
-   const next=()=>{if(!live)return;if(idx>=order.length){A.constellation();stop();return}const id=order[idx++],el=$(id);
-     if(!el||el.offsetParent===null)return next();
-     el.scrollIntoView({behavior:motion()?'smooth':'auto',block:'start'});
-     if(id==='#top')setTimeout(()=>A.warp(),600);
-          tm=setTimeout(next,id==='#top'?3200:4600)};
-   startBtn.addEventListener('click',e=>{e.stopPropagation();if(live)return stop();live=true;idx=0;stopBtn.hidden=false;startBtn.textContent=t('hero.presOn');next()});
-   stopBtn.addEventListener('click',stop);
-   for(const ev of['wheel','touchstart','keydown'])addEventListener(ev,()=>stop(),{passive:true})}
+/* ---------- visite automatique de l'accueil : lancée depuis Explorer (/?visite=1) ---------- */
+if(A.page==='home'&&A.qs.get('visite')==='1'){
+  const order=['#top','#projets','#parcours','#skills','#contact'];let idx=0,tm=0,live=true;
+  const stopBtn=document.createElement('button');stopBtn.type='button';stopBtn.className='btn';stopBtn.id='presStop';stopBtn.dataset.i18n='hero.presStop';stopBtn.textContent=t('hero.presStop');body.appendChild(stopBtn);
+  const stop=()=>{if(!live)return;live=false;clearTimeout(tm);stopBtn.remove();history.replaceState(history.state,'',location.pathname)};
+  const next=()=>{if(!live)return;if(idx>=order.length){stop();return}const el=$(order[idx++]);if(!el)return next();
+    el.scrollIntoView({behavior:motion()?'smooth':'auto',block:'start'});tm=setTimeout(next,idx===1?3200:4600)};
+  stopBtn.addEventListener('click',stop);
+  for(const ev of['wheel','touchstart','keydown'])addEventListener(ev,()=>stop(),{passive:true});
+  addEventListener('load',()=>setTimeout(next,400));
 }
 }

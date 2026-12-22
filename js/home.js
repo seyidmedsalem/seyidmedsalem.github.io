@@ -1,23 +1,12 @@
-/* Accueil : profils de visite, cartes des laboratoires, mini-parcours, aperçu des études techniques. */
+/* Cartes des laboratoires et profils de visite (pages Explorer et Laboratoires). */
 (() => {
   const A = window.APP, { t, L, esc, $, store } = A, K = window.CONTENT;
 
-  /* cartes des laboratoires (accueil et page /laboratoires/) */
+  /* cartes des laboratoires (Explorer et /laboratoires/) */
   const lc = $('#labcards');
   if (lc) A.onLang(() => {
-    lc.innerHTML = K.labs.map(l => `<a class="labcard glass" href="${l.url}" style="--c:${l.c}"><span class="lc-ico" aria-hidden="true"></span><h3>${esc(L(l.t))}</h3><p>${esc(L(l.d))}</p><ul class="tags">${l.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul><span class="tag-${l.real ? 'real' : 'sim'} small">${esc(t(l.real ? 'lab.real' : 'dl.truthShort'))}</span><span class="go">${esc(t('labs.open'))} →</span></a>`).join('');
+    lc.innerHTML = K.labs.map(l => `<a class="pcard" href="${l.url}">${K.art[l.key]}<span class="pc-in"><h2 class="ptitle">${esc(L(l.t))}</h2><span class="pc-d">${esc(t('lbs.' + l.key))}</span><span class="go">${esc(t('labs.go'))} <i aria-hidden="true">→</i></span></span></a>`).join('');
   });
-
-  /* mini-parcours (6 étapes) */
-  const mt = $('#minitraj');
-  if (mt) A.onLang(() => {
-    mt.innerHTML = K.voyage.map((s, i) => `<li style="--c:${s.c || 'var(--cyan)'}"><a href="/parcours/#voyage" data-step="${i}"><b>${esc(s.y)}</b><span>${esc(L(s.t))}</span><small>${esc(L(K.cities[s.city].n))}</small></a></li>`).join('');
-  });
-
-  /* aperçu des études techniques */
-  const sc = $('#stcards');
-  if (sc) A.load("/js/content-stories.js").then(() => { A.onLang(draw); draw(); }).catch(() => {});
-  function draw() { if (!sc || !K.stories) return; sc.innerHTML = K.stories.slice(0, 3).map(s => `<a class="stcard glass" href="/etudes-techniques/#${s.id}"><span class="small">${esc(L(s.tag))}</span><h3>${esc(L(s.t))}</h3><p>${esc(L(s.ctx))}</p></a>`).join(''); }
 
   /* profils de visite : facultatif, mémorisé, partageable (?profil=data) */
   const pf = $('#profiles'), reco = $('#reco');
@@ -29,7 +18,7 @@
   function render() {
     pf.innerHTML = IDS.map(id => `<button type="button" role="radio" aria-checked="${id === cur}" data-p="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${ICON[id]}"/></svg>${esc(t('prof.' + id))}</button>`).join('');
     if (!cur) { reco.innerHTML = `<p class="small">${esc(t('prof.none'))}</p>`; return; }
-    reco.innerHTML = `<div class="reco-grid">${K.profiles[cur].map(k => { const r = K.reco[k]; return `<a class="reco-card glass" href="${r.url}"${r.url.endsWith('.pdf') ? ' download' : ''}><b>${esc(L(r.t))}</b><span>${esc(L(r.d))}</span></a>`; }).join('')}</div>
+    reco.innerHTML = `<div class="reco-grid">${K.profiles[cur].map(k => { const r = K.reco[k]; return `<a class="reco-card" href="${r.url}"${r.url.endsWith('.pdf') ? ' download' : ''}><b>${esc(L(r.t))}</b><span>${esc(L(r.d))}</span></a>`; }).join('')}</div>
       <p class="reco-acts"><button type="button" class="linkbtn" data-prof-share>${esc(t('prof.share'))}</button> · <button type="button" class="linkbtn" data-prof-reset>${esc(t('prof.reset'))}</button></p>`;
   }
   pf.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; cur = b.dataset.p === cur ? null : b.dataset.p; cur ? store.set('profil', cur) : store.del('profil'); render(); A.tone(700, 1100, .08, .03); });
@@ -37,7 +26,7 @@
   reco.addEventListener('click', e => {
     if (e.target.closest('[data-prof-reset]')) { cur = null; store.del('profil'); render(); }
     const sh = e.target.closest('[data-prof-share]');
-    if (sh) { const u = `${location.origin}/?profil=${cur}#profil`; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { sh.textContent = t('prof.copied'); setTimeout(() => sh.textContent = t('prof.share'), 1600); }).catch(() => prompt('', u)); }
+    if (sh) { const u = `${location.origin}/explorer/?profil=${cur}#profil`; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { sh.textContent = t('prof.copied'); setTimeout(() => sh.textContent = t('prof.share'), 1600); }).catch(() => prompt('', u)); }
   });
   A.onLang(render);
 })();

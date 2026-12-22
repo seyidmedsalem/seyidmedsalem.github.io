@@ -17,7 +17,9 @@ const qf=()=>({eco:.5,standard:1,high:1.5}[quality]);
 const DPR=()=>Math.min(devicePixelRatio||1,quality==='eco'?1.25:quality==='high'?3:2);
 
 let LANG=root.lang||'fr';
-const isRec=()=>body.classList.contains('rec');
+const isRec=()=>body.classList.contains('rec'),isXp=()=>body.classList.contains('xp');
+/* le ciel animé n'existe qu'en mode exploration, ou le temps d'un effet demandé (constellation, hyperespace) */
+const skyOn=()=>!isRec()&&(isXp()||body.classList.contains('sky-on'));
 const tk=k=>isRec()&&((I[LANG]&&I[LANG][k+'.rec'])!=null||I.fr[k+'.rec']!=null)?k+'.rec':k;
 const t=(k,v)=>{const key=tk(k);let s=(I[LANG]&&I[LANG][key])??I.fr[key]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const L=o=>o==null?'':typeof o==='string'?o:(o[LANG]??o.fr);
@@ -29,8 +31,8 @@ const mailAddr=()=>mailHref().replace(/^mailto:/,'');
 
 /* ---------- boucle d'animation unique (arrêtée si animations réduites ou onglet caché) ---------- */
 const loops=new Set(),statics=new Set();let rafOn=false;
-const tick=()=>{if(!motion()||document.hidden){rafOn=false;return}loops.forEach(f=>{try{f()}catch(e){console.error(e)}});requestAnimationFrame(tick)};
-const startTicker=()=>{if(!rafOn&&motion()&&!document.hidden){rafOn=true;requestAnimationFrame(tick)}};
+const tick=()=>{if(!motion()||document.hidden||!skyOn()){rafOn=false;return}loops.forEach(f=>{try{f()}catch(e){console.error(e)}});requestAnimationFrame(tick)};
+const startTicker=()=>{if(!rafOn&&motion()&&!document.hidden&&skyOn()){rafOn=true;requestAnimationFrame(tick)}};
 const drawStatics=()=>statics.forEach(f=>{try{f()}catch(e){console.error(e)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)startTicker()});
 
@@ -38,7 +40,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)startTicke
 const cv=$('#sky'),cx=cv.getContext('2d');
 let W=0,H=0,stars=[],shoot=[],mx=0,my=0,speed=0,target=0,form=0,formT=0,skyMode=0,cons=[],consStep=8,skyD=1,tS=0;
 const nebula=document.createElement('canvas'),curt=document.createElement('canvas');
-function size(){skyD=Math.min(DPR(),2);W=innerWidth;H=innerHeight;cv.width=W*skyD;cv.height=H*skyD;cx.setTransform(skyD,0,0,skyD,0,0);
+function size(){if(!skyOn())return;skyD=Math.min(DPR(),2);W=innerWidth;H=innerHeight;cv.width=W*skyD;cv.height=H*skyD;cx.setTransform(skyD,0,0,skyD,0,0);
   stars=Array.from({length:Math.round(W*H/(coarse?4200:2600)*qf())},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1,t:Math.random()*6}));
   nebula.width=W;nebula.height=H;const n=nebula.getContext('2d');
   paintNebula(n);
@@ -51,7 +53,7 @@ function paintNebula(n){const S=TH.scene;n.clearRect(0,0,W,H);
 let lastW=0;addEventListener('resize',()=>{if(coarse&&Math.abs(innerWidth-lastW)<2&&Math.abs(innerHeight-H)<160)return;lastW=innerWidth;size()});
 addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
 const addShoot=(x,y)=>{if(motion())shoot.push({x:x??Math.random()*W,y:y??Math.random()*H*.5,vx:-(6+Math.random()*4),vy:3+Math.random()*2,l:1})};
-function skyFrame(){tS+=.016;speed+=(target-speed)*.05;form+=(formT-form)*.045;if(!motion()){speed=target=0;form=formT}
+function skyFrame(){if(!skyOn()||!W)return;tS+=.016;speed+=(target-speed)*.05;form+=(formT-form)*.045;if(!motion()){speed=target=0;form=formT}
   const SC=TH.scene,pale=TH.name==='lunar';cx.fillStyle=col('bg');cx.fillRect(0,0,W,H);cx.drawImage(nebula,0,0);
   {const de=root,pr=Math.min(1,Math.max(0,scrollY/Math.max(1,de.scrollHeight-H))),st=SC.prog,f=pr*(st.length-1),k=Math.min(st.length-2,Math.floor(f)),u=f-k,c=st[k].map((v,i)=>Math.round(v+(st[k+1][i]-v)*u));
    const tg=cx.createRadialGradient(W*.5,H*1.1,0,W*.5,H*1.1,Math.max(W,H)*1.1);tg.addColorStop(0,`rgba(${c},${SC.progA})`);tg.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=tg;cx.fillRect(0,0,W,H)}
@@ -81,9 +83,11 @@ function skyFrame(){tS+=.016;speed+=(target-speed)*.05;form+=(formT-form)*.045;i
   shoot=shoot.filter(s=>s.l>0);
   for(const s of shoot){s.x+=s.vx;s.y+=s.vy;s.l-=.012;const g=cx.createLinearGradient(s.x,s.y,s.x-s.vx*14,s.y-s.vy*14);g.addColorStop(0,`rgba(${SC.shoot},${s.l})`);g.addColorStop(1,`rgba(${SC.shoot},0)`);cx.strokeStyle=g;cx.lineWidth=2.5;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x-s.vx*14,s.y-s.vy*14);cx.stroke()}}
 loops.add(skyFrame);statics.add(skyFrame);
-addEventListener('themechange',()=>{paintNebula(nebula.getContext('2d'));if(!motion()||!rafOn)skyFrame();syncSettings()});
+addEventListener('themechange',()=>{if(skyOn()&&W){paintNebula(nebula.getContext('2d'));if(!motion()||!rafOn)skyFrame()}syncSettings()});
 size();
-const warp=(d=2200)=>{if(!motion())return;target=4;rumble(2);setTimeout(()=>target=0,d)};
+/* effet demandé hors du mode exploration : le ciel s'affiche le temps de l'effet, puis disparaît */
+let skyT=0;const borrowSky=ms=>{if(isRec()||isXp())return;body.classList.add('sky-on');if(!W||cv.width<2)size();startTicker();clearTimeout(skyT);if(ms)skyT=setTimeout(()=>body.classList.remove('sky-on'),ms)};
+const warp=(d=2200)=>{if(!motion()||isRec())return;borrowSky(d+1600);target=4;rumble(2);setTimeout(()=>target=0,d)};
 
 /* ---------- constellation du nom ---------- */
 function makeCons(txt){const oc=document.createElement('canvas');oc.width=W;oc.height=H;const o=oc.getContext('2d',{willReadFrequently:true});
@@ -94,9 +98,9 @@ function makeCons(txt){const oc=document.createElement('canvas');oc.width=W;oc.h
   consStep=step;const pool=stars.slice().sort(()=>Math.random()-.5);stars.forEach(s=>s.tx=null);cons=[];
   pts.forEach(([x,y],k)=>{const s=pool[k];s.tx=x;s.ty=y;s.dx=x;s.dy=y;cons.push(s)})}
 let consTimer=0;
-function constellation(){makeCons('SEYID');formT=1;body.classList.add('cons');chime();if(!motion())skyFrame();
+function constellation(){if(isRec())return;borrowSky(6200);if(!W)size();makeCons('SEYID');formT=1;body.classList.add('cons');chime();if(!motion())skyFrame();
   clearTimeout(consTimer);consTimer=setTimeout(()=>{formT=0;body.classList.remove('cons');if(!motion())skyFrame()},5000)}
-const setSky=n=>{skyMode=((n%4)+4)%4;langCbs.forEach(f=>f.sky&&f());if(!motion())skyFrame()};
+const setSky=n=>{borrowSky(0);skyMode=((n%4)+4)%4;langCbs.forEach(f=>f.sky&&f());if(!motion())skyFrame()};
 
 /* ---------- son (désactivé par défaut, préférence mémorisée) ---------- */
 let AC=null,sound=store.get('sound')==='1';
@@ -110,40 +114,27 @@ let lastBlip=0,lastEl=null;
 document.addEventListener('pointerover',e=>{const el=e.target.closest?.('a,button,.proj');if(!el||el===lastEl)return;lastEl=el;const n=performance.now();if(n-lastBlip<90)return;lastBlip=n;tone(880,1500,.07,.03)});
 
 /* ---------- navigation : menus déroulants, passage automatique au menu hamburger ---------- */
-const nav=$('#nav'),burger=$('#burger'),menu=$('#menu'),links=$('#links'),tools=$('#navTools');
-const closeDD=except=>$$('#nav .dd > button').forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');$('#'+b.getAttribute('aria-controls')).hidden=true}});
-$$('#nav .dd > button').forEach(b=>{const sub=$('#'+b.getAttribute('aria-controls'));
-  b.addEventListener('click',e=>{e.stopPropagation();const open=b.getAttribute('aria-expanded')!=='true';closeDD(b);b.setAttribute('aria-expanded',open);sub.hidden=!open;if(open&&e.detail===0)sub.querySelector('a')?.focus()});
-  sub.addEventListener('keydown',e=>{const a=[...sub.querySelectorAll('a')],i=a.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();a[(i+1)%a.length].focus()}if(e.key==='ArrowUp'){e.preventDefault();a[(i-1+a.length)%a.length].focus()}})});
-document.addEventListener('click',e=>{if(!e.target.closest('#nav .dd'))closeDD()});
-const setMenu=open=>{nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',t(open?'nav.close':'nav.menu'));body.classList.toggle('menu-open',open)};
+const nav=$('#nav'),burger=$('#burger'),menu=$('#menu');
+const setMenu=open=>{if(open&&!nav.classList.contains('collapsed'))return;nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',t(open?'nav.close':'nav.menu'));body.classList.toggle('menu-open',open)};
 burger.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
 menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;const dd=$('#nav .dd > button[aria-expanded="true"]');if(dd){closeDD();dd.focus()}else if(nav.classList.contains('open')){setMenu(false);burger.focus()}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(nav.classList.contains('open')){setMenu(false);burger.focus()}});
 document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false)});
-/* Le menu complet n'est affiché que s'il tient réellement dans la largeur disponible. */
-function fitNav(){const was=nav.classList.contains('collapsed');
-  /* 1) menu complet ; 2) version serrée (logo seul, sans raccourci clavier) ; 3) menu hamburger */
-  const cs=getComputedStyle(nav),avail=nav.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  const fits=()=>{const g=parseFloat(cs.columnGap||0)+parseFloat(getComputedStyle(links.parentNode).columnGap||0);
-    return $('#nav .brand').offsetWidth+links.scrollWidth+tools.scrollWidth+g+24<=avail};
-  nav.classList.remove('collapsed','tight');let col=false;
-  if(!fits()){nav.classList.add('tight');if(!fits()){nav.classList.remove('tight');col=true}}
-  nav.classList.toggle('collapsed',col);if(!col&&nav.classList.contains('open'))setMenu(false);if(was!==col)closeDD()}
-new ResizeObserver(()=>fitNav()).observe(nav);document.fonts&&document.fonts.ready.then(fitNav);
-$$('#links a').forEach(a=>{const p=a.getAttribute('href');if(p===location.pathname||(a.dataset.sec&&body.dataset.sec===a.dataset.sec))a.setAttribute('aria-current','page')});
-$$('#nav .dd').forEach(d=>{if(d.querySelector('[aria-current]'))d.querySelector('button').classList.add('on')});
+const NARROW=matchMedia('(max-width:860px),(max-height:500px) and (pointer:coarse)');
+function fitNav(){const c=NARROW.matches;nav.classList.toggle('collapsed',c);if(!c&&nav.classList.contains('open'))setMenu(false)}
+NARROW.addEventListener('change',fitNav);fitNav();
+$$('#links a').forEach(a=>{const p=a.getAttribute('href');if(p===location.pathname||(a.dataset.sec&&(body.dataset.sec===a.dataset.sec||(a.dataset.sec==='explorer'&&['labs','more'].includes(body.dataset.sec)))))a.setAttribute('aria-current','page')});
 let scrollQ=false;
-addEventListener('scroll',()=>{if(scrollQ)return;scrollQ=true;requestAnimationFrame(()=>{scrollQ=false;$('#prog').style.width=(root.scrollTop/Math.max(1,root.scrollHeight-root.clientHeight)*100)+'%';if(!rafOn)skyFrame();scrollCbs.forEach(f=>f())})},{passive:true});
+addEventListener('scroll',()=>{if(scrollQ)return;scrollQ=true;requestAnimationFrame(()=>{scrollQ=false;$('#prog').style.width=(root.scrollTop/Math.max(1,root.scrollHeight-root.clientHeight)*100)+'%';if(!rafOn&&skyOn())skyFrame();scrollCbs.forEach(f=>f())})},{passive:true});
 
 /* ---------- curseur en orbite ---------- */
 const cur=$('#cur');let cxp=-100,cyp=-100,ux=-100,uy=-100;
-if(fine&&cur){addEventListener('pointermove',e=>{ux=e.clientX;uy=e.clientY;cur.classList.toggle('big',!!e.target.closest?.('a,button,.proj,#pw'))},{passive:true});
+if(fine&&cur){addEventListener('pointermove',e=>{if(!isXp())return;ux=e.clientX;uy=e.clientY;cur.classList.toggle('big',!!e.target.closest?.('a,button,.proj,#pw'))},{passive:true});
   loops.add(()=>{cxp+=(ux-cxp)*.2;cyp+=(uy-cyp)*.2;cur.style.transform=`translate(${cxp}px,${cyp}px)`})}
 
 /* ---------- titres qui se décodent ---------- */
 {const glyph='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/*#+=';
- const decode=h=>{const txt=h.textContent;h.dataset.t=txt;if(!motion()||LANG==='ar')return;const t0=performance.now(),dur=800;
+ const decode=h=>{const txt=h.textContent;h.dataset.t=txt;if(!motion()||!isXp()||LANG==='ar')return;const t0=performance.now(),dur=800;
    const f=n=>{if(h.dataset.t!==txt)return;const p=Math.min(1,(n-t0)/dur);h.textContent=[...txt].map((ch,i)=>ch===' '||i/txt.length<p?ch:glyph[Math.random()*glyph.length|0]).join('');if(p<1)requestAnimationFrame(f);else h.textContent=txt};requestAnimationFrame(f)};
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);decode(e.target)}}),{threshold:.6});
  addEventListener('DOMContentLoaded',()=>$$('main section > .wrap > h2').forEach(h=>io.observe(h)))}
@@ -188,7 +179,7 @@ function applyTexts(){
   $$('[data-i18n-title]').forEach(el=>el.setAttribute('title',t(el.dataset.i18nTitle)));
   const tk=body.dataset.title||'',pj=tk.startsWith('proj:')&&(window.CONTENT.projects||[]).find(p=>p.slug===tk.slice(5));
   if(tk!=='raw')document.title=pj?L(pj.t)+' | Seyid Ahmedsalem Cheikh':tk?t(tk)+(PAGE==='home'?'':' | Seyid Ahmedsalem Cheikh'):t('meta.title')}
-function applyLang(l){if(!I[l])l='fr';LANG=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';store.set('lang',l);
+function applyLang(l,silent){if(!I[l])l='fr';LANG=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';if(!silent)store.set('lang',l);
   applyTexts();$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   burger.setAttribute('aria-label',t(nav.classList.contains('open')?'nav.close':'nav.menu'));
   langCbs.forEach(f=>{try{f(l)}catch(e){console.error(e)}});syncSettings();if(!motion())drawStatics();requestAnimationFrame(fitNav)}
@@ -199,24 +190,32 @@ const sysReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const calmPref=()=>{const v=store.get('calm');return v==='1'||(v===null&&sysReduce)};
 function updateMotion(){const calm=calmPref()||isRec(),was=body.classList.contains('calm');body.classList.toggle('calm',calm);
   if(calm){target=speed=0;drawStatics()}else startTicker();if(was!==calm)dispatchEvent(new Event('motionchange'));syncSettings()}
-function setRec(on,silent){body.classList.toggle('rec',on);store.set('mode',on?'rec':'explore');
-  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.mode==='rec')===on));
+/* trois expériences : 'pro' (par défaut), 'explore' (choisie), 'rec' (recruteur) */
+const mode=()=>isRec()?'rec':isXp()?'explore':'pro';
+function setMode(m,silent){const on=m==='rec',xp=m==='explore';body.classList.toggle('rec',on);body.classList.toggle('xp',xp);body.classList.remove('sky-on');
+  if(!silent)m==='pro'?store.del('mode'):store.set('mode',m);
+  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  if(xp&&!W)size();syncAstro();
   if(on){closeGame();if(sound){sound=false;langCbs.forEach(f=>f.snd&&f())}}
-  applyTexts();updateMotion();modeCbs.forEach(f=>{try{f(on)}catch(e){console.error(e)}});requestAnimationFrame(fitNav)}
-$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.mode==='rec';setMenu(false);if(on!==isRec()){setRec(on);scrollTo({top:0,behavior:'auto'})}}));
+  applyTexts();updateMotion();if(xp){startTicker();if(!motion())skyFrame()}modeCbs.forEach(f=>{try{f(on)}catch(e){console.error(e)}});dispatchEvent(new Event('experiencechange'));requestAnimationFrame(fitNav)}
+const setRec=on=>setMode(on?'rec':'pro');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMenu(false);if(b.dataset.mode!==mode())setMode(b.dataset.mode)});
 const setCalm=on=>{store.set('calm',on?'1':'0');updateMotion()};
 const setQuality=q=>{if(!QUAL.includes(q))return;quality=q;store.set('quality',q);size();dispatchEvent(new Event('qualitychange'));syncSettings()};
-const setAstro=v=>{store.set('astro',v);body.classList.toggle('astro-off',v==='hidden');body.classList.toggle('astro-left',v==='left');syncSettings();dispatchEvent(new Event('astrochange'))};
-setAstro(['left','right','hidden'].includes(store.get('astro'))?store.get('astro'):'right');
+/* astronaute : masqué par défaut. Il apparaît en exploration sur ordinateur, ou si le visiteur l'active dans les réglages. */
+const astroNow=()=>{const v=store.get('astro');if(isRec())return'hidden';return['left','right','hidden'].includes(v)?v:isXp()&&matchMedia('(min-width:861px)').matches?'right':'hidden'};
+function syncAstro(){const v=astroNow();body.classList.toggle('astro-off',v==='hidden');body.classList.toggle('astro-left',v==='left');
+  if(v!=='hidden'&&window.APP)load('/js/astro.js').catch(()=>{});dispatchEvent(new Event('astrochange'))}
+const setAstro=v=>{store.set('astro',v);syncAstro();syncSettings()};
 
 /* ---------- panneau de réglages ---------- */
 var SD=$('#settings');
 function syncSettings(){if(!SD)return;const set=(n,v)=>{const r=SD.querySelector(`input[name="${n}"][value="${v}"]`);if(r)r.checked=true};
-  set('s-lang',LANG);set('s-mode',isRec()?'rec':'explore');set('s-anim',calmPref()?'calm':'full');set('s-q',quality);set('s-astro',store.get('astro')||'right');set('s-theme',TH.pref);
+  set('s-lang',LANG);set('s-mode',mode());set('s-anim',calmPref()?'calm':'full');set('s-q',quality);set('s-astro',astroNow());set('s-theme',TH.pref);
   const sn=SD.querySelector('input[name="s-snd"]');if(sn)sn.checked=sound;SD.querySelector('.s-recnote').hidden=!isRec()}
 if(SD){SD.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;
-    if(n==='s-lang')applyLang(v);else if(n==='s-mode')setRec(v==='rec');else if(n==='s-anim')setCalm(v==='calm');else if(n==='s-q')setQuality(v);else if(n==='s-snd')setSound(e.target.checked);else if(n==='s-astro')setAstro(v);else if(n==='s-theme')TH.set(v)});
-  $$('[data-settings]').forEach(b=>b.addEventListener('click',()=>{setMenu(false);syncSettings();SD.showModal()}));
+    if(n==='s-lang')applyLang(v);else if(n==='s-mode')setMode(v);else if(n==='s-anim')setCalm(v==='calm');else if(n==='s-q')setQuality(v);else if(n==='s-snd')setSound(e.target.checked);else if(n==='s-astro')setAstro(v);else if(n==='s-theme')TH.set(v)});
+  document.addEventListener('click',e=>{if(e.target.closest('[data-settings]')){setMenu(false);syncSettings();SD.showModal()}});
   SD.addEventListener('click',e=>{if(e.target===SD||e.target.closest('[data-close]'))SD.close()});
   $('#sReset')?.addEventListener('click',()=>{['theme','lang','mode','calm','quality','sound','astro','profil'].forEach(k=>store.del(k));location.reload()})}
 
@@ -224,6 +223,7 @@ if(SD){SD.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-mail]');if(b){const a=mailAddr(),lab=b.querySelector('span')||b,old=lab.textContent,done=()=>{lab.textContent=t('ctl.copied');setTimeout(()=>lab.textContent=old,1800)};
   (navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(done).catch(()=>{location.href=mailHref()})}
   if(e.target.closest('[data-print]'))window.print();
+  if(e.target.closest('[data-top]')){e.preventDefault();scrollTo({top:0,behavior:motion()?'smooth':'auto'});$('#main').focus({preventScroll:true})}
   if(e.target.closest('[data-game]')){e.preventDefault();openGame()}});
 
 /* ---------- chargement à la demande ---------- */
@@ -237,19 +237,19 @@ window.APP={c:TH.c,hex:TH.hex,themes:TH,t,L,esc,$,$$,store,loops,statics,startTi
   get lang(){return LANG},get quality(){return quality},get sound(){return sound},get skyMode(){return skyMode},
   three:()=>window.THREE?Promise.resolve(window.THREE):load(THREE_URL).then(()=>window.THREE),
   onLang:f=>langCbs.add(f),onMode:f=>modeCbs.add(f),onScroll:f=>scrollCbs.add(f),mods:{},
-  applyLang,setRec,setCalm,setQuality,setSound,setAstro,setMenu,
+  isXp,mode,setMode,applyLang,setRec,setCalm,setQuality,setSound,setAstro,setMenu,
   /* changement de page avec la transition hyperespace (si les animations sont actives) */
-  go(url){if(!motion()){location.href=url;return}const z=$('#zoom');if(z){z.hidden=false;z.classList.remove('go');void z.offsetWidth;z.classList.add('go')}target=2.5;setTimeout(()=>location.href=url,420)}};
+  go(url){if(!motion()||!isXp()){location.href=url;return}const z=$('#zoom');if(z){z.hidden=false;z.classList.remove('go');void z.offsetWidth;z.classList.add('go')}target=2.5;setTimeout(()=>location.href=url,420)}};
 addEventListener('pageshow',e=>{if(e.persisted){target=0;const z=$('#zoom');if(z)z.hidden=true}});
 
 /* ---------- démarrage (après les scripts de page, qui s'enregistrent avant) ---------- */
 addEventListener('DOMContentLoaded',()=>{
-  if(qs.get('mode')==='recruteur'||qs.get('mode')==='recruiter')store.set('mode','rec');
-  if(qs.get('mode')==='exploration')store.set('mode','explore');
-  const ql=qs.get('lang');
-  setRec(store.get('mode')==='rec',true);
-  applyLang(['fr','en','ar'].includes(ql)?ql:(store.get('lang')||'fr'));
+  const qm={recruteur:'rec',recruiter:'rec',exploration:'explore',professionnel:'pro'}[qs.get('mode')];
+  const ql=qs.get('lang'),okl=['fr','en','ar'].includes(ql);
+  setMode(qm||mode(),!qm);
+  applyLang(okl?ql:(store.get('lang')||'fr'),!okl);
+  $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
   /* ancre dans l'URL : on s'y place une fois le contenu rendu */
-  if(/^#[\w-]+$/.test(location.hash)){const el=document.getElementById(location.hash.slice(1));if(el){const go=()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav.offsetHeight||64)-8,behavior:'instant'});requestAnimationFrame(go);addEventListener('load',()=>setTimeout(go,60),{once:true})}}
+  if(/^#[\w-]+$/.test(location.hash)){const el=document.getElementById(location.hash.slice(1));if(el){if(el.tagName==='DETAILS')el.open=true;const go=()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav.offsetHeight||64)-8,behavior:'instant'});requestAnimationFrame(go);addEventListener('load',()=>setTimeout(go,60),{once:true})}}
   startTicker();body.classList.add('ready')});
 }

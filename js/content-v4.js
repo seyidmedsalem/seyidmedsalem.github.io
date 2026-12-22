@@ -1,0 +1,156 @@
+/* Version 4 (refonte minimaliste) : textes courts dans les trois langues et illustrations au trait.
+   Les illustrations n'utilisent que les variables du thème : un seul accent, le reste en gris. */
+(function () {
+  const I = window.I18N, K = window.CONTENT;
+  const add = (fr, en, ar) => { Object.assign(I.fr, fr); Object.assign(I.en, en); Object.assign(I.ar, ar); };
+
+  /* titres complets des deux projets en microservices */
+  const T = (id, fr, en, ar) => { const p = K.projects.find(x => x.id === id); if (p) p.t = { fr, en, ar }; };
+  T('tournois', 'Tournois sportifs en microservices', 'Sports tournaments in microservices', 'بطولات رياضية بالخدمات المصغّرة');
+  T('ecommerce', 'E-commerce en microservices', 'E-commerce in microservices', 'تجارة إلكترونية بالخدمات المصغّرة');
+  /* trois technologies principales, dans l'ordre affiché */
+  const MAIN = { irrigation: ['ESP32', 'MQTT', 'React'], tournois: ['Spring Boot', 'Spring Cloud', 'Docker'], ecommerce: ['Spring Boot', 'OpenFeign', 'Docker'], ascenseur: ['Java', 'Threads', 'Swing'], pharmacie: ['Web'], nicmr: ['Web', 'Dashboard'] };
+  K.projects.forEach(p => { p.main = MAIN[p.id] || p.tags.slice(0, 3); ['fr', 'en', 'ar'].forEach(l => { I[l]['pjt.' + p.id] = p.t[l]; }); });
+
+  add({
+    'lang.title': 'Langues', 'gh.lead': 'Mes contributions publiques, mises à jour chaque jour.', 'gh.title': 'Activité GitHub', 'master.title': 'Modules du Master', 'master.lead': 'Deux semestres étudiés, le troisième en cours, puis le stage de fin d\'études.', 'sk.also': 'J\'utilise ou j\'étudie aussi', 'nav.explorer': 'Explorer', 'nav.settings': 'Réglages', 'nav.exitxp': 'Quitter l\'exploration', 'nav.exitrec': 'Quitter le mode recruteur', 'page.explorer': 'Explorer',
+    'hero.badge': 'Disponible pour un stage PFE en 2027', 'hero.job': 'Développeur Full-Stack & IoT',
+    'hero.intro': 'Étudiant en Master 2 à Rabat, je développe des applications web, des architectures distribuées et des objets connectés.',
+    'hero.mail': 'E-mail',
+    'home.projT': 'Mes projets', 'home.projS': 'Trois projets personnels, avec leur code sur GitHub.', 'home.discover': 'Découvrir le projet', 'home.allP': 'Voir tous mes projets',
+    'pjs.irrigation': 'Système IoT qui surveille l\'humidité du sol et automatise l\'arrosage.',
+    'pjs.tournois': 'Gestion de tournois en services indépendants, derrière une passerelle.',
+    'pjs.ecommerce': 'Produits, clients et commandes en services qui communiquent.',
+    'pjs.ascenseur': 'Simulation multithread d\'un ascenseur de cinq étages, en temps réel.',
+    'pjs.pharmacie': 'Gestion des stocks, des ventes et des fournisseurs, en équipe.',
+    'pjs.nicmr': 'Application web de suivi de l\'état des noms de domaine.',
+    'tl.title': 'Mon parcours', 'tl.all': 'Découvrir mon parcours complet',
+    'tl.1y': '2025 – 2027', 'tl.1t': 'Master Ingénierie du Développement Logiciel et Décisionnel', 'tl.1o': 'Université Mohammed V de Rabat',
+    'tl.2y': '2024', 'tl.2t': 'Stage chez Syskat', 'tl.2o': 'Développement d\'une application de gestion de pharmacie',
+    'tl.3y': '2023', 'tl.3t': 'Stage chez NIC.mr', 'tl.3o': 'Développement d\'une application de suivi des domaines .mr',
+    'tl.4y': '2022 – 2025', 'tl.4t': 'Licence Informatique et Gestion', 'tl.4o': 'ISCAE, Nouakchott',
+    'sk4.title': 'Compétences', 'sk4.back': 'Backend', 'sk4.front': 'Frontend', 'sk4.iot': 'IoT et infrastructure', 'sk4.data': 'Data et décisionnel', 'sk4.dataNote': 'Étudié pendant mon Master', 'sk4.mobile': 'Mobile', 'sk4.all': 'Explorer mes compétences',
+    'ct.title': 'Travaillons ensemble', 'ct.text': 'Je recherche un stage de fin d\'études en 2027. Vous souhaitez discuter d\'une opportunité ou d\'un projet ? Écrivez-moi.', 'ct.cta': 'Me contacter',
+    'contact.title': 'Travaillons ensemble', 'contact.lead': 'Je recherche un stage de fin d\'études en 2027. Écrivez-moi, je réponds par e-mail.',
+    'foot.up': 'Retour en haut',
+    'proj.title': 'Mes projets', 'proj.lead': 'Projets personnels et applications réalisées en stage.',
+    'labs.lead': 'Trois démonstrations interactives, exécutées dans votre navigateur.', 'labs.go': 'Ouvrir',
+    'lbs.arch': 'Suivez un message à travers une architecture IoT ou des microservices.', 'lbs.play': 'Lancez du code et observez ce qu\'il fait, étape par étape.', 'lbs.data': 'Manipulez des algorithmes de machine learning et de BI.',
+    'lab.lead': 'Suivez un message, du capteur au tableau de bord ou d\'un service à l\'autre.', 'pg.lead': 'Choisissez une démonstration, lancez-la et lisez son code.', 'dl.lead': 'Des algorithmes de data science à manipuler, avec leur code Python.', 'dl.leadShort': 'Des algorithmes de data science à manipuler.',
+    'lt.sim': 'Simulation', 'lt.par': 'Paramètres', 'lt.exp': 'Explication', 'lt.code': 'Code', 'lt.log': 'Messages', 'lt.res': 'Résultats', 'lt.label': 'Parties du laboratoire',
+    'voy.title': 'Mon parcours', 'voy.lead': 'De Nouakchott à Rabat : mes études et mes deux stages.', 'jn.tl': 'Études et stages', 'jn.more': 'Détails',
+    'jn.earthT': 'Mon voyage sur la Terre', 'jn.earthL': 'Le même parcours, étape par étape, sur une carte.', 'jn.earthB': 'Explorer mon voyage en 3D', 'jn.load': 'Chargement…',
+    'jn.docs': 'CV et documents', 'jn.master': 'Voir les modules du Master',
+    'sk.title': 'Compétences', 'sk.lead': 'Ce que j\'utilise dans mes projets et ce que j\'étudie en Master.', 'sk.viewT': 'Vue interactive', 'sk.viewL': 'Mes domaines sous forme de système solaire.', 'gh.moreT': 'Vues détaillées de l\'activité',
+    'ex.title': 'Explorer', 'ex.lead': 'Démonstrations, ressources et expériences facultatives.', 'ex.search': 'Rechercher sur le site',
+    'ex.g1': 'Laboratoires', 'ex.g2': 'Découvrir', 'ex.g3': 'Ressources',
+    'ex.uni': 'Mon univers 3D', 'ex.uniD': 'Pilotez un vaisseau entre les pages du site.', 'ex.cine': 'Présentation de 30 secondes', 'ex.cineD': 'Mon parcours, raconté en six scènes.',
+    'ex.term': 'Terminal interactif', 'ex.termD': 'Le portfolio en ligne de commande.', 'ex.sk': 'Visualisation des compétences', 'ex.skD': 'Mes domaines en système solaire.', 'ex.ai': 'Assistant SEYID AI', 'ex.aiD': 'Posez une question sur mon profil. Rien n\'est envoyé.',
+    'ex.st': 'Études techniques', 'ex.stD': 'Des décisions tirées du code de mes projets.', 'ex.gh': 'Activité GitHub', 'ex.ghD': 'Mes contributions sur douze mois.', 'ex.jr': 'Journal technique', 'ex.jrD': 'Notes et retours d\'expérience.', 'ex.doc': 'Documents', 'ex.docD': 'CV et documents publics.',
+    'xp.title': 'Mode exploration', 'xp.off': 'Ciel animé, astronaute, mini-jeu et effets spatiaux. Désactivé par défaut, il reste actif jusqu\'à ce que vous le quittiez.', 'xp.on': 'Le mode exploration est actif sur tout le site.',
+    'xp.start': 'Activer l\'exploration', 'xp.stop': 'Revenir à l\'expérience principale', 'xp.tools': 'Effets', 'xp.launch': 'Compte à rebours', 'xp.card': 'Ma carte de visite', 'xp.game': 'Mini-jeu de la fusée', 'xp.pres': 'Visite automatique',
+    'prof.title': 'Personnaliser ma visite', 'prof.lead': 'Choisissez un profil pour voir les pages qui vous concernent.',
+    'ctl.pro': 'Professionnel', 'set.persoB': 'Choisir un profil de visite', 'set.perso': 'Personnalisation', 'set.modeNote': 'L\'exploration ajoute le ciel animé et les effets spatiaux.', 'set.astroShow': 'Afficher l\'astronaute',
+    'm.summary': 'Résumé', 'm.tech': 'Technologies', 'm.demoT': 'Démonstration', 'm.code4': 'Code source', 'm.sol4': 'Solution', 'm.openLab': 'Ouvrir la démonstration', 'm.more': 'Pour aller plus loin', 'm.noDemo': '', 'm.all': 'Tous mes projets'
+  }, {
+    'lang.title': 'Languages', 'gh.lead': 'My public contributions, updated every day.', 'gh.title': 'GitHub activity', 'master.title': 'Master\'s modules', 'master.lead': 'Two semesters completed, the third in progress, then the final-year internship.', 'sk.also': 'I also use or study', 'nav.explorer': 'Explore', 'nav.settings': 'Settings', 'nav.exitxp': 'Leave exploration', 'nav.exitrec': 'Leave recruiter mode', 'page.explorer': 'Explore',
+    'hero.badge': 'Available for a final-year internship in 2027', 'hero.job': 'Full-Stack & IoT Developer',
+    'hero.intro': 'Second-year Master\'s student in Rabat, I build web applications, distributed architectures and connected devices.',
+    'hero.mail': 'Email',
+    'home.projT': 'My projects', 'home.projS': 'Three personal projects, with their code on GitHub.', 'home.discover': 'See the project', 'home.allP': 'See all my projects',
+    'pjs.irrigation': 'IoT system that monitors soil moisture and automates watering.',
+    'pjs.tournois': 'Tournament management split into independent services.',
+    'pjs.ecommerce': 'Products, customers and orders as services that communicate.',
+    'pjs.ascenseur': 'Real-time multithreaded simulation of a five-floor elevator.',
+    'pjs.pharmacie': 'Stock, sales and supplier management, built with a team.',
+    'pjs.nicmr': 'Web application that tracks the status of domain names.',
+    'tl.title': 'My background', 'tl.all': 'See my full background',
+    'tl.1y': '2025 – 2027', 'tl.1t': 'Master\'s in Software and Decision Systems Engineering', 'tl.1o': 'Mohammed V University, Rabat',
+    'tl.2y': '2024', 'tl.2t': 'Internship at Syskat', 'tl.2o': 'Development of a pharmacy management application',
+    'tl.3y': '2023', 'tl.3t': 'Internship at NIC.mr', 'tl.3o': 'Development of an application to monitor .mr domains',
+    'tl.4y': '2022 – 2025', 'tl.4t': 'Bachelor\'s in Computer Science and Management', 'tl.4o': 'ISCAE, Nouakchott',
+    'sk4.title': 'Skills', 'sk4.back': 'Backend', 'sk4.front': 'Frontend', 'sk4.iot': 'IoT and infrastructure', 'sk4.data': 'Data and decision support', 'sk4.dataNote': 'Studied during my Master\'s', 'sk4.mobile': 'Mobile', 'sk4.all': 'Explore my skills',
+    'ct.title': 'Let\'s work together', 'ct.text': 'I am looking for a final-year internship in 2027. Want to discuss an opportunity or a project? Write to me.', 'ct.cta': 'Contact me',
+    'contact.title': 'Let\'s work together', 'contact.lead': 'I am looking for a final-year internship in 2027. Write to me, I reply by email.',
+    'foot.up': 'Back to top',
+    'proj.title': 'My projects', 'proj.lead': 'Personal projects and applications built during internships.',
+    'labs.lead': 'Three interactive demos that run in your browser.', 'labs.go': 'Open',
+    'lbs.arch': 'Follow a message through an IoT architecture or microservices.', 'lbs.play': 'Run code and watch what it does, step by step.', 'lbs.data': 'Try out machine learning and BI algorithms.',
+    'lab.lead': 'Follow a message from the sensor to the dashboard, or from one service to another.', 'pg.lead': 'Pick a demo, run it and read its code.', 'dl.lead': 'Data science algorithms to try out, with their Python code.', 'dl.leadShort': 'Data science algorithms to try out.',
+    'lt.sim': 'Simulation', 'lt.par': 'Settings', 'lt.exp': 'Explanation', 'lt.code': 'Code', 'lt.log': 'Messages', 'lt.res': 'Results', 'lt.label': 'Parts of the lab',
+    'voy.title': 'My background', 'voy.lead': 'From Nouakchott to Rabat: my studies and my two internships.', 'jn.tl': 'Studies and internships', 'jn.more': 'Details',
+    'jn.earthT': 'My journey on the globe', 'jn.earthL': 'The same path, step by step, on a map.', 'jn.earthB': 'Explore my journey in 3D', 'jn.load': 'Loading…',
+    'jn.docs': 'CV and documents', 'jn.master': 'See the Master\'s modules',
+    'sk.title': 'Skills', 'sk.lead': 'What I use in my projects and what I study in my Master\'s.', 'sk.viewT': 'Interactive view', 'sk.viewL': 'My fields as a solar system.', 'gh.moreT': 'Detailed activity views',
+    'ex.title': 'Explore', 'ex.lead': 'Demos, resources and optional experiences.', 'ex.search': 'Search the site',
+    'ex.g1': 'Labs', 'ex.g2': 'Discover', 'ex.g3': 'Resources',
+    'ex.uni': 'My 3D universe', 'ex.uniD': 'Fly a ship between the pages of the site.', 'ex.cine': '30-second presentation', 'ex.cineD': 'My background, told in six scenes.',
+    'ex.term': 'Interactive terminal', 'ex.termD': 'The portfolio on the command line.', 'ex.sk': 'Skills visualisation', 'ex.skD': 'My fields as a solar system.', 'ex.ai': 'SEYID AI assistant', 'ex.aiD': 'Ask a question about my profile. Nothing is sent.',
+    'ex.st': 'Technical stories', 'ex.stD': 'Decisions taken from my projects\' code.', 'ex.gh': 'GitHub activity', 'ex.ghD': 'My contributions over twelve months.', 'ex.jr': 'Technical journal', 'ex.jrD': 'Notes and lessons learned.', 'ex.doc': 'Documents', 'ex.docD': 'CV and public documents.',
+    'xp.title': 'Exploration mode', 'xp.off': 'Animated sky, astronaut, mini-game and space effects. Off by default, it stays on until you leave it.', 'xp.on': 'Exploration mode is on across the whole site.',
+    'xp.start': 'Turn on exploration', 'xp.stop': 'Back to the main experience', 'xp.tools': 'Effects', 'xp.launch': 'Countdown', 'xp.card': 'My business card', 'xp.game': 'Rocket mini-game', 'xp.pres': 'Automatic tour',
+    'prof.title': 'Personalise my visit', 'prof.lead': 'Pick a profile to see the pages that matter to you.',
+    'ctl.pro': 'Professional', 'set.persoB': 'Choose a visit profile', 'set.perso': 'Personalisation', 'set.modeNote': 'Exploration adds the animated sky and space effects.', 'set.astroShow': 'Show the astronaut',
+    'm.summary': 'Summary', 'm.tech': 'Technologies', 'm.demoT': 'Demo', 'm.code4': 'Source code', 'm.sol4': 'Solution', 'm.openLab': 'Open the demo', 'm.more': 'Going further', 'm.all': 'All my projects'
+  }, {
+    'lang.title': 'اللغات', 'gh.lead': 'مساهماتي العامة، تُحدَّث كل يوم.', 'gh.title': 'نشاط GitHub', 'master.title': 'وحدات الماستر', 'master.lead': 'فصلان دُرسا والثالث جارٍ، ثم تدريب نهاية الدراسة.', 'sk.also': 'أستخدم أو أدرس أيضًا', 'nav.explorer': 'استكشف', 'nav.settings': 'الإعدادات', 'nav.exitxp': 'مغادرة الاستكشاف', 'nav.exitrec': 'مغادرة وضع المُوظِّف', 'page.explorer': 'استكشف',
+    'hero.badge': 'متاح لتدريب نهاية الدراسة في 2027', 'hero.job': 'مطوّر Full-Stack وإنترنت الأشياء',
+    'hero.intro': 'طالب في السنة الثانية من الماستر بالرباط، أطوّر تطبيقات الويب والبنيات الموزّعة والأجهزة المتصلة.',
+    'hero.mail': 'البريد',
+    'home.projT': 'مشاريعي', 'home.projS': 'ثلاثة مشاريع شخصية، وشيفرتها على GitHub.', 'home.discover': 'اكتشف المشروع', 'home.allP': 'عرض كل مشاريعي',
+    'pjs.irrigation': 'نظام إنترنت أشياء يراقب رطوبة التربة ويؤتمت الري عن بُعد.',
+    'pjs.tournois': 'منصة لتسيير البطولات مقسّمة إلى خدمات مستقلة خلف بوابة واحدة.',
+    'pjs.ecommerce': 'خدمات للمنتجات والعملاء والطلبات تتواصل فيما بينها خلف بوابة.',
+    'pjs.ascenseur': 'محاكاة متعددة الخيوط لمصعد من خمسة طوابق تُعرض فوريًا.',
+    'pjs.pharmacie': 'تطبيق لتسيير المخزون والمبيعات والموردين، أُنجز مع الفريق في Syskat.',
+    'pjs.nicmr': 'تطبيق ويب لتتبّع حالة أسماء النطاقات، أُنجز في NIC.mr.',
+    'tl.title': 'مساري', 'tl.all': 'اكتشف مساري الكامل',
+    'tl.1y': '2025 – 2027', 'tl.1t': 'ماستر هندسة تطوير البرمجيات والأنظمة القرارية', 'tl.1o': 'جامعة محمد الخامس بالرباط',
+    'tl.2y': '2024', 'tl.2t': 'تدريب في Syskat', 'tl.2o': 'تطوير تطبيق لتسيير صيدلية',
+    'tl.3y': '2023', 'tl.3t': 'تدريب في NIC.mr', 'tl.3o': 'تطوير تطبيق لتتبّع نطاقات ‎.mr',
+    'tl.4y': '2022 – 2025', 'tl.4t': 'إجازة في المعلوماتية والتسيير', 'tl.4o': 'ISCAE، نواكشوط',
+    'sk4.title': 'المهارات', 'sk4.back': 'الواجهة الخلفية', 'sk4.front': 'الواجهة الأمامية', 'sk4.iot': 'إنترنت الأشياء والبنية التحتية', 'sk4.data': 'البيانات ودعم القرار', 'sk4.dataNote': 'درستُها في الماستر', 'sk4.mobile': 'الهاتف', 'sk4.all': 'استكشف مهاراتي',
+    'ct.title': 'لنعمل معًا', 'ct.text': 'أبحث عن تدريب نهاية الدراسة في 2027. هل تودّ مناقشة فرصة أو مشروع؟ راسلني.', 'ct.cta': 'تواصل معي',
+    'contact.title': 'لنعمل معًا', 'contact.lead': 'أبحث عن تدريب نهاية الدراسة في 2027. راسلني وسأردّ عبر البريد الإلكتروني.',
+    'foot.up': 'العودة إلى الأعلى',
+    'proj.title': 'مشاريعي', 'proj.lead': 'مشاريع شخصية وتطبيقات أُنجزت خلال التدريب.',
+    'labs.lead': 'ثلاثة عروض تفاعلية تعمل داخل متصفحك.', 'labs.go': 'افتح',
+    'lbs.arch': 'تتبّع رسالة عبر بنية إنترنت الأشياء أو الخدمات المصغّرة.', 'lbs.play': 'شغّل الشيفرة وشاهد ما تفعله خطوة بخطوة.', 'lbs.data': 'جرّب خوارزميات التعلّم الآلي وذكاء الأعمال.',
+    'lab.lead': 'تتبّع رسالة من المستشعر إلى لوحة التحكم، أو من خدمة إلى أخرى.', 'pg.lead': 'اختر عرضًا وشغّله واقرأ شيفرته.', 'dl.lead': 'خوارزميات علم البيانات للتجربة، مع شيفرة Python.', 'dl.leadShort': 'خوارزميات علم البيانات للتجربة.',
+    'lt.sim': 'المحاكاة', 'lt.par': 'الإعدادات', 'lt.exp': 'الشرح', 'lt.code': 'الشيفرة', 'lt.log': 'الرسائل', 'lt.res': 'النتائج', 'lt.label': 'أقسام المختبر',
+    'voy.title': 'مساري', 'voy.lead': 'من نواكشوط إلى الرباط: دراستي وتدريباي.', 'jn.tl': 'الدراسة والتدريب', 'jn.more': 'التفاصيل',
+    'jn.earthT': 'رحلتي على الأرض', 'jn.earthL': 'المسار نفسه، خطوة بخطوة، على خريطة.', 'jn.earthB': 'استكشف رحلتي بالأبعاد الثلاثة', 'jn.load': 'جارٍ التحميل…',
+    'jn.docs': 'السيرة الذاتية والوثائق', 'jn.master': 'عرض وحدات الماستر',
+    'sk.title': 'المهارات', 'sk.lead': 'ما أستخدمه في مشاريعي وما أدرسه في الماستر.', 'sk.viewT': 'عرض تفاعلي', 'sk.viewL': 'مجالاتي على شكل نظام شمسي.', 'gh.moreT': 'عروض مفصّلة للنشاط',
+    'ex.title': 'استكشف', 'ex.lead': 'عروض وموارد وتجارب اختيارية.', 'ex.search': 'ابحث في الموقع',
+    'ex.g1': 'المختبرات', 'ex.g2': 'اكتشف', 'ex.g3': 'الموارد',
+    'ex.uni': 'كوني ثلاثي الأبعاد', 'ex.uniD': 'قُد مركبة بين صفحات الموقع.', 'ex.cine': 'عرض في 30 ثانية', 'ex.cineD': 'مساري في ستة مشاهد.',
+    'ex.term': 'الطرفية التفاعلية', 'ex.termD': 'الموقع عبر سطر الأوامر.', 'ex.sk': 'عرض المهارات', 'ex.skD': 'مجالاتي على شكل نظام شمسي.', 'ex.ai': 'المساعد SEYID AI', 'ex.aiD': 'اطرح سؤالًا عن ملفي. لا يُرسَل أي شيء.',
+    'ex.st': 'دراسات تقنية', 'ex.stD': 'قرارات مستخرجة من شيفرة مشاريعي.', 'ex.gh': 'نشاط GitHub', 'ex.ghD': 'مساهماتي خلال اثني عشر شهرًا.', 'ex.jr': 'المدوّنة التقنية', 'ex.jrD': 'ملاحظات ودروس مستفادة.', 'ex.doc': 'الوثائق', 'ex.docD': 'السيرة الذاتية والوثائق العامة.',
+    'xp.title': 'وضع الاستكشاف', 'xp.off': 'سماء متحركة ورائد فضاء ولعبة ومؤثرات فضائية. مُعطّل افتراضيًا، ويبقى مفعّلًا إلى أن تغادره.', 'xp.on': 'وضع الاستكشاف مفعّل في كل الموقع.',
+    'xp.start': 'تفعيل الاستكشاف', 'xp.stop': 'العودة إلى التجربة الرئيسية', 'xp.tools': 'المؤثرات', 'xp.launch': 'العدّ التنازلي', 'xp.card': 'بطاقتي المهنية', 'xp.game': 'لعبة الصاروخ', 'xp.pres': 'جولة تلقائية',
+    'prof.title': 'خصّص زيارتي', 'prof.lead': 'اختر ملفًا لعرض الصفحات التي تهمّك.',
+    'ctl.pro': 'مهني', 'set.persoB': 'اختيار ملف زيارة', 'set.perso': 'التخصيص', 'set.modeNote': 'يضيف الاستكشاف السماء المتحركة والمؤثرات الفضائية.', 'set.astroShow': 'إظهار رائد الفضاء',
+    'm.summary': 'ملخّص', 'm.tech': 'التقنيات', 'm.demoT': 'العرض التفاعلي', 'm.code4': 'الشيفرة المصدرية', 'm.sol4': 'الحل', 'm.openLab': 'افتح العرض', 'm.more': 'للمزيد', 'm.all': 'كل مشاريعي'
+  });
+  /* les variantes « mode recruteur » de ces titres n'ont plus de raison d'être : le texte normal est déjà sobre */
+  ['fr', 'en', 'ar'].forEach(l => ['proj.title', 'sk.title', 'voy.title', 'contact.title', 'contact.lead', 'home.projLead'].forEach(k => { delete I[l][k + '.rec']; }));
+
+  /* ---------- illustrations au trait (320 × 180) ---------- */
+  const o = 'fill="none" stroke="var(--art)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"', a = 'fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
+  const orbit = '<g fill="none" stroke="var(--line)" stroke-width="1.5"><circle cx="160" cy="90" r="74"/><circle cx="160" cy="90" r="118"/></g>';
+  const node = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--panel)"/>`;
+  const art = {
+    irrigation: `<g ${o}><path d="M104 138h112"/><path d="M160 138V96"/><path d="M160 112c-4-16-18-22-32-21 1 14 13 24 32 21Z"/><path d="M160 104c3-18 17-27 33-26 0 16-13 28-33 26Z"/></g><g ${a}><path d="M160 30c9 12 14 19 14 26a14 14 0 0 1-28 0c0-7 5-14 14-26Z"/><path d="M196 44a24 24 0 0 1 0 26M208 35a40 40 0 0 1 0 44"/></g>`,
+    tournois: `<g ${o}><path d="M72 46h40v28h32M72 74h40M72 106h40v28h32M72 134h40"/><path d="M248 46h-40v28h-32M248 74h-40M248 106h-40v28h-32M248 134h-40"/></g><g ${a}><circle cx="160" cy="90" r="17" fill="var(--panel)"/><path d="m153 90 5 5 9-10"/></g>`,
+    ecommerce: `<g ${o}><path d="M160 72v20M160 92H92v14M160 92h68v14M160 92v14"/>${node(64, 106, 56, 34)}${node(132, 106, 56, 34)}${node(200, 106, 56, 34)}<path d="M80 123h24M148 123h24M216 123h24"/></g><g ${a}>${node(122, 38, 76, 34)}<path d="M138 55h44m-7-6 7 6-7 6"/></g>`,
+    ascenseur: `<g ${o}><rect x="116" y="26" width="88" height="128" rx="6"/><path d="M116 58h26M116 90h26M116 122h26M178 58h26M178 90h26M178 122h26M160 26v38"/></g><g ${a}><rect x="142" y="64" width="36" height="42" rx="5" fill="var(--panel)"/><path d="M160 64v42M222 78l8-10 8 10M222 102l8 10 8-10"/></g>`,
+    pharmacie: `<g ${o}><rect x="92" y="38" width="136" height="104" rx="8"/><path d="M92 64h136M110 122h32M110 106h22"/><path d="M168 126v-14M184 126v-26M200 126v-36"/></g><g ${a}><path d="M121 74v20M111 84h20"/></g>`,
+    nicmr: `<g ${o}><circle cx="150" cy="90" r="48"/><path d="M102 90h96M150 42c17 14 25 30 25 48s-8 34-25 48c-17-14-25-30-25-48s8-34 25-48Z"/></g><g ${a}><rect x="182" y="102" width="58" height="32" rx="8" fill="var(--panel)"/><path d="m199 118 7 7 14-14"/></g>`,
+    arch: `<g ${o}><path d="M100 90h28M192 90h28"/>${node(52, 70, 48, 40)}${node(220, 70, 48, 40)}<circle cx="76" cy="90" r="6"/><path d="M234 98V86M244 98V80M254 98v-8"/></g><g ${a}>${node(128, 64, 64, 52)}<path d="M146 90h28m-8-7 8 7-8 7"/></g>`,
+    play: `<g ${o}><rect x="84" y="36" width="152" height="108" rx="8"/><path d="M84 58h152"/><circle cx="96" cy="47" r="1.5"/><circle cx="106" cy="47" r="1.5"/><path d="M160 80h52M160 98h36M160 116h44"/></g><g ${a}><path d="m108 84 16 14-16 14"/></g>`,
+    data: `<g ${o}><path d="M92 38v104h136"/><g fill="var(--art)" stroke="none"><circle cx="116" cy="118" r="3.5"/><circle cx="130" cy="108" r="3.5"/><circle cx="146" cy="114" r="3.5"/><circle cx="160" cy="92" r="3.5"/><circle cx="178" cy="86" r="3.5"/><circle cx="190" cy="66" r="3.5"/><circle cx="208" cy="62" r="3.5"/></g></g><g ${a}><path d="M104 128 220 52"/></g>`
+  };
+  K.art = {}; Object.keys(art).forEach(k => { K.art[k] = `<svg class="art" viewBox="0 0 320 180"  aria-hidden="true" focusable="false">${orbit}${art[k]}</svg>`; });
+  K.labs.forEach((l, i) => { l.key = ['arch', 'play', 'data'][i]; });
+})();

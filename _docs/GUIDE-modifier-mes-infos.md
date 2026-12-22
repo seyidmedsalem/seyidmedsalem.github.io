@@ -7,7 +7,7 @@
 | Compétences | `js/i18n.js` | tableau `skills` |
 | Langues parlées | `js/i18n.js` | tableau `langs` |
 | Centres d'intérêt | `js/i18n.js` | objet `hobbies` |
-| Textes de l'accueil et de « À propos » | `js/i18n.js` et `js/content-v3.js` | clés `hero.*`, `about.*`, `home.*` |
+| Textes de l'accueil, des cartes de projets et d'Explorer | `js/content-v4.js` | clés `hero.*`, `pjs.*`, `tl.*`, `sk4.*`, `ct.*`, `ex.*` |
 | Étapes du parcours (Nouakchott → Rabat) | `js/content-extra.js` | `voyage`, `steps` |
 | Modules du Master | `js/content-extra.js` | `sems` |
 | Documents publics (CV…) | `js/content-v3.js` | `CONTENT.documents` |

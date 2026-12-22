@@ -8,63 +8,60 @@
    Dans Lunar Light, les scènes spatiales (globe, univers, jeu, décollage) restent en nuit pour rester lisibles. */
 :root,[data-theme=deep],[data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box){
   color-scheme:dark;
-  --r-bg:5 6 12;--r-panel:12 17 40;--r-panel2:21 26 56;--r-ink:248 250 252;--r-soft:203 210 236;--r-dim:150 159 196;
-  --r-cyan:103 232 249;--r-ice:159 220 255;--r-blue:88 146 255;--r-coral:255 120 106;--r-gold:255 210 125;--r-mint:143 227 176;--r-violet:176 149 252;--r-shade:0 0 0;
-  --on:#05060c;--deep:#0B1026;--pink:#ff9ec7;--peach:#ffb48f;--coral-t:#ffc9c2;--code:#cfe8ff;
-  --s1:#070a18;--s2:#141a3c;--s3:#2a3170;--card-a:.74;--line-a:.17;
+  --r-bg:8 11 18;--r-panel:16 21 31;--r-panel2:22 28 41;--r-ink:245 247 250;--r-soft:164 173 189;--r-dim:150 160 178;--r-line:34 43 58;
+  --r-cyan:131 180 255;--r-ice:131 180 255;--r-blue:131 180 255;--r-coral:255 120 106;--r-gold:255 210 125;--r-mint:143 227 176;--r-violet:176 149 252;--r-shade:0 0 0;
+  --on:#080B12;--deep:#10151F;--art:#5D6B85;--pink:#ff9ec7;--peach:#ffb48f;--coral-t:#ffc9c2;--code:#cfe8ff;
+  --s1:#0B0F18;--s2:#161D2B;--s3:#2A3650;--card-a:1;--line-a:1;
   --tk-k:#c792ea;--tk-s:#c3e88d;--tk-n:#f78c6c;--tk-c:#98a2cf;--tk-f:#82aaff;--tk-t:#ffcb6b;
   --k1:#0FA5C4;--k2:#F0604F;--k3:#9A7BF0;--k4:#B5892A;--k5:#2FA876;--k6:#4F8CFF;--k7:#E0609F;--k8:#8F8F2A;
-  --p1:#ffb08a;--p2:#e2556a;--p3:#3a1748;--p4:#fff3e6;--halo:#ff6f61;--ring1:#67E8F9;--ring2:#FFD27D}
+  --p1:#ffb08a;--p2:#e2556a;--p3:#3a1748;--p4:#fff3e6;--halo:#ff6f61;--ring1:#83B4FF;--ring2:#FFD9B0}
 
 [data-theme=lunar]{
   color-scheme:light;
-  --r-bg:238 241 246;--r-panel:255 255 255;--r-panel2:247 249 252;--r-ink:14 23 48;--r-soft:56 67 96;--r-dim:70 82 110;
-  --r-cyan:9 92 122;--r-ice:28 84 158;--r-blue:34 80 200;--r-coral:176 42 28;--r-gold:124 80 0;--r-mint:16 98 54;--r-violet:86 56 190;--r-shade:38 52 92;
-  --on:#ffffff;--deep:#E3E8F1;--pink:#9C1F68;--peach:#8F420E;--coral-t:#8E1F14;--code:#1B2D5C;
-  --s1:#ffffff;--s2:#E9EDF5;--s3:#D3DBEA;--card-a:.86;--line-a:.24;
+  --r-bg:250 251 253;--r-panel:255 255 255;--r-panel2:244 246 250;--r-ink:16 24 40;--r-soft:89 101 121;--r-dim:89 101 121;--r-line:229 233 240;
+  --r-cyan:49 91 206;--r-ice:49 91 206;--r-blue:49 91 206;--r-coral:176 42 28;--r-gold:124 80 0;--r-mint:16 98 54;--r-violet:86 56 190;--r-shade:38 52 92;
+  --on:#ffffff;--deep:#F4F6FA;--art:#8792A8;--pink:#9C1F68;--peach:#8F420E;--coral-t:#8E1F14;--code:#1B2D5C;
+  --s1:#ffffff;--s2:#E9EDF5;--s3:#D3DBEA;--card-a:1;--line-a:1;
   --tk-k:#7427AE;--tk-s:#2C6418;--tk-n:#A3420E;--tk-c:#58647F;--tk-f:#1D57B0;--tk-t:#7C5000;
   --k1:#0082AB;--k2:#C8372D;--k3:#6D4AE0;--k4:#B97A00;--k5:#1D5FD6;--k6:#15803D;--k7:#C0308A;--k8:#7A5C00;
   --p1:#f4f6fa;--p2:#b9c1d0;--p3:#5b6680;--p4:#8f99ad;--halo:#5B8DEF;--ring1:#2250C8;--ring2:#9AA6BC}
 
 [data-theme=aurora]{
   color-scheme:dark;
-  --r-bg:3 15 21;--r-panel:7 30 38;--r-panel2:13 42 52;--r-ink:241 253 249;--r-soft:194 225 218;--r-dim:158 196 190;
-  --r-cyan:94 234 212;--r-ice:134 239 197;--r-blue:92 174 246;--r-coral:255 134 152;--r-gold:232 221 140;--r-mint:120 236 160;--r-violet:199 166 255;--r-shade:0 6 10;
-  --on:#03131a;--deep:#08222B;--pink:#f59ae0;--peach:#ffc09a;--coral-t:#ffd0d8;--code:#c6fbe9;
-  --s1:#04121a;--s2:#0D2E38;--s3:#1A4B56;--card-a:.76;--line-a:.2;
+  --r-bg:3 15 21;--r-panel:7 30 38;--r-panel2:13 42 52;--r-ink:241 253 249;--r-soft:184 214 208;--r-dim:158 196 190;--r-line:26 58 66;
+  --r-cyan:94 234 212;--r-ice:94 234 212;--r-blue:92 174 246;--r-coral:255 134 152;--r-gold:232 221 140;--r-mint:120 236 160;--r-violet:199 166 255;--r-shade:0 6 10;
+  --on:#03131a;--deep:#08222B;--art:#4F7F80;--pink:#f59ae0;--peach:#ffc09a;--coral-t:#ffd0d8;--code:#c6fbe9;
+  --s1:#04121a;--s2:#0D2E38;--s3:#1A4B56;--card-a:1;--line-a:1;
   --tk-k:#d3a6ff;--tk-s:#9ff0a8;--tk-n:#ffb38a;--tk-c:#8ab3ac;--tk-f:#7cc4ff;--tk-t:#f0dc8a;
   --k1:#12B0A0;--k2:#A97BF5;--k3:#A8962A;--k4:#F0647F;--k5:#4C9BE8;--k6:#2FA866;--k7:#D060C8;--k8:#C67C30;
   --p1:#a8ffd8;--p2:#1fa38c;--p3:#2a1658;--p4:#e2d2ff;--halo:#3fe0b0;--ring1:#C7A6FF;--ring2:#5EEAD4}
 
 [data-theme=mars]{
   color-scheme:dark;
-  --r-bg:21 9 7;--r-panel:41 19 14;--r-panel2:56 28 20;--r-ink:255 247 241;--r-soft:238 210 196;--r-dim:200 162 146;
-  --r-cyan:255 176 116;--r-ice:255 200 158;--r-blue:240 128 72;--r-coral:255 122 112;--r-gold:255 210 125;--r-mint:182 217 138;--r-violet:150 200 232;--r-shade:8 2 0;
-  --on:#1c0a06;--deep:#2C130D;--pink:#f7a0b4;--peach:#ffbf94;--coral-t:#ffd0c8;--code:#ffe2cc;
-  --s1:#1a0b08;--s2:#3A1C14;--s3:#5E2E20;--card-a:.78;--line-a:.22;
+  --r-bg:21 9 7;--r-panel:41 19 14;--r-panel2:56 28 20;--r-ink:255 247 241;--r-soft:228 200 186;--r-dim:200 162 146;--r-line:74 42 32;
+  --r-cyan:255 176 116;--r-ice:255 176 116;--r-blue:240 128 72;--r-coral:255 122 112;--r-gold:255 210 125;--r-mint:182 217 138;--r-violet:150 200 232;--r-shade:8 2 0;
+  --on:#1c0a06;--deep:#2C130D;--art:#966A58;--pink:#f7a0b4;--peach:#ffbf94;--coral-t:#ffd0c8;--code:#ffe2cc;
+  --s1:#1a0b08;--s2:#3A1C14;--s3:#5E2E20;--card-a:1;--line-a:1;
   --tk-k:#f5a3c0;--tk-s:#c5dc8c;--tk-n:#ff9f6e;--tk-c:#c09a8a;--tk-f:#9ccdf0;--tk-t:#ffd27d;
   --k1:#E07B38;--k2:#3E9BCB;--k3:#C08F1E;--k4:#D66BA0;--k5:#6E9E3C;--k6:#A98BE0;--k7:#E2553F;--k8:#2FA596;
   --p1:#f3a36c;--p2:#c1502a;--p3:#4a160c;--p4:#ffe3cc;--halo:#ff8a4c;--ring1:#96C8E8;--ring2:#FFC89E}
 
 /* Contraste élevé demandé par le système : textes secondaires et bordures renforcés */
 @media(prefers-contrast:more){
-  :root,[data-theme=deep],[data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box),[data-theme=aurora],[data-theme=mars]{--r-soft:236 240 250;--r-dim:214 220 238;--card-a:.96;--line-a:.55}
-  [data-theme=lunar]{--r-soft:26 36 64;--r-dim:44 54 84;--card-a:1;--line-a:.6}}
+  :root,[data-theme=deep],[data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box),[data-theme=aurora],[data-theme=mars]{--r-soft:236 240 250;--r-dim:214 220 238;--r-line:140 152 176}
+  [data-theme=lunar]{--r-soft:26 36 64;--r-dim:44 54 84;--r-line:120 132 156}}
 
 /* variables dérivées : redéclarées partout où un thème est posé */
 :root,[data-theme],[data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box){
   --bg:rgb(var(--r-bg));--panel:rgb(var(--r-panel));--ink:rgb(var(--r-ink));--soft:rgb(var(--r-soft));--dim:rgb(var(--r-dim));
   --cyan:rgb(var(--r-cyan));--ice:rgb(var(--r-ice));--blue:rgb(var(--r-blue));--coral:rgb(var(--r-coral));--gold:rgb(var(--r-gold));--mint:rgb(var(--r-mint));--violet:rgb(var(--r-violet));
-  --card:rgb(var(--r-panel)/var(--card-a));--line:rgb(var(--r-cyan)/var(--line-a));--line2:rgb(var(--r-ink)/.1)}
+  --card:rgb(var(--r-panel)/var(--card-a));--line:rgb(var(--r-line)/var(--line-a));--line2:rgb(var(--r-line))}
 
 /* ---------- ajustements propres au thème clair ---------- */
-:root[data-theme=lunar] :is(h1,h2,.hero h1){text-shadow:none}
-:root[data-theme=lunar] .glass{box-shadow:0 10px 30px -22px rgb(var(--r-shade)/.55)}
 [data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box){color:var(--ink)}
 :root[data-theme=lunar]{--logo:#0E1730}
 :root[data-theme=lunar] .cine{--logo:#F8FAFC}
 :root[data-theme=lunar] .cine .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--on)}
-:root[data-theme=lunar] :is(.btn.gold,.cvpill){background:var(--ink);border-color:var(--ink)}
 :root[data-theme=lunar] :is(.holo-role,.holo-seek){color:var(--ink)}
 .ai-send{color:var(--on)}
 

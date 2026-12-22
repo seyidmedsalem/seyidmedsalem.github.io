@@ -8,6 +8,26 @@
     if (A.mods.datalab && q.get('module')) A.mods.datalab.focus(q.get('module'));
   }, 0));
 
+  /* petits écrans : le laboratoire est découpé en parties, une seule visible à la fois (les règles sont dans css/design.css) */
+  const PARTS = { 'lab-arch': [['sim', 'lt.sim'], ['par', 'lt.par'], ['res', 'lt.res'], ['log', 'lt.log']], 'lab-play': [['sim', 'lt.sim'], ['code', 'lt.code']], 'lab-data': [['sim', 'lt.sim'], ['par', 'lt.par'], ['exp', 'lt.exp'], ['code', 'lt.code']] }[document.body.dataset.page];
+  if (PARTS) {
+    const anchor = document.querySelector(document.body.dataset.page === 'lab-arch' ? '#labIot' : document.body.dataset.page === 'lab-play' ? '#ide' : '#datalab');
+    const box = document.getElementById('lt'); box.setAttribute('role', 'group'); box.dataset.i18nAria = 'lt.label';
+    box.innerHTML = PARTS.map(([v, k]) => `<button type="button" data-v="${v}" data-i18n="${k}">${t(k)}</button>`).join('');
+    const show = v => {
+      document.body.dataset.lt = v; box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+      const tab = { exp: 'explain', code: 'python' }[v], p = tab && document.querySelector(`.dl-ptabs [data-p="${tab}"]`);
+      if (p) { const d = p.closest('details'); if (d) d.open = true; p.click(); }
+      requestAnimationFrame(() => dispatchEvent(new Event('resize')));   /* les graphiques reprennent leur largeur */
+    };
+    box.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) show(b.dataset.v); });
+    /* la visite guidée montre toutes les parties */
+    document.addEventListener('click', e => { if (e.target.closest('[data-guide]')) { document.body.dataset.lt = 'all'; box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); } }, true);
+    /* microservices : pas de paramètres ni de résultats séparés */
+    if (anchor.id === 'labIot') new MutationObserver(() => { const ms = anchor.hidden; box.classList.toggle('ms', ms); if (ms && ['par', 'res'].includes(document.body.dataset.lt)) show('sim'); }).observe(anchor, { attributes: true, attributeFilter: ['hidden'] });
+    show('sim');
+  }
+
   /* plein écran (API Fullscreen, avec repli CSS si elle n'est pas disponible, par exemple sur iPhone) */
   const fsBtn = document.querySelector('[data-fullscreen]');
   if (fsBtn) {

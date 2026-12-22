@@ -12,7 +12,7 @@
 
   /* ---------- barre inférieure ---------- */
   const bar = document.querySelector('.tabbar');
-  const ORDER = ['home', 'projects', 'labs', 'journey', 'contact'];
+  const ORDER = ['home', 'projects', 'explorer', 'contact'];
   function setActive(i) {
     if (!bar) return;
     bar.querySelectorAll('a').forEach((a, k) => { if (k === i) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -21,7 +21,7 @@
   if (bar) {
     const sec = body.dataset.sec, path = location.pathname;
     /* la page d'accueil, une fiche projet, un laboratoire… : chaque page rejoint son onglet */
-    setActive(path === '/' || path === '/index.html' ? 0 : ORDER.indexOf(sec));
+    setActive(path === '/' || path === '/index.html' ? 0 : ORDER.indexOf(sec === 'labs' || sec === 'more' ? 'explorer' : sec));
     bar.addEventListener('click', e => {
       const a = e.target.closest('a'); if (!a) return;
       const i = [...bar.querySelectorAll('a')].indexOf(a);

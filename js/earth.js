@@ -165,7 +165,7 @@
     };
   }
 
-  function start() { if (G || A.isRec()) return; G = A.quality === 'eco' ? fallback(true) : (window.THREE && globe()) || fallback(); }
+  function start() { if (G || A.isRec()) return; G = !window.EARTH_3D && A.quality === 'eco' ? fallback(true) : (window.THREE && globe()) || fallback(); }
   function show3d() {
     if (G) G.dispose(); G = null;
     $('#voyFallback').hidden = true; $('#earth').hidden = false;

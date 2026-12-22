@@ -18,3 +18,8 @@ a{text-decoration:none}
 .logo{background:#111!important}
 body:not(.rec) .rec-only{display:none!important}
 .btn{background:#fff!important;border:1px solid #99a!important}
+
+.tabbar,#nav,.pcard .art,.pcard .go,.hero .btns,.linkbtn,#stage,.hero canvas,.hero svg.pl,.foot{display:none!important}
+.pcard{border:1px solid #ccd!important;background:#fff!important;break-inside:avoid}
+#projs{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4mm!important}
+.skills{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4mm!important}

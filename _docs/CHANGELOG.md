@@ -1,5 +1,18 @@
 # Historique des versions
 
+## 4.0 — 22 décembre 2026 : refonte minimaliste
+
+- Accueil réduit à cinq sections : présentation, trois projets, parcours, compétences, contact.
+- Navigation : Projets, Parcours, Explorer, Contact, CV, Réglages. Barre mobile à quatre onglets.
+- Nouvelle page `/explorer/` : laboratoires, univers 3D, présentation 30 s, terminal, études, GitHub, journal, documents,
+  assistant, outils spatiaux, carte de visite et profils. Les anciennes adresses redirigent.
+- Expérience professionnelle par défaut ; exploration (ciel animé, astronaute, mini-jeu) et recruteur au choix, mémorisées.
+- Nouveaux fichiers : `css/design.css` (règles visuelles), `js/content-v4.js` (textes FR/EN/AR), `js/planet.js`,
+  `js/journey.js`, `js/explorer.js`. Le build assemble les styles dans `css/site.css` : ne pas modifier ce fichier.
+- Laboratoires sur petit écran : onglets Simulation, Paramètres, Résultats, Messages, Explication, Code.
+- Terre 3D, astronaute, assistant et présentation chargés seulement à la demande.
+- Titres des projets, dates et textes d'accueil : clés `hero.*`, `pjs.*`, `tl.*`, `sk4.*`, `ct.*` dans `js/content-v4.js`.
+
 ## 3.7 — 21 décembre 2026 : « Découvrir mon parcours en 30 secondes »
 
 - Bouton sur l'accueil (et commande dans la recherche) : présentation interactive en six scènes de cinq secondes

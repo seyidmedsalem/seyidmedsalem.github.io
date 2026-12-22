@@ -27,8 +27,8 @@ def write(rel, s):
 # ---------- textes français (pré-remplissage pour le référencement et sans JavaScript) ----------
 FR = json.loads(subprocess.run(['node', '-e', '''
 global.window = {};
-require(process.argv[1] + '/js/i18n.js'); require(process.argv[1] + '/js/content-extra.js'); require(process.argv[1] + '/js/content-v3.js');
-process.stdout.write(JSON.stringify({fr: window.I18N.fr, projects: window.CONTENT.projects.map(p => ({slug: p.slug, id: p.id, t: p.t.fr || p.t, d: p.d.fr || p.d, repo: p.repo || null, tags: p.tags})), docs: window.CONTENT.documents || [], labs: window.CONTENT.labs.map(l => ({url: l.url, c: l.c, t: l.t.fr, d: l.d.fr, tags: l.tags, real: !!l.real}))}));
+require(process.argv[1] + '/js/i18n.js'); require(process.argv[1] + '/js/content-extra.js'); require(process.argv[1] + '/js/content-v3.js'); require(process.argv[1] + '/js/content-v4.js');
+process.stdout.write(JSON.stringify({art: window.CONTENT.art, fr: window.I18N.fr, projects: window.CONTENT.projects.map(p => ({slug: p.slug, id: p.id, t: p.t.fr || p.t, d: p.d.fr || p.d, repo: p.repo || null, tags: p.tags})), docs: window.CONTENT.documents || [], labs: window.CONTENT.labs.map(l => ({url: l.url, key: l.key, c: l.c, t: l.t.fr, d: l.d.fr, tags: l.tags, real: !!l.real}))}));
 ''', ROOT], capture_output=True, text=True, check=True).stdout)
 T = FR['fr']
 
@@ -135,17 +135,35 @@ PERSON = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE 
     "knowsAbout": ["Java", "Spring Boot", "Spring Cloud", "Microservices", "Docker", "IoT", "ESP32", "MQTT", "Node.js", "React", "Python", "Django", "PHP", "Laravel", "Swift", "Machine Learning", "Business Intelligence"]}}
 THREE = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>'
 S = lambda *names: '\n'.join(f'<script src="/js/{n}?v={V}" defer></script>' for n in names)
-docs_nav = '<li><a href="/documents/"><span data-i18n="nav.docs">Documents</span></a></li>' if FR['docs'] else ''
+docs_row = '<li><a class="row" href="/documents/"><span class="rw-t"><b data-i18n="ex.doc"></b><span data-i18n="ex.docD"></span></span><i aria-hidden="true">→</i></a></li>' if FR['docs'] else ''
+docs_link = '<a class="tlink" href="/documents/"><span data-i18n="jn.docs"></span> <i aria-hidden="true">→</i></a>' if FR['docs'] else ''
+SLUG = {p['id']: p['slug'] for p in FR['projects']}
+
+def expand(s):
+    """{{part:x}} : fragment partagé ; {{art:x}} : illustration ; {{slug:x}} : adresse d'un projet."""
+    # sur la page Compétences, ces titres suivent directement le h1
+    s = s.replace('{{part:skills}}', read('_src/partials/skills.html').replace('<h3>', '<h3 aria-level="2">')) if 'id="vue"' in s else s
+    s = re.sub(r'\{\{part:(\w+)\}\}', lambda m: read(f'_src/partials/{m.group(1)}.html'), s)
+    s = re.sub(r'\{\{art:(\w+)\}\}', lambda m: FR['art'][m.group(1)], s)
+    s = re.sub(r'\{\{slug:(\w+)\}\}', lambda m: f'/projets/{SLUG[m.group(1)]}/', s)
+    return s.replace('{{docsrow}}', docs_row).replace('{{docslink}}', docs_link)
+
+# ---------- une seule feuille de style publiée (css/site.css), dans l'ordre de la cascade ----------
+def css_min(s):
+    s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)
+    return '\n'.join(l.strip() for l in s.split('\n') if l.strip())
+write('css/site.css', '/* Généré par _tools/build.py à partir des autres feuilles de css/. Ne pas modifier ici. */\n' + '\n'.join(css_min(read(f'css/{n}.css')) for n in ('global', 'sections', 'v3', 'mobile', 'themes', 'design')) + '\n')
 
 PAGES = [
   # chemin, fragment, page, section (menu), clé du titre, description, scripts avant le noyau, scripts après
-  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT, étudiant en Master 2 à l'Université Mohammed V de Rabat. Projets Java/Spring Boot, microservices, ESP32 et data. Recherche un stage PFE en 2027.", S('github-data.js', 'media.js'), S('home.js', 'holo-card.js')),
+  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT, étudiant en Master 2 à l'Université Mohammed V de Rabat. Projets Java/Spring Boot, microservices, ESP32 et data. Recherche un stage PFE en 2027.", '', S('planet.js')),
+  ('/explorer/', 'explorer', 'explorer', 'explorer', 'page.explorer', "Explorer le portfolio de Seyid Ahmedsalem Cheikh : laboratoires, univers 3D, présentation de 30 secondes, terminal, études techniques et journal.", '', S('home.js', 'explorer.js')),
   ('/projets/', 'projects', 'projects', 'projects', 'page.projects', "Les six projets de Seyid Ahmedsalem Cheikh : arrosage intelligent IoT, microservices Spring Boot, ascenseur multithread en Java, et deux stages en entreprise.", '', ''),
   ('/laboratoires/', 'labs', 'labs', 'labs', 'page.labs', "Trois laboratoires interactifs : Architecture Lab (IoT et microservices simulés), Code Playground et Data Lab (machine learning et BI).", '', S('home.js')),
   ('/laboratoires/architecture/', 'lab-arch', 'lab-arch', 'labs', 'page.labArch', "Architecture Lab : suivez une mesure ESP32 jusqu'au tableau de bord via MQTT et WebSocket, ou une requête HTTP à travers une architecture Spring Cloud.", '', S('simulations/iot-engine.js', 'simulations/microservices-engine.js', 'architecture-lab.js', 'lab-page.js')),
   ('/laboratoires/playground/', 'lab-play', 'lab-play', 'labs', 'page.labPlay', "Code Playground : ascenseur concurrent, algorithmes de tri, client REST et structures de données, en démonstrations contrôlées.", '', S('simulations/iot-engine.js', 'playground.js', 'lab-page.js')),
   ('/laboratoires/data/', 'lab-data', 'lab-data', 'labs', 'page.labData', "Data Lab : K-Means, KNN, régression linéaire, arbres de décision, matrice de confusion, Apriori et mini tableau de bord BI, calculés dans le navigateur.", '', S('datalab/core.js', 'lab-page.js')),
-  ('/parcours/', 'journey', 'journey', 'journey', 'page.journey', "De Nouakchott à Rabat : licence à l'ISCAE, stages chez NIC.mr et Syskat, Master 2 à l'Université Mohammed V, sur une Terre 3D.", THREE, S('earth.js')),
+  ('/parcours/', 'journey', 'journey', 'journey', 'page.journey', "De Nouakchott à Rabat : licence à l'ISCAE, stages chez NIC.mr et Syskat, Master 2 à l'Université Mohammed V, avec une Terre 3D facultative.", '', S('journey.js')),
   ('/competences/', 'skills', 'skills', 'more', 'page.skills', "Compétences techniques de Seyid Ahmedsalem Cheikh, langues parlées et activité GitHub mise à jour automatiquement.", S('github-data.js'), ''),
   ('/etudes-techniques/', 'stories', 'stories', 'more', 'page.stories', "Comment je résous les problèmes : décisions techniques tirées du code de mes projets (MQTT, Feign, concurrence Java, temps réel, erreurs REST).", '', S('content-stories.js', 'stories.js')),
   ('/journal/', 'journal', 'journal', 'more', 'page.journal', "Journal de bord technique : articles sur Java, Spring Boot, IoT, microservices, data science et retours d'expérience.", '', S('journal.js')),
@@ -162,7 +180,7 @@ def render(path, content, page, sec, tkey, desc, pre, post, *, title=None, robot
     ld = jsonld if jsonld is not None else (PERSON if page == 'home' else {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical, "isPartOf": {"@type": "WebSite", "name": "Seyid Ahmedsalem Cheikh", "url": SITE + "/"}, "author": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "url": SITE + "/"}})
     rep = {'title': html.escape(title), 'desc': html.escape(desc), 'robots': robots, 'canonical': canonical, 'ogtype': ogtype,
            'jsonld': f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 'v': V, 'page': page, 'sec': sec, 'titlekey': tkey,
-           'content': prefill(content), 'prescripts': pre, 'scripts': post, 'navdocs': docs_nav, 'css': css}
+           'content': prefill(content), 'prescripts': pre, 'scripts': post, 'css': css, 'year': str(datetime.date.today().year)}
     out = re.sub(r'\{\{(\w+)\}\}', lambda m: rep[m.group(1)], SHELL)
     rel = path.strip('/') + '/index.html' if path != '/' else 'index.html'
     if path.endswith('.html'): rel = path.strip('/')
@@ -182,13 +200,12 @@ FORM_ATTR = f'data-endpoint="{html.escape(FORM_EP)}" action="{html.escape(FORM_E
 
 # cartes des laboratoires écrites en HTML : les liens marchent même si le JavaScript échoue
 E = lambda x: html.escape(x, quote=True)
-LABCARDS = ''.join(f'<a class="labcard glass" href="{l["url"]}" style="--c:{l["c"]}"><span class="lc-ico" aria-hidden="true"></span><h3>{E(l["t"])}</h3><p>{E(l["d"])}</p>'
-                   f'<ul class="tags">{"".join(f"<li>{E(x)}</li>" for x in l["tags"])}</ul><span class="tag-{"real" if l["real"] else "sim"} small">{E(T["lab.real"] if l["real"] else T["dl.truthShort"])}</span>'
-                   f'<span class="go">{E(T["labs.open"])} →</span></a>' for l in FR['labs'])
+LABCARDS = ''.join(f'<a class="pcard" href="{l["url"]}">{FR["art"][l["key"]]}<span class="pc-in"><h2 class="ptitle">{E(l["t"])}</h2><span class="pc-d">{E(T["lbs." + l["key"]])}</span>'
+                   f'<span class="go">{E(T["labs.go"])} <i aria-hidden="true">→</i></span></span></a>' for l in FR['labs'])
 
 built, sitemap = [], []
 for path, frag, page, sec, tkey, desc, pre, post in PAGES:
-    body = read(f'_src/pages/{frag}.html').replace('id="labcards"></div>', f'id="labcards">{LABCARDS}</div>').replace('novalidate data-endpoint=""', 'novalidate ' + FORM_ATTR)
+    body = expand(read(f'_src/pages/{frag}.html')).replace('id="labcards"></div>', f'id="labcards">{LABCARDS}</div>').replace('novalidate data-endpoint=""', 'novalidate ' + FORM_ATTR)
     built.append(render(path, body, page, sec, tkey, desc, pre, post)); sitemap.append(path)
 assert all('id="labcards"></div>' not in read(f'_src/pages/{f}.html').replace('id="labcards"></div>', 'X') for _, f, *_ in PAGES)
 
