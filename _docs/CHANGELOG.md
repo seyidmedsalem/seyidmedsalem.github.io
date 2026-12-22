@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 4.8.6 — 22 décembre 2026
+
+- Assistant : le petit astronaute est affiché par défaut sur téléphone (mode exploration), au-dessus de la barre.
+  Il s'efface pendant le défilement et la saisie, et s'il recouvre un bouton. En arabe, il est à gauche.
+
 ## 4.8.5 — 22 décembre 2026
 
 - CV en anglais : proposé par défaut aux visiteurs en anglais, et sur la page Documents avec le CV français.

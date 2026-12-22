@@ -7,6 +7,7 @@
   const el = $('#astro'), bub = $('#bubble'), body = document.body;
   if (!el) return;
   let bt = 0;
+  const SMALL = matchMedia('(max-width:860px)');
 
   const interactiveUnder = side => {
     const r = el.getBoundingClientRect(), w = r.width || 60, h = r.height || 70;
@@ -22,7 +23,8 @@
     if (body.classList.contains('astro-off') || body.classList.contains('chat-open')) return;
     const pref = body.classList.contains('astro-left') ? 'left' : 'right', other = pref === 'left' ? 'right' : 'left';
     let side = pref, min = false;
-    if (interactiveUnder(pref)) { if (!interactiveUnder(other)) side = other; else min = true; }
+    /* sur téléphone, js/mobile.js s'en charge : il l'efface au lieu de le déplacer */
+    if (!SMALL.matches && interactiveUnder(pref)) { if (!interactiveUnder(other)) side = other; else min = true; }
     el.dataset.side = side; el.classList.toggle('mini', min);
   };
   let dq = 0; const schedule = () => { clearTimeout(dq); dq = setTimeout(dodge, 140); };

@@ -1259,6 +1259,7 @@ label.sw{min-height:44px;min-width:44px}
 #astro,#astro[data-side=right]{inset:auto max(8px,env(safe-area-inset-right,0px)) calc(var(--tab-total) + 10px) auto;transition:opacity .25s,inset .35s var(--ease,ease)}
 #astro[data-side=left]{inset:auto auto calc(var(--tab-total) + 10px) max(8px,env(safe-area-inset-left,0px))}
 #astro .astro-btn,#astro[data-side=left] .astro-btn,#astro.mini .astro-btn{width:44px;height:52px;transform:none;opacity:1}
+#astro .astro-ctl{display:none}
 #astro .astro-tag{display:block;font-size:9px;padding:1px 5px;top:-2px}
 body.scrolling #astro,body.kb-open #astro,body.astro-dodge #astro{opacity:0;pointer-events:none}
 #bubble{display:none}

@@ -212,7 +212,7 @@ function applyTexts(){
 function applyLang(l,silent){if(!I[l])l='fr';LANG=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';if(!silent)store.set('lang',l);
   applyTexts();$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   burger.setAttribute('aria-label',t(nav.classList.contains('open')?'nav.close':'nav.menu'));
-  langCbs.forEach(f=>{try{f(l)}catch(e){console.error(e)}});cvLinks();syncSettings();if(!motion())drawStatics();requestAnimationFrame(fitNav)}
+  langCbs.forEach(f=>{try{f(l)}catch(e){console.error(e)}});cvLinks();if(window.APP)syncAstro();syncSettings();if(!motion())drawStatics();requestAnimationFrame(fitNav)}
 $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==LANG)applyLang(b.dataset.lang)}));
 
 /* ---------- mode recruteur, animations réduites, qualité ---------- */
@@ -234,8 +234,8 @@ const setRec=on=>{const v=store.get('mode');setMode(on?'rec':v==='pro'?'pro':'ex
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMenu(false);const m=b.dataset.mode;if(m==='exit')setRec(false);else if(m!==mode())setMode(m)});
 const setCalm=on=>{store.set('calm',on?'1':'0');updateMotion()};
 const setQuality=q=>{if(!QUAL.includes(q))return;quality=q;store.set('quality',q);size();dispatchEvent(new Event('qualitychange'));syncSettings()};
-/* astronaute : masqué par défaut. Il apparaît en exploration sur ordinateur, ou si le visiteur l'active dans les réglages. */
-const astroNow=()=>{const v=store.get('astro');if(isRec())return'hidden';return['left','right','hidden'].includes(v)?v:isXp()&&matchMedia('(min-width:861px)').matches?'right':'hidden'};
+/* astronaute : masqué par défaut. Il apparaît en exploration (ordinateur et téléphone), ou si le visiteur l'active dans les réglages. */
+const astroNow=()=>{const v=store.get('astro');if(isRec())return'hidden';return['left','right','hidden'].includes(v)?v:isXp()?(LANG==='ar'&&matchMedia('(max-width:860px)').matches?'left':'right'):'hidden'};
 function syncAstro(){const v=astroNow();body.classList.toggle('astro-off',v==='hidden');body.classList.toggle('astro-left',v==='left');
   if(v!=='hidden'&&window.APP)load('/js/astro.js').catch(()=>{});dispatchEvent(new Event('astrochange'))}
 const setAstro=v=>{store.set('astro',v);syncAstro();syncSettings()};

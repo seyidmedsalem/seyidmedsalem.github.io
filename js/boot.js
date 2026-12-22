@@ -19,7 +19,7 @@ try{if(um){if(document.referrer&&new URL(document.referrer).origin===location.or
 if(!OK[md])md=g('mode');if(!OK[md])md='explore';
 var rec=md==='rec',xp=md==='explore',c=g('calm'),calm=c==='1'||(c===null&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 if(rec)B.classList.add('rec');if(xp)B.classList.add('xp');if(calm||rec)B.classList.add('calm');
-var a=g('astro');if(!(!rec&&(a==='left'||a==='right'||(a===null&&xp&&matchMedia('(min-width:861px)').matches))))B.classList.add('astro-off');if(a==='left')B.classList.add('astro-left');})();
+var a=g('astro');if(!(!rec&&(a==='left'||a==='right'||(a===null&&xp))))B.classList.add('astro-off');if(a==='left')B.classList.add('astro-left');})();
 
 /* transitions entre pages : une navigation rapide peut interrompre la transition, sans conséquence.
    Capté ici (script synchrone) car « pagereveal » arrive avant les scripts différés. */
