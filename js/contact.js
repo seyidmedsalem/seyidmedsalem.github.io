@@ -28,6 +28,13 @@
     ok.innerHTML = `<p>${esc(msg)}</p>` + (withMail ? `<p><a class="btn alt" data-compose href="${esc(compose())}">${esc(t('f.mailto'))}</a> <button type="button" class="btn alt" data-copy-mail><span>${esc(t('ctl.copyMail'))}</span></button></p>` : '');
   };
 
+  /* le résultat doit être visible, sans passer sous la barre du haut ni celle du bas */
+  const reveal = () => setTimeout(() => {
+    const q = ok.getBoundingClientRect(), tb = document.querySelector('.tabbar'), top = 72, low = (tb && tb.offsetHeight ? innerHeight - tb.offsetHeight : innerHeight) - 12;
+    const d = q.bottom > low ? Math.min(q.bottom - low, q.top - top) : q.top < top ? q.top - top : 0;
+    if (Math.abs(d) > 1) scrollBy({ top: d, behavior: A.motion() ? 'smooth' : 'instant' });
+  }, 60);
+
   const rules = [
     [f.name, v => v.length >= 2, 'f.errName'],
     [f.email, v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), 'f.errMail'],
@@ -55,9 +62,9 @@
     const bad = rules.filter(r => !check(r[0], true));
     if (bad.length) { say('bad', t('f.invalid')); bad[0][0].focus(); return; }
     /* anti-spam : champ piège rempli, ou envoi en moins de 3 secondes */
-    if (f.hp.value || Date.now() - shownAt < 3000) { say('bad', t('f.tooFast'), true); return; }
-    if (!endpoint) { say('info', t('f.openMail'), true); location.href = compose(); return; }
-    if (navigator.onLine === false) { say('bad', t('f.offline'), true); return; }
+    if (f.hp.value || Date.now() - shownAt < 3000) { say('bad', t('f.tooFast'), true); reveal(); return; }
+    if (!endpoint) { say('info', t('f.openMail'), true); reveal(); location.href = compose(); return; }
+    if (navigator.onLine === false) { say('bad', t('f.offline'), true); reveal(); return; }
 
     busy(true); ok.className = 'fstatus'; ok.textContent = '';
     const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 15000);
@@ -79,7 +86,7 @@
       say('good', t('f.ok')); F.reset(); try { sessionStorage.removeItem(DRAFT); } catch (_) {} count();
       for (let k = 0; k < 6; k++) setTimeout(() => A.addShoot(), k * 150); A.chime();
     } catch (err) {
-      say('bad', t(err.key || (err.name === 'AbortError' ? 'f.timeout' : 'f.err')), true); ok.scrollIntoView({ block: 'nearest' });
-    } finally { clearTimeout(to); busy(false); }
+      say('bad', t(err.key || (err.name === 'AbortError' ? 'f.timeout' : 'f.err')), true);
+    } finally { clearTimeout(to); busy(false); reveal(); }
   });
 })();

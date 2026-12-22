@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 4.6 — 22 décembre 2026 : envoi direct du formulaire
+
+- Contact : envoi direct par Formspree, texte de confidentialité correspondant (transmission et copie conservée).
+- Le résultat de l'envoi s'affiche sous le bouton et reste visible sur téléphone.
+
 ## 4.5 — 22 décembre 2026 : finitions avant partage aux recruteurs
 
 - Contact : texte de confidentialité conforme au fonctionnement réel (avec ou sans service), confirmation seulement après une
