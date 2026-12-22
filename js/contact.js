@@ -23,7 +23,9 @@
     const subj = `${t('f.subjPrefix')} ${f.subject.selectedOptions[0]?.textContent || ''} · ${f.name.value.trim()}`;
     return `${b}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(f.msg.value.trim() + '\n\n' + f.name.value.trim() + ' <' + f.email.value.trim() + '>')}`;
   };
+  let summary = false;   /* vrai quand le message affiché est « Vérifiez les champs » */
   const say = (cls, msg, withMail) => {
+    summary = false;
     ok.className = 'fstatus ' + cls;
     ok.innerHTML = `<p>${esc(msg)}</p>` + (withMail ? `<p><a class="btn alt" data-compose href="${esc(compose())}">${esc(t('f.mailto'))}</a> <button type="button" class="btn alt" data-copy-mail><span>${esc(t('ctl.copyMail'))}</span></button></p>` : '');
   };
@@ -46,7 +48,8 @@
     if (force || el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid', !good); if (err) err.textContent = good ? '' : t(r[2]); }
     return good;
   };
-  F.addEventListener('input', e => { save(); count(); check(e.target); const m = ok.querySelector('a[data-compose]'); if (m) m.href = compose(); });
+  F.addEventListener('input', e => { save(); count(); check(e.target); const m = ok.querySelector('a[data-compose]'); if (m) m.href = compose();
+    if (summary && rules.every(([el, test]) => test(el.value.trim()))) { summary = false; ok.className = 'fstatus'; ok.textContent = ''; } });
   F.addEventListener('focusout', e => { if (e.target.value) check(e.target, true); });
 
   const renderNote = () => {
@@ -60,7 +63,7 @@
   F.addEventListener('submit', async e => {
     e.preventDefault();
     const bad = rules.filter(r => !check(r[0], true));
-    if (bad.length) { say('bad', t('f.invalid')); bad[0][0].focus(); return; }
+    if (bad.length) { say('bad', t('f.invalid')); summary = true; bad[0][0].focus(); return; }
     /* anti-spam : champ piège rempli, ou envoi en moins de 3 secondes */
     if (f.hp.value || Date.now() - shownAt < 3000) { say('bad', t('f.tooFast'), true); reveal(); return; }
     if (!endpoint) { say('info', t('f.openMail'), true); reveal(); location.href = compose(); return; }

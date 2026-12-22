@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.6.1 — 22 décembre 2026
+
+- Contact : le résumé « Vérifiez les champs » disparaît dès que tous les champs sont corrigés.
+
 ## 4.6 — 22 décembre 2026 : envoi direct du formulaire
 
 - Contact : envoi direct par Formspree, texte de confidentialité correspondant (transmission et copie conservée).
