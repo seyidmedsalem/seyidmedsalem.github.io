@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 4.1 — 22 décembre 2026 : finitions
+
+- Petits écrans : bouton « Mon CV » avec icône, sur une ligne. Planète agrandie de 18 % sans changer la hauteur de la section.
+- Projets sur téléphone : un sélecteur « Filtrer les projets » remplace les sept boutons (inchangés sur ordinateur).
+- Onglets des laboratoires : écarts égaux entre 320 et 400 px.
+- Même écart vertical entre toutes les sections.
+- Nom sur deux lignes en arabe à 320 px ; liens du fil d'Ariane plus larges au toucher.
+
 ## 4.0 — 22 décembre 2026 : refonte minimaliste
 
 - Accueil réduit à cinq sections : présentation, trois projets, parcours, compétences, contact.

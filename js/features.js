@@ -50,12 +50,16 @@ if($('#projs')){
   let pFilter=A.qs.get('filtre')||'all';
   const PF=['all','java','iot','web','micro','desktop','pro'];
   const visibleProjects=()=>limit==='featured'?K.featured.map(id=>K.projects.find(p=>p.id===id)):K.projects.filter(p=>pFilter==='all'||(p.cats||[]).includes(pFilter));
-  function renderFilters(){const f=$('#pfilters');if(!f)return;f.innerHTML=PF.map(x=>`<button type="button" class="chip" data-f="${x}" aria-pressed="${x===pFilter}">${esc(t('pf.'+x))} <small>${x==='all'?K.projects.length:K.projects.filter(p=>(p.cats||[]).includes(x)).length}</small></button>`).join('')}
+  function renderFilters(){const f=$('#pfilters');if(!f)return;const n=x=>x==='all'?K.projects.length:K.projects.filter(p=>(p.cats||[]).includes(x)).length;f.innerHTML=PF.map(x=>`<button type="button" class="chip" data-f="${x}" aria-pressed="${x===pFilter}">${esc(t('pf.'+x))} <small>${n(x)}</small></button>`).join('');
+    /* téléphone : le même filtre dans un seul sélecteur */
+    $('#pfsel').innerHTML=PF.map(x=>`<option value="${x}">${esc(t('pf.'+x))} (${n(x)})</option>`).join('')}
   /* une carte = un lien : illustration, nom, description courte, trois technologies */
   const H=A.page==='projects'?'h2':'h3';
   function renderProjects(){const list=visibleProjects();projs.innerHTML=list.map(p=>`<a class="pcard" href="${caseURL(p)}">${K.art[p.id]||''}<span class="pc-in"><${H} class="ptitle">${esc(L(p.t))}</${H}><span class="pc-d">${esc(t('pjs.'+p.id))}</span><span class="pc-t">${p.main.map(esc).join(' · ')}${p.ent?`<em>${esc(t('proj.ent'))}</em>`:''}</span><span class="go">${esc(t('home.discover'))} <i aria-hidden="true">→</i></span></span></a>`).join('');
-    $$('#pfilters .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===pFilter));const c=$('#pcount');if(c)c.textContent=t('pf.count',{n:list.length})}
-  $('#pfilters')?.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;pFilter=b.dataset.f;const u=new URL(location.href);pFilter==='all'?u.searchParams.delete('filtre'):u.searchParams.set('filtre',pFilter);history.replaceState(null,'',u);renderProjects()});
+    $$('#pfilters .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===pFilter));const q=$('#pfsel');if(q)q.value=pFilter;const c=$('#pcount');if(c)c.textContent=t('pf.count',{n:list.length})}
+  const setFilter=f=>{pFilter=f;const u=new URL(location.href);pFilter==='all'?u.searchParams.delete('filtre'):u.searchParams.set('filtre',pFilter);history.replaceState(null,'',u);renderProjects()};
+  $('#pfilters')?.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setFilter(b.dataset.f)});
+  $('#pfsel')?.addEventListener('change',e=>setFilter(e.target.value));
   A.onLang(()=>{renderFilters();renderProjects()});A.onMode(renderProjects);
 }
 

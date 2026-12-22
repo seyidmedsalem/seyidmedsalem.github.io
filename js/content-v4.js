@@ -13,7 +13,7 @@
   K.projects.forEach(p => { p.main = MAIN[p.id] || p.tags.slice(0, 3); ['fr', 'en', 'ar'].forEach(l => { I[l]['pjt.' + p.id] = p.t[l]; }); });
 
   add({
-    'lang.title': 'Langues', 'gh.lead': 'Mes contributions publiques, mises à jour chaque jour.', 'gh.title': 'Activité GitHub', 'master.title': 'Modules du Master', 'master.lead': 'Deux semestres étudiés, le troisième en cours, puis le stage de fin d\'études.', 'sk.also': 'J\'utilise ou j\'étudie aussi', 'nav.explorer': 'Explorer', 'nav.settings': 'Réglages', 'nav.exitxp': 'Quitter l\'exploration', 'nav.exitrec': 'Quitter le mode recruteur', 'page.explorer': 'Explorer',
+    'lang.title': 'Langues', 'gh.lead': 'Mes contributions publiques, mises à jour chaque jour.', 'gh.title': 'Activité GitHub', 'master.title': 'Modules du Master', 'master.lead': 'Deux semestres étudiés, le troisième en cours, puis le stage de fin d\'études.', 'sk.also': 'J\'utilise ou j\'étudie aussi', 'hero.ctaCVs': 'Mon CV', 'nav.explorer': 'Explorer', 'nav.settings': 'Réglages', 'nav.exitxp': 'Quitter l\'exploration', 'nav.exitrec': 'Quitter le mode recruteur', 'page.explorer': 'Explorer',
     'hero.badge': 'Disponible pour un stage PFE en 2027', 'hero.job': 'Développeur Full-Stack & IoT',
     'hero.intro': 'Étudiant en Master 2 à Rabat, je développe des applications web, des architectures distribuées et des objets connectés.',
     'hero.mail': 'E-mail',
@@ -53,7 +53,7 @@
     'ctl.pro': 'Professionnel', 'set.persoB': 'Choisir un profil de visite', 'set.perso': 'Personnalisation', 'set.modeNote': 'L\'exploration ajoute le ciel animé et les effets spatiaux.', 'set.astroShow': 'Afficher l\'astronaute',
     'm.summary': 'Résumé', 'm.tech': 'Technologies', 'm.demoT': 'Démonstration', 'm.code4': 'Code source', 'm.sol4': 'Solution', 'm.openLab': 'Ouvrir la démonstration', 'm.more': 'Pour aller plus loin', 'm.noDemo': '', 'm.all': 'Tous mes projets'
   }, {
-    'lang.title': 'Languages', 'gh.lead': 'My public contributions, updated every day.', 'gh.title': 'GitHub activity', 'master.title': 'Master\'s modules', 'master.lead': 'Two semesters completed, the third in progress, then the final-year internship.', 'sk.also': 'I also use or study', 'nav.explorer': 'Explore', 'nav.settings': 'Settings', 'nav.exitxp': 'Leave exploration', 'nav.exitrec': 'Leave recruiter mode', 'page.explorer': 'Explore',
+    'lang.title': 'Languages', 'gh.lead': 'My public contributions, updated every day.', 'gh.title': 'GitHub activity', 'master.title': 'Master\'s modules', 'master.lead': 'Two semesters completed, the third in progress, then the final-year internship.', 'sk.also': 'I also use or study', 'hero.ctaCVs': 'My CV', 'nav.explorer': 'Explore', 'nav.settings': 'Settings', 'nav.exitxp': 'Leave exploration', 'nav.exitrec': 'Leave recruiter mode', 'page.explorer': 'Explore',
     'hero.badge': 'Available for a final-year internship in 2027', 'hero.job': 'Full-Stack & IoT Developer',
     'hero.intro': 'Second-year Master\'s student in Rabat, I build web applications, distributed architectures and connected devices.',
     'hero.mail': 'Email',
@@ -93,7 +93,7 @@
     'ctl.pro': 'Professional', 'set.persoB': 'Choose a visit profile', 'set.perso': 'Personalisation', 'set.modeNote': 'Exploration adds the animated sky and space effects.', 'set.astroShow': 'Show the astronaut',
     'm.summary': 'Summary', 'm.tech': 'Technologies', 'm.demoT': 'Demo', 'm.code4': 'Source code', 'm.sol4': 'Solution', 'm.openLab': 'Open the demo', 'm.more': 'Going further', 'm.all': 'All my projects'
   }, {
-    'lang.title': 'اللغات', 'gh.lead': 'مساهماتي العامة، تُحدَّث كل يوم.', 'gh.title': 'نشاط GitHub', 'master.title': 'وحدات الماستر', 'master.lead': 'فصلان دُرسا والثالث جارٍ، ثم تدريب نهاية الدراسة.', 'sk.also': 'أستخدم أو أدرس أيضًا', 'nav.explorer': 'استكشف', 'nav.settings': 'الإعدادات', 'nav.exitxp': 'مغادرة الاستكشاف', 'nav.exitrec': 'مغادرة وضع المُوظِّف', 'page.explorer': 'استكشف',
+    'lang.title': 'اللغات', 'gh.lead': 'مساهماتي العامة، تُحدَّث كل يوم.', 'gh.title': 'نشاط GitHub', 'master.title': 'وحدات الماستر', 'master.lead': 'فصلان دُرسا والثالث جارٍ، ثم تدريب نهاية الدراسة.', 'sk.also': 'أستخدم أو أدرس أيضًا', 'hero.ctaCVs': 'سيرتي', 'nav.explorer': 'استكشف', 'nav.settings': 'الإعدادات', 'nav.exitxp': 'مغادرة الاستكشاف', 'nav.exitrec': 'مغادرة وضع المُوظِّف', 'page.explorer': 'استكشف',
     'hero.badge': 'متاح لتدريب نهاية الدراسة في 2027', 'hero.job': 'مطوّر Full-Stack وإنترنت الأشياء',
     'hero.intro': 'طالب في السنة الثانية من الماستر بالرباط، أطوّر تطبيقات الويب والبنيات الموزّعة والأجهزة المتصلة.',
     'hero.mail': 'البريد',

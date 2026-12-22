@@ -122,6 +122,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(nav.classList.conta
 document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false)});
 const NARROW=matchMedia('(max-width:860px),(max-height:500px) and (pointer:coarse)');
 function fitNav(){const c=NARROW.matches;nav.classList.toggle('collapsed',c);if(!c&&nav.classList.contains('open'))setMenu(false)}
+addEventListener('resize',fitNav);addEventListener('pageshow',fitNav);   /* au cas où le navigateur ne signale pas le changement de largeur */
 NARROW.addEventListener('change',fitNav);fitNav();
 $$('#links a').forEach(a=>{const p=a.getAttribute('href');if(p===location.pathname||(a.dataset.sec&&(body.dataset.sec===a.dataset.sec||(a.dataset.sec==='explorer'&&['labs','more'].includes(body.dataset.sec)))))a.setAttribute('aria-current','page')});
 let scrollQ=false;
