@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.8.3 — 22 décembre 2026
+
+- Voyage sur la Terre : étape du stage 2026 chez NIC.mr, à Nouakchott (lieu confirmé par Seyid).
+
 ## 4.8.2 — 22 décembre 2026
 
 - CV en PDF mis à jour : stage NIC.mr 2026, projets et adresse du portfolio, liens cliquables, sans numéro.

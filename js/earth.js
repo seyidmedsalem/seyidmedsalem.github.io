@@ -4,7 +4,7 @@
 (function () {
   const A = window.APP, { esc, $ } = A, K = window.CONTENT;
   const STEPS = K.voyage, C = K.cities;
-  const PROG = [0, .12, .25, 1, 1, 1];
+  const PROG = [0, .12, .25, 1, 1, 1, 1];
   let cur = 0, auto = 0, G = null;
 
   /* ---------- panneau : liste des étapes et carte ---------- */
