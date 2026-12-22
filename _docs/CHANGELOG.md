@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 4.8.4 — 22 décembre 2026
+
+Test dans Safari (iPhone simulé, iOS 27) :
+
+- Croix de fermeture dessinée en SVG (elle était minuscule dans Safari).
+- Espaces insécables en français : plus de « : » seul en début de ligne.
+- Terre 3D : océan bleu pendant le chargement des continents, au lieu d'une sphère noire.
+
 ## 4.8.3 — 22 décembre 2026
 
 - Voyage sur la Terre : étape du stage 2026 chez NIC.mr, à Nouakchott (lieu confirmé par Seyid).

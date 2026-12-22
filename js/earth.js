@@ -61,8 +61,10 @@
     const tex = (u, cb) => { const t = loader.load(u, () => { cb && cb(t); render(); }); t.anisotropy = Math.min(4, R.capabilities.getMaxAnisotropy()); disposables.push(t); return t; };
     const seg = small ? 64 : 96;
     const geo = new THREE.SphereGeometry(1, seg, seg); disposables.push(geo);
-    const mat = new THREE.MeshPhongMaterial({ map: tex(`/assets/textures/earth-${hi}.jpg`), specularMap: tex(`/assets/textures/spec-${hi === 4096 && !small ? 4096 : 2048}.jpg`), specular: new THREE.Color('#14243d'), shininess: 55 });
+    /* océan bleu en attendant les continents : sans image, la sphère serait noire */
+    const mat = new THREE.MeshPhongMaterial({ color: 0x123f7a, specularMap: tex(`/assets/textures/spec-${hi === 4096 && !small ? 4096 : 2048}.jpg`), specular: new THREE.Color('#14243d'), shininess: 55 });
     disposables.push(mat);
+    tex(`/assets/textures/earth-${hi}.jpg`, t => { mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true; });
     world.add(new THREE.Mesh(geo, mat));
     let clouds = null;
     if (!small) {

@@ -21,8 +21,10 @@ const isRec=()=>body.classList.contains('rec'),isXp=()=>body.classList.contains(
 /* le ciel animé n'existe qu'en mode exploration, ou le temps d'un effet demandé (constellation, hyperespace) */
 const skyOn=()=>!isRec()&&(isXp()||body.classList.contains('sky-on'));
 const tk=k=>isRec()&&((I[LANG]&&I[LANG][k+'.rec'])!=null||I.fr[k+'.rec']!=null)?k+'.rec':k;
-const t=(k,v)=>{const key=tk(k);let s=(I[LANG]&&I[LANG][key])??I.fr[key]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
-const L=o=>o==null?'':typeof o==='string'?o:(o[LANG]??o.fr);
+/* français : espaces insécables devant : ; ? ! » et après «, pour qu'aucun signe ne se retrouve seul en début de ligne */
+const nb=s=>Array.isArray(s)?s.map(nb):LANG==='fr'&&typeof s==='string'?s.replace(/ ([:;?!»])(?=[\s<.,)]|$)/g,'\u00a0$1').replace(/« /g,'«\u00a0'):s;
+const t=(k,v)=>{const key=tk(k);let s=(I[LANG]&&I[LANG][key])??I.fr[key]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return nb(s)};
+const L=o=>o==null?'':typeof o==='string'?o:nb(o[LANG]??o.fr);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const locale=()=>LANG==='ar'?'ar-MA':LANG==='en'?'en-GB':'fr-FR';
 const motion=()=>!body.classList.contains('calm');

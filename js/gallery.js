@@ -7,7 +7,7 @@
   const t = k => TX[k][A.lang] || TX[k].fr;
   function lightbox(it) {
     const d = document.createElement('dialog'); d.className = 'lightbox';
-    d.innerHTML = `<button type="button" class="ibtn x" aria-label="${esc(t('close'))}">✕</button>` + (it.type === 'video'
+    d.innerHTML = `<button type="button" class="ibtn x" aria-label="${esc(t('close'))}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` + (it.type === 'video'
       ? `<video src="${esc(it.src)}" controls autoplay playsinline ${it.poster ? `poster="${esc(it.poster)}"` : ''}></video>`
       : `<img src="${esc(it.src)}" alt="${esc(it.alt)}">`) + `<p class="small">${esc(it.alt)}</p>`;
     document.body.appendChild(d); d.showModal();

@@ -4,7 +4,7 @@
 (function () {
   const A = window.APP; if (!A) return;
   const { t, esc, $ } = A;
-  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const norm = s => String(s || '').replace(/\u00a0/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const dateFmt = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString(A.locale(), { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return d; } };
   let data = null;
   const get = () => data ? Promise.resolve(data) : fetch('/data/journal.json?' + Date.now().toString(36).slice(-4)).then(r => r.ok ? r.json() : []).catch(() => []).then(d => (data = d));

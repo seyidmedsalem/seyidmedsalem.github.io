@@ -40,8 +40,8 @@ if(A.page==='home'&&$('.pcard')){
   const show=(card,p)=>{
     if(!dlg){dlg=document.createElement('dialog');dlg.id='pjv';dlg.className='sheet';dlg.setAttribute('aria-labelledby','pjvT');body.append(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()})}
     const f=(L(p.feats)||[]).slice(0,3);
-    dlg.innerHTML=`<div class="sheet-head"><h2 id="pjvT">${esc(L(p.t))}</h2><button type="button" class="ibtn" data-close aria-label="${esc(t('m.close'))}">✕</button></div>
-      <div class="pjv">${card.querySelector('.art')?.outerHTML||''}<p>${esc(L(p.d))}</p><h3>${esc(t('pjv.feats'))}</h3><ul>${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>${esc(t('m.tech'))}</h3><p class="pjv-t" dir="ltr">${p.tags.map(esc).join(' · ')}</p>
+    dlg.innerHTML=`<div class="sheet-head"><h2 id="pjvT">${esc(L(p.t))}</h2><button type="button" class="ibtn" data-close aria-label="${esc(t('m.close'))}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="pjv">${card.querySelector('.art')?.outerHTML||''}<p>${esc(L(p.d))}</p><h3>${esc(t('pjv.feats'))}</h3><ul>${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>${esc(t('m.tech'))}</h3><p class="pjv-t" dir="ltr">${p.tags.map(esc).join('\u00a0· ')}</p>
       <div class="btns"><a class="btn" href="${card.getAttribute('href')}">${esc(t('pjv.full'))}</a>${p.repo?`<a class="btn alt" href="https://github.com/seyidmedsalem/${esc(p.repo)}" target="_blank" rel="noopener">${esc(t('m.code4'))}</a>`:''}</div></div>`;
     dlg.showModal();dlg.scrollTop=0};
   $$('.pcard').forEach(c=>{const p=K.projects.find(x=>c.getAttribute('href')==='/projets/'+x.slug+'/');if(!p)return;c.setAttribute('aria-haspopup','dialog');

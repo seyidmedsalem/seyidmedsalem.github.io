@@ -6,7 +6,7 @@
   const A = window.APP, K = window.CONTENT;
   const { t, L, esc } = A;
   const T = (fr, en, ar) => ({ fr, en, ar });
-  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[’']/g, ' ');
+  const norm = s => String(s || '').replace(/\u00a0/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[’']/g, ' ');
   const list = (arr, lang) => {
     if (arr.length < 2) return arr.join('');
     const and = { fr: ' et ', en: ' and ', ar: ' و' }[lang];
@@ -197,7 +197,7 @@
     dlg.className = 'ai-panel';
     dlg.innerHTML = `<div class="ai-box">
       <header class="ai-head"><span class="ai-dot" aria-hidden="true"></span><div><h2>SEYID AI</h2><p class="ai-sub small"></p></div>
-        <button type="button" class="ai-clear small"></button><button type="button" class="ai-hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4.1M6.6 6.6C4.3 8 2.7 10.2 2 12c1 2.5 5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="ai-x">✕</button></header>
+        <button type="button" class="ai-clear small"></button><button type="button" class="ai-hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3 4.1M6.6 6.6C4.3 8 2.7 10.2 2 12c1 2.5 5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="ai-x"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
       <ul class="ai-log" role="log" aria-live="polite"></ul>
       <div class="ai-chips" role="group"></div>
       <form class="ai-form"><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send"><button type="submit" class="ai-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></form></div>`;
