@@ -34,8 +34,8 @@ if($('#fxBtn')){
   fp.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const k=b.dataset.fx;if(k!=='sky'){open(false);fb.focus({preventScroll:true})}FX[k]()});
 }
 
-/* ---------- accueil : toucher un projet l'ouvre sur place ; le lien vers la page complète reste le repli (nouvel onglet, sans JavaScript) ---------- */
-if(A.page==='home'&&$('.pcard')){
+/* ---------- accueil et page Projets : toucher un projet l'ouvre sur place ; le lien vers la page complète reste le repli (nouvel onglet, sans JavaScript) ---------- */
+if(A.page==='home'||A.page==='projects'){
   let dlg=null;
   const show=(card,p)=>{
     if(!dlg){dlg=document.createElement('dialog');dlg.id='pjv';dlg.className='sheet';dlg.setAttribute('aria-labelledby','pjvT');body.append(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()})}
@@ -44,8 +44,9 @@ if(A.page==='home'&&$('.pcard')){
       <div class="pjv">${card.querySelector('.art')?.outerHTML||''}<p>${esc(L(p.d))}</p><h3>${esc(t('pjv.feats'))}</h3><ul>${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>${esc(t('m.tech'))}</h3><p class="pjv-t" dir="ltr">${p.tags.map(esc).join('\u00a0· ')}</p>
       <div class="btns"><a class="btn" href="${card.getAttribute('href')}">${esc(t('pjv.full'))}</a>${p.repo?`<a class="btn alt" href="https://github.com/seyidmedsalem/${esc(p.repo)}" target="_blank" rel="noopener">${esc(t('m.code4'))}</a>`:''}</div></div>`;
     dlg.showModal();dlg.scrollTop=0};
-  $$('.pcard').forEach(c=>{const p=K.projects.find(x=>c.getAttribute('href')==='/projets/'+x.slug+'/');if(!p)return;c.setAttribute('aria-haspopup','dialog');
-    c.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!('showModal' in HTMLDialogElement.prototype))return;e.preventDefault();show(c,p)})});
+  $$('.pcard').forEach(c=>c.setAttribute('aria-haspopup','dialog'));
+  document.addEventListener('click',e=>{const c=e.target.closest('.pcard'),p=c&&K.projects.find(x=>c.getAttribute('href')==='/projets/'+x.slug+'/');
+    if(!p||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!('showModal' in HTMLDialogElement.prototype))return;e.preventDefault();show(c,p)});
 }
 
 /* ---------- objets flottants ---------- */
@@ -88,7 +89,7 @@ if($('#projs')){
     $('#pfsel').innerHTML=PF.map(x=>`<option value="${x}">${esc(t('pf.'+x))} (${n(x)})</option>`).join('')}
   /* une carte = un lien : illustration, nom, description courte, trois technologies */
   const H=A.page==='projects'?'h2':'h3';
-  function renderProjects(){const list=visibleProjects();projs.innerHTML=list.map(p=>`<a class="pcard" href="${caseURL(p)}">${K.art[p.id]||''}<span class="pc-in"><${H} class="ptitle">${esc(L(p.t))}</${H}><span class="pc-d">${esc(t('pjs.'+p.id))}</span><span class="pc-t">${p.main.map(esc).join(' · ')}${p.ent?`<em>${esc(t('proj.ent'))}</em>`:''}</span><span class="go">${esc(t('home.discover'))} <i aria-hidden="true">→</i></span></span></a>`).join('');
+  function renderProjects(){const list=visibleProjects();projs.innerHTML=list.map(p=>`<a class="pcard" aria-haspopup="dialog" href="${caseURL(p)}">${K.art[p.id]||''}<span class="pc-in"><${H} class="ptitle">${esc(L(p.t))}</${H}><span class="pc-d">${esc(t('pjs.'+p.id))}</span><span class="pc-t">${p.main.map(esc).join(' · ')}${p.ent?`<em>${esc(t('proj.ent'))}</em>`:''}</span><span class="go"><span class="g-m">${esc(t('home.discover'))}</span><span class="g-t">${esc(t('home.touch'))}</span> <i aria-hidden="true">→</i></span></span></a>`).join('');
     $$('#pfilters .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===pFilter));const q=$('#pfsel');if(q)q.value=pFilter;const c=$('#pcount');if(c)c.textContent=t('pf.count',{n:list.length})}
   const setFilter=f=>{pFilter=f;const u=new URL(location.href);pFilter==='all'?u.searchParams.delete('filtre'):u.searchParams.set('filtre',pFilter);history.replaceState(null,'',u);renderProjects()};
   $('#pfilters')?.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setFilter(b.dataset.f)});
@@ -348,7 +349,7 @@ if($('#out')){
     else if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,hi+1);cmd.value=hist[hi]||''}
     else if(e.key==='Tab'){const m=Object.keys(C).filter(k=>k.startsWith(cmd.value.toLowerCase()));if(m.length===1&&cmd.value){e.preventDefault();cmd.value=m[0]}}});
   $('.term').addEventListener('click',e=>{if(!e.target.closest('a'))cmd.focus({preventScroll:true})});
-  $('#chips').innerHTML=['whoami','projets','simulateur','experiences','cv','master','competences','contact','constellation','jeu','aide'].map(k=>`<button type="button" data-c="${k}">${k}</button>`).join('');
+  $('#chips').innerHTML=(A.page==='home'?['projets','competences','experiences','cv','aide']:['whoami','projets','simulateur','experiences','cv','master','competences','contact','constellation','jeu','aide']).map(k=>`<button type="button" data-c="${k}">${k}</button>`).join('');
   $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.c)});
   const termWelcome=()=>{out.innerHTML='';print(`${h_('welcome')}\n${h_('type')} <span class="c">aide</span>.`);run('whoami')};
   A.onLang(termWelcome);

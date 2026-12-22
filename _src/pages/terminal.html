@@ -3,11 +3,6 @@
     <nav class="crumbs" aria-label="Fil d'Ariane" data-i18n-aria="nav.crumbs"><a href="/" data-i18n="nav.home"></a><span aria-hidden="true">/</span><a href="/explorer/" data-i18n="nav.explorer"></a><span aria-hidden="true">/</span><span aria-current="page" data-i18n="nav.terminal"></span></nav>
     <h1 data-i18n="term.title"></h1>
     <p class="lead" data-i18n="term.lead"></p>
-    <div class="term">
-      <div class="bar"><i style="background:var(--coral)"></i><i style="background:var(--gold)"></i><i style="background:var(--mint)"></i><span>seyid@galaxie : ~</span></div>
-      <div id="out" aria-live="polite"></div>
-      <form id="tform"><label for="cmd">seyid@galaxie:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria="term.input" aria-label="Commande"></form>
-    </div>
-    <div class="chips" id="chips"></div>
+    {{part:terminal}}
   </div>
 </section>

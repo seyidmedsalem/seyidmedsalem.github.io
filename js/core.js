@@ -43,9 +43,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)startTicke
 const cv=$('#sky'),cx=cv.getContext('2d');
 let W=0,H=0,stars=[],shoot=[],mx=0,my=0,speed=0,target=0,form=0,formT=0,skyMode=0,skyPick=null,cons=[],consStep=8,skyD=1,tS=0;
 const nebula=document.createElement('canvas'),curt=document.createElement('canvas');
-/* ambiance du ciel : choix enregistré, sinon l'éclipse avec Deep Space et l'espace profond avec les autres thèmes */
+/* ambiance du ciel : choix enregistré, sinon l'espace profond */
 {const v=store.get('ciel');if(/^[0-3]$/.test(v))skyPick=+v}
-const syncSky=()=>{const m=skyPick??(TH.name==='deep'?2:0);if(m===skyMode)return false;skyMode=m;return true};syncSky();
+const syncSky=()=>{const m=skyPick??0;if(m===skyMode)return false;skyMode=m;return true};syncSky();
 function size(){if(!skyOn())return;skyD=Math.min(DPR(),2);W=innerWidth;H=innerHeight;cv.width=W*skyD;cv.height=H*skyD;cx.setTransform(skyD,0,0,skyD,0,0);
   stars=Array.from({length:Math.round(W*H/(coarse?4200:2600)*qf())},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1,t:Math.random()*6}));
   nebula.width=W;nebula.height=H;const n=nebula.getContext('2d');

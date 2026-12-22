@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 4.9 — 22 décembre 2026
+
+- Ciel : l'espace profond est l'ambiance par défaut (l'éclipse reste au choix dans « Effets spatiaux »).
+- Accueil : terminal interactif avec cinq commandes ; le terminal complet garde sa page.
+- Projets : bouton « Toucher pour voir » (« Cliquer » à la souris) ; l'aperçu s'ouvre aussi depuis la page Projets.
+
 ## 4.8.7 — 22 décembre 2026
 
 - « Effets spatiaux » : vrai bouton (contour, étoile, flèche) ; il ressemblait à un simple texte.
