@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.8.2 — 22 décembre 2026
+
+- CV en PDF mis à jour : stage NIC.mr 2026, projets et adresse du portfolio, liens cliquables, sans numéro.
+
 ## 4.8.1 — 22 décembre 2026
 
 - Dari : période ajoutée (février à juin 2024), confirmée par Seyid.
