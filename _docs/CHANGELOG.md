@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 4.8 — 22 décembre 2026 : stage 2026 et projet Dari
+
+- Parcours : stage chez NIC.mr de juillet à septembre 2026 (réseaux et services Internet), repris du profil LinkedIn.
+  Accueil, présentation, profil recruteur, assistant et terminal annoncent trois stages.
+- Projets : fiche Dari, projet de fin d'études de licence (Laravel, Flutter), en trois langues.
+
 ## 4.7 — 22 décembre 2026 : trois applications
 
 - Nouvelles fiches en trois langues : Bibliothèque des odeurs, Exam AI, Mes Dépenses, avec captures réelles

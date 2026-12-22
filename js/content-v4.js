@@ -9,7 +9,7 @@
   T('tournois', 'Tournois sportifs en microservices', 'Sports tournaments in microservices', 'بطولات رياضية بالخدمات المصغّرة');
   T('ecommerce', 'E-commerce en microservices', 'E-commerce in microservices', 'تجارة إلكترونية بالخدمات المصغّرة');
   /* trois technologies principales, dans l'ordre affiché */
-  const MAIN = { irrigation: ['ESP32', 'MQTT', 'React'], odeurs: ['FastAPI', 'Random Forest', 'SwiftUI'], examai: ['SwiftUI', 'Kotlin', 'Cloudflare'], depenses: ['SwiftUI', 'SwiftData', 'Swift Charts'], tournois: ['Spring Boot', 'Spring Cloud', 'Docker'], ecommerce: ['Spring Boot', 'OpenFeign', 'Docker'], ascenseur: ['Java', 'Threads', 'Swing'], pharmacie: ['Web'], nicmr: ['Web', 'Dashboard'] };
+  const MAIN = { irrigation: ['ESP32', 'MQTT', 'React'], odeurs: ['FastAPI', 'Random Forest', 'SwiftUI'], examai: ['SwiftUI', 'Kotlin', 'Cloudflare'], depenses: ['SwiftUI', 'SwiftData', 'Swift Charts'], tournois: ['Spring Boot', 'Spring Cloud', 'Docker'], ecommerce: ['Spring Boot', 'OpenFeign', 'Docker'], ascenseur: ['Java', 'Threads', 'Swing'], dari: ['Laravel', 'Flutter', 'Dart'], pharmacie: ['Web'], nicmr: ['Web', 'Dashboard'] };
   K.projects.forEach(p => { p.main = MAIN[p.id] || p.tags.slice(0, 3); ['fr', 'en', 'ar'].forEach(l => { I[l]['pjt.' + p.id] = p.t[l]; }); });
 
   add({
@@ -25,10 +25,12 @@
     'pjs.tournois': 'Gestion de tournois en services indépendants, derrière une passerelle.',
     'pjs.ecommerce': 'Produits, clients et commandes en services qui communiquent.',
     'pjs.ascenseur': 'Simulation multithread d\'un ascenseur de cinq étages, en temps réel.',
+    'pjs.dari': 'Application consacrée au logement et à l\'achat.', 'proj.acad': 'Projet de fin d\'études',
     'pjs.pharmacie': 'Gestion des stocks, des ventes et des fournisseurs, en équipe.',
     'pjs.nicmr': 'Application web de suivi de l\'état des noms de domaine.',
     'tl.title': 'Mon parcours', 'tl.all': 'Découvrir mon parcours complet',
     'tl.1y': '2025 – 2027', 'tl.1t': 'Master Ingénierie du Développement Logiciel et Décisionnel', 'tl.1o': 'Université Mohammed V de Rabat',
+    'tl.5y': '2026', 'tl.5t': 'Stage chez NIC.mr', 'tl.5o': 'Réseaux et services Internet',
     'tl.2y': '2024', 'tl.2t': 'Stage chez Syskat', 'tl.2o': 'Développement d\'une application de gestion de pharmacie',
     'tl.3y': '2023', 'tl.3t': 'Stage chez NIC.mr', 'tl.3o': 'Développement d\'une application de suivi des domaines .mr',
     'tl.4y': '2022 – 2025', 'tl.4t': 'Licence Informatique et Gestion', 'tl.4o': 'ISCAE, Nouakchott',
@@ -41,7 +43,7 @@
     'lbs.arch': 'Suivez un message à travers une architecture IoT ou des microservices.', 'lbs.play': 'Lancez du code et observez ce qu\'il fait, étape par étape.', 'lbs.data': 'Manipulez des algorithmes de machine learning et de BI.',
     'lab.lead': 'Suivez un message, du capteur au tableau de bord ou d\'un service à l\'autre.', 'pg.lead': 'Choisissez une démonstration, lancez-la et lisez son code.', 'dl.lead': 'Des algorithmes de data science à manipuler, avec leur code Python.', 'dl.leadShort': 'Des algorithmes de data science à manipuler.',
     'lt.sim': 'Simulation', 'lt.par': 'Paramètres', 'lt.exp': 'Explication', 'lt.code': 'Code', 'lt.log': 'Messages', 'lt.res': 'Résultats', 'lt.label': 'Parties du laboratoire',
-    'voy.title': 'Mon parcours', 'voy.lead': 'De Nouakchott à Rabat : mes études et mes deux stages.', 'jn.tl': 'Études et stages', 'jn.more': 'Détails',
+    'voy.title': 'Mon parcours', 'voy.lead': 'De Nouakchott à Rabat : mes études et mes trois stages.', 'jn.tl': 'Études et stages', 'jn.more': 'Détails',
     'jn.earthT': 'Mon voyage sur la Terre', 'jn.earthL': 'Le même parcours, étape par étape, sur une carte.', 'jn.earthB': 'Explorer mon voyage en 3D', 'jn.load': 'Chargement…',
     'jn.docs': 'CV et documents', 'jn.master': 'Voir les modules du Master',
     'sk.title': 'Compétences', 'sk.lead': 'Ce que j\'utilise dans mes projets et ce que j\'étudie en Master.', 'sk.viewT': 'Vue interactive', 'sk.viewL': 'Mes domaines sous forme de système solaire.', 'gh.moreT': 'Vues détaillées de l\'activité',
@@ -70,10 +72,12 @@
     'pjs.tournois': 'Tournament management split into independent services.',
     'pjs.ecommerce': 'Products, customers and orders as services that communicate.',
     'pjs.ascenseur': 'Real-time multithreaded simulation of a five-floor elevator.',
+    'pjs.dari': 'Application for housing and buying.', 'proj.acad': 'Final-year project',
     'pjs.pharmacie': 'Stock, sales and supplier management, built with a team.',
     'pjs.nicmr': 'Web application that tracks the status of domain names.',
     'tl.title': 'My background', 'tl.all': 'See my full background',
     'tl.1y': '2025 – 2027', 'tl.1t': 'Master\'s in Software and Decision Systems Engineering', 'tl.1o': 'Mohammed V University, Rabat',
+    'tl.5y': '2026', 'tl.5t': 'Internship at NIC.mr', 'tl.5o': 'Networks and Internet services',
     'tl.2y': '2024', 'tl.2t': 'Internship at Syskat', 'tl.2o': 'Development of a pharmacy management application',
     'tl.3y': '2023', 'tl.3t': 'Internship at NIC.mr', 'tl.3o': 'Development of an application to monitor .mr domains',
     'tl.4y': '2022 – 2025', 'tl.4t': 'Bachelor\'s in Computer Science and Management', 'tl.4o': 'ISCAE, Nouakchott',
@@ -86,7 +90,7 @@
     'lbs.arch': 'Follow a message through an IoT architecture or microservices.', 'lbs.play': 'Run code and watch what it does, step by step.', 'lbs.data': 'Try out machine learning and BI algorithms.',
     'lab.lead': 'Follow a message from the sensor to the dashboard, or from one service to another.', 'pg.lead': 'Pick a demo, run it and read its code.', 'dl.lead': 'Data science algorithms to try out, with their Python code.', 'dl.leadShort': 'Data science algorithms to try out.',
     'lt.sim': 'Simulation', 'lt.par': 'Settings', 'lt.exp': 'Explanation', 'lt.code': 'Code', 'lt.log': 'Messages', 'lt.res': 'Results', 'lt.label': 'Parts of the lab',
-    'voy.title': 'My background', 'voy.lead': 'From Nouakchott to Rabat: my studies and my two internships.', 'jn.tl': 'Studies and internships', 'jn.more': 'Details',
+    'voy.title': 'My background', 'voy.lead': 'From Nouakchott to Rabat: my studies and my three internships.', 'jn.tl': 'Studies and internships', 'jn.more': 'Details',
     'jn.earthT': 'My journey on the globe', 'jn.earthL': 'The same path, step by step, on a map.', 'jn.earthB': 'Explore my journey in 3D', 'jn.load': 'Loading…',
     'jn.docs': 'CV and documents', 'jn.master': 'See the Master\'s modules',
     'sk.title': 'Skills', 'sk.lead': 'What I use in my projects and what I study in my Master\'s.', 'sk.viewT': 'Interactive view', 'sk.viewL': 'My fields as a solar system.', 'gh.moreT': 'Detailed activity views',
@@ -115,10 +119,12 @@
     'pjs.tournois': 'منصة لتسيير البطولات مقسّمة إلى خدمات مستقلة خلف بوابة واحدة.',
     'pjs.ecommerce': 'خدمات للمنتجات والعملاء والطلبات تتواصل فيما بينها خلف بوابة.',
     'pjs.ascenseur': 'محاكاة متعددة الخيوط لمصعد من خمسة طوابق تُعرض فوريًا.',
+    'pjs.dari': 'تطبيق مخصّص للسكن والشراء.', 'proj.acad': 'مشروع نهاية الدراسة',
     'pjs.pharmacie': 'تطبيق لتسيير المخزون والمبيعات والموردين، أُنجز مع الفريق في Syskat.',
     'pjs.nicmr': 'تطبيق ويب لتتبّع حالة أسماء النطاقات، أُنجز في NIC.mr.',
     'tl.title': 'مساري', 'tl.all': 'اكتشف مساري الكامل',
     'tl.1y': '2025 – 2027', 'tl.1t': 'ماستر هندسة تطوير البرمجيات والأنظمة القرارية', 'tl.1o': 'جامعة محمد الخامس بالرباط',
+    'tl.5y': '2026', 'tl.5t': 'تدريب في NIC.mr', 'tl.5o': 'الشبكات وخدمات الإنترنت',
     'tl.2y': '2024', 'tl.2t': 'تدريب في Syskat', 'tl.2o': 'تطوير تطبيق لتسيير صيدلية',
     'tl.3y': '2023', 'tl.3t': 'تدريب في NIC.mr', 'tl.3o': 'تطوير تطبيق لتتبّع نطاقات ‎.mr',
     'tl.4y': '2022 – 2025', 'tl.4t': 'إجازة في المعلوماتية والتسيير', 'tl.4o': 'ISCAE، نواكشوط',
@@ -131,7 +137,7 @@
     'lbs.arch': 'تتبّع رسالة عبر بنية إنترنت الأشياء أو الخدمات المصغّرة.', 'lbs.play': 'شغّل الشيفرة وشاهد ما تفعله خطوة بخطوة.', 'lbs.data': 'جرّب خوارزميات التعلّم الآلي وذكاء الأعمال.',
     'lab.lead': 'تتبّع رسالة من المستشعر إلى لوحة التحكم، أو من خدمة إلى أخرى.', 'pg.lead': 'اختر عرضًا وشغّله واقرأ شيفرته.', 'dl.lead': 'خوارزميات علم البيانات للتجربة، مع شيفرة Python.', 'dl.leadShort': 'خوارزميات علم البيانات للتجربة.',
     'lt.sim': 'المحاكاة', 'lt.par': 'الإعدادات', 'lt.exp': 'الشرح', 'lt.code': 'الشيفرة', 'lt.log': 'الرسائل', 'lt.res': 'النتائج', 'lt.label': 'أقسام المختبر',
-    'voy.title': 'مساري', 'voy.lead': 'من نواكشوط إلى الرباط: دراستي وتدريباي.', 'jn.tl': 'الدراسة والتدريب', 'jn.more': 'التفاصيل',
+    'voy.title': 'مساري', 'voy.lead': 'من نواكشوط إلى الرباط: دراستي وتدريباتي الثلاثة.', 'jn.tl': 'الدراسة والتدريب', 'jn.more': 'التفاصيل',
     'jn.earthT': 'رحلتي على الأرض', 'jn.earthL': 'المسار نفسه، خطوة بخطوة، على خريطة.', 'jn.earthB': 'استكشف رحلتي بالأبعاد الثلاثة', 'jn.load': 'جارٍ التحميل…',
     'jn.docs': 'السيرة الذاتية والوثائق', 'jn.master': 'عرض وحدات الماستر',
     'sk.title': 'المهارات', 'sk.lead': 'ما أستخدمه في مشاريعي وما أدرسه في الماستر.', 'sk.viewT': 'عرض تفاعلي', 'sk.viewL': 'مجالاتي على شكل نظام شمسي.', 'gh.moreT': 'عروض مفصّلة للنشاط',
@@ -163,6 +169,7 @@
     tournois: `<g ${o}><path d="M72 46h40v28h32M72 74h40M72 106h40v28h32M72 134h40"/><path d="M248 46h-40v28h-32M248 74h-40M248 106h-40v28h-32M248 134h-40"/></g><g ${a}><circle cx="160" cy="90" r="17" fill="var(--panel)"/><path d="m153 90 5 5 9-10"/></g>`,
     ecommerce: `<g ${o}><path d="M160 72v20M160 92H92v14M160 92h68v14M160 92v14"/>${node(64, 106, 56, 34)}${node(132, 106, 56, 34)}${node(200, 106, 56, 34)}<path d="M80 123h24M148 123h24M216 123h24"/></g><g ${a}>${node(122, 38, 76, 34)}<path d="M138 55h44m-7-6 7 6-7 6"/></g>`,
     ascenseur: `<g ${o}><rect x="116" y="26" width="88" height="128" rx="6"/><path d="M116 58h26M116 90h26M116 122h26M178 58h26M178 90h26M178 122h26M160 26v38"/></g><g ${a}><rect x="142" y="64" width="36" height="42" rx="5" fill="var(--panel)"/><path d="M160 64v42M222 78l8-10 8 10M222 102l8 10 8-10"/></g>`,
+    dari: `<g ${o}><path d="M84 88 142 42l58 46"/><path d="M98 78v62h88V78"/><path d="M128 140v-34h28v34"/></g><g ${a}><rect x="196" y="84" width="36" height="58" rx="7" fill="var(--panel)"/><path d="M209 133h10"/></g>`,
     pharmacie: `<g ${o}><rect x="92" y="38" width="136" height="104" rx="8"/><path d="M92 64h136M110 122h32M110 106h22"/><path d="M168 126v-14M184 126v-26M200 126v-36"/></g><g ${a}><path d="M121 74v20M111 84h20"/></g>`,
     nicmr: `<g ${o}><circle cx="150" cy="90" r="48"/><path d="M102 90h96M150 42c17 14 25 30 25 48s-8 34-25 48c-17-14-25-30-25-48s8-34 25-48Z"/></g><g ${a}><rect x="182" y="102" width="58" height="32" rx="8" fill="var(--panel)"/><path d="m199 118 7 7 14-14"/></g>`,
     arch: `<g ${o}><path d="M100 90h28M192 90h28"/>${node(52, 70, 48, 40)}${node(220, 70, 48, 40)}<circle cx="76" cy="90" r="6"/><path d="M234 98V86M244 98V80M254 98v-8"/></g><g ${a}>${node(128, 64, 64, 52)}<path d="M146 90h28m-8-7 8 7-8 7"/></g>`,

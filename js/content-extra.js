@@ -133,6 +133,7 @@
       learn: { fr: ['Threads, Runnable et ExecutorService', 'Sections critiques et sémaphores', 'Mise à jour d\'une interface Swing depuis plusieurs threads'], en: ['Threads, Runnable and ExecutorService', 'Critical sections and semaphores', 'Updating a Swing UI from several threads'], ar: ['الخيوط وRunnable وExecutorService', 'المقاطع الحرجة والسيمافورات', 'تحديث واجهة Swing من عدة خيوط'] },
       next: { fr: ['Ne s\'arrêter qu\'aux étages demandés', 'Plusieurs cabines', 'Tests unitaires'], en: ['Stop only at requested floors', 'Several cabins', 'Unit tests'], ar: ['التوقف فقط في الطوابق المطلوبة', 'عدة مقصورات', 'اختبارات الوحدة'] }
     },
+    dari: { slug: 'dari', cats: ['mobile', 'web'] },
     pharmacie: {
       slug: 'gestion-pharmacie-syskat', cats: ['web', 'pro'],
       mine: { fr: 'Stagiaire en développement : participation au développement de l\'application au sein de l\'équipe technique, en respectant les délais et les bonnes pratiques.', en: 'Development intern: helped build the application within the technical team, meeting deadlines and following good practices.', ar: 'متدرّب في التطوير: المشاركة في تطوير التطبيق ضمن الفريق التقني مع احترام الآجال والممارسات الجيدة.' },

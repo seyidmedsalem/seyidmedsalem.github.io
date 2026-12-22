@@ -64,7 +64,7 @@
       links: [link('/projets/', t('nav.projects'))] }),
     edu: () => ({ text: K.education.map(e => `${L(e.t)}${colon()}${L(e.o)} (${L(e.when)})`).join(lg() === 'ar' ? '. ' : '. ') + '.',
       links: [link('/parcours/#formation', t('nav.edu'))] }),
-    exp: () => ({ text: L(T('Deux stages : ', 'Two internships: ', 'تدريبان: ')) + K.experiences.map(x => `${x.org}, ${L(x.role)} (${L(x.when)})`).join(lg() === 'ar' ? '؛ ' : ' ; ') + '.',
+    exp: () => ({ text: L(T('Trois stages : ', 'Three internships: ', 'ثلاثة تدريبات: ')) + K.experiences.map(x => `${x.org}, ${L(x.role)} (${L(x.when)})`).join(lg() === 'ar' ? '؛ ' : ' ; ') + '.',
       links: [link('/parcours/', t('nav.journey'))] }),
     langs: () => ({ text: L(T('Langues : ', 'Languages: ', 'اللغات: ')) + K.langs.map(x => `${L(x.n)} (${L(x.l)})`).join(lg() === 'ar' ? '، ' : ', ') + '.' }),
     contact: () => ({ text: L(T(`Par e-mail (${A.mailAddr()}), par le formulaire de la page Contact, ou sur LinkedIn et GitHub.`,
@@ -115,7 +115,7 @@
     skills: ['competenc', 'skill', 'technolog', 'stack', 'maitris', 'outil', 'tools', 'framework', 'java', 'spring', 'react', 'python', 'django', 'laravel', 'docker', 'مهار', 'تقني', 'ادوات'],
     projects: ['projet', 'project', 'realisation', 'portfolio', 'travaux', 'application', 'mobile', 'iphone', 'android', 'swift', 'مشروع', 'تطبيق', 'مشاريع', 'انجاز'],
     edu: ['formation', 'master', 'licence', 'etude', 'etudi', 'stud', 'bachelor', 'university', 'cursus', 'universit', 'diplom', 'education', 'degree', 'school', 'ecole', 'iscae', 'faculte', 'ماستر', 'دراس', 'جامع', 'تكوين', 'شهاد', 'اجازه'],
-    exp: ['experience', 'entreprise', 'syskat', 'nic', 'work', 'job', 'company', 'خبر', 'شرك', 'عمل'],
+    exp: ['quels stages', 'ses stages', 'stages a', 'internships', 'past internships', 'which internships', 'تدريبات', 'التدريبات', 'experience', 'entreprise', 'syskat', 'nic', 'work', 'job', 'company', 'خبر', 'شرك', 'عمل'],
     langs: ['langues', 'langue parl', 'parle', 'speak', 'languages', 'anglais', 'english', 'francais', 'لغات', 'لغه', 'يتكلم', 'يتحدث'],
     contact: ['contact', 'mail', 'joindre', 'ecrire', 'reach', 'linkedin', 'github', 'تواصل', 'بريد', 'راسل', 'اتصل'],
     phone: ['telephone', 'numero', 'phone', 'whatsapp', 'appeler', 'call', 'هاتف', 'رقم', 'واتساب'],
@@ -136,6 +136,7 @@
     tournois: ['tournoi', 'tournament', 'sport', 'eureka', 'feign', 'بطول'],
     ecommerce: ['ecommerce', 'e-commerce', 'commerce', 'commande', 'order', 'shop', 'تجار'],
     ascenseur: ['ascenseur', 'elevator', 'lift', 'thread', 'semaphore', 'concurren', 'مصعد'],
+    dari: ['dari', 'logement', 'housing', 'flutter', 'سكن'],
     pharmacie: ['pharmacie', 'pharmacy', 'صيدلي'],
     nicmr: ['nic.mr', 'domaine', 'domain', '.mr', 'نطاق']
   };
@@ -153,7 +154,7 @@
     for (const k in KW) { const s = KW[k].filter(hit).length; if (s > bs) { bs = s; best = k; } }
     let proj = null;
     for (const id in PROJ) if (P(id) && PROJ[id].some(hit)) { proj = id; break; }
-    if (proj && (!best || ['projects', 'skills', 'labs', 'stories', 'exp'].includes(best))) return R.project(proj);
+    if (proj && (!best || ['projects', 'skills', 'labs', 'stories', 'exp', 'langs'].includes(best))) return R.project(proj);
     return best ? R[best]() : R.unknown();
   }
 

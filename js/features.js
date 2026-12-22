@@ -141,11 +141,11 @@ if($('#case')){
     const para=o=>o?`<p>${esc(L(o))}</p>`:'';
     const gh=p.repo?`https://github.com/seyidmedsalem/${p.repo}`:'',demo=p.lab?labURL(p.lab,p.lab!=='iot'):p.pg?`/laboratoires/playground/?demo=${p.pg}`:'';
     const story=(K.stories||[]).find(s=>s.proj===p.id);
-    let h=`<header class="case-hero"><div><p class="kicker">${p.ent?esc(t('proj.ent')):esc(t('proj.perso'))}</p><h1>${esc(L(p.t))}</h1><p class="lead">${esc(t('pjs.'+p.id))}</p>
+    let h=`<header class="case-hero"><div><p class="kicker">${esc(t(p.ent?'proj.ent':p.acad?'proj.acad':'proj.perso'))}</p><h1>${esc(L(p.t))}</h1><p class="lead">${esc(t('pjs.'+p.id))}</p>
       ${demo?`<div class="btns"><a class="btn" href="${demo}">${esc(t('m.openLab'))}</a></div>`:gh?`<div class="btns"><a class="btn" href="${gh}">${esc(t('m.codeBtn'))}</a></div>`:''}</div>${K.art[p.id]||''}</header>`;
     if(p.ent)h+=`<p class="note-ent">${esc(t('m.private'))}</p>`;
     h+=sec('m.summary',para(p.d)+para(p.mine));
-    h+=sec('m.problem',para(p.prob||p.ctx));
+    h+=p.prob?sec('m.problem',para(p.prob)):sec('m.context',para(p.ctx));
     h+=sec('m.sol4',p.sol?para(p.sol)+acc('m.features',ul(p.feats)):ul(p.feats));
     h+=sec('m.tech',`<ul class="stack">${(p.stack||p.tags).map(x=>`<li>${K.logo[x]?logo(K.logo[x]):''}${esc(x)}</li>`).join('')}</ul>`);
     if(media.length)h+=`<section class="case-sec"><h2>${esc(t('m.shots'))}</h2><div class="gal-box" data-gal hidden></div></section>`;
@@ -165,7 +165,7 @@ if($('#case')){
 
 /* ---------- expériences, formation, Master, aperçu technique, compétences ---------- */
 if($('#timeline')){
-  const E=K.education,X=K.experiences,rows=[{...E[0],id:'formation'},{...X[0],id:'experiences'},X[1],E[1]];
+  const E=K.education,X=K.experiences,rows=[{...E[0],id:'formation'},{...X[0],id:'experiences'},...X.slice(1),E[1]];
   const renderTL=()=>{$('#timeline').innerHTML=rows.map(x=>`<li${x.id?` id="${x.id}"`:''}><time>${esc(L(x.when))}</time><div><h3 aria-level="2">${esc(x.org?`${L(x.role)}, ${x.org}`:L(x.t))}</h3><p>${esc(x.org?(x.sub?L(x.sub):''):L(x.o))}</p>${x.pts?`<ul>${L(x.pts).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}</div></li>`).join('')};
   A.onLang(renderTL);
 }
@@ -311,7 +311,7 @@ if($('#out')){
    aide:()=>`<span class="g">${h_('title')}</span>\n`+['whoami','apropos','projets','fiche','simulateur','lab','playground','data','voyage','univers','journal','experiences','competences','master','langues','contact','cv','recruteur','langue','constellation','ciel','hyperespace','jeu','date','effacer'].map(k=>`  <span class="c">${k.padEnd(14)}</span>${esc(h_(k))}`).join('\n'),
    whoami:()=>`<span class="g">Seyid Ahmedsalem Cheikh</span>\n${esc(t('hero.pitch'))}\n${esc(t('rec.locV'))} · ${esc(t('hero.badge'))}`,
    apropos:()=>K.education.map(x=>`<span class="c">${esc(L(x.when))}</span>  ${esc(L(x.t))}\n  ${esc(L(x.o))}`).join('\n')+`\n${esc(t('rec.expV'))}`,
-   projets:()=>K.projects.map(p=>`<span class="c">▸ ${esc(L(p.t))}</span>  <span class="g">[fiche ${p.id}]</span>  ${esc(p.tags.join(', '))}\n  ${p.repo?`<a href="https://github.com/seyidmedsalem/${esc(p.repo)}">github.com/seyidmedsalem/${esc(p.repo)}</a>`:esc(p.priv?t('m.priv2'):h_('ent'))}`).join('\n'),
+   projets:()=>K.projects.map(p=>`<span class="c">▸ ${esc(L(p.t))}</span>  <span class="g">[fiche ${p.id}]</span>  ${esc(p.tags.join(', '))}\n  ${p.repo?`<a href="https://github.com/seyidmedsalem/${esc(p.repo)}">github.com/seyidmedsalem/${esc(p.repo)}</a>`:esc(p.priv?t('m.priv2'):p.acad?t('proj.acad'):h_('ent'))}`).join('\n'),
    fiche:a=>{const p=findProj(a);if(!p)return`<span class="r">${h_('notfound')}</span> ${K.projects.map(x=>x.id).join(', ')}`;setTimeout(()=>go('/projets/'+p.slug+'/'),250);return`${h_('open')} <span class="g">${esc(L(p.t))}</span>`},
    simulateur:()=>{setTimeout(()=>go('/laboratoires/architecture/?scn=iot#lab'),250);return h_('simulateur')},
    lab:()=>{setTimeout(()=>go('/laboratoires/architecture/?scn=tournois#lab'),250);return h_('lab')},
