@@ -36,15 +36,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261222140739">
+<link rel="stylesheet" href="/css/site.css?v=20261222145748">
 
-<link rel="stylesheet" href="/css/print.css?v=20261222140739" media="print">
+<link rel="stylesheet" href="/css/print.css?v=20261222145748" media="print">
 </head>
 <body data-page="contact" data-sec="contact" data-title="page.contact">
-<script src="/js/boot.js?v=20261222140739"></script>
+<script src="/js/boot.js?v=20261222145748"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
-<nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label"><div class="nav-in">
+<nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label"><script>if(matchMedia("(max-width:860px),(max-height:500px) and (pointer:coarse)").matches)document.getElementById("nav").classList.add("collapsed")</script><div class="nav-in">
   <a class="brand" href="/"><svg class="logo-sac" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg#sac"/></svg><span class="bn">Seyid Cheikh</span><span class="sr">, <span data-i18n="nav.home">Accueil</span></span></a>
   <div class="menu" id="menu">
     <ul class="links" id="links">
@@ -79,16 +79,16 @@
       </div>
       <div class="btns"><button type="button" class="btn alt" data-copy-mail><span data-i18n="ctl.copyMail">Copier l'e-mail</span></button><a class="btn gold" href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf" data-i18n="hero.ctaCV">Télécharger mon CV</a></div>
     </div>
-    <!-- Configuration : coller ici l'adresse Formspree (https://formspree.io/f/XXXXXXXX). Voir README, section « Formulaire de contact ». -->
-    <form id="form" class="glass" novalidate data-endpoint="">
-      <p class="form-note" id="formNote" hidden></p>
+    <!-- Service d'envoi : _config/contact.json (voir _docs/GUIDE-formulaire.md) -->
+    <form id="form" class="glass" novalidate data-endpoint="" action="mailto:seyidahmedsalem@gmail.com" method="post" enctype="text/plain">
+      <p class="form-note" id="formNote" data-i18n="f.notActive">L'envoi direct n'est pas encore activé : votre message s'ouvrira, déjà rédigé, dans votre messagerie.</p>
       <div class="fld"><label for="nom" data-i18n="f.name">Nom</label><input id="nom" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="nom-err"><p class="err" id="nom-err"></p></div>
       <div class="fld"><label for="mail" data-i18n="f.email">E-mail</label><input id="mail" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="mail-err"><p class="err" id="mail-err"></p></div>
       <div class="fld"><label for="sujet" data-i18n="f.subject">Objet</label><select id="sujet" name="subject"><option value="Stage PFE" data-i18n="f.sPfe">Stage PFE 2027</option><option value="Projet" data-i18n="f.sProj">Projet ou collaboration</option><option value="Question" data-i18n="f.sQ">Question</option><option value="Autre" data-i18n="f.sOther">Autre</option></select></div>
       <div class="fld"><label for="msg" data-i18n="f.msg">Message</label><textarea id="msg" name="message" required minlength="10" maxlength="5000" aria-describedby="msg-err msgCount"></textarea><p class="err" id="msg-err"></p><p class="small" id="msgCount"></p></div>
       <div class="hp" aria-hidden="true"><label for="hp">Ne pas remplir</label><input id="hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-      <button class="btn" type="submit" id="sendBtn"><span class="spin" aria-hidden="true"></span><span class="lbl" data-i18n="f.send">Envoyer le message</span></button>
-      <p class="small" data-i18n="f.privacy">Vos données servent uniquement à vous répondre. Elles transitent par le service d'envoi de formulaires, sans autre usage.</p>
+      <button class="btn" type="submit" id="sendBtn"><span class="spin" aria-hidden="true"></span><span class="lbl" data-i18n="f.sendMail">Préparer l'e-mail</span></button>
+      <p class="small" id="formPriv" data-i18n="f.privacy">Ce site ne transmet rien : le message part de votre propre messagerie, si vous choisissez de l'envoyer. Un brouillon reste dans cet onglet jusqu'à sa fermeture.</p>
       <div id="ok" class="fstatus" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -158,16 +158,16 @@
 <div id="zoom" hidden aria-hidden="true"><i></i></div>
 <noscript><style>#sky,#astro{display:none}</style></noscript>
 
-<script src="/js/i18n.js?v=20261222140739" defer></script>
-<script src="/js/content-extra.js?v=20261222140739" defer></script>
-<script src="/js/content-v3.js?v=20261222140739" defer></script>
-<script src="/js/content-v4.js?v=20261222140739" defer></script>
+<script src="/js/i18n.js?v=20261222145748" defer></script>
+<script src="/js/content-extra.js?v=20261222145748" defer></script>
+<script src="/js/content-v3.js?v=20261222145748" defer></script>
+<script src="/js/content-v4.js?v=20261222145748" defer></script>
 
-<script src="/js/themes.js?v=20261222140739" defer></script>
-<script src="/js/core.js?v=20261222140739" defer></script>
-<script src="/js/features.js?v=20261222140739" defer></script>
-<script src="/js/search-boot.js?v=20261222140739" defer></script>
-<script src="/js/mobile.js?v=20261222140739" defer></script>
-<script src="/js/contact.js?v=20261222140739" defer></script>
+<script src="/js/themes.js?v=20261222145748" defer></script>
+<script src="/js/core.js?v=20261222145748" defer></script>
+<script src="/js/features.js?v=20261222145748" defer></script>
+<script src="/js/search-boot.js?v=20261222145748" defer></script>
+<script src="/js/mobile.js?v=20261222145748" defer></script>
+<script src="/js/contact.js?v=20261222145748" defer></script>
 </body>
 </html>

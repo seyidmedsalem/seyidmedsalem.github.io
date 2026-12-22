@@ -1,5 +1,24 @@
 # Historique des versions
 
+## 4.5 — 22 décembre 2026 : finitions avant partage aux recruteurs
+
+- Contact : texte de confidentialité conforme au fonctionnement réel (avec ou sans service), confirmation seulement après une
+  réponse positive explicite, message propre au quota dépassé, e-mail de secours à jour, boutons de secours toujours proposés.
+  Sans JavaScript, la messagerie s'ouvre : les données ne passent jamais dans l'adresse de la page.
+- Accueil : « Faire tourner la planète » dans les effets spatiaux ; chaque geste a sa commande au clavier.
+- Téléphone : schémas des laboratoires lisibles, coordonnées sur deux lignes, cartes et liens longs sans débordement
+  (adresses GitHub à 320 px), libellés raccourcis.
+- L'éclipse tient compte des textes ajoutés après le chargement ; le trou noir de Contact passe sous les boutons.
+
+## 4.4 — 22 décembre 2026 : projets à toucher, Deep Space et éclipse par défaut
+
+- Accueil : toucher un projet l'ouvre sur place (résumé, trois points, technologies, fiche complète, code source).
+  Le lien normal reste valable : nouvel onglet, sans JavaScript.
+- Sans choix enregistré : thème Deep Space et ciel « éclipse », quel que soit le réglage clair ou sombre de l'appareil.
+  « Automatique » reste disponible dans les réglages. L'ambiance du ciel choisie est mémorisée (clé `ciel`).
+- L'éclipse s'estompe quand un texte passe devant elle, puis revient.
+- Corrigé : sur téléphone, le menu complet s'affichait un instant au chargement et élargissait la page (539 px au lieu de 390).
+
 ## 4.3 — 22 décembre 2026 : gestes de l'accueil
 
 - Ciel : étoile filante à l'endroit du clic ou du toucher (zones vides seulement), profondeur à la souris.

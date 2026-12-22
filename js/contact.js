@@ -6,7 +6,7 @@
 (() => {
   const A = window.APP, { t, $, esc } = A, F = $('#form');
   if (!F) return;
-  const ok = $('#ok'), btn = $('#sendBtn'), note = $('#formNote');
+  const ok = $('#ok'), btn = $('#sendBtn');
   const f = { name: $('#nom'), email: $('#mail'), subject: $('#sujet'), msg: $('#msg'), hp: $('#hp') };
   const endpoint = (F.dataset.endpoint || '').trim();
   const shownAt = Date.now();
@@ -25,7 +25,7 @@
   };
   const say = (cls, msg, withMail) => {
     ok.className = 'fstatus ' + cls;
-    ok.innerHTML = `<p>${esc(msg)}</p>` + (withMail ? `<p><a class="btn alt" href="${esc(compose())}">${esc(t('f.mailto'))}</a> <button type="button" class="btn alt" data-copy-mail><span>${esc(t('ctl.copyMail'))}</span></button></p>` : '');
+    ok.innerHTML = `<p>${esc(msg)}</p>` + (withMail ? `<p><a class="btn alt" data-compose href="${esc(compose())}">${esc(t('f.mailto'))}</a> <button type="button" class="btn alt" data-copy-mail><span>${esc(t('ctl.copyMail'))}</span></button></p>` : '');
   };
 
   const rules = [
@@ -39,13 +39,10 @@
     if (force || el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid', !good); if (err) err.textContent = good ? '' : t(r[2]); }
     return good;
   };
-  F.addEventListener('input', e => { save(); count(); check(e.target); });
+  F.addEventListener('input', e => { save(); count(); check(e.target); const m = ok.querySelector('a[data-compose]'); if (m) m.href = compose(); });
   F.addEventListener('focusout', e => { if (e.target.value) check(e.target, true); });
 
   const renderNote = () => {
-    if (!note) return;
-    note.hidden = !!endpoint;
-    note.innerHTML = endpoint ? '' : `${esc(t('f.notActive'))}`;
     btn.querySelector('.lbl').textContent = t(endpoint ? 'f.send' : 'f.sendMail');
     count();
   };
@@ -58,8 +55,8 @@
     const bad = rules.filter(r => !check(r[0], true));
     if (bad.length) { say('bad', t('f.invalid')); bad[0][0].focus(); return; }
     /* anti-spam : champ piège rempli, ou envoi en moins de 3 secondes */
-    if (f.hp.value || Date.now() - shownAt < 3000) { say('bad', t('f.tooFast')); return; }
-    if (!endpoint) { say('info', t('f.openMail')); location.href = compose(); return; }
+    if (f.hp.value || Date.now() - shownAt < 3000) { say('bad', t('f.tooFast'), true); return; }
+    if (!endpoint) { say('info', t('f.openMail'), true); location.href = compose(); return; }
     if (navigator.onLine === false) { say('bad', t('f.offline'), true); return; }
 
     busy(true); ok.className = 'fstatus'; ok.textContent = '';
@@ -76,12 +73,13 @@
         const fd = new FormData(); Object.entries(data).forEach(([k, v]) => fd.append(k, v)); fd.append('_subject', `Portfolio : ${data.subject} · ${data.name}`);
         r = await fetch(endpoint, { method: 'POST', body: fd, signal: ctrl.signal, headers: { Accept: 'application/json' } });
         try { j = await r.json(); } catch (_) {}
-        if (!r.ok || j.ok === false || (j.errors && j.errors.length)) throw new Error((j.errors && j.errors.map(x => x.message).join(', ')) || r.status);
+        if (r.status === 429) throw Object.assign(new Error('429'), { key: 'f.quota' });
+        if (!r.ok || j.ok !== true && !j.next || j.ok === false || (j.errors && j.errors.length)) throw new Error((j.errors && j.errors.map(x => x.message).join(', ')) || r.status);
       }
       say('good', t('f.ok')); F.reset(); try { sessionStorage.removeItem(DRAFT); } catch (_) {} count();
       for (let k = 0; k < 6; k++) setTimeout(() => A.addShoot(), k * 150); A.chime();
     } catch (err) {
-      say('bad', err.name === 'AbortError' ? t('f.timeout') : t('f.err'), true);
+      say('bad', t(err.key || (err.name === 'AbortError' ? 'f.timeout' : 'f.err')), true); ok.scrollIntoView({ block: 'nearest' });
     } finally { clearTimeout(to); busy(false); }
   });
 })();

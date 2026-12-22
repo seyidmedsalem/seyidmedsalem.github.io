@@ -39,8 +39,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)startTicke
 
 /* ---------- ciel étoilé ---------- */
 const cv=$('#sky'),cx=cv.getContext('2d');
-let W=0,H=0,stars=[],shoot=[],mx=0,my=0,speed=0,target=0,form=0,formT=0,skyMode=0,cons=[],consStep=8,skyD=1,tS=0;
+let W=0,H=0,stars=[],shoot=[],mx=0,my=0,speed=0,target=0,form=0,formT=0,skyMode=0,skyPick=null,cons=[],consStep=8,skyD=1,tS=0;
 const nebula=document.createElement('canvas'),curt=document.createElement('canvas');
+/* ambiance du ciel : choix enregistré, sinon l'éclipse avec Deep Space et l'espace profond avec les autres thèmes */
+{const v=store.get('ciel');if(/^[0-3]$/.test(v))skyPick=+v}
+const syncSky=()=>{const m=skyPick??(TH.name==='deep'?2:0);if(m===skyMode)return false;skyMode=m;return true};syncSky();
 function size(){if(!skyOn())return;skyD=Math.min(DPR(),2);W=innerWidth;H=innerHeight;cv.width=W*skyD;cv.height=H*skyD;cx.setTransform(skyD,0,0,skyD,0,0);
   stars=Array.from({length:Math.round(W*H/(coarse?4200:2600)*qf())},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1,t:Math.random()*6}));
   nebula.width=W;nebula.height=H;const n=nebula.getContext('2d');
@@ -55,6 +58,16 @@ let lastW=0;addEventListener('resize',()=>{if(coarse&&Math.abs(innerWidth-lastW)
 /* profondeur : les étoiles suivent la souris avec un léger retard (pas le doigt, qui les ferait sauter) */
 let mxT=0,myT=0;addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mxT=e.clientX/innerWidth-.5;myT=e.clientY/innerHeight-.5},{passive:true});
 const addShoot=(x,y)=>{if(motion())shoot.push({x:x??Math.random()*W,y:y??Math.random()*H*.5,vx:-(6+Math.random()*4),vy:3+Math.random()*2,l:1})};
+/* éclipse : elle s'estompe quand un texte posé sur le ciel passe devant son halo, puis revient */
+let ecA=1,ecT=1,ecN=0,ecY=-1,ecL=0,ecB=[],ecD=false;
+if($('main'))new MutationObserver(()=>{ecD=true}).observe($('main'),{childList:true,subtree:true});
+const bareText=()=>{const out=[],w=document.createTreeWalker($('main')||body,NodeFilter.SHOW_TEXT),seen=new Map();let n;
+  const bare=e=>{if(!e||e===body)return true;if(seen.has(e))return seen.get(e);const m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g)||[],v=(m.length===3||m.length>3&&+m[3]>.5)?false:bare(e.parentElement);seen.set(e,v);return v};
+  while(n=w.nextNode())if(n.textContent.trim()&&!n.parentElement.closest('svg,script,style')&&bare(n.parentElement)){const g=document.createRange();g.selectNodeContents(n);out.push(g)}return out};
+const eclipseClear=(ex,ey,R,nw)=>{if(nw-ecN<100||(scrollY===ecY&&nw-ecN<900))return;ecN=nw;ecY=scrollY;if(!ecB.length||nw-ecL>4000||ecD&&nw-ecL>800){ecD=false;ecL=nw;ecB=bareText()}
+  ex*=cv.clientWidth/W;ey*=cv.clientHeight/H;
+  ecT=ecB.some(g=>{const b=g.getBoundingClientRect();if(!b.width||b.bottom<ey-R||b.top>ey+R||b.right<ex-R||b.left>ex+R)return false;
+    return[...g.getClientRects()].some(q=>Math.hypot(Math.max(q.left-ex,0,ex-q.right),Math.max(q.top-ey,0,ey-q.bottom))<R)})?.12:1};
 const HT=$('.hero-txt');let skyL=0;
 function skyFrame(){if(!skyOn()||!W)return;const nw=performance.now(),k=Math.min(4,Math.max(.2,(nw-skyL)/16.7)),ez=v=>1-Math.pow(1-v,k);skyL=nw;   /* k = temps écoulé, en images à 60/s : même durée sur un appareil lent */
   tS+=.016*k;if(motion()){mx+=(mxT-mx)*ez(.07);my+=(myT-my)*ez(.07)}speed+=(target-speed)*ez(.05);form+=(formT-form)*ez(.06);if(!motion()){speed=target=0;form=formT}
@@ -70,11 +83,12 @@ function skyFrame(){if(!skyOn()||!W)return;const nw=performance.now(),k=Math.min
       for(let i=0;i<w;i++){const x=i*q;c.setTransform(1,0,0,1,i,(H*(.06+n*.06)+Math.sin(x*.0035+tS*.5+k)*70+Math.sin(x*.011+tS*1.3+k)*18)/q);c.fillRect(0,0,1,len)}});
     cx.save();cx.globalCompositeOperation=pale?'multiply':'lighter';cx.globalAlpha=cur;cx.drawImage(curt,0,0,w*q,h*q);cx.restore()}
   if(skyMode===2){const nar=W<861,ex=W*(nar?.86:.8),ey=H*(nar?.6:.2),   /* petit écran : à côté de la planète, pas derrière le texte */
-    r=Math.min(W,H)*.07;if(!pale){cx.fillStyle='rgba(0,0,0,.35)';cx.fillRect(0,0,W,H)}
+    r=Math.min(W,H)*.07;eclipseClear(ex,ey,r*2.7,motion()?nw:nw+1e3);ecA=motion()?ecA+(ecT-ecA)*ez(.16):ecT;if(!pale){cx.fillStyle='rgba(0,0,0,.35)';cx.fillRect(0,0,W,H)}
+    cx.save();cx.globalAlpha=ecA;
     const cg=cx.createRadialGradient(ex,ey,r*.9,ex,ey,r*3.2);cg.addColorStop(0,'rgba(255,246,216,.95)');cg.addColorStop(.15,'rgba(255,214,150,.5)');cg.addColorStop(1,'rgba(255,111,97,0)');cx.fillStyle=cg;cx.beginPath();cx.arc(ex,ey,r*3.2,0,7);cx.fill();
     for(let k=0;k<24;k++){const a=k/24*6.283+tS*.05,l=r*(1.6+.6*Math.sin(k*3.1+tS));cx.strokeStyle='rgba(255,240,210,.18)';cx.lineWidth=2;cx.beginPath();cx.moveTo(ex+Math.cos(a)*r,ey+Math.sin(a)*r);cx.lineTo(ex+Math.cos(a)*l,ey+Math.sin(a)*l);cx.stroke()}
     cx.fillStyle='#020306';cx.beginPath();cx.arc(ex,ey,r,0,7);cx.fill();
-    const fa=-.8;cx.fillStyle='rgba(255,255,255,.95)';cx.beginPath();cx.arc(ex+Math.cos(fa)*r,ey+Math.sin(fa)*r,3+1.5*Math.sin(tS*3),0,7);cx.fill()}
+    const fa=-.8;cx.fillStyle='rgba(255,255,255,.95)';cx.beginPath();cx.arc(ex+Math.cos(fa)*r,ey+Math.sin(fa)*r,3+1.5*Math.sin(tS*3),0,7);cx.fill();cx.restore()}
   const sy=scrollY*.15,hb=form<.01&&HT&&scrollY<H?HT.getBoundingClientRect():null;   /* derrière le texte d'accueil, les étoiles s'effacent */
   for(const s of stars){
     if(speed>.5){const dx=s.x-W/2,dy=s.y-H/2;s.x+=dx*.02*speed*s.z*k;s.y+=dy*.02*speed*s.z*k;if(s.x<0||s.x>W||s.y<0||s.y>H){s.x=W/2+(Math.random()-.5)*60;s.y=H/2+(Math.random()-.5)*60}}
@@ -89,7 +103,7 @@ function skyFrame(){if(!skyOn()||!W)return;const nw=performance.now(),k=Math.min
   shoot=shoot.filter(s=>s.l>0);
   for(const s of shoot){s.x+=s.vx*k;s.y+=s.vy*k;s.l-=.012*k;const g=cx.createLinearGradient(s.x,s.y,s.x-s.vx*14,s.y-s.vy*14);g.addColorStop(0,`rgba(${SC.shoot},${s.l})`);g.addColorStop(1,`rgba(${SC.shoot},0)`);cx.strokeStyle=g;cx.lineWidth=2.5;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x-s.vx*14,s.y-s.vy*14);cx.stroke()}}
 loops.add(skyFrame);statics.add(skyFrame);
-addEventListener('themechange',()=>{if(skyOn()&&W){paintNebula(nebula.getContext('2d'));if(!motion()||!rafOn)skyFrame()}syncSettings()});
+addEventListener('themechange',()=>{if(syncSky())langCbs.forEach(f=>f.sky&&f());if(skyOn()&&W){paintNebula(nebula.getContext('2d'));if(!motion()||!rafOn)skyFrame()}syncSettings()});
 size();
 /* effet demandé hors du mode exploration : le ciel s'affiche le temps de l'effet, puis disparaît */
 let skyT=0;const borrowSky=ms=>{if(isRec()||isXp())return;body.classList.add('sky-on');if(!W||cv.width<2)size();startTicker();clearTimeout(skyT);if(ms)skyT=setTimeout(()=>body.classList.remove('sky-on'),ms)};
@@ -109,7 +123,7 @@ let consTimer=0;
 function constellation(){if(isRec())return;borrowSky(6200);if(!W)size();makeCons('SEYID');formT=1;body.classList.add('cons');chime();if(!motion())skyFrame();
   clearTimeout(consTimer);consTimer=setTimeout(()=>{formT=0;body.classList.remove('cons');if(!motion()){dropTmp();skyFrame()}else consTimer=setTimeout(dropTmp,2500)},5000)}
 const dropTmp=()=>{stars=stars.filter(s=>!s.tmp)};
-const setSky=n=>{borrowSky(0);skyMode=((n%4)+4)%4;langCbs.forEach(f=>f.sky&&f());if(!motion())skyFrame()};
+const setSky=n=>{borrowSky(0);skyPick=skyMode=((n%4)+4)%4;store.set('ciel',String(skyPick));langCbs.forEach(f=>f.sky&&f());if(!motion())skyFrame()};
 
 /* ---------- son (désactivé par défaut, préférence mémorisée) ---------- */
 let AC=null,sound=store.get('sound')==='1';
@@ -129,6 +143,7 @@ burger.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
 menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(nav.classList.contains('open')){setMenu(false);burger.focus()}});
 document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false)});
+/* même condition que dans _src/shell.html, qui replie le menu avant le premier affichage (sinon la page est trop large un instant sur téléphone) */
 const NARROW=matchMedia('(max-width:860px),(max-height:500px) and (pointer:coarse)');
 function fitNav(){const c=NARROW.matches;nav.classList.toggle('collapsed',c);if(!c&&nav.classList.contains('open'))setMenu(false)}
 addEventListener('resize',fitNav);addEventListener('pageshow',fitNav);   /* au cas où le navigateur ne signale pas le changement de largeur */
@@ -229,7 +244,7 @@ if(SD){SD.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;
     if(n==='s-lang')applyLang(v);else if(n==='s-mode')setMode(v);else if(n==='s-anim')setCalm(v==='calm');else if(n==='s-q')setQuality(v);else if(n==='s-snd')setSound(e.target.checked);else if(n==='s-astro')setAstro(v);else if(n==='s-theme')TH.set(v)});
   document.addEventListener('click',e=>{if(e.target.closest('[data-settings]')){setMenu(false);syncSettings();SD.showModal()}});
   SD.addEventListener('click',e=>{if(e.target===SD||e.target.closest('[data-close]'))SD.close()});
-  $('#sReset')?.addEventListener('click',()=>{['theme','lang','mode','calm','quality','sound','astro','profil'].forEach(k=>store.del(k));try{sessionStorage.removeItem('mode')}catch(e){}location.href=location.pathname})}
+  $('#sReset')?.addEventListener('click',()=>{['theme','lang','mode','calm','quality','sound','astro','profil','ciel'].forEach(k=>store.del(k));try{sessionStorage.removeItem('mode')}catch(e){}location.href=location.pathname})}
 
 /* ---------- copier l'e-mail, imprimer ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-mail]');if(b){const a=mailAddr(),lab=b.querySelector('span')||b,old=lab.textContent,done=()=>{lab.textContent=t('ctl.copied');setTimeout(()=>lab.textContent=old,1800)};

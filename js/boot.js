@@ -7,8 +7,8 @@ if(B.dataset.page==='home'&&location.hash){var h=location.hash,m=h.match(/^#proj
  if(to){var i=to.indexOf('#');location.replace(i<0?to+location.search:to.slice(0,i)+location.search+to.slice(i));return}}
 if(['fr','en','ar'].indexOf(l)<0)l=g('lang');if(['fr','en','ar'].indexOf(l)<0)l='fr';
 d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
-/* thème : adresse (?theme=), puis choix enregistré, puis préférence du système */
-var T={deep:'#080b12',lunar:'#fafbfd',aurora:'#030f15',mars:'#150907'},th=q.get('theme');if(T[th])d.dataset.themeUrl=th;else th=g('theme');if(!T[th])th=matchMedia('(prefers-color-scheme: light)').matches?'lunar':'deep';
+/* thème : adresse (?theme=), puis choix enregistré, puis Deep Space. « auto » (réglage choisi) suit l'appareil. */
+var T={deep:'#080b12',lunar:'#fafbfd',aurora:'#030f15',mars:'#150907'},th=q.get('theme');if(T[th])d.dataset.themeUrl=th;else th=g('theme');if(!T[th])th=th==='auto'&&matchMedia('(prefers-color-scheme: light)').matches?'lunar':'deep';
 d.dataset.theme=th;var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.content=T[th];
 /* jusqu'à la 3.7, « astronaute à droite » était enregistré sans choix du visiteur : on l'oublie une fois. Le mode, lui, n'est jamais effacé. */
 if(!g('v4')){try{if(g('astro')==='right')localStorage.removeItem('astro');localStorage.setItem('v4','1')}catch(e){}}

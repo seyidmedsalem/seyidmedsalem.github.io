@@ -18,7 +18,7 @@
       method: 'Méthode', endpoint: 'Endpoint', reqBody: 'Requête JSON', resBody: 'Réponse JSON', code: 'Code HTTP', time: 'Temps de réponse', simTime: '{ms} ms (simulé)', steps: 'Étapes', done: 'Terminé en {ms} ms (temps simulé)', idle: 'Appuyez sur « Simuler une requête ».', none: '—'
     },
     en: {
-      cmd: 'Controls', send: 'Send a reading', soil: 'Soil moisture', dry: 'Simulate dry soil', pumpOn: 'Turn the pump on (10 s)', pumpOff: 'Stop the pump', cut: 'Cut the connection', restore: 'Restore the connection', refill: 'Refill the tank', reset: 'Reset', speed: 'Speed', auto: 'Automatic mode',
+      cmd: 'Controls', send: 'Send a reading', soil: 'Soil moisture', dry: 'Simulate dry soil', pumpOn: 'Run pump (10 s)', pumpOff: 'Stop the pump', cut: 'Cut the connection', restore: 'Restore the connection', refill: 'Refill the tank', reset: 'Reset', speed: 'Speed', auto: 'Automatic mode',
       chart: 'Soil moisture (simulated)', state: 'State', pump: 'Pump', tank: 'Tank', link: 'ESP32 link', on: 'RUNNING', off: 'STOPPED', online: 'online', offline: 'offline', cool: 'Auto cooldown', th: 'threshold',
       mqtt: 'MQTT messages (simulated)', ws: 'WebSocket events (simulated)', log: 'Technical log', follow: 'Follow the data', followHint: 'Each reading has a number: find it in every panel, from the sensor to the screen.',
       details: 'Click a component to see its role.', file: 'In the repository', legend: 'Protocols',
@@ -49,7 +49,7 @@
   };
   const IOT_POS = {
     wide: { vb: '0 0 900 400', w: 138, h: 58, p: { sensor: [80, 90], esp32: [250, 90], pump: [250, 290], broker: [440, 90], backend: [630, 90], db: [630, 290], ws: [810, 90], ui: [810, 290] }, docker: [355, 30, 535, 330] },
-    narrow: { vb: '0 0 360 720', w: 148, h: 58, p: { sensor: [90, 50], esp32: [90, 170], pump: [270, 170], broker: [90, 300], backend: [90, 430], db: [270, 430], ws: [90, 560], ui: [270, 660] }, docker: [6, 250, 348, 462] }
+    narrow: { vb: '0 0 360 720', w: 168, h: 58, p: { sensor: [90, 50], esp32: [90, 170], pump: [270, 170], broker: [90, 300], backend: [90, 430], db: [270, 430], ws: [90, 560], ui: [270, 660] }, docker: [6, 250, 348, 462] }
   };
   const IOT_LINKS = [['sensor', 'esp32', 'adc'], ['esp32', 'pump', 'gpio'], ['esp32', 'broker', 'mqtt'], ['broker', 'backend', 'mqtt'], ['backend', 'db', 'sql'], ['backend', 'ws', 'ws'], ['ws', 'ui', 'ws'], ['ui', 'backend', 'http']];
 
@@ -258,7 +258,7 @@
       draw(); req(null); stepsList(); P.load(SC[scn].steps); bind();
     }
     function draw() {
-      const svg = $('#msSvg'), N = M.ARCH[arch].nodes, nar = narrow(), w = nar ? 150 : 150, h = 52;
+      const svg = $('#msSvg'), N = M.ARCH[arch].nodes, nar = narrow(), w = nar ? 166 : 150, h = 52;
       const pos = {}; Object.keys(N).forEach(k => pos[k] = nar ? MS_NARROW[arch][k] : [N[k].x, N[k].y]);
       svg.setAttribute('viewBox', nar ? '0 0 360 665' : '0 0 880 390'); svg._pos = pos;
       const links = arch === 'tournois' ? [['client', 'gateway'], ['gateway', 'eureka'], ['gateway', 'match'], ['match', 'eureka'], ['match', 'equipe'], ['match', 'tournoi'], ['match', 'dbm'], ['equipe', 'dbe'], ['tournoi', 'dbt'], ['equipe', 'config'], ['eureka', 'config']]

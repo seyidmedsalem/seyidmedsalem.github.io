@@ -36,15 +36,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261222140739">
+<link rel="stylesheet" href="/css/site.css?v=20261222145748">
 
-<link rel="stylesheet" href="/css/print.css?v=20261222140739" media="print">
+<link rel="stylesheet" href="/css/print.css?v=20261222145748" media="print">
 </head>
 <body data-page="universe" data-sec="more" data-title="page.universe">
-<script src="/js/boot.js?v=20261222140739"></script>
+<script src="/js/boot.js?v=20261222145748"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
-<nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label"><div class="nav-in">
+<nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label"><script>if(matchMedia("(max-width:860px),(max-height:500px) and (pointer:coarse)").matches)document.getElementById("nav").classList.add("collapsed")</script><div class="nav-in">
   <a class="brand" href="/"><svg class="logo-sac" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg#sac"/></svg><span class="bn">Seyid Cheikh</span><span class="sr">, <span data-i18n="nav.home">Accueil</span></span></a>
   <div class="menu" id="menu">
     <ul class="links" id="links">
@@ -69,7 +69,7 @@
 <section class="uni" id="univers" aria-labelledby="uniTitle">
   <canvas id="uniCanvas" tabindex="0" data-i18n-aria="uni.canvas"></canvas>
   <div class="uni-hud" id="uniHud">
-    <header class="uni-top glass"><h1 id="uniTitle" data-i18n="uni.title">Explorer mon univers</h1><a class="btn alt" href="/" data-i18n="uni.back">Retour à la navigation classique</a></header>
+    <header class="uni-top glass"><h1 id="uniTitle" data-i18n="uni.title">Explorer mon univers</h1><a class="btn alt" href="/" data-i18n="uni.back">Quitter l'univers</a></header>
     <div class="uni-intro glass" id="uniIntro"><p data-i18n="uni.intro">Chaque planète représente une partie de mon portfolio. Pilotez le vaisseau, ou laissez le pilote automatique faire la visite.</p><div class="btns"><button type="button" class="btn" id="uniPilot" data-i18n="uni.pilot">Piloter</button><button type="button" class="btn alt" id="uniTour" data-i18n="uni.tour">Visite automatique</button></div><p class="small" data-i18n="uni.keys">Clavier : ZQSD, WASD ou flèches pour avancer et tourner, Maj pour accélérer, souris pour regarder, molette pour zoomer. Mobile : joystick à l'écran.</p></div>
     <nav class="uni-dests glass" id="uniDests" data-i18n-aria="uni.dests"></nav>
     <canvas class="uni-map" id="uniMap" width="160" height="160" aria-hidden="true"></canvas>
@@ -144,16 +144,16 @@
 <div id="zoom" hidden aria-hidden="true"><i></i></div>
 <noscript><style>#sky,#astro{display:none}</style></noscript>
 
-<script src="/js/i18n.js?v=20261222140739" defer></script>
-<script src="/js/content-extra.js?v=20261222140739" defer></script>
-<script src="/js/content-v3.js?v=20261222140739" defer></script>
-<script src="/js/content-v4.js?v=20261222140739" defer></script>
+<script src="/js/i18n.js?v=20261222145748" defer></script>
+<script src="/js/content-extra.js?v=20261222145748" defer></script>
+<script src="/js/content-v3.js?v=20261222145748" defer></script>
+<script src="/js/content-v4.js?v=20261222145748" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="/js/themes.js?v=20261222140739" defer></script>
-<script src="/js/core.js?v=20261222140739" defer></script>
-<script src="/js/features.js?v=20261222140739" defer></script>
-<script src="/js/search-boot.js?v=20261222140739" defer></script>
-<script src="/js/mobile.js?v=20261222140739" defer></script>
-<script src="/js/universe.js?v=20261222140739" defer></script>
+<script src="/js/themes.js?v=20261222145748" defer></script>
+<script src="/js/core.js?v=20261222145748" defer></script>
+<script src="/js/features.js?v=20261222145748" defer></script>
+<script src="/js/search-boot.js?v=20261222145748" defer></script>
+<script src="/js/mobile.js?v=20261222145748" defer></script>
+<script src="/js/universe.js?v=20261222145748" defer></script>
 </body>
 </html>

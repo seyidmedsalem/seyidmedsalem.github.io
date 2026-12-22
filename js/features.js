@@ -29,9 +29,23 @@ if($('#fxBtn')){
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!fp.hidden){open(false);fb.focus()}});
   addEventListener('experiencechange',()=>open(false));
   const skyL=()=>{$('#fxSky').textContent=t('hero.sky')+K.skies[A.lang][A.skyMode]};skyL.sky=true;A.onLang(skyL);
-  const sync=()=>{fp.querySelectorAll('[data-fx=warp],[data-fx=shoot]').forEach(b=>b.disabled=!motion())};sync();addEventListener('motionchange',sync);
-  const FX={warp:()=>A.warp(),name:()=>A.constellation(),shoot:()=>{for(let i=0;i<4;i++)setTimeout(()=>A.addShoot(),i*260)},sky:()=>A.setSky(A.skyMode+1),ai:()=>A.load('/js/assistant.js').then(()=>window.SeyidAI&&SeyidAI.open()).catch(err=>console.error(err))};
+  const sync=()=>{fp.querySelectorAll('[data-fx=spin],[data-fx=warp],[data-fx=shoot]').forEach(b=>b.disabled=!motion())};sync();addEventListener('motionchange',sync);
+  const FX={spin:()=>A.spin&&A.spin(),warp:()=>A.warp(),name:()=>A.constellation(),shoot:()=>{for(let i=0;i<4;i++)setTimeout(()=>A.addShoot(),i*260)},sky:()=>A.setSky(A.skyMode+1),ai:()=>A.load('/js/assistant.js').then(()=>window.SeyidAI&&SeyidAI.open()).catch(err=>console.error(err))};
   fp.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const k=b.dataset.fx;if(k!=='sky'){open(false);fb.focus({preventScroll:true})}FX[k]()});
+}
+
+/* ---------- accueil : toucher un projet l'ouvre sur place ; le lien vers la page complète reste le repli (nouvel onglet, sans JavaScript) ---------- */
+if(A.page==='home'&&$('.pcard')){
+  let dlg=null;
+  const show=(card,p)=>{
+    if(!dlg){dlg=document.createElement('dialog');dlg.id='pjv';dlg.className='sheet';dlg.setAttribute('aria-labelledby','pjvT');body.append(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()})}
+    const f=(L(p.feats)||[]).slice(0,3);
+    dlg.innerHTML=`<div class="sheet-head"><h2 id="pjvT">${esc(L(p.t))}</h2><button type="button" class="ibtn" data-close aria-label="${esc(t('m.close'))}">✕</button></div>
+      <div class="pjv">${card.querySelector('.art')?.outerHTML||''}<p>${esc(L(p.d))}</p><h3>${esc(t('pjv.feats'))}</h3><ul>${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>${esc(t('m.tech'))}</h3><p class="pjv-t" dir="ltr">${p.tags.map(esc).join(' · ')}</p>
+      <div class="btns"><a class="btn" href="${card.getAttribute('href')}">${esc(t('pjv.full'))}</a>${p.repo?`<a class="btn alt" href="https://github.com/seyidmedsalem/${esc(p.repo)}" target="_blank" rel="noopener">${esc(t('m.code4'))}</a>`:''}</div></div>`;
+    dlg.showModal();dlg.scrollTop=0};
+  $$('.pcard').forEach(c=>{const p=K.projects.find(x=>c.getAttribute('href')==='/projets/'+x.slug+'/');if(!p)return;c.setAttribute('aria-haspopup','dialog');
+    c.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!('showModal' in HTMLDialogElement.prototype))return;e.preventDefault();show(c,p)})});
 }
 
 /* ---------- objets flottants ---------- */
@@ -167,7 +181,7 @@ if($('#solar')){
   function renderSkills(){$('#bars').innerHTML=K.skills.map(s=>`<div class="legend"><div><i style="background:${s.c}"></i><span><b style="margin:0;font-size:18px">${esc(L(s.n))}</b><br><span style="color:var(--soft);font-size:15px">${esc(L(s.d))}</span></span></div></div>`).join('');
     let so=`<defs><radialGradient id="sun" cx=".4" cy=".4"><stop offset="0" stop-color="#fff6d8"/><stop offset=".6" stop-color="#ffc46b"/><stop offset="1" stop-color="#ff6f61"/></radialGradient><radialGradient id="sh"><stop offset=".3" stop-color="#ffc46b" stop-opacity=".45"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient></defs>`;
     K.skills.forEach((_,i)=>{so+=`<circle cx="260" cy="260" r="${80+i*30}" fill="none" stroke="rgb(var(--r-ice)/.15)" stroke-dasharray="3 6"/>`});
-    so+=`<circle cx="260" cy="260" r="80" fill="url(#sh)"/><circle cx="260" cy="260" r="42" fill="url(#sun)"/><text x="260" y="265" text-anchor="middle" font-size="14" font-weight="700" fill="#3a1748">${A.lang==='ar'?'أنا':A.lang==='en'?'Me':'Moi'}</text>`;
+    so+=`<circle cx="260" cy="260" r="80" fill="url(#sh)"/><circle cx="260" cy="260" r="42" fill="url(#sun)"/><text x="260" y="${innerWidth<480?267:265}" text-anchor="middle" font-size="${innerWidth<480?22:14}" font-weight="700" fill="#3a1748">${A.lang==='ar'?'أنا':A.lang==='en'?'Me':'Moi'}</text>`;
     K.skills.forEach((s,i)=>{const r=80+i*30,z=10,a=i*61;so+=`<g class="orb" style="animation-duration:${16+i*7}s;animation-delay:-${i*3}s"><g transform="rotate(${a} 260 260)"><circle cx="${260+r}" cy="260" r="${z}" fill="${s.c}"><title>${esc(L(s.n))}</title></circle><circle cx="${260+r-z*.35}" cy="${260-z*.35}" r="${z*.35}" fill="#fff" opacity=".5"/></g></g>`});
     $('#solar').innerHTML=so}
   const tb=$('#tiltbox');
@@ -214,11 +228,11 @@ if($('#line')&&GH){
     let g=`<defs><radialGradient id="spc"><stop offset="0" stop-color="var(--gold)" stop-opacity=".55"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></radialGradient><radialGradient id="sglow"><stop offset="0" stop-color="var(--ink)"/><stop offset=".35" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></radialGradient><radialGradient id="sglow2"><stop offset="0" stop-color="var(--ink)"/><stop offset=".35" stop-color="var(--ice)"/><stop offset="1" stop-color="var(--ice)" stop-opacity="0"/></radialGradient></defs><circle cx="300" cy="300" r="120" fill="url(#spc)"/>`;
     let path='';for(let k=0;k<=N;k+=2){const[x,y]=pos(k);path+=(k?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}
     g+=`<path d="${path}" fill="none" stroke="rgb(var(--r-ice)/.18)" stroke-width="10" stroke-linecap="round"/><path d="${path}" fill="none" stroke="rgb(var(--r-violet)/.35)" stroke-width="1.5"/>`;
-    days.forEach((o,k)=>{if(o.d.getDate()===1){const[x,y]=pos(k),a=Math.atan2(y-cy0,x-cx0),rr=Math.hypot(x-cx0,y-cy0)+24;g+=`<text x="${cx0+Math.cos(a)*rr}" y="${cy0+Math.sin(a)*rr}" font-size="${k<N/6?17:21}" font-weight="500" fill="var(--soft)" text-anchor="middle" dominant-baseline="middle">${esc(o.d.toLocaleDateString(locale(),{month:'short'}))}</text>`}});
+    days.forEach((o,k)=>{if(o.d.getDate()===1){const[x,y]=pos(k),a=Math.atan2(y-cy0,x-cx0),rr=Math.hypot(x-cx0,y-cy0)+24;g+=`<text x="${cx0+Math.cos(a)*rr}" y="${cy0+Math.sin(a)*rr}" font-size="${innerWidth<480?28:k<N/6?17:21}" font-weight="500" fill="var(--soft)" text-anchor="middle" dominant-baseline="middle">${esc(o.d.toLocaleDateString(locale(),{month:'short'}))}</text>`}});
     const mx=Math.max(...days.map(o=>o.c),1);
     days.forEach((o,k)=>{const[x,y]=pos(k);if(!o.c){g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="var(--ink)" opacity=".35"/>`;return}
       const r=4+Math.sqrt(o.c)*3.2,hot=o.c>=mx*.4;g+=`<g class="st" data-k="${k}" tabindex="0" role="button" aria-label="${esc(fmtDay(o.d))}"><circle cx="${x}" cy="${y}" r="${r*2.6}" fill="url(#${hot?'sglow':'sglow2'})" opacity=".7"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="var(--ink)"/><path d="M${x-r*1.6},${y}H${x+r*1.6}M${x},${y-r*1.6}V${y+r*1.6}" stroke="var(--ink)" stroke-width="1.2" opacity=".7"/></g>`});
-    g+=`<text x="300" y="292" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="44" fill="var(--ink)">${ghm.total}</text><text x="300" y="322" text-anchor="middle" font-size="16" fill="var(--soft)">${esc(t('gh.total'))}</text>`;
+    g+=`<text x="300" y="292" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="44" fill="var(--ink)">${ghm.total}</text><text x="300" y="${innerWidth<480?328:322}" text-anchor="middle" font-size="${innerWidth<480?24:16}" fill="var(--soft)">${esc(t('gh.total'))}</text>`;
     sv.innerHTML=g;sv.setAttribute('aria-label',t('spiral.title'));
     $('#spcap').textContent=t('spiral.best',{d:fmtDay(ghm.best.d),n:ghm.best.c})}
   {const sv=$('#spiral');const show=el=>{const o=ghm.days[+el.dataset.k];$('#spcap').textContent=t('spiral.day',{d:fmtDay(o.d),n:o.c,w:t(o.c>1?'gh.contribN':'gh.contrib1')});tone(500+o.c*40,800+o.c*60,.12,.035)};
@@ -257,7 +271,7 @@ if($('#bh')){
   {let D=[],F=[],tt=0;
    sectionCanvas('#bh',()=>{D=[];F=[];const n=coarse?800:1400;for(let i=0;i<n;i++)D.push({a:Math.random()*6.283,r:1.25+Math.pow(Math.random(),1.6)*2.6,s:Math.random()*1.6+.6});for(let i=0;i<120;i++)F.push({a:Math.random()*6.283,r:4+Math.random()*6})},
     (g,w,h)=>{const mv=motion(),HS=A.themes.scene.hole,mix=(u,i)=>Math.round(HS.cold[i]+(HS.hot[i]-HS.cold[i])*u);tt+=.016;g.clearRect(0,0,w,h);
-     const narrow=w<760,rtl=root.dir==='rtl',ox=narrow?w*.5:(rtl?w*.76:w*.24),oy=narrow?h*.86:h*.6,R0=Math.min(w,h)*(narrow?.07:.09),tilt=.26;
+     const narrow=w<760,rtl=root.dir==='rtl',ox=narrow?w*.5:(rtl?w*.76:w*.24),R0=Math.min(w,h)*(narrow?.07:.09),tilt=.26,bb=narrow?0:$('.contact .btns').getBoundingClientRect().bottom-g.canvas.getBoundingClientRect().top,oy=narrow?h*.86:Math.max(h*.6,bb+R0*2.2);   /* sous les boutons, jamais derrière */
      const halo=g.createRadialGradient(ox,oy,R0,ox,oy,R0*6);halo.addColorStop(0,`rgba(${HS.halo},.25)`);halo.addColorStop(1,`rgba(${HS.halo},0)`);g.fillStyle=halo;g.fillRect(0,0,w,h);
      for(const f of F){if(mv){f.r-=.012*(8/f.r);f.a+=.02/f.r*4;if(f.r<1.1){f.r=4+Math.random()*6;f.a=Math.random()*6.283}}const st=Math.max(1,3/f.r);const x=ox+Math.cos(f.a)*f.r*R0,y=oy+Math.sin(f.a)*f.r*R0*.9;g.save();g.translate(x,y);g.rotate(f.a+1.57);g.fillStyle=`rgba(${A.themes.scene.star},${Math.min(1,.2+1/f.r)})`;g.fillRect(-st*1.5,-.6,st*3,1.2);g.restore()}
      const ring=front=>{for(const p of D){if(mv)p.a+=.018/Math.pow(p.r,1.5);const s=Math.sin(p.a);if((s>0)!==front)continue;const x=ox+Math.cos(p.a)*p.r*R0,y=oy+s*p.r*R0*tilt,heat=1-(p.r-1.25)/2.6;g.fillStyle=`rgba(${mix(heat,0)},${mix(heat,1)},${mix(heat,2)},${.35+heat*.6})`;g.fillRect(x,y,p.s,p.s)}};

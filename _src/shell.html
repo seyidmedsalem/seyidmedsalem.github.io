@@ -44,7 +44,7 @@
 <script src="/js/boot.js?v={{v}}"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
-<nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label"><div class="nav-in">
+<nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label"><script>if(matchMedia("(max-width:860px),(max-height:500px) and (pointer:coarse)").matches)document.getElementById("nav").classList.add("collapsed")</script><div class="nav-in">
   <a class="brand" href="/"><svg class="logo-sac" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg#sac"/></svg><span class="bn">Seyid Cheikh</span><span class="sr">, <span data-i18n="nav.home">Accueil</span></span></a>
   <div class="menu" id="menu">
     <ul class="links" id="links">

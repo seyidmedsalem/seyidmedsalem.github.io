@@ -415,3 +415,24 @@ html[lang=ar] #fxPanel button{font-family:"Noto Sans Arabic",sans-serif}
 html{--softx:color-mix(in srgb,var(--soft) 60%,var(--ink))}
 body.xp{--soft:var(--softx)}
 body.xp .hero .job{color:color-mix(in srgb,var(--cyan) 82%,var(--ink))}
+
+/* accueil : aperçu d'un projet, ouvert sur place */
+.pcard{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.pcard:active{border-color:var(--cyan)}
+.pjv{padding:0 var(--s-5) var(--s-5)}.pjv .art{display:block;width:100%;height:auto;aspect-ratio:16/8;border:1px solid var(--line);border-radius:var(--rad);margin-bottom:var(--s-4)}
+.pjv h3{font-size:16px;margin:var(--s-4) 0 var(--s-2)}.pjv p,.pjv ul{margin:0;font-size:16px;line-height:1.55;color:var(--soft)}.pjv ul{padding-inline-start:20px}.pjv li+li{margin-top:var(--s-1)}
+html[dir=rtl] .pjv-t{text-align:right}.pjv .btns{display:flex;flex-wrap:wrap}.pjv .btns .btn{flex:1 1 auto}
+
+/* 4.5 : petits écrans. Schémas à pleine largeur et textes lisibles, coordonnées sur deux lignes, cartes sans mot isolé */
+@media(max-width:699px){
+  .mc-svg{max-height:none}.mc-svg .nt{font-size:17px}.mc-svg .ns{font:15px Inter,sans-serif;fill:var(--soft)}.mc-svg .dockt{font:15px Inter,sans-serif}
+}
+@media(max-width:480px){
+  .contact .legend>div{flex-direction:column;align-items:flex-start;gap:0;overflow-wrap:normal}.contact .legend b{margin:0;text-align:start}
+  .contact .legend b a{display:inline-flex;align-items:center;min-height:44px}
+}
+.pcard .go i{white-space:nowrap}
+@media(max-width:374px){
+  #projets .pcard,#labcards .pcard{grid-template-columns:64px minmax(0,1fr)}#projets .art>g,#labcards .art>g{transform:scale(1.9)}
+}
+.row>i{flex:none}
+@media(max-width:480px){.tlink{max-width:100%;overflow-wrap:anywhere}.tlink>i{flex:none}}

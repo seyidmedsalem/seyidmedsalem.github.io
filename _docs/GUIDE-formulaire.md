@@ -20,21 +20,26 @@ Le build **refuse** toute autre forme d'adresse, en particulier une adresse e-ma
 
 1. Créer un compte gratuit sur formspree.io (avec l'adresse qui doit recevoir les messages).
 2. Créer un formulaire (« New form »). Formspree donne l'adresse `https://formspree.io/f/<identifiant>`.
-3. Dans les réglages du formulaire :
-   - **Restrict to domain** (domaines autorisés) : `seyidmedsalem.github.io`
-   - Laisser la protection anti-spam activée. Le site envoie déjà un champ piège nommé `_gotcha`
-     et bloque les envois en moins de 3 secondes.
+3. Dans les réglages (« Settings ») :
+   - **reCAPTCHA** (section « Spam protection ») : **désactiver**. Il renvoie vers une page intermédiaire, incompatible
+     avec un envoi fait depuis la page : le site afficherait alors un échec.
+   - **Restrict to Domain** (réglages du projet) : `seyidmedsalem.github.io`, sans `https://`.
+   - Le filtre antispam de Formspree reste actif. Le site ajoute un champ piège `_gotcha` et bloque les envois en moins de 3 secondes.
 4. Coller l'adresse dans `_config/contact.json`, reconstruire, publier.
-5. Envoyer un message de test depuis le site en ligne, puis confirmer l'adresse si Formspree le demande.
+5. Envoyer un vrai message depuis le site en ligne et vérifier qu'il arrive (regarder aussi les indésirables).
+   Formspree demande de confirmer l'adresse e-mail. Tant que ce test n'est pas fait, l'envoi n'est pas considéré comme fonctionnel.
 
-Offre gratuite Formspree (à vérifier sur leur site, elle peut changer) : nombre limité de messages par mois.
+Offre gratuite relevée sur formspree.io/plans le 22/12/2026 : 50 messages par mois, historique de 30 jours.
+Au-delà, le site affiche un message et propose l'e-mail.
+
+Le texte de confidentialité, la note et le bouton changent tout seuls selon que l'adresse est renseignée ou non.
 
 ## FormSubmit (autre option)
 
 FormSubmit envoie d'abord un e-mail d'activation, puis fournit un **jeton aléatoire** qui remplace l'adresse e-mail.
 Utilisez uniquement la forme `https://formsubmit.co/ajax/<jeton>` : le build refuse l'adresse e-mail en clair.
 
-## Ce qui est déjà en place (vérifié avec un service de test local le 20/12/2026)
+## Ce qui est déjà en place (vérifié avec des réponses simulées le 22/12/2026)
 
 - Champs envoyés : `name`, `email`, `subject`, `message`, et `_subject` (« Portfolio : <sujet> · <nom> »).
 - Vérification des champs, messages d'erreur dans les 3 langues.

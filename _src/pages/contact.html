@@ -11,16 +11,16 @@
       </div>
       <div class="btns"><button type="button" class="btn alt" data-copy-mail><span data-i18n="ctl.copyMail"></span></button><a class="btn gold" href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf" data-i18n="hero.ctaCV"></a></div>
     </div>
-    <!-- Configuration : coller ici l'adresse Formspree (https://formspree.io/f/XXXXXXXX). Voir README, section « Formulaire de contact ». -->
+    <!-- Service d'envoi : _config/contact.json (voir _docs/GUIDE-formulaire.md) -->
     <form id="form" class="glass" novalidate data-endpoint="">
-      <p class="form-note" id="formNote" hidden></p>
+      {{formnote}}
       <div class="fld"><label for="nom" data-i18n="f.name"></label><input id="nom" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="nom-err"><p class="err" id="nom-err"></p></div>
       <div class="fld"><label for="mail" data-i18n="f.email"></label><input id="mail" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="mail-err"><p class="err" id="mail-err"></p></div>
       <div class="fld"><label for="sujet" data-i18n="f.subject"></label><select id="sujet" name="subject"><option value="Stage PFE" data-i18n="f.sPfe"></option><option value="Projet" data-i18n="f.sProj"></option><option value="Question" data-i18n="f.sQ"></option><option value="Autre" data-i18n="f.sOther"></option></select></div>
       <div class="fld"><label for="msg" data-i18n="f.msg"></label><textarea id="msg" name="message" required minlength="10" maxlength="5000" aria-describedby="msg-err msgCount"></textarea><p class="err" id="msg-err"></p><p class="small" id="msgCount"></p></div>
       <div class="hp" aria-hidden="true"><label for="hp">Ne pas remplir</label><input id="hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-      <button class="btn" type="submit" id="sendBtn"><span class="spin" aria-hidden="true"></span><span class="lbl" data-i18n="f.send"></span></button>
-      <p class="small" data-i18n="f.privacy"></p>
+      <button class="btn" type="submit" id="sendBtn"><span class="spin" aria-hidden="true"></span><span class="lbl" data-i18n="{{formsend}}"></span></button>
+      <p class="small" id="formPriv" data-i18n="{{formpriv}}"></p>
       <div id="ok" class="fstatus" role="status" aria-live="polite"></div>
     </form>
   </div>

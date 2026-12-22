@@ -57,6 +57,9 @@
   new IntersectionObserver(es => { sv = es[0].isIntersecting; svgKick(); }).observe(wrap);
   document.addEventListener('visibilitychange', svgKick); ['motionchange', 'experiencechange'].forEach(n => addEventListener(n, svgKick));
 
+  /* même geste au clavier (panneau « Effets spatiaux ») : un élan, puis la planète ralentit */
+  A.spin = () => { if (!A.motion()) return; P.vel = Math.min(7, P.vel + 5); svgKick(); };
+
   const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } };
 
   function init(T) {

@@ -197,6 +197,13 @@ if os.path.exists(_cf):
         sys.exit("_config/contact.json : adresse non reconnue. Attendu https://formspree.io/f/<identifiant> "
                  "ou https://formsubmit.co/ajax/<jeton aléatoire> (jamais l'adresse e-mail en clair).")
 FORM_ATTR = f'data-endpoint="{html.escape(FORM_EP)}" action="{html.escape(FORM_EP)}" method="post"' if FORM_EP else 'data-endpoint=""'
+# sans service : si le JavaScript ne se charge pas, le navigateur ouvre la messagerie (jamais les données dans l'adresse de la page)
+if not FORM_EP:
+    _to = re.search(r'data-mail href="(mail' + r'to:[^"]+)"', read('_src/pages/contact.html')).group(1)
+    FORM_ATTR += f' action="{_to}" method="post" enctype="text/plain"'
+FORM_TXT = {'{{formnote}}': '' if FORM_EP else '<p class="form-note" id="formNote" data-i18n="f.notActive"></p>',
+            '{{formsend}}': 'f.send' if FORM_EP else 'f.sendMail',
+            '{{formpriv}}': ('f.privacyFs' if 'formspree' in FORM_EP else 'f.privacySub' if 'formsubmit' in FORM_EP else 'f.privacySvc') if FORM_EP else 'f.privacy'}
 
 # cartes des laboratoires écrites en HTML : les liens marchent même si le JavaScript échoue
 E = lambda x: html.escape(x, quote=True)
@@ -205,7 +212,9 @@ LABCARDS = ''.join(f'<a class="pcard" href="{l["url"]}">{FR["art"][l["key"]]}<sp
 
 built, sitemap = [], []
 for path, frag, page, sec, tkey, desc, pre, post in PAGES:
-    body = expand(read(f'_src/pages/{frag}.html')).replace('id="labcards"></div>', f'id="labcards">{LABCARDS}</div>').replace('novalidate data-endpoint=""', 'novalidate ' + FORM_ATTR)
+    src = read(f'_src/pages/{frag}.html')
+    for k, v in FORM_TXT.items(): src = src.replace(k, v)
+    body = expand(src).replace('id="labcards"></div>', f'id="labcards">{LABCARDS}</div>').replace('novalidate data-endpoint=""', 'novalidate ' + FORM_ATTR)
     built.append(render(path, body, page, sec, tkey, desc, pre, post)); sitemap.append(path)
 assert all('id="labcards"></div>' not in read(f'_src/pages/{f}.html').replace('id="labcards"></div>', 'X') for _, f, *_ in PAGES)
 

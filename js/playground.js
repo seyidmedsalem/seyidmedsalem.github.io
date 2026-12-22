@@ -101,12 +101,13 @@ public void run(){
       const fy = i => 290 - i * 64, y = fy(E.floor);
       cabY = A.motion() ? cabY + (y - cabY) * .5 : y;
       let s = '';
-      for (let i = 0; i < 5; i++) { s += `<line x1="20" x2="400" y1="${fy(i) + 26}" y2="${fy(i) + 26}" stroke="rgb(var(--r-cyan)/.15)"/><text x="24" y="${fy(i) + 6}" fill="var(--dim)" font-size="13" font-family="monospace">${i}</text>`;
+      const nr = innerWidth < 620, pf = nr ? 13 : 9, fx = 300; $('#elSvg').setAttribute('viewBox', nr ? '14 -6 302 330' : '0 0 420 330');   /* téléphone : cadre serré, chiffres lisibles */
+      for (let i = 0; i < 5; i++) { s += `<line x1="20" x2="400" y1="${fy(i) + 26}" y2="${fy(i) + 26}" stroke="rgb(var(--r-cyan)/.15)"/><text x="24" y="${fy(i) + 6}" fill="var(--dim)" font-size="${nr ? 15 : 13}" font-family="monospace">${i}</text>`;
         s += `<circle cx="64" cy="${fy(i)}" r="9" fill="${E.queues[i].length ? COL[i] : 'none'}" stroke="${COL[i]}"/>`;
-        E.queues[i].slice(0, 8).forEach((p, k) => s += `<g transform="translate(${300 - k * 22} ${fy(i) - 6})"><circle r="8" fill="${COL[p.dest]}"/><text y="4" text-anchor="middle" font-size="9" fill="var(--on)" font-weight="700">${p.dest}</text></g>`); }
+        E.queues[i].slice(0, nr ? 4 : 8).forEach((p, k) => s += `<g transform="translate(${fx - k * 22} ${fy(i) - 6})"><circle r="${nr ? 10 : 8}" fill="${COL[p.dest]}"/><text y="${nr ? 4.5 : 4}" text-anchor="middle" font-size="${pf}" fill="var(--on)" font-weight="700">${p.dest}</text></g>`); }
       s += `<rect x="120" y="14" width="96" height="300" rx="6" fill="rgb(var(--r-panel)/.6)" stroke="rgb(var(--r-cyan)/.2)"/>`;
       const dw = E.doors ? 30 : 0;
-      s += `<g transform="translate(124 ${cabY - 26})"><rect width="88" height="52" rx="6" fill="var(--s2)" stroke="var(--cyan)"/>${E.cabin.map((p, k) => `<circle cx="${14 + k * 20}" cy="26" r="8" fill="${COL[p.dest]}"/><text x="${14 + k * 20}" y="30" text-anchor="middle" font-size="9" fill="var(--on)" font-weight="700">${p.dest}</text>`).join('')}
+      s += `<g transform="translate(124 ${cabY - 26})"><rect width="88" height="52" rx="6" fill="var(--s2)" stroke="var(--cyan)"/>${E.cabin.map((p, k) => `<circle cx="${14 + k * 20}" cy="26" r="${nr ? 10 : 8}" fill="${COL[p.dest]}"/><text x="${14 + k * 20}" y="${nr ? 30.5 : 30}" text-anchor="middle" font-size="${pf}" fill="var(--on)" font-weight="700">${p.dest}</text>`).join('')}
         <rect x="0" width="${44 - dw}" height="52" fill="var(--s3)" opacity=".85"/><rect x="${44 + dw}" width="${44 - dw}" height="52" fill="var(--s3)" opacity=".85"/></g>`;
       s += `<text x="168" y="12" text-anchor="middle" font-size="16" fill="var(--gold)">${E.dir === 1 ? '▲' : '▼'}</text>`;
       $('#elSvg').innerHTML = s;

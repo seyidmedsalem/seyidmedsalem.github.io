@@ -30,17 +30,19 @@ const hex=(x,el)=>{if(/^#/.test(x))return x;return'#'+raw(name(x)||x,el).map(v=>
 const series=()=>[1,2,3,4,5,6,7,8].map(i=>hex('k'+i));
 
 const cur=()=>LIST.includes(root.dataset.theme)?root.dataset.theme:'deep';
-let pref=LIST.includes(read())?read():'auto';
+/* sans choix enregistré : Deep Space ; « auto » n'est suivi que si le visiteur l'a choisi */
+const norm=v=>LIST.includes(v)||v==='auto'?v:'deep';
+let pref=norm(read());
 if(root.dataset.themeUrl)pref=root.dataset.themeUrl;
 function apply(){const v=pref==='auto'?auto():pref;cache=new Map();
   if(cur()!==v||!root.dataset.theme)root.dataset.theme=v;
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=hex('bg');
   dispatchEvent(new Event('themechange'))}
-function set(v){pref=LIST.includes(v)?v:'auto';try{pref==='auto'?localStorage.removeItem(KEY):localStorage.setItem(KEY,pref)}catch(e){}
+function set(v){pref=norm(v);try{localStorage.setItem(KEY,pref)}catch(e){}
   if(root.dataset.themeUrl){delete root.dataset.themeUrl;const u=new URL(location.href);u.searchParams.delete('theme');history.replaceState(history.state,'',u)}
   apply()}
 light.addEventListener('change',()=>{if(pref==='auto')apply()});
 matchMedia('(prefers-contrast: more)').addEventListener('change',apply);
-addEventListener('storage',e=>{if(e.key===KEY&&!root.dataset.themeUrl){pref=LIST.includes(e.newValue)?e.newValue:'auto';apply()}});
+addEventListener('storage',e=>{if(e.key===KEY&&!root.dataset.themeUrl){pref=norm(e.newValue);apply()}});
 return{LIST,set,c,hex,series,get pref(){return pref},get name(){return cur()},get scene(){return SCENES[cur()]}}
 })();
