@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.8.1 — 22 décembre 2026
+
+- Dari : période ajoutée (février à juin 2024), confirmée par Seyid.
+
 ## 4.8 — 22 décembre 2026 : stage 2026 et projet Dari
 
 - Parcours : stage chez NIC.mr de juillet à septembre 2026 (réseaux et services Internet), repris du profil LinkedIn.
