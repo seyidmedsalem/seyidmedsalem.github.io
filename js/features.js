@@ -15,9 +15,26 @@ if($('#warp')){
   $('#sndBtn').addEventListener('click',()=>A.setSound(!A.sound));
 }
 
+/* ---------- accueil, mode exploration : gestes du ciel et bouton « Effets spatiaux » ---------- */
+if($('#fxBtn')){
+  /* zone vide = ni commande, ni carte, ni planète, ni lettres d'un texte. « click » n'est jamais émis après un défilement ou un zoom. */
+  const onText=e=>{const b=e.target.closest('h1,h2,h3,p,li,dt,dd,time,span');if(!b)return false;const r=document.createRange();r.selectNodeContents(b);return[...r.getClientRects()].some(q=>e.clientX>=q.left-4&&e.clientX<=q.right+4&&e.clientY>=q.top-4&&e.clientY<=q.bottom+4)};
+  const onPlanet=e=>{const r=$('#pw').getBoundingClientRect();return Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width*.34};
+  const fb=$('#fxBtn'),fp=$('#fxPanel'),open=on=>{fp.hidden=!on;fb.setAttribute('aria-expanded',on)};
+  document.addEventListener('click',e=>{
+    if(!fp.hidden&&!e.target.closest('#fx')){open(false);return}   /* ce clic ne sert qu'à fermer */
+    if(!A.isXp()||e.defaultPrevented||!e.target.closest('main,body')||e.target.closest('a,button,input,select,textarea,label,summary,dialog,nav,footer,[role=dialog],.tabbar,.pcard,#nav,#astro,#bubble,#fx')||onPlanet(e)||onText(e)||String(getSelection()))return;
+    A.addShoot(e.clientX,e.clientY)});
+  fb.addEventListener('click',()=>open(fp.hidden));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!fp.hidden){open(false);fb.focus()}});
+  addEventListener('experiencechange',()=>open(false));
+  const skyL=()=>{$('#fxSky').textContent=t('hero.sky')+K.skies[A.lang][A.skyMode]};skyL.sky=true;A.onLang(skyL);
+  const sync=()=>{fp.querySelectorAll('[data-fx=warp],[data-fx=shoot]').forEach(b=>b.disabled=!motion())};sync();addEventListener('motionchange',sync);
+  const FX={warp:()=>A.warp(),name:()=>A.constellation(),shoot:()=>{for(let i=0;i<4;i++)setTimeout(()=>A.addShoot(),i*260)},sky:()=>A.setSky(A.skyMode+1),ai:()=>A.load('/js/assistant.js').then(()=>window.SeyidAI&&SeyidAI.open()).catch(err=>console.error(err))};
+  fp.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const k=b.dataset.fx;if(k!=='sky'){open(false);fb.focus({preventScroll:true})}FX[k]()});
+}
+
 /* ---------- objets flottants ---------- */
-/* accueil, mode exploration : toucher ou cliquer le ciel lance une étoile filante */
-if(A.page==='home')$('.hero')?.addEventListener('click',e=>{if(A.isXp()&&!e.target.closest('a,button,#pw,#recap'))A.addShoot(e.clientX,e.clientY)});
 if($('#floats')){
   const fls=[[8,6,46,['var(--violet)','#3a2470'],.35,30],[22,88,26,['var(--mint)','#1f6b5a'],.6,18],[38,4,18,['var(--gold)','#8a4a1e'],.9,12],[52,92,60,['var(--ice)','#1e3f7a'],.25,40],[68,10,30,['var(--peach)','#7a2a45'],.5,22],[84,85,22,['var(--peach)','#8a5a2a'],.8,14]];
   $('#floats').innerHTML=fls.map(([tp,l,sz,c,sp,d],k)=>`<div class="fl" data-s="${sp}" style="top:${tp}%;left:${Math.min(l,94)}%"><i style="width:${sz}px;height:${sz}px;background:radial-gradient(circle at 32% 30%,${c[0]},${c[1]} 70%,var(--bg));box-shadow:0 0 ${sz/2}px color-mix(in srgb,${c[0]} 20%,transparent);animation-duration:${d}s"></i>${k%2?'':`<svg width="${sz*2.2}" height="${sz*.7}" style="position:absolute;left:${-sz*.6}px;top:${sz*.15}px;transform:rotate(-18deg)"><ellipse cx="${sz*1.1}" cy="${sz*.35}" rx="${sz*1.05}" ry="${sz*.22}" fill="none" stroke="${c[0]}" stroke-opacity=".55" stroke-width="2"/></svg>`}</div>`).join('');

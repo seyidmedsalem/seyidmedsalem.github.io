@@ -1,5 +1,15 @@
 # Historique des versions
 
+## 4.3 — 22 décembre 2026 : gestes de l'accueil
+
+- Ciel : étoile filante à l'endroit du clic ou du toucher (zones vides seulement), profondeur à la souris.
+- Planète : glisser avec inertie, double clic ou double toucher (hyperespace), appui long de 0,6 s (SEYID dans les étoiles).
+- Téléphone : la planète dessinée tourne sous le doigt, sans télécharger la 3D. Défilement vertical et zoom natifs conservés.
+- Bouton « Effets spatiaux » (mode exploration) : saut, nom, étoiles filantes, ambiance du ciel, astronaute.
+- Les effets du ciel suivent le temps réel : même durée sur un appareil lent.
+- Texte secondaire plus marqué sur le ciel animé ; aurore adoucie et éclipse déplacée sur petit écran.
+- Animations réduites : aucun mouvement ; saut et étoiles filantes désactivés dans le panneau.
+
 ## 4.2 — 22 décembre 2026 : exploration par défaut
 
 - Sans choix enregistré, le site s'ouvre en mode exploration. Les choix classique, exploration et recruteur sont mémorisés

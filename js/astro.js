@@ -49,5 +49,7 @@
   /* un seul message d'accueil, sur ordinateur, à la première page vue de la session */
   let greeted = false; try { greeted = sessionStorage.getItem('astro-salut') === '1'; sessionStorage.setItem('astro-salut', '1'); } catch (e) {}
   if (!greeted && !coarse) setTimeout(() => { if (!isRec() && !$('#launch') && !interactiveUnder(el.dataset.side || 'right')) say(t('ai.hello'), 5200); }, 6000);
+  /* il réagit au saut hyperespace */
+  addEventListener('hyperespace', () => { if (!interactiveUnder(el.dataset.side || 'right')) say(t('fx.astro'), 2600); });
   A.onLang(() => { el.querySelector('.astro-btn').setAttribute('aria-label', t('ai.open')); });
 })();

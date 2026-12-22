@@ -4,13 +4,59 @@
 (() => {
   const A = window.APP, wrap = A.$('#pw'), svg = A.$('#planet');
   if (!wrap) return;
-  let on = null, drag = null, x0 = 0, spin = 0;
-  /* geste (mode exploration) : glisser horizontalement fait tourner la planète. Le défilement vertical reste au navigateur (touch-action: pan-y). */
-  wrap.addEventListener('pointerdown', e => { if (!A.isXp() || !A.motion() || e.button) return; drag = e.clientX; x0 = drag; wrap.classList.add('held'); });
-  addEventListener('pointermove', e => { if (drag === null) return; spin += (e.clientX - drag) * .012; drag = e.clientX;
-    /* un vrai glissement, pas un simple appui ni un début de défilement */
-    if (!on && Math.abs(drag - x0) > 10 && !navigator.connection?.saveData) start(true); }, { passive: true });
-  ['pointerup', 'pointercancel', 'blur'].forEach(n => addEventListener(n, () => { drag = null; wrap.classList.remove('held'); }));
+  let on = null;
+  /* ---------- gestes (mode exploration) ----------
+     Glisser : la planète tourne puis ralentit. Deux appuis rapides : hyperespace. Appui long : SEYID dans les étoiles.
+     Le défilement vertical et le zoom restent au navigateur (touch-action: pan-y pinch-zoom) : s'il prend la main,
+     il envoie « pointercancel » et le geste est abandonné. */
+  const TAP = 10, HOLD = 600, DOUBLE = 350;
+  const P = { rot: 0, vel: 0, pitch: 0, drag: false };   /* angle, vitesse (rad/s), inclinaison ; partagés par la 3D et le dessin SVG */
+  let id = null, x0 = 0, y0 = 0, px = 0, pt = 0, t0 = 0, held = false, holdT = 0, last1 = null;
+  const inDisc = e => { const r = wrap.getBoundingClientRect(); return Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width * .34; };
+  const end = () => { clearTimeout(holdT); id = null; P.drag = false; P.pitch = 0; wrap.classList.remove('held'); };
+  wrap.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) { end(); last1 = null; return; }   /* deuxième doigt : c'est un zoom */
+    if (!A.isXp() || e.button || !inDisc(e)) return;
+    id = e.pointerId; x0 = px = e.clientX; y0 = e.clientY; t0 = pt = performance.now(); held = false; P.vel = 0;
+    holdT = setTimeout(() => { held = true; last1 = null; P.drag = false; A.constellation(); }, HOLD);
+  });
+  addEventListener('pointerdown', e => { if (!e.isPrimary && id !== null) { end(); last1 = null; } }, { passive: true });
+  addEventListener('pointermove', e => {
+    if (e.pointerId !== id || held) return;
+    if (!P.drag) { if (Math.hypot(e.clientX - x0, e.clientY - y0) < TAP) return; clearTimeout(holdT); last1 = null; if (!A.motion()) return; P.drag = true; px = e.clientX; wrap.classList.add('held'); }
+    const n = performance.now(), d = (e.clientX - px) / (wrap.clientWidth * .27), dt = Math.max(8, n - pt) / 1000;
+    P.rot += d; P.vel = P.vel * .6 + (d / dt) * .4; px = e.clientX; pt = n;
+    if (e.pointerType === 'mouse') P.pitch = Math.max(-.7, Math.min(.7, (e.clientY - y0) * .006));
+  }, { passive: true });
+  addEventListener('pointerup', e => {
+    if (e.pointerId !== id) return;
+    const n = performance.now(), tap = !P.drag && !held && n - t0 < 300;
+    /* inertie : seulement si le doigt était encore en mouvement */
+    P.vel = P.drag && n - pt < 90 ? Math.max(-7, Math.min(7, P.vel)) : 0; end();
+    if (!tap) { last1 = null; return; }
+    if (last1 && n - last1.n < DOUBLE && Math.hypot(e.clientX - last1.x, e.clientY - last1.y) < 40) { last1 = null; A.warp(); } else last1 = { n, x: e.clientX, y: e.clientY };
+  });
+  addEventListener('pointercancel', e => { if (e.pointerId === id) { P.vel = 0; end(); last1 = null; } }); addEventListener('blur', end);
+  wrap.addEventListener('pointermove', e => wrap.classList.toggle('grab', inDisc(e)), { passive: true });
+  wrap.addEventListener('contextmenu', e => { if (id !== null || held) e.preventDefault(); });
+  /* une image : rotation lente, plus l'élan qui s'éteint */
+  const step = dt => { if (!P.drag) { P.rot += (P.vel + (document.body.classList.contains('xp') || on ? .06 : 0)) * dt; P.vel *= Math.exp(-dt * 2); if (Math.abs(P.vel) < .01) P.vel = 0; } };
+
+  /* ---------- dessin SVG (téléphone, sans WebGL) : des taches glissent sur la sphère, sans rien télécharger ---------- */
+  const NS = 'http://www.w3.org/2000/svg', band = svg.querySelector('g[clip-path]'), g2 = document.createElementNS(NS, 'g');
+  g2.setAttribute('clip-path', 'url(#pc)'); g2.setAttribute('fill', 'var(--p4)');
+  const SPOTS = [[0, .32, 30, 9], [.9, -.38, 22, 7], [1.7, .02, 34, 10], [2.6, -.62, 18, 6], [3.3, .5, 26, 8], [4.1, -.12, 20, 7], [4.9, .22, 24, 8], [5.6, -.45, 30, 8]].map(([lon, lat, w, h]) => {
+    const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('cy', 280 + 150 * Math.sin(lat)); e.setAttribute('ry', h); g2.append(e); return { e, lon, k: 150 * Math.cos(lat), w }; });
+  band.after(g2);
+  const paintSvg = () => SPOTS.forEach(s => { const a = s.lon + P.rot, z = Math.cos(a); s.e.setAttribute('opacity', z > 0 ? (.34 * Math.min(1, z * 2.5)).toFixed(3) : 0); if (z > 0) { s.e.setAttribute('cx', (280 + s.k * Math.sin(a)).toFixed(1)); s.e.setAttribute('rx', Math.max(1, s.w * z).toFixed(1)); } });
+  paintSvg();
+  let sv = true, sr = 0, sl = 0;
+  const svgGo = () => sv && svg.style.display !== 'none' && !document.hidden && A.isXp() && A.motion();
+  const svgFrame = n => { sr = 0; if (!svgGo()) return; const dt = Math.min(.05, (n - sl) / 1000); sl = n; step(dt); paintSvg(); sr = requestAnimationFrame(svgFrame); };
+  const svgKick = () => { if (!sr && svgGo()) { sl = performance.now(); sr = requestAnimationFrame(svgFrame); } };
+  new IntersectionObserver(es => { sv = es[0].isIntersecting; svgKick(); }).observe(wrap);
+  document.addEventListener('visibilitychange', svgKick); ['motionchange', 'experiencechange'].forEach(n => addEventListener(n, svgKick));
+
   const webgl = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } };
 
   function init(T) {
@@ -28,7 +74,7 @@
     const rc = document.createElement('canvas'); rc.width = 1024; rc.height = 4; const rg = rc.getContext('2d');
     const paintRing = P => { const lg = rg.createLinearGradient(0, 0, 1024, 0); [[0, 'A', 0], [.08, 'A', .5], [.42, 'A', .75], [.5, 'A', .08], [.56, 'A', .6], [.92, 'A', .35], [1, 'A', 0]].forEach(([o, k, a]) => lg.addColorStop(o, `rgba(${P['ring' + k]},${a})`)); rg.clearRect(0, 0, 1024, 4); rg.fillStyle = lg; rg.fillRect(0, 0, 1024, 4); };
     paint(S()); paintRing(S());
-    const seg = A.quality === 'high' ? 128 : A.quality === 'eco' ? 48 : 80, map = new T.CanvasTexture(tc); map.anisotropy = R.capabilities.getMaxAnisotropy();
+    const seg = A.quality === 'high' ? 128 : 80, map = new T.CanvasTexture(tc); map.anisotropy = R.capabilities.getMaxAnisotropy();
     const planet = new T.Mesh(new T.SphereGeometry(1.9, seg, seg), new T.MeshStandardMaterial({ map, roughness: .9, metalness: 0 }));
     const r0 = 2.5, r1 = 3.5, geo = new T.RingGeometry(r0, r1, 160), pos = geo.attributes.position, uv = geo.attributes.uv, v = new T.Vector3();
     for (let k = 0; k < pos.count; k++) { v.fromBufferAttribute(pos, k); uv.setXY(k, (v.length() - r0) / (r1 - r0), .5); }
@@ -46,16 +92,16 @@
     wrap.addEventListener('pointerleave', () => { tx = ty = 0; });
     const go = () => vis && !document.hidden && A.motion() && !A.isRec();
     const frame = n => { raf = 0; if (!go()) return; const dt = Math.min(.05, Math.max(0, (n - last) / 1000)); last = n;
-      const s = spin * Math.min(1, dt * 6); spin -= s; planet.rotation.y += dt * .06 + s; const k = 1 - Math.pow(.05, dt); sys.rotation.x += (tx - sys.rotation.x) * k; sys.rotation.y += (ty - sys.rotation.y) * k; render(); raf = requestAnimationFrame(frame); };
+      step(dt); planet.rotation.y = P.rot; const k = 1 - Math.pow(.05, dt); sys.rotation.x += ((P.drag ? P.pitch : tx) - sys.rotation.x) * k; sys.rotation.y += ((P.drag ? 0 : ty) - sys.rotation.y) * k; render(); raf = requestAnimationFrame(frame); };
     const kick = () => { if (!raf && go()) { last = performance.now(); raf = requestAnimationFrame(frame); } };
     new IntersectionObserver(es => { vis = es[0].isIntersecting; kick(); }).observe(wrap);
     document.addEventListener('visibilitychange', kick); addEventListener('motionchange', kick); addEventListener('experiencechange', () => { fit(); kick(); });
     kick(); return true;
   }
 
-  /* sur téléphone (qualité Économique), le dessin SVG suffit : la 3D n'est chargée que si le visiteur touche la planète */
-  const want = asked => !on && !A.isRec() && A.motion() && (asked || A.quality !== 'eco') && webgl();
-  const start = asked => { if (!want(asked === true)) return; on = A.three().then(init).catch(e => { console.error(e); A.$('#gl').style.display = 'none'; svg.style.display = ''; }); };
+  /* en qualité Économique (téléphone), le dessin SVG tourne lui aussi sous le doigt : Three.js n'est pas chargé */
+  const want = () => !on && !A.isRec() && A.motion() && A.quality !== 'eco' && webgl();
+  const start = () => { if (!want()) return; on = A.three().then(init).catch(e => { console.error(e); A.$('#gl').style.display = 'none'; svg.style.display = ''; svgKick(); }); };
   const later = () => ('requestIdleCallback' in window ? requestIdleCallback(() => start(), { timeout: 3000 }) : setTimeout(start, 800));
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
   ['motionchange', 'qualitychange', 'experiencechange'].forEach(e => addEventListener(e, start));

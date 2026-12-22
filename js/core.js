@@ -52,29 +52,32 @@ function paintNebula(n){const S=TH.scene;n.clearRect(0,0,W,H);
   if(S.craters){const m=Math.min(W,H);[[.08,.82,.17],[.93,.3,.13],[.8,.93,.22],[.42,.98,.1],[.03,.2,.07],[.6,.06,.08]].forEach(([x,y,r])=>{const X=x*W,Y=y*H,q=r*m,g=n.createLinearGradient(X-q,Y-q,X+q,Y+q);g.addColorStop(0,'rgba(120,134,164,.11)');g.addColorStop(1,'rgba(255,255,255,.35)');n.fillStyle=g;n.beginPath();n.arc(X,Y,q,0,7);n.fill();n.strokeStyle='rgba(255,255,255,.5)';n.lineWidth=1.5;n.stroke()})}
   if(S.dunes)S.dunes.forEach((c,i)=>{const y=H*(.8+i*.065);n.fillStyle=`rgba(${c},.75)`;n.beginPath();n.moveTo(0,H);for(let x=0;x<=W+12;x+=12)n.lineTo(x,y+Math.sin(x*.0042+i*2.1)*H*.022+Math.sin(x*.011+i*4)*H*.008);n.lineTo(W+12,H);n.fill()})}
 let lastW=0;addEventListener('resize',()=>{if(coarse&&Math.abs(innerWidth-lastW)<2&&Math.abs(innerHeight-H)<160)return;lastW=innerWidth;size()});
-addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
+/* profondeur : les étoiles suivent la souris avec un léger retard (pas le doigt, qui les ferait sauter) */
+let mxT=0,myT=0;addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mxT=e.clientX/innerWidth-.5;myT=e.clientY/innerHeight-.5},{passive:true});
 const addShoot=(x,y)=>{if(motion())shoot.push({x:x??Math.random()*W,y:y??Math.random()*H*.5,vx:-(6+Math.random()*4),vy:3+Math.random()*2,l:1})};
-const HT=$('.hero-txt');
-function skyFrame(){if(!skyOn()||!W)return;tS+=.016;speed+=(target-speed)*.05;form+=(formT-form)*.045;if(!motion()){speed=target=0;form=formT}
+const HT=$('.hero-txt');let skyL=0;
+function skyFrame(){if(!skyOn()||!W)return;const nw=performance.now(),k=Math.min(4,Math.max(.2,(nw-skyL)/16.7)),ez=v=>1-Math.pow(1-v,k);skyL=nw;   /* k = temps écoulé, en images à 60/s : même durée sur un appareil lent */
+  tS+=.016*k;if(motion()){mx+=(mxT-mx)*ez(.07);my+=(myT-my)*ez(.07)}speed+=(target-speed)*ez(.05);form+=(formT-form)*ez(.06);if(!motion()){speed=target=0;form=formT}
   const SC=TH.scene,pale=TH.name==='lunar';cx.fillStyle=col('bg');cx.fillRect(0,0,W,H);cx.drawImage(nebula,0,0);
   {const de=root,pr=Math.min(1,Math.max(0,scrollY/Math.max(1,de.scrollHeight-H))),st=SC.prog,f=pr*(st.length-1),k=Math.min(st.length-2,Math.floor(f)),u=f-k,c=st[k].map((v,i)=>Math.round(v+(st[k+1][i]-v)*u));
    const tg=cx.createRadialGradient(W*.5,H*1.1,0,W*.5,H*1.1,Math.max(W,H)*1.1);tg.addColorStop(0,`rgba(${c},${SC.progA})`);tg.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=tg;cx.fillRect(0,0,W,H)}
   /* rideaux d'aurore : dessinés en 1/8 de la taille puis agrandis (dégradés flous : même rendu, bien moins de pixels) */
-  const cur=skyMode===1?1:skyMode===0&&SC.curtain||0;
+  const cur=skyMode===1?(pale?.45:.36):skyMode===0&&SC.curtain||0;
   if(cur){const q=8,w=Math.ceil(W/q),h=Math.ceil(H/q),len=H*.45/q;if(curt.width!==w||curt.height!==h){curt.width=w;curt.height=h}
     const c=curt.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';
     [[.0,'rgba(80,255,170,','rgba(60,140,255,'],[2.1,'rgba(150,255,200,','rgba(200,120,255,'],[4.2,'rgba(60,220,200,','rgba(60,90,255,']].forEach(([k,c1,c2],n)=>{
       const gr=c.createLinearGradient(0,0,0,len);gr.addColorStop(0,c2+'0)');gr.addColorStop(.35,c1+'.2)');gr.addColorStop(.75,c1+'.09)');gr.addColorStop(1,c1+'0)');c.fillStyle=gr;
       for(let i=0;i<w;i++){const x=i*q;c.setTransform(1,0,0,1,i,(H*(.06+n*.06)+Math.sin(x*.0035+tS*.5+k)*70+Math.sin(x*.011+tS*1.3+k)*18)/q);c.fillRect(0,0,1,len)}});
     cx.save();cx.globalCompositeOperation=pale?'multiply':'lighter';cx.globalAlpha=cur;cx.drawImage(curt,0,0,w*q,h*q);cx.restore()}
-  if(skyMode===2){const ex=W*.8,ey=H*.2,r=Math.min(W,H)*.07;if(!pale){cx.fillStyle='rgba(0,0,0,.35)';cx.fillRect(0,0,W,H)}
+  if(skyMode===2){const nar=W<861,ex=W*(nar?.86:.8),ey=H*(nar?.6:.2),   /* petit écran : à côté de la planète, pas derrière le texte */
+    r=Math.min(W,H)*.07;if(!pale){cx.fillStyle='rgba(0,0,0,.35)';cx.fillRect(0,0,W,H)}
     const cg=cx.createRadialGradient(ex,ey,r*.9,ex,ey,r*3.2);cg.addColorStop(0,'rgba(255,246,216,.95)');cg.addColorStop(.15,'rgba(255,214,150,.5)');cg.addColorStop(1,'rgba(255,111,97,0)');cx.fillStyle=cg;cx.beginPath();cx.arc(ex,ey,r*3.2,0,7);cx.fill();
     for(let k=0;k<24;k++){const a=k/24*6.283+tS*.05,l=r*(1.6+.6*Math.sin(k*3.1+tS));cx.strokeStyle='rgba(255,240,210,.18)';cx.lineWidth=2;cx.beginPath();cx.moveTo(ex+Math.cos(a)*r,ey+Math.sin(a)*r);cx.lineTo(ex+Math.cos(a)*l,ey+Math.sin(a)*l);cx.stroke()}
     cx.fillStyle='#020306';cx.beginPath();cx.arc(ex,ey,r,0,7);cx.fill();
     const fa=-.8;cx.fillStyle='rgba(255,255,255,.95)';cx.beginPath();cx.arc(ex+Math.cos(fa)*r,ey+Math.sin(fa)*r,3+1.5*Math.sin(tS*3),0,7);cx.fill()}
   const sy=scrollY*.15,hb=form<.01&&HT&&scrollY<H?HT.getBoundingClientRect():null;   /* derrière le texte d'accueil, les étoiles s'effacent */
   for(const s of stars){
-    if(speed>.5){const dx=s.x-W/2,dy=s.y-H/2;s.x+=dx*.02*speed*s.z;s.y+=dy*.02*speed*s.z;if(s.x<0||s.x>W||s.y<0||s.y>H){s.x=W/2+(Math.random()-.5)*60;s.y=H/2+(Math.random()-.5)*60}}
+    if(speed>.5){const dx=s.x-W/2,dy=s.y-H/2;s.x+=dx*.02*speed*s.z*k;s.y+=dy*.02*speed*s.z*k;if(s.x<0||s.x>W||s.y<0||s.y>H){s.x=W/2+(Math.random()-.5)*60;s.y=H/2+(Math.random()-.5)*60}}
     let px=s.x-mx*40*s.z,py=((s.y-sy*s.z)%H+H)%H-my*40*s.z,a=.4+.6*Math.abs(Math.sin(tS+s.t));
     if(form>.01&&s.tx!=null){px+=(s.tx-px)*form;py+=(s.ty-py)*form;a+=(1-a)*form;s.dx=px;s.dy=py}
     if(hb&&px>hb.left-6&&px<hb.right+6&&py>hb.top-6&&py<hb.bottom+6)a*=.18;
@@ -82,27 +85,30 @@ function skyFrame(){if(!skyOn()||!W)return;tS+=.016;speed+=(target-speed)*.05;fo
     if(speed>.5){const dx=px-W/2,dy=py-H/2;cx.strokeStyle=cx.fillStyle;cx.lineWidth=s.z*1.6;cx.beginPath();cx.moveTo(px,py);cx.lineTo(px-dx*.05*speed,py-dy*.05*speed);cx.stroke()}
     else{cx.beginPath();cx.arc(px,py,s.tx!=null&&form>.01?s.z*1.5+form*1.2:s.z*1.5,0,7);cx.fill()}}
   if(form>.5){cx.strokeStyle=col('cyan',(form-.5)*.7);cx.lineWidth=1;cx.beginPath();for(let k=1;k<cons.length;k++){const p=cons[k-1],q=cons[k];if(Math.hypot(p.dx-q.dx,p.dy-q.dy)<consStep*2.2){cx.moveTo(p.dx,p.dy);cx.lineTo(q.dx,q.dy)}}cx.stroke()}
-  if(motion()&&Math.random()<(skyMode===3?.18:.005))addShoot();
+  if(motion()&&Math.random()<(skyMode===3?.18:.005)*k)addShoot();
   shoot=shoot.filter(s=>s.l>0);
-  for(const s of shoot){s.x+=s.vx;s.y+=s.vy;s.l-=.012;const g=cx.createLinearGradient(s.x,s.y,s.x-s.vx*14,s.y-s.vy*14);g.addColorStop(0,`rgba(${SC.shoot},${s.l})`);g.addColorStop(1,`rgba(${SC.shoot},0)`);cx.strokeStyle=g;cx.lineWidth=2.5;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x-s.vx*14,s.y-s.vy*14);cx.stroke()}}
+  for(const s of shoot){s.x+=s.vx*k;s.y+=s.vy*k;s.l-=.012*k;const g=cx.createLinearGradient(s.x,s.y,s.x-s.vx*14,s.y-s.vy*14);g.addColorStop(0,`rgba(${SC.shoot},${s.l})`);g.addColorStop(1,`rgba(${SC.shoot},0)`);cx.strokeStyle=g;cx.lineWidth=2.5;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x-s.vx*14,s.y-s.vy*14);cx.stroke()}}
 loops.add(skyFrame);statics.add(skyFrame);
 addEventListener('themechange',()=>{if(skyOn()&&W){paintNebula(nebula.getContext('2d'));if(!motion()||!rafOn)skyFrame()}syncSettings()});
 size();
 /* effet demandé hors du mode exploration : le ciel s'affiche le temps de l'effet, puis disparaît */
 let skyT=0;const borrowSky=ms=>{if(isRec()||isXp())return;body.classList.add('sky-on');if(!W||cv.width<2)size();startTicker();clearTimeout(skyT);if(ms)skyT=setTimeout(()=>body.classList.remove('sky-on'),ms)};
-const warp=(d=2200)=>{if(!motion()||isRec())return;borrowSky(d+1600);target=4;rumble(2);setTimeout(()=>target=0,d)};
+const warp=(d=2200)=>{if(!motion()||isRec())return;borrowSky(d+1600);target=4;dispatchEvent(new Event('hyperespace'));rumble(2);setTimeout(()=>target=0,d)};
 
 /* ---------- constellation du nom ---------- */
 function makeCons(txt){const oc=document.createElement('canvas');oc.width=W;oc.height=H;const o=oc.getContext('2d',{willReadFrequently:true});
   let fs=Math.min(W*.24,H*.4,240);o.font=`700 ${fs}px "Space Grotesk",sans-serif`;const tw=o.measureText(txt).width;if(tw>W*.9){fs*=W*.9/tw;o.font=`700 ${fs}px "Space Grotesk",sans-serif`}
   o.fillStyle='#fff';o.textAlign='center';o.textBaseline='middle';o.fillText(txt,W/2,H*.45);
   const img=o.getImageData(0,0,W,H).data;let step=Math.max(5,Math.round(fs/22)),pts=[];
+  /* peu d'étoiles sur téléphone : on en ajoute le temps d'écrire le nom, elles s'effacent ensuite */
+  for(let n=stars.length;n<360;n++)stars.push({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.6+.4,t:Math.random()*6,tmp:1});
   for(;;){pts=[];for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(img[(y*W+x)*4+3]>128)pts.push([x,y]);if(pts.length<=stars.length*.85)break;step++}
   consStep=step;const pool=stars.slice().sort(()=>Math.random()-.5);stars.forEach(s=>s.tx=null);cons=[];
   pts.forEach(([x,y],k)=>{const s=pool[k];s.tx=x;s.ty=y;s.dx=x;s.dy=y;cons.push(s)})}
 let consTimer=0;
 function constellation(){if(isRec())return;borrowSky(6200);if(!W)size();makeCons('SEYID');formT=1;body.classList.add('cons');chime();if(!motion())skyFrame();
-  clearTimeout(consTimer);consTimer=setTimeout(()=>{formT=0;body.classList.remove('cons');if(!motion())skyFrame()},5000)}
+  clearTimeout(consTimer);consTimer=setTimeout(()=>{formT=0;body.classList.remove('cons');if(!motion()){dropTmp();skyFrame()}else consTimer=setTimeout(dropTmp,2500)},5000)}
+const dropTmp=()=>{stars=stars.filter(s=>!s.tmp)};
 const setSky=n=>{borrowSky(0);skyMode=((n%4)+4)%4;langCbs.forEach(f=>f.sky&&f());if(!motion())skyFrame()};
 
 /* ---------- son (désactivé par défaut, préférence mémorisée) ---------- */
