@@ -47,10 +47,10 @@
     'ex.uni': 'Mon univers 3D', 'ex.uniD': 'Pilotez un vaisseau entre les pages du site.', 'ex.cine': 'Présentation de 30 secondes', 'ex.cineD': 'Mon parcours, raconté en six scènes.',
     'ex.term': 'Terminal interactif', 'ex.termD': 'Le portfolio en ligne de commande.', 'ex.sk': 'Visualisation des compétences', 'ex.skD': 'Mes domaines en système solaire.', 'ex.ai': 'Assistant SEYID AI', 'ex.aiD': 'Posez une question sur mon profil. Rien n\'est envoyé.',
     'ex.st': 'Études techniques', 'ex.stD': 'Des décisions tirées du code de mes projets.', 'ex.gh': 'Activité GitHub', 'ex.ghD': 'Mes contributions sur douze mois.', 'ex.jr': 'Journal technique', 'ex.jrD': 'Notes et retours d\'expérience.', 'ex.doc': 'Documents', 'ex.docD': 'CV et documents publics.',
-    'xp.title': 'Mode exploration', 'xp.off': 'Ciel animé, astronaute, mini-jeu et effets spatiaux. Désactivé par défaut, il reste actif jusqu\'à ce que vous le quittiez.', 'xp.on': 'Le mode exploration est actif sur tout le site.',
-    'xp.start': 'Activer l\'exploration', 'xp.stop': 'Revenir à l\'expérience principale', 'xp.tools': 'Effets', 'xp.launch': 'Compte à rebours', 'xp.card': 'Ma carte de visite', 'xp.game': 'Mini-jeu de la fusée', 'xp.pres': 'Visite automatique',
+    'xp.title': 'Mode exploration', 'xp.off': 'Ciel animé, astronaute, mini-jeu et effets spatiaux.', 'xp.on': 'Le mode exploration est actif sur tout le site.',
+    'xp.start': 'Activer l\'exploration', 'xp.stop': 'Passer en mode classique', 'xp.tools': 'Effets', 'xp.launch': 'Compte à rebours', 'xp.card': 'Ma carte de visite', 'xp.game': 'Mini-jeu de la fusée', 'xp.pres': 'Visite automatique',
     'prof.title': 'Personnaliser ma visite', 'prof.lead': 'Choisissez un profil pour voir les pages qui vous concernent.',
-    'ctl.pro': 'Professionnel', 'set.persoB': 'Choisir un profil de visite', 'set.perso': 'Personnalisation', 'set.modeNote': 'L\'exploration ajoute le ciel animé et les effets spatiaux.', 'set.astroShow': 'Afficher l\'astronaute',
+    'ctl.pro': 'Classique', 'set.persoB': 'Choisir un profil de visite', 'set.perso': 'Personnalisation', 'set.modeNote': 'L\'exploration ajoute le ciel animé et les effets spatiaux.', 'set.astroShow': 'Afficher l\'astronaute',
     'm.summary': 'Résumé', 'm.tech': 'Technologies', 'm.demoT': 'Démonstration', 'm.code4': 'Code source', 'm.sol4': 'Solution', 'm.openLab': 'Ouvrir la démonstration', 'm.more': 'Pour aller plus loin', 'm.noDemo': '', 'm.all': 'Tous mes projets'
   }, {
     'lang.title': 'Languages', 'gh.lead': 'My public contributions, updated every day.', 'gh.title': 'GitHub activity', 'master.title': 'Master\'s modules', 'master.lead': 'Two semesters completed, the third in progress, then the final-year internship.', 'sk.also': 'I also use or study', 'hero.ctaCVs': 'My CV', 'nav.explorer': 'Explore', 'nav.settings': 'Settings', 'nav.exitxp': 'Leave exploration', 'nav.exitrec': 'Leave recruiter mode', 'page.explorer': 'Explore',
@@ -87,10 +87,10 @@
     'ex.uni': 'My 3D universe', 'ex.uniD': 'Fly a ship between the pages of the site.', 'ex.cine': '30-second presentation', 'ex.cineD': 'My background, told in six scenes.',
     'ex.term': 'Interactive terminal', 'ex.termD': 'The portfolio on the command line.', 'ex.sk': 'Skills visualisation', 'ex.skD': 'My fields as a solar system.', 'ex.ai': 'SEYID AI assistant', 'ex.aiD': 'Ask a question about my profile. Nothing is sent.',
     'ex.st': 'Technical stories', 'ex.stD': 'Decisions taken from my projects\' code.', 'ex.gh': 'GitHub activity', 'ex.ghD': 'My contributions over twelve months.', 'ex.jr': 'Technical journal', 'ex.jrD': 'Notes and lessons learned.', 'ex.doc': 'Documents', 'ex.docD': 'CV and public documents.',
-    'xp.title': 'Exploration mode', 'xp.off': 'Animated sky, astronaut, mini-game and space effects. Off by default, it stays on until you leave it.', 'xp.on': 'Exploration mode is on across the whole site.',
-    'xp.start': 'Turn on exploration', 'xp.stop': 'Back to the main experience', 'xp.tools': 'Effects', 'xp.launch': 'Countdown', 'xp.card': 'My business card', 'xp.game': 'Rocket mini-game', 'xp.pres': 'Automatic tour',
+    'xp.title': 'Exploration mode', 'xp.off': 'Animated sky, astronaut, mini-game and space effects.', 'xp.on': 'Exploration mode is on across the whole site.',
+    'xp.start': 'Turn on exploration', 'xp.stop': 'Switch to classic mode', 'xp.tools': 'Effects', 'xp.launch': 'Countdown', 'xp.card': 'My business card', 'xp.game': 'Rocket mini-game', 'xp.pres': 'Automatic tour',
     'prof.title': 'Personalise my visit', 'prof.lead': 'Pick a profile to see the pages that matter to you.',
-    'ctl.pro': 'Professional', 'set.persoB': 'Choose a visit profile', 'set.perso': 'Personalisation', 'set.modeNote': 'Exploration adds the animated sky and space effects.', 'set.astroShow': 'Show the astronaut',
+    'ctl.pro': 'Classic', 'set.persoB': 'Choose a visit profile', 'set.perso': 'Personalisation', 'set.modeNote': 'Exploration adds the animated sky and space effects.', 'set.astroShow': 'Show the astronaut',
     'm.summary': 'Summary', 'm.tech': 'Technologies', 'm.demoT': 'Demo', 'm.code4': 'Source code', 'm.sol4': 'Solution', 'm.openLab': 'Open the demo', 'm.more': 'Going further', 'm.all': 'All my projects'
   }, {
     'lang.title': 'اللغات', 'gh.lead': 'مساهماتي العامة، تُحدَّث كل يوم.', 'gh.title': 'نشاط GitHub', 'master.title': 'وحدات الماستر', 'master.lead': 'فصلان دُرسا والثالث جارٍ، ثم تدريب نهاية الدراسة.', 'sk.also': 'أستخدم أو أدرس أيضًا', 'hero.ctaCVs': 'سيرتي', 'nav.explorer': 'استكشف', 'nav.settings': 'الإعدادات', 'nav.exitxp': 'مغادرة الاستكشاف', 'nav.exitrec': 'مغادرة وضع المُوظِّف', 'page.explorer': 'استكشف',
@@ -127,10 +127,10 @@
     'ex.uni': 'كوني ثلاثي الأبعاد', 'ex.uniD': 'قُد مركبة بين صفحات الموقع.', 'ex.cine': 'عرض في 30 ثانية', 'ex.cineD': 'مساري في ستة مشاهد.',
     'ex.term': 'الطرفية التفاعلية', 'ex.termD': 'الموقع عبر سطر الأوامر.', 'ex.sk': 'عرض المهارات', 'ex.skD': 'مجالاتي على شكل نظام شمسي.', 'ex.ai': 'المساعد SEYID AI', 'ex.aiD': 'اطرح سؤالًا عن ملفي. لا يُرسَل أي شيء.',
     'ex.st': 'دراسات تقنية', 'ex.stD': 'قرارات مستخرجة من شيفرة مشاريعي.', 'ex.gh': 'نشاط GitHub', 'ex.ghD': 'مساهماتي خلال اثني عشر شهرًا.', 'ex.jr': 'المدوّنة التقنية', 'ex.jrD': 'ملاحظات ودروس مستفادة.', 'ex.doc': 'الوثائق', 'ex.docD': 'السيرة الذاتية والوثائق العامة.',
-    'xp.title': 'وضع الاستكشاف', 'xp.off': 'سماء متحركة ورائد فضاء ولعبة ومؤثرات فضائية. مُعطّل افتراضيًا، ويبقى مفعّلًا إلى أن تغادره.', 'xp.on': 'وضع الاستكشاف مفعّل في كل الموقع.',
-    'xp.start': 'تفعيل الاستكشاف', 'xp.stop': 'العودة إلى التجربة الرئيسية', 'xp.tools': 'المؤثرات', 'xp.launch': 'العدّ التنازلي', 'xp.card': 'بطاقتي المهنية', 'xp.game': 'لعبة الصاروخ', 'xp.pres': 'جولة تلقائية',
+    'xp.title': 'وضع الاستكشاف', 'xp.off': 'سماء متحركة ورائد فضاء ولعبة ومؤثرات فضائية.', 'xp.on': 'وضع الاستكشاف مفعّل في كل الموقع.',
+    'xp.start': 'تفعيل الاستكشاف', 'xp.stop': 'الانتقال إلى الوضع الكلاسيكي', 'xp.tools': 'المؤثرات', 'xp.launch': 'العدّ التنازلي', 'xp.card': 'بطاقتي المهنية', 'xp.game': 'لعبة الصاروخ', 'xp.pres': 'جولة تلقائية',
     'prof.title': 'خصّص زيارتي', 'prof.lead': 'اختر ملفًا لعرض الصفحات التي تهمّك.',
-    'ctl.pro': 'مهني', 'set.persoB': 'اختيار ملف زيارة', 'set.perso': 'التخصيص', 'set.modeNote': 'يضيف الاستكشاف السماء المتحركة والمؤثرات الفضائية.', 'set.astroShow': 'إظهار رائد الفضاء',
+    'ctl.pro': 'كلاسيكي', 'set.persoB': 'اختيار ملف زيارة', 'set.perso': 'التخصيص', 'set.modeNote': 'يضيف الاستكشاف السماء المتحركة والمؤثرات الفضائية.', 'set.astroShow': 'إظهار رائد الفضاء',
     'm.summary': 'ملخّص', 'm.tech': 'التقنيات', 'm.demoT': 'العرض التفاعلي', 'm.code4': 'الشيفرة المصدرية', 'm.sol4': 'الحل', 'm.openLab': 'افتح العرض', 'm.more': 'للمزيد', 'm.all': 'كل مشاريعي'
   });
   /* les variantes « mode recruteur » de ces titres n'ont plus de raison d'être : le texte normal est déjà sobre */

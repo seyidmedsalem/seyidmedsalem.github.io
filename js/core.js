@@ -31,7 +31,8 @@ const mailAddr=()=>mailHref().replace(/^mailto:/,'');
 
 /* ---------- boucle d'animation unique (arrêtée si animations réduites ou onglet caché) ---------- */
 const loops=new Set(),statics=new Set();let rafOn=false;
-const tick=()=>{if(!motion()||document.hidden||!skyOn()){rafOn=false;return}loops.forEach(f=>{try{f()}catch(e){console.error(e)}});requestAnimationFrame(tick)};
+let odd=false;   /* téléphone : une image sur deux, pour ménager la batterie */
+const tick=()=>{if(!motion()||document.hidden||!skyOn()){rafOn=false;return}if(coarse&&(odd=!odd)){requestAnimationFrame(tick);return}loops.forEach(f=>{try{f()}catch(e){console.error(e)}});requestAnimationFrame(tick)};
 const startTicker=()=>{if(!rafOn&&motion()&&!document.hidden&&skyOn()){rafOn=true;requestAnimationFrame(tick)}};
 const drawStatics=()=>statics.forEach(f=>{try{f()}catch(e){console.error(e)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)startTicker()});
@@ -53,6 +54,7 @@ function paintNebula(n){const S=TH.scene;n.clearRect(0,0,W,H);
 let lastW=0;addEventListener('resize',()=>{if(coarse&&Math.abs(innerWidth-lastW)<2&&Math.abs(innerHeight-H)<160)return;lastW=innerWidth;size()});
 addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
 const addShoot=(x,y)=>{if(motion())shoot.push({x:x??Math.random()*W,y:y??Math.random()*H*.5,vx:-(6+Math.random()*4),vy:3+Math.random()*2,l:1})};
+const HT=$('.hero-txt');
 function skyFrame(){if(!skyOn()||!W)return;tS+=.016;speed+=(target-speed)*.05;form+=(formT-form)*.045;if(!motion()){speed=target=0;form=formT}
   const SC=TH.scene,pale=TH.name==='lunar';cx.fillStyle=col('bg');cx.fillRect(0,0,W,H);cx.drawImage(nebula,0,0);
   {const de=root,pr=Math.min(1,Math.max(0,scrollY/Math.max(1,de.scrollHeight-H))),st=SC.prog,f=pr*(st.length-1),k=Math.min(st.length-2,Math.floor(f)),u=f-k,c=st[k].map((v,i)=>Math.round(v+(st[k+1][i]-v)*u));
@@ -70,11 +72,12 @@ function skyFrame(){if(!skyOn()||!W)return;tS+=.016;speed+=(target-speed)*.05;fo
     for(let k=0;k<24;k++){const a=k/24*6.283+tS*.05,l=r*(1.6+.6*Math.sin(k*3.1+tS));cx.strokeStyle='rgba(255,240,210,.18)';cx.lineWidth=2;cx.beginPath();cx.moveTo(ex+Math.cos(a)*r,ey+Math.sin(a)*r);cx.lineTo(ex+Math.cos(a)*l,ey+Math.sin(a)*l);cx.stroke()}
     cx.fillStyle='#020306';cx.beginPath();cx.arc(ex,ey,r,0,7);cx.fill();
     const fa=-.8;cx.fillStyle='rgba(255,255,255,.95)';cx.beginPath();cx.arc(ex+Math.cos(fa)*r,ey+Math.sin(fa)*r,3+1.5*Math.sin(tS*3),0,7);cx.fill()}
-  const sy=scrollY*.15;
+  const sy=scrollY*.15,hb=form<.01&&HT&&scrollY<H?HT.getBoundingClientRect():null;   /* derrière le texte d'accueil, les étoiles s'effacent */
   for(const s of stars){
     if(speed>.5){const dx=s.x-W/2,dy=s.y-H/2;s.x+=dx*.02*speed*s.z;s.y+=dy*.02*speed*s.z;if(s.x<0||s.x>W||s.y<0||s.y>H){s.x=W/2+(Math.random()-.5)*60;s.y=H/2+(Math.random()-.5)*60}}
     let px=s.x-mx*40*s.z,py=((s.y-sy*s.z)%H+H)%H-my*40*s.z,a=.4+.6*Math.abs(Math.sin(tS+s.t));
     if(form>.01&&s.tx!=null){px+=(s.tx-px)*form;py+=(s.ty-py)*form;a+=(1-a)*form;s.dx=px;s.dy=py}
+    if(hb&&px>hb.left-6&&px<hb.right+6&&py>hb.top-6&&py<hb.bottom+6)a*=.18;
     cx.fillStyle=`rgba(${SC.star},${a*s.z*SC.starA})`;
     if(speed>.5){const dx=px-W/2,dy=py-H/2;cx.strokeStyle=cx.fillStyle;cx.lineWidth=s.z*1.6;cx.beginPath();cx.moveTo(px,py);cx.lineTo(px-dx*.05*speed,py-dy*.05*speed);cx.stroke()}
     else{cx.beginPath();cx.arc(px,py,s.tx!=null&&form>.01?s.z*1.5+form*1.2:s.z*1.5,0,7);cx.fill()}}
@@ -135,7 +138,7 @@ if(fine&&cur){addEventListener('pointermove',e=>{if(!isXp())return;ux=e.clientX;
 
 /* ---------- titres qui se décodent ---------- */
 {const glyph='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/*#+=';
- const decode=h=>{const txt=h.textContent;h.dataset.t=txt;if(!motion()||!isXp()||LANG==='ar')return;const t0=performance.now(),dur=800;
+ const decode=h=>{const txt=h.textContent;h.dataset.t=txt;if(!motion()||!isXp()||PAGE!=='explorer'||LANG==='ar')return;const t0=performance.now(),dur=800;
    const f=n=>{if(h.dataset.t!==txt)return;const p=Math.min(1,(n-t0)/dur);h.textContent=[...txt].map((ch,i)=>ch===' '||i/txt.length<p?ch:glyph[Math.random()*glyph.length|0]).join('');if(p<1)requestAnimationFrame(f);else h.textContent=txt};requestAnimationFrame(f)};
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);decode(e.target)}}),{threshold:.6});
  addEventListener('DOMContentLoaded',()=>$$('main section > .wrap > h2').forEach(h=>io.observe(h)))}
@@ -191,16 +194,18 @@ const sysReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const calmPref=()=>{const v=store.get('calm');return v==='1'||(v===null&&sysReduce)};
 function updateMotion(){const calm=calmPref()||isRec(),was=body.classList.contains('calm');body.classList.toggle('calm',calm);
   if(calm){target=speed=0;drawStatics()}else startTicker();if(was!==calm)dispatchEvent(new Event('motionchange'));syncSettings()}
-/* trois expériences : 'pro' (par défaut), 'explore' (choisie), 'rec' (recruteur) */
+/* trois modes : 'explore' (par défaut), 'pro' (classique), 'rec' (recruteur). boot.js a déjà posé la classe du mode de départ.
+   Tout choix du visiteur est enregistré, y compris le mode classique ; il remplace alors le mode venu de l'adresse. */
 const mode=()=>isRec()?'rec':isXp()?'explore':'pro';
 function setMode(m,silent){const on=m==='rec',xp=m==='explore';body.classList.toggle('rec',on);body.classList.toggle('xp',xp);body.classList.remove('sky-on');
-  if(!silent)m==='pro'?store.del('mode'):store.set('mode',m);
+  if(!silent){store.set('mode',m);try{sessionStorage.removeItem('mode')}catch(e){}const u=new URL(location.href);if(u.searchParams.has('mode')){u.searchParams.delete('mode');history.replaceState(history.state,'',u)}}
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   if(xp&&!W)size();syncAstro();
   if(on){closeGame();if(sound){sound=false;langCbs.forEach(f=>f.snd&&f())}}
   applyTexts();updateMotion();if(xp){startTicker();if(!motion())skyFrame()}modeCbs.forEach(f=>{try{f(on)}catch(e){console.error(e)}});dispatchEvent(new Event('experiencechange'));requestAnimationFrame(fitNav)}
-const setRec=on=>setMode(on?'rec':'pro');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMenu(false);if(b.dataset.mode!==mode())setMode(b.dataset.mode)});
+/* quitter le mode recruteur : retour au choix enregistré, sinon à l'exploration */
+const setRec=on=>{const v=store.get('mode');setMode(on?'rec':v==='pro'?'pro':'explore')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMenu(false);const m=b.dataset.mode;if(m==='exit')setRec(false);else if(m!==mode())setMode(m)});
 const setCalm=on=>{store.set('calm',on?'1':'0');updateMotion()};
 const setQuality=q=>{if(!QUAL.includes(q))return;quality=q;store.set('quality',q);size();dispatchEvent(new Event('qualitychange'));syncSettings()};
 /* astronaute : masqué par défaut. Il apparaît en exploration sur ordinateur, ou si le visiteur l'active dans les réglages. */
@@ -218,7 +223,7 @@ if(SD){SD.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;
     if(n==='s-lang')applyLang(v);else if(n==='s-mode')setMode(v);else if(n==='s-anim')setCalm(v==='calm');else if(n==='s-q')setQuality(v);else if(n==='s-snd')setSound(e.target.checked);else if(n==='s-astro')setAstro(v);else if(n==='s-theme')TH.set(v)});
   document.addEventListener('click',e=>{if(e.target.closest('[data-settings]')){setMenu(false);syncSettings();SD.showModal()}});
   SD.addEventListener('click',e=>{if(e.target===SD||e.target.closest('[data-close]'))SD.close()});
-  $('#sReset')?.addEventListener('click',()=>{['theme','lang','mode','calm','quality','sound','astro','profil'].forEach(k=>store.del(k));location.reload()})}
+  $('#sReset')?.addEventListener('click',()=>{['theme','lang','mode','calm','quality','sound','astro','profil'].forEach(k=>store.del(k));try{sessionStorage.removeItem('mode')}catch(e){}location.href=location.pathname})}
 
 /* ---------- copier l'e-mail, imprimer ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-mail]');if(b){const a=mailAddr(),lab=b.querySelector('span')||b,old=lab.textContent,done=()=>{lab.textContent=t('ctl.copied');setTimeout(()=>lab.textContent=old,1800)};
@@ -245,9 +250,8 @@ addEventListener('pageshow',e=>{if(e.persisted){target=0;const z=$('#zoom');if(z
 
 /* ---------- démarrage (après les scripts de page, qui s'enregistrent avant) ---------- */
 addEventListener('DOMContentLoaded',()=>{
-  const qm={recruteur:'rec',recruiter:'rec',exploration:'explore',professionnel:'pro'}[qs.get('mode')];
   const ql=qs.get('lang'),okl=['fr','en','ar'].includes(ql);
-  setMode(qm||mode(),!qm);
+  setMode(mode(),true);
   applyLang(okl?ql:(store.get('lang')||'fr'),!okl);
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
   /* ancre dans l'URL : on s'y place une fois le contenu rendu */

@@ -1,5 +1,16 @@
 # Historique des versions
 
+## 4.2 — 22 décembre 2026 : exploration par défaut
+
+- Sans choix enregistré, le site s'ouvre en mode exploration. Les choix classique, exploration et recruteur sont mémorisés
+  (clé `mode` : `pro`, `explore`, `rec`) et jamais effacés au démarrage.
+- `?mode=exploration|classique|professionnel|recruteur|recruiter` : vaut pour la visite, sans remplacer le choix enregistré.
+  Un lien suivi depuis le site compte comme un choix.
+- Accueil : glisser pour faire tourner la planète, clic dans le ciel pour une étoile filante. Défilement vertical natif conservé.
+- Téléphone : ciel à une image sur deux, planète 3D chargée seulement si le visiteur la fait glisser.
+- Animations réduites : ciel fixe, planète dessinée, aucun geste.
+- Étoiles atténuées derrière le texte d'accueil ; carte de visite plus lisible en thème clair.
+
 ## 4.1 — 22 décembre 2026 : finitions
 
 - Petits écrans : bouton « Mon CV » avec icône, sur une ligne. Planète agrandie de 18 % sans changer la hauteur de la section.

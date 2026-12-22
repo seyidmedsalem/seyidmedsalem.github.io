@@ -10,10 +10,14 @@ d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
 /* thème : adresse (?theme=), puis choix enregistré, puis préférence du système */
 var T={deep:'#080b12',lunar:'#fafbfd',aurora:'#030f15',mars:'#150907'},th=q.get('theme');if(T[th])d.dataset.themeUrl=th;else th=g('theme');if(!T[th])th=matchMedia('(prefers-color-scheme: light)').matches?'lunar':'deep';
 d.dataset.theme=th;var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.content=T[th];
-/* v4 : jusqu'à la 3.7, « explore » et « astronaute à droite » étaient enregistrés sans choix du visiteur : on les oublie une fois */
-if(!g('v4')){try{if(g('mode')==='explore')localStorage.removeItem('mode');if(g('astro')==='right')localStorage.removeItem('astro');localStorage.setItem('v4','1')}catch(e){}}
-/* trois expériences : professionnelle (par défaut), exploration (choisie), recruteur */
-var m2=q.get('mode'),mr=m2==='recruteur'||m2==='recruiter',mx=m2==='exploration',rec=mr||(!mx&&g('mode')==='rec'),xp=mx||(!mr&&g('mode')==='explore'),c=g('calm'),calm=c==='1'||(c===null&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* jusqu'à la 3.7, « astronaute à droite » était enregistré sans choix du visiteur : on l'oublie une fois. Le mode, lui, n'est jamais effacé. */
+if(!g('v4')){try{if(g('astro')==='right')localStorage.removeItem('astro');localStorage.setItem('v4','1')}catch(e){}}
+/* trois modes : exploration (par défaut), classique, recruteur. Ordre : adresse (?mode=), visite en cours, choix enregistré, exploration.
+   Une adresse partagée vaut pour la visite (sessionStorage) et ne remplace pas le choix enregistré ; un lien suivi depuis le site est un choix. */
+var M={exploration:'explore',classique:'pro',professionnel:'pro',recruteur:'rec',recruiter:'rec'},OK={explore:1,pro:1,rec:1},um=M[q.get('mode')],md;
+try{if(um){if(document.referrer&&new URL(document.referrer).origin===location.origin){localStorage.setItem('mode',um);sessionStorage.removeItem('mode')}else sessionStorage.setItem('mode',um)}md=um||sessionStorage.getItem('mode')}catch(e){md=um}
+if(!OK[md])md=g('mode');if(!OK[md])md='explore';
+var rec=md==='rec',xp=md==='explore',c=g('calm'),calm=c==='1'||(c===null&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 if(rec)B.classList.add('rec');if(xp)B.classList.add('xp');if(calm||rec)B.classList.add('calm');
 var a=g('astro');if(!(!rec&&(a==='left'||a==='right'||(a===null&&xp&&matchMedia('(min-width:861px)').matches))))B.classList.add('astro-off');if(a==='left')B.classList.add('astro-left');})();
 

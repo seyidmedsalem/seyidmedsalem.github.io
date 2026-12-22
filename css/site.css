@@ -1750,3 +1750,7 @@ html[dir=rtl] :is(.pick,.dl-pick) select{background-position:left 16px center,le
 .band>.wrap>:last-child,.case-sec>:last-child{margin-bottom:0}
 .band>.wrap>.more-link:last-child{margin-bottom:-12px}
 @media(max-width:1024px){.crumbs a{min-width:44px}}
+#pw{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+body.xp:not(.calm) #pw{cursor:grab}body.xp:not(.calm) #pw.held{cursor:grabbing}#gl{cursor:inherit}
+body:not([data-page=explorer]) #cur{display:none!important}
+[data-theme=lunar] :is(.holo-line,.holo-city){color:var(--ink)}

@@ -36,12 +36,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261222003726">
+<link rel="stylesheet" href="/css/site.css?v=20261222005435">
 
-<link rel="stylesheet" href="/css/print.css?v=20261222003726" media="print">
+<link rel="stylesheet" href="/css/print.css?v=20261222005435" media="print">
 </head>
 <body data-page="universe" data-sec="more" data-title="page.universe">
-<script src="/js/boot.js?v=20261222003726"></script>
+<script src="/js/boot.js?v=20261222005435"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label"><div class="nav-in">
@@ -54,7 +54,7 @@
       <li><a href="/contact/" data-sec="contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="tools" id="navTools">
-      <button type="button" class="linkbtn xp-only" data-mode="pro" data-i18n="nav.exitxp">Quitter l'exploration</button><button type="button" class="linkbtn rec-only" data-mode="pro" data-i18n="nav.exitrec">Quitter le mode recruteur</button>
+      <button type="button" class="linkbtn rec-only" data-mode="exit" data-i18n="nav.exitrec">Quitter le mode recruteur</button>
       <a class="cvpill" href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><span data-i18n="nav.cv">CV</span></a>
       <button type="button" class="ibtn" data-settings data-i18n-aria="nav.settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span class="lbl" data-i18n="nav.settings">Réglages</span></button>
       <button type="button" class="ibtn m-search" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl" data-i18n="nav.search">Rechercher</span></button>
@@ -123,7 +123,7 @@
       <label><input type="radio" name="s-theme" value="aurora"><span class="th"><span class="th-prev" data-theme="aurora"><svg viewBox="0 0 200 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="var(--ink)" opacity=".5"><circle cx="16" cy="14" r="1"/><circle cx="96" cy="10" r="1.2"/><circle cx="84" cy="66" r="1"/><circle cx="12" cy="58" r="1.2"/><circle cx="108" cy="74" r="1"/></g><circle cx="50" cy="42" r="21" fill="var(--p2)"/><path d="M29 42a21 21 0 0 1 42 0q-21 9-42 0Z" fill="var(--p1)"/><path d="M33 54q17 8 34 0a21 21 0 0 1-34 0Z" fill="var(--p3)"/><ellipse cx="50" cy="42" rx="35" ry="8" fill="none" stroke="var(--ring2)" stroke-width="3" transform="rotate(-16 50 42)"/><path d="M29 42a21 21 0 0 1 42 0Z" fill="var(--p1)"/><rect x="108" y="12" width="80" height="60" rx="9" fill="var(--panel)" stroke="var(--line)"/><rect x="117" y="21" width="44" height="6" rx="3" fill="var(--ink)"/><rect x="117" y="32" width="58" height="4" rx="2" fill="var(--dim)"/><g><rect x="117" y="52" width="6" height="12" rx="2" fill="var(--k1)"/><rect x="126" y="46" width="6" height="18" rx="2" fill="var(--k2)"/><rect x="135" y="49" width="6" height="15" rx="2" fill="var(--k3)"/></g><rect x="149" y="50" width="30" height="14" rx="7" fill="var(--ice)"/></svg></span><span class="th-name"><span>Aurora</span><i></i></span></span></label>
       <label><input type="radio" name="s-theme" value="mars"><span class="th"><span class="th-prev" data-theme="mars"><svg viewBox="0 0 200 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="var(--ink)" opacity=".5"><circle cx="16" cy="14" r="1"/><circle cx="96" cy="10" r="1.2"/><circle cx="84" cy="66" r="1"/><circle cx="12" cy="58" r="1.2"/><circle cx="108" cy="74" r="1"/></g><circle cx="50" cy="42" r="21" fill="var(--p2)"/><path d="M29 42a21 21 0 0 1 42 0q-21 9-42 0Z" fill="var(--p1)"/><path d="M33 54q17 8 34 0a21 21 0 0 1-34 0Z" fill="var(--p3)"/><ellipse cx="50" cy="42" rx="35" ry="8" fill="none" stroke="var(--ring2)" stroke-width="3" transform="rotate(-16 50 42)"/><path d="M29 42a21 21 0 0 1 42 0Z" fill="var(--p1)"/><rect x="108" y="12" width="80" height="60" rx="9" fill="var(--panel)" stroke="var(--line)"/><rect x="117" y="21" width="44" height="6" rx="3" fill="var(--ink)"/><rect x="117" y="32" width="58" height="4" rx="2" fill="var(--dim)"/><g><rect x="117" y="52" width="6" height="12" rx="2" fill="var(--k1)"/><rect x="126" y="46" width="6" height="18" rx="2" fill="var(--k2)"/><rect x="135" y="49" width="6" height="15" rx="2" fill="var(--k3)"/></g><rect x="149" y="50" width="30" height="14" rx="7" fill="var(--ice)"/></svg></span><span class="th-name"><span>Mars</span><i></i></span></span></label>
     </div></fieldset>
-    <fieldset><legend data-i18n="ctl.mode">Mode d'affichage</legend><div class="seg"><label><input type="radio" name="s-mode" value="pro"><span data-i18n="ctl.pro">Professionnel</span></label><label><input type="radio" name="s-mode" value="explore"><span data-i18n="ctl.explore">Exploration</span></label><label><input type="radio" name="s-mode" value="rec"><span data-i18n="ctl.recruiterS">Recruteur</span></label></div><p class="small" data-i18n="set.modeNote">L'exploration ajoute le ciel animé et les effets spatiaux.</p></fieldset>
+    <fieldset><legend data-i18n="ctl.mode">Mode d'affichage</legend><div class="seg"><label><input type="radio" name="s-mode" value="pro"><span data-i18n="ctl.pro">Classique</span></label><label><input type="radio" name="s-mode" value="explore"><span data-i18n="ctl.explore">Exploration</span></label><label><input type="radio" name="s-mode" value="rec"><span data-i18n="ctl.recruiterS">Recruteur</span></label></div><p class="small" data-i18n="set.modeNote">L'exploration ajoute le ciel animé et les effets spatiaux.</p></fieldset>
     <fieldset><legend data-i18n="set.anim">Animations</legend><div class="seg"><label><input type="radio" name="s-anim" value="full"><span data-i18n="set.animFull">Complètes</span></label><label><input type="radio" name="s-anim" value="calm"><span data-i18n="set.animCalm">Réduites</span></label></div><p class="s-recnote small" data-i18n="set.recNote" hidden>Le mode recruteur réduit toujours les animations.</p></fieldset>
     <fieldset><legend data-i18n="set.quality">Qualité graphique</legend><div class="seg"><label><input type="radio" name="s-q" value="eco"><span data-i18n="set.qEco">Économique</span></label><label><input type="radio" name="s-q" value="standard"><span data-i18n="set.qStd">Standard</span></label><label><input type="radio" name="s-q" value="high"><span data-i18n="set.qHigh">Haute</span></label></div></fieldset>
     <fieldset><legend data-i18n="set.astro">Astronaute</legend><div class="seg"><label><input type="radio" name="s-astro" value="right"><span data-i18n="set.right">À droite</span></label><label><input type="radio" name="s-astro" value="left"><span data-i18n="set.left">À gauche</span></label><label><input type="radio" name="s-astro" value="hidden"><span data-i18n="set.hidden">Masqué</span></label></div></fieldset>
@@ -144,16 +144,16 @@
 <div id="zoom" hidden aria-hidden="true"><i></i></div>
 <noscript><style>#sky,#astro{display:none}</style></noscript>
 
-<script src="/js/i18n.js?v=20261222003726" defer></script>
-<script src="/js/content-extra.js?v=20261222003726" defer></script>
-<script src="/js/content-v3.js?v=20261222003726" defer></script>
-<script src="/js/content-v4.js?v=20261222003726" defer></script>
+<script src="/js/i18n.js?v=20261222005435" defer></script>
+<script src="/js/content-extra.js?v=20261222005435" defer></script>
+<script src="/js/content-v3.js?v=20261222005435" defer></script>
+<script src="/js/content-v4.js?v=20261222005435" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="/js/themes.js?v=20261222003726" defer></script>
-<script src="/js/core.js?v=20261222003726" defer></script>
-<script src="/js/features.js?v=20261222003726" defer></script>
-<script src="/js/search-boot.js?v=20261222003726" defer></script>
-<script src="/js/mobile.js?v=20261222003726" defer></script>
-<script src="/js/universe.js?v=20261222003726" defer></script>
+<script src="/js/themes.js?v=20261222005435" defer></script>
+<script src="/js/core.js?v=20261222005435" defer></script>
+<script src="/js/features.js?v=20261222005435" defer></script>
+<script src="/js/search-boot.js?v=20261222005435" defer></script>
+<script src="/js/mobile.js?v=20261222005435" defer></script>
+<script src="/js/universe.js?v=20261222005435" defer></script>
 </body>
 </html>
