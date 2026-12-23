@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 4.9.1 — 23 décembre 2026
+
+- Stage Syskat : Java, Spring Boot et MySQL ajoutés (parcours, fiche projet, filtre Java) et dans les deux CV.
+
 ## 4.9 — 22 décembre 2026
 
 - Ciel : l'espace profond est l'ambiance par défaut (l'éclipse reste au choix dans « Effets spatiaux »).

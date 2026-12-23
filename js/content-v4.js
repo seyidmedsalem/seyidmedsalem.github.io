@@ -9,7 +9,7 @@
   T('tournois', 'Tournois sportifs en microservices', 'Sports tournaments in microservices', 'بطولات رياضية بالخدمات المصغّرة');
   T('ecommerce', 'E-commerce en microservices', 'E-commerce in microservices', 'تجارة إلكترونية بالخدمات المصغّرة');
   /* trois technologies principales, dans l'ordre affiché */
-  const MAIN = { irrigation: ['ESP32', 'MQTT', 'React'], odeurs: ['FastAPI', 'Random Forest', 'SwiftUI'], examai: ['SwiftUI', 'Kotlin', 'Cloudflare'], depenses: ['SwiftUI', 'SwiftData', 'Swift Charts'], tournois: ['Spring Boot', 'Spring Cloud', 'Docker'], ecommerce: ['Spring Boot', 'OpenFeign', 'Docker'], ascenseur: ['Java', 'Threads', 'Swing'], dari: ['Laravel', 'Flutter', 'Dart'], pharmacie: ['Web'], nicmr: ['Web', 'Dashboard'] };
+  const MAIN = { irrigation: ['ESP32', 'MQTT', 'React'], odeurs: ['FastAPI', 'Random Forest', 'SwiftUI'], examai: ['SwiftUI', 'Kotlin', 'Cloudflare'], depenses: ['SwiftUI', 'SwiftData', 'Swift Charts'], tournois: ['Spring Boot', 'Spring Cloud', 'Docker'], ecommerce: ['Spring Boot', 'OpenFeign', 'Docker'], ascenseur: ['Java', 'Threads', 'Swing'], dari: ['Laravel', 'Flutter', 'Dart'], pharmacie: ['Java', 'Spring Boot', 'MySQL'], nicmr: ['Web', 'Dashboard'] };
   K.projects.forEach(p => { p.main = MAIN[p.id] || p.tags.slice(0, 3); ['fr', 'en', 'ar'].forEach(l => { I[l]['pjt.' + p.id] = p.t[l]; }); });
 
   add({

@@ -136,7 +136,7 @@
     },
     dari: { slug: 'dari', cats: ['mobile', 'web'] },
     pharmacie: {
-      slug: 'gestion-pharmacie-syskat', cats: ['web', 'pro'],
+      slug: 'gestion-pharmacie-syskat', cats: ['java', 'web', 'pro'],
       mine: { fr: 'Stagiaire en développement : participation au développement de l\'application au sein de l\'équipe technique, en respectant les délais et les bonnes pratiques.', en: 'Development intern: helped build the application within the technical team, meeting deadlines and following good practices.', ar: 'متدرّب في التطوير: المشاركة في تطوير التطبيق ضمن الفريق التقني مع احترام الآجال والممارسات الجيدة.' },
       learn: { fr: ['Langages et frameworks web en contexte professionnel', 'Travail en équipe sur un besoin réel'], en: ['Web languages and frameworks in a professional setting', 'Teamwork on a real business need'], ar: ['لغات وأطر الويب في سياق مهني', 'العمل الجماعي على حاجة حقيقية'] }
     },
