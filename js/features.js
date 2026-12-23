@@ -122,10 +122,10 @@ if($('#projs')){
     else{const [mn,as,pa,im,gu]=n;
       if(narrow){vb='0 0 360 430';s+=box(180,36,180,52,mn[0],mn[1],cols[5]);const xs=[62,180,298];[[pa,cols[0]],[as,cols[3]],[gu,cols[1]]].forEach(([x,c],i)=>{s+=box(xs[i],170,112,70,x[0],x[1],c);s+=arrow(`M180 62 L${xs[i]} 133`)});
         s+=box(180,330,300,80,im[0],im[1],cols[2]);xs.forEach((x,i)=>s+=arrow(`M${x} 206 L${180+(x-180)*.6} 288`,i===2?'var(--violet)':'var(--ice)',i===2?'5 4':''));
-        s+=`<text x="180" y="410" text-anchor="middle" font-size="12" fill="var(--gold)">synchronized · notifyAll() · Semaphore(4)</text>`}
+        s+=`<text x="180" y="410" text-anchor="middle" font-size="12" fill="var(--gold)">ReentrantLock · Condition · record</text>`}
       else{vb='0 0 900 380';s+=box(450,40,200,56,mn[0],mn[1],cols[5]);const xs=[170,450,730];[[pa,cols[0]],[as,cols[3]],[gu,cols[1]]].forEach(([x,c],i)=>{s+=box(xs[i],170,230,66,x[0],x[1],c);s+=arrow(`M450 68 L${xs[i]} 135`)});
         s+=box(450,305,420,76,im[0],im[1],cols[2]);xs.forEach((x,i)=>s+=arrow(`M${x} 204 L${450+(x-450)*.45} 266`,i===2?'var(--violet)':'var(--ice)',i===2?'5 4':''));
-        s+=`<text x="450" y="370" text-anchor="middle" font-size="13" fill="var(--gold)">synchronized · notifyAll() · Semaphore(4) · SwingUtilities.invokeLater</text>`}}
+        s+=`<text x="450" y="370" text-anchor="middle" font-size="13" fill="var(--gold)">ReentrantLock · Condition · record</text>`}}
     return`<svg class="arch" viewBox="${vb}" role="img" aria-label="${esc(t('m.arch'))}" style="direction:ltr">${defs}${s}</svg>`}
   const LIST=(k,arr)=>arr&&L(arr).length?`<h3>${esc(t(k))}</h3><ul class="feat">${L(arr).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   const PARA=(k,o)=>o?`<h3>${esc(t(k))}</h3><p class="lead" style="margin:0">${esc(L(o))}</p>`:'';

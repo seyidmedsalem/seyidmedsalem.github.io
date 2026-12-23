@@ -92,24 +92,23 @@
  ],
  "ascenseur-intelligent": [
   {
-   "src": "/assets/projets/ascenseur-intelligent/interface-swing.webp",
+   "src": "/assets/projets/ascenseur-intelligent/interface.webp",
    "type": "image",
    "alt": {
-    "fr": "Interface Swing de la simulation d'ascenseur (5 étages)",
-    "en": "Swing interface of the elevator simulation (5 floors)",
-    "ar": "واجهة Swing لمحاكاة المصعد (5 طوابق)"
+    "fr": "Interface Swing : trois cabines, les files d'attente et les statistiques en direct",
+    "en": "Swing interface: three cars, the queues and live statistics",
+    "ar": "واجهة Swing: ثلاث مقصورات وطوابير الانتظار وإحصاءات مباشرة"
    },
    "main": true
   },
   {
-   "src": "/assets/projets/ascenseur-intelligent/demo.mp4",
-   "type": "video",
+   "src": "/assets/projets/ascenseur-intelligent/demo.webp",
+   "type": "image",
    "alt": {
-    "fr": "Vidéo : arrivée des personnes et déplacement de l'ascenseur",
-    "en": "Video: people arriving and the elevator moving",
-    "ar": "فيديو: وصول الأشخاص وحركة المصعد"
-   },
-   "poster": "/assets/projets/ascenseur-intelligent/demo-poster.webp"
+    "fr": "Démonstration animée : les cabines répondent aux appels des passagers",
+    "en": "Animated demo: the cars answering passengers' calls",
+    "ar": "عرض متحرك: المقصورات تستجيب لاستدعاءات الركاب"
+   }
   }
  ],
  "gestion-pharmacie-syskat": [],

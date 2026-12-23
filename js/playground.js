@@ -13,6 +13,7 @@
     javaNote: T('Extrait Java du dépôt, affiché pour comparaison : il n\'est pas exécuté ici.', 'Java excerpt from the repository, shown for comparison: it is not run here.', 'مقتطف Java من المستودع للمقارنة فقط: لا يُنفَّذ هنا.'),
     fake: T('Données fictives · API simulée localement', 'Fake data · API simulated locally', 'بيانات وهمية · واجهة محاكاة محليًا'),
     elev: T('Ascenseur', 'Elevator', 'المصعد'), algo: T('Algorithmes', 'Algorithms', 'الخوارزميات'), iot: T('Simulateur IoT', 'IoT simulator', 'محاكي إنترنت الأشياء'), rest: T('Client REST', 'REST client', 'عميل REST'), ds: T('Structures de données', 'Data structures', 'هياكل البيانات'),
+    strat: T('Stratégie', 'Strategy', 'الاستراتيجية'), sRole: T('Tour de rôle', 'Round robin', 'بالتناوب'), sNear: T('Plus proche', 'Nearest', 'الأقرب'), sPred: T('Prédictive', 'Predictive', 'التنبؤية'), wait: T('Attente moyenne', 'Average wait', 'متوسط الانتظار'), aboard: T('À bord', 'On board', 'على متنها'),
     floor: T('Étage', 'Floor', 'الطابق'), call: T('Appeler', 'Call', 'استدعاء'), random: T('Passager aléatoire', 'Random passenger', 'راكب عشوائي'), auto: T('Arrivées automatiques', 'Automatic arrivals', 'وصول تلقائي'), cabin: T('Cabine', 'Cabin', 'المقصورة'), queue: T('File', 'Queue', 'الطابور'), dir: T('Sens', 'Direction', 'الاتجاه'), doors: T('Portes', 'Doors', 'الأبواب'), open: T('ouvertes', 'open', 'مفتوحة'), closed: T('fermées', 'closed', 'مغلقة'), served: T('Servis', 'Served', 'المخدومون'),
     algoSel: T('Algorithme', 'Algorithm', 'الخوارزمية'), size: T('Taille', 'Size', 'الحجم'), speed: T('Vitesse', 'Speed', 'السرعة'), shuffle: T('Nouveau tableau', 'New array', 'مصفوفة جديدة'), compare: T('Comparer avec', 'Compare with', 'مقارنة مع'), none: T('aucun', 'none', 'لا شيء'), cmp: T('Comparaisons', 'Comparisons', 'المقارنات'), swp: T('Échanges / écritures', 'Swaps / writes', 'التبديلات / الكتابات'), target: T('Valeur cherchée', 'Target value', 'القيمة المطلوبة'), time: T('Temps', 'Time', 'الزمن'), space: T('Espace', 'Space', 'الذاكرة'), best: T('Meilleur', 'Best', 'الأفضل'), worst: T('Pire', 'Worst', 'الأسوأ'), found: T('trouvée à l\'indice {i}', 'found at index {i}', 'وُجدت في الموضع {i}'), notFound: T('absente du tableau', 'not in the array', 'غير موجودة'), sorted: T('Tableau trié', 'Array sorted', 'رُتّبت المصفوفة'),
     send: T('Envoyer', 'Send', 'إرسال'), history: T('Historique', 'History', 'السجل'), body: T('Corps JSON', 'JSON body', 'جسم JSON'), params: T('Paramètres (?clé=valeur)', 'Params (?key=value)', 'المعاملات (?key=value)'), response: T('Réponse', 'Response', 'الرد'),
@@ -40,84 +41,127 @@
   const dedent = s => { const ls = s.split('\n'); const ind = Math.min(...ls.slice(1).filter(l => l.trim()).map(l => l.match(/^\s*/)[0].length)); return [ls[0], ...ls.slice(1).map(l => l.slice(isFinite(ind) ? ind : 0))].join('\n'); };
   const src = f => dedent(f.toString());
 
-  /* ================= Démo 1 : ascenseur (logique du dépôt ascenseur-intelligent) ================= */
-  /* Un pas = un étage parcouru (Thread.sleep(1000) dans Ascenseur.run). */
-  function elevatorStep(E) {
-    // 1. les passagers arrivés à destination sortent et libèrent une place (sem.release)
-    E.cabin = E.cabin.filter(p => { if (p.dest === E.floor) { E.free++; E.served++; E.log(`P${p.id} sort à l'étage ${E.floor}`); return false; } return true; });
-    // 2. on embarque ceux qui vont dans le même sens, tant qu'il reste une place (sem.tryAcquire)
-    const q = E.queues[E.floor];
-    while (q.length) {
-      const p = q[0];
-      const sameWay = (E.dir === 1 && p.dest > E.floor) || (E.dir === -1 && p.dest < E.floor);
-      if (!sameWay) break;
-      if (E.free === 0) { E.log('Cabine pleine (Semaphore(4))'); break; }
-      E.free--; E.cabin.push(q.shift()); E.log(`P${p.id} monte → étage ${p.dest}`);
-    }
-    // 3. on passe à l'étage suivant et on change de sens aux extrémités (0 et 4)
-    E.floor += E.dir;
-    if (E.floor === 4) E.dir = -1;
-    if (E.floor === 0) E.dir = 1;
+  /* ================= Démo 1 : ascenseurs (logique du dépôt ascenseur-intelligent) ================= */
+  /* Un pas = une seconde simulée : un étage parcouru ou un arrêt, comme Cabine.avancer(). */
+  const sens = (a, b) => Math.sign(b - a);
+  function avancer(c) {
+    // 1. les passagers arrivés descendent
+    const descendus = c.aBord.filter(p => p.dest === c.etage);
+    c.aBord = c.aBord.filter(p => p.dest !== c.etage);
+    // 2. algorithme LOOK : même sens tant qu'il reste une demande, sinon demi-tour
+    c.dir = prochaineDirection(c);
+    // 3. montent ceux qui partent dans ce sens, dans la limite des places
+    const montes = c.attente.filter(p => p.from === c.etage && sens(p.from, p.dest) === c.dir).slice(0, c.places - c.aBord.length);
+    c.attente = c.attente.filter(p => !montes.includes(p));
+    c.aBord = c.aBord.concat(montes);
+    // 4. un arrêt ou un étage
+    c.portes = montes.length + descendus.length > 0;
+    if (!c.portes) c.etage += c.dir;
+    return { montes, descendus };
   }
-  const JAVA_ELEV = `// Ascenseur.java (dépôt ascenseur-intelligent)
-public void run(){
-    while(true){
-        cabine.removeIf(p -> {
-            if(p.dest==etage){ sem.release(); return true;} return false;
-        });
-        Etage e=im.etages[etage];
-        synchronized(e){
-            while(!e.file.isEmpty()){
-                Personne p=e.file.peek();
-                if((direction==1 && p.dest>etage) ||
-                   (direction==-1 && p.dest<etage)){
-                    if(sem.tryAcquire()){
-                        cabine.add(p);
-                        e.file.poll();
-                    } else break;
-                } else break;
-            }
-        }
-        etage+=direction;
-        if(etage==4) direction=-1;
-        if(etage==0) direction=1;
-        try{Thread.sleep(1000);}catch(Exception ex){}
+  function prochaineDirection(c) {
+    if (!c.aBord.length && !c.attente.length) return 0;
+    if (c.dir === 0) {
+      const p = c.attente[0];
+      return p.from === c.etage ? sens(p.from, p.dest) : sens(c.etage, p.from);
     }
+    return demandeVers(c, c.dir) ? c.dir : -c.dir;
+  }
+  function demandeVers(c, d) {
+    return c.aBord.some(p => sens(c.etage, p.dest) === d)
+      || c.attente.some(p => (p.from === c.etage ? sens(p.from, p.dest) : sens(c.etage, p.from)) === d);
+  }
+  function choisir(strategie, p, cabines) {
+    if (strategie === 'role') return cabines[p.id % cabines.length];
+    const cout = c => strategie === 'proche' ? Math.abs(c.etage - p.from)
+      // prédictive : temps que ce passager ferait perdre à tous s'il prenait cette cabine
+      : tempsTotal({ ...c, attente: c.attente.concat(p) }) - tempsTotal({ ...c });
+    const charge = c => c.aBord.length + c.attente.length;
+    return cabines.map(c => ({ c, v: cout(c) })).sort((a, b) => a.v - b.v || charge(a.c) - charge(b.c))[0].c;
+  }
+  function tempsTotal(c) {
+    // simule la cabine (une copie) jusqu'à la dernière arrivée
+    let total = 0;
+    for (let t = 1; c.aBord.length || c.attente.length; t++) total += t * avancer(c).descendus.length;
+    return total;
+  }
+  const JAVA_CABINE = `// Cabine.java (dépôt ascenseur-intelligent)
+public Mouvement avancer() {
+    List<Passager> descendus = aBord.stream().filter(p -> p.destination() == etage).toList();
+    aBord.removeAll(descendus);
+
+    direction = prochaineDirection();
+    List<Passager> montes = new ArrayList<>();
+    for (Passager p : enAttente) {
+        if (aBord.size() + montes.size() == capacite) break;
+        if (p.depart() == etage && p.direction() == direction) montes.add(p);
+    }
+    enAttente.removeAll(montes);
+    aBord.addAll(montes);
+
+    portesOuvertes = !montes.isEmpty() || !descendus.isEmpty();
+    if (!portesOuvertes) etage += direction.pas;
+    return new Mouvement(montes, descendus);
+}`;
+  const JAVA_STRAT = `// Strategie.java (dépôt ascenseur-intelligent)
+PREDICTIVE("Prédictive") {
+    @Override public Cabine choisir(Passager p, List<Cabine> cabines) {
+        return minimum(cabines, c -> {
+            Cabine avec = c.copier();
+            avec.attribuer(p);
+            return tempsTotal(avec) - tempsTotal(c.copier());
+        });
+    }
+};
+
+private static double tempsTotal(Cabine c) {
+    double total = 0;
+    for (int t = 1; !c.auRepos(); t++) total += (double) t * c.avancer().descendus().size();
+    return total;
 }`;
   function demoElevator(vis, con) {
-    const E = { floor: 0, dir: 1, cabin: [], free: 4, queues: [[], [], [], [], []], served: 0, id: 0, doors: false, log: m => con(m) };
-    let autoGen = true, genT = 0;
-    const COL = ['var(--cyan)', 'var(--mint)', 'var(--gold)', 'var(--violet)', 'var(--coral)'];
-    const add = (from, dest) => { if (dest === from) return; const p = { id: ++E.id, from, dest }; E.queues[from].push(p); con(`P${p.id} appelle à l'étage ${from} → ${dest}`, 'info'); draw(); };
-    const rnd = () => { const d = Math.random() * 5 | 0; let x; do x = Math.random() * 5 | 0; while (x === d); add(d, x); };
-    vis.innerHTML = `<div class="pg-ctl"><label>${esc(ui('floor'))} <select id="elFrom">${[0, 1, 2, 3, 4].map(i => `<option>${i}</option>`).join('')}</select></label> → <select id="elTo" aria-label="${esc(ui('floor'))} →">${[0, 1, 2, 3, 4].map(i => `<option${i === 4 ? ' selected' : ''}>${i}</option>`).join('')}</select>
+    const N = 8, COL = ['var(--cyan)', 'var(--gold)', 'var(--mint)'], NOM = ['A', 'B', 'C'];
+    let cab, t, id, servis, montees, attente, strategie = 'predictive', auto = true;
+    const init = () => { cab = COL.map((_, n) => ({ n, places: 4, etage: 0, y: 0, dir: 0, portes: false, aBord: [], attente: [] })); t = id = servis = montees = attente = 0; };
+    const add = (from, dest) => { if (from === dest) return; const p = { id: id++, from, dest, t }, c = choisir(strategie, p, cab); c.attente.push(p); con(`P${p.id + 1} : ${from} → ${dest}, ${ui('cabin').toLowerCase()} ${NOM[c.n]}`, 'info'); draw(); };
+    const rnd = () => { const a = Math.random() * N | 0; add(a, (a + 1 + (Math.random() * (N - 1) | 0)) % N); };
+    const opts = sel => Array.from({ length: N }, (_, i) => `<option${i === sel ? ' selected' : ''}>${i}</option>`).join('');
+    vis.innerHTML = `<div class="pg-ctl"><label>${esc(ui('strat'))} <select id="elStrat">${[['predictive', 'sPred'], ['proche', 'sNear'], ['role', 'sRole']].map(([v, k]) => `<option value="${v}">${esc(ui(k))}</option>`).join('')}</select></label>
+      <label>${esc(ui('floor'))} <select id="elFrom">${opts(0)}</select></label> → <select id="elTo" aria-label="${esc(ui('floor'))} →">${opts(N - 1)}</select>
       <button type="button" class="pg-btn" id="elCall">${esc(ui('call'))}</button><button type="button" class="pg-btn" id="elRnd">${esc(ui('random'))}</button>
       <label class="sw"><input type="checkbox" id="elAuto" checked> ${esc(ui('auto'))}</label></div>
-      <div class="pg-stats" id="elStats"></div><svg class="pg-svg" id="elSvg" viewBox="0 0 420 330" role="img"></svg>`;
+      <div class="pg-stats" id="elStats"></div><svg class="pg-svg" id="elSvg" role="img" aria-label="${esc(ui('elev'))}"></svg>`;
+    $('#elStrat').onchange = e => { strategie = e.target.value; servis = montees = attente = 0; draw(); };   /* statistiques remises à zéro : stratégies comparables */
     $('#elCall').onclick = () => add(+$('#elFrom').value, +$('#elTo').value);
-    $('#elRnd').onclick = rnd; $('#elAuto').onchange = e => autoGen = e.target.checked;
-    let cabY = 0;
-    function draw() {
-      const fy = i => 290 - i * 64, y = fy(E.floor);
-      cabY = A.motion() ? cabY + (y - cabY) * .5 : y;
+    $('#elRnd').onclick = rnd; $('#elAuto').onchange = e => auto = e.target.checked;
+    function draw(fin) {
+      const svg = $('#elSvg'); if (!svg) return;   /* une autre démo a été ouverte entre-temps */
+      const nr = innerWidth < 620, W = nr ? 340 : 440, fy = i => 304 - i * 40, r = nr ? 7.5 : 7, fs = nr ? 11 : 10, pas = nr ? 15.5 : 15;
+      const rond = (x, y, p, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><text x="${x}" y="${y + 3.6}" text-anchor="middle" font-size="${fs}" fill="var(--on)" font-weight="700">${p.dest}</text>`;
+      svg.setAttribute('viewBox', `0 0 ${W} 330`);
       let s = '';
-      const nr = innerWidth < 620, pf = nr ? 13 : 9, fx = 300; $('#elSvg').setAttribute('viewBox', nr ? '14 -6 302 330' : '0 0 420 330');   /* téléphone : cadre serré, chiffres lisibles */
-      for (let i = 0; i < 5; i++) { s += `<line x1="20" x2="400" y1="${fy(i) + 26}" y2="${fy(i) + 26}" stroke="rgb(var(--r-cyan)/.15)"/><text x="24" y="${fy(i) + 6}" fill="var(--dim)" font-size="${nr ? 15 : 13}" font-family="monospace">${i}</text>`;
-        s += `<circle cx="64" cy="${fy(i)}" r="9" fill="${E.queues[i].length ? COL[i] : 'none'}" stroke="${COL[i]}"/>`;
-        E.queues[i].slice(0, nr ? 4 : 8).forEach((p, k) => s += `<g transform="translate(${fx - k * 22} ${fy(i) - 6})"><circle r="${nr ? 10 : 8}" fill="${COL[p.dest]}"/><text y="${nr ? 4.5 : 4}" text-anchor="middle" font-size="${pf}" fill="var(--on)" font-weight="700">${p.dest}</text></g>`); }
-      s += `<rect x="120" y="14" width="96" height="300" rx="6" fill="rgb(var(--r-panel)/.6)" stroke="rgb(var(--r-cyan)/.2)"/>`;
-      const dw = E.doors ? 30 : 0;
-      s += `<g transform="translate(124 ${cabY - 26})"><rect width="88" height="52" rx="6" fill="var(--s2)" stroke="var(--cyan)"/>${E.cabin.map((p, k) => `<circle cx="${14 + k * 20}" cy="26" r="${nr ? 10 : 8}" fill="${COL[p.dest]}"/><text x="${14 + k * 20}" y="${nr ? 30.5 : 30}" text-anchor="middle" font-size="${pf}" fill="var(--on)" font-weight="700">${p.dest}</text>`).join('')}
-        <rect x="0" width="${44 - dw}" height="52" fill="var(--s3)" opacity=".85"/><rect x="${44 + dw}" width="${44 - dw}" height="52" fill="var(--s3)" opacity=".85"/></g>`;
-      s += `<text x="168" y="12" text-anchor="middle" font-size="16" fill="var(--gold)">${E.dir === 1 ? '▲' : '▼'}</text>`;
-      $('#elSvg').innerHTML = s;
-      $('#elStats').innerHTML = [[ui('floor'), E.floor], [ui('dir'), E.dir === 1 ? '▲ +1' : '▼ −1'], [ui('cabin'), `${E.cabin.length}/4`], [ui('queue'), E.queues.reduce((a, b) => a + b.length, 0)], [ui('doors'), ui(E.doors ? 'open' : 'closed')], [ui('served'), E.served]].map(([a, b]) => `<div>${esc(a)}<b>${esc(String(b))}</b></div>`).join('');
+      for (let i = 0; i < N; i++) {
+        s += `<line x1="24" x2="${W - 6}" y1="${fy(i) + 18}" y2="${fy(i) + 18}" stroke="rgb(var(--r-cyan)/.15)"/><text x="6" y="${fy(i) + 5}" fill="var(--dim)" font-size="${nr ? 15 : 13}" font-family="monospace">${i}</text>`;
+        const file = cab.flatMap(c => c.attente.filter(p => p.from === i).map(p => [p, c.n])).sort((a, b) => a[0].id - b[0].id), max = nr ? 5 : 10;
+        file.slice(0, max).forEach(([p, n], k) => s += rond(248 + k * (r * 2 + 3), fy(i), p, COL[n]));
+        if (file.length > max) s += `<text x="${248 + max * (r * 2 + 3) - 5}" y="${fy(i) + 4}" font-size="${fs}" fill="var(--soft)">+${file.length - max}</text>`;
+      }
+      cab.forEach((c, k) => {
+        const x = 24 + k * 72, cible = c.etage; c.y = fin || !A.motion() ? cible : c.y + (cible - c.y) * .5;
+        s += `<rect x="${x}" y="4" width="68" height="320" rx="6" fill="rgb(var(--r-panel)/.6)" stroke="rgb(var(--r-cyan)/.2)"/>
+          <g transform="translate(${x + 2} ${fy(c.y) - 15})"><rect width="64" height="30" rx="6" fill="var(--s2)" stroke="${COL[k]}" stroke-width="${c.portes ? 3 : 1.5}"/>${c.aBord.map((p, j) => rond(9 + j * pas, 15, p, COL[k])).join('')}${c.aBord.length ? '' : `<text x="32" y="19.5" text-anchor="middle" font-size="12" fill="${COL[k]}" font-weight="700">${NOM[k]}${c.dir ? (c.dir > 0 ? ' ▲' : ' ▼') : ''}</text>`}</g>`;
+      });
+      svg.innerHTML = s;
+      $('#elStats').innerHTML = [[ui('wait'), montees ? (attente / montees).toLocaleString(A.locale(), { maximumFractionDigits: 1 }) + ' s' : '–'], [ui('queue'), cab.reduce((a, c) => a + c.attente.length, 0)], [ui('aboard'), cab.reduce((a, c) => a + c.aBord.length, 0)], [ui('served'), servis]].map(([a, b]) => `<div>${esc(a)}<b>${esc(String(b))}</b></div>`).join('');
     }
-    function step() { genT++; if (autoGen && genT % 2 === 0 && E.queues.flat().length < 16) rnd(); // une arrivée toutes les 1,5 s environ (Main.java)
-      E.doors = true; draw(); elevatorStep(E); setTimeout(() => { E.doors = false; draw(); }, 260); hlLine(); }
-    let hi = 0; const hlLine = () => { const ls = document.querySelectorAll('#ideCode .l'); ls.forEach(l => l.classList.remove('hl')); const pick = [3, 10, 18, 19]; const l = ls[pick[hi++ % pick.length]]; if (l) l.classList.add('hl'); };
-    rnd(); rnd(); draw();
-    return { step, interval: 900, reset() { Object.assign(E, { floor: 0, dir: 1, cabin: [], free: 4, queues: [[], [], [], [], []], served: 0, id: 0 }); draw(); } };
+    function step() {
+      t++;
+      if (auto && t % 3 === 0 && cab.reduce((a, c) => a + c.attente.length, 0) < 20) rnd();
+      cab.forEach(c => { const m = avancer(c); m.montes.forEach(p => { montees++; attente += t - p.t; }); servis += m.descendus.length; });
+      draw(); setTimeout(draw, 130); setTimeout(() => draw(true), 260);
+    }
+    init(); rnd(); rnd(); draw(true);
+    return { step, interval: 900, reset() { init(); draw(true); } };
   }
 
   /* ================= Démo 2 : algorithmes (générateurs : un yield = une étape) ================= */
@@ -255,7 +299,7 @@ public void run(){
   function demoRest(vis, con) {
     const seed = () => ({ equipes: [{ idEquipe: 1, nom: 'Lions Rabat', coach: 'Coach A', ville: 'Rabat' }, { idEquipe: 2, nom: 'Atlas Casa', coach: 'Coach B', ville: 'Casablanca' }, { idEquipe: 3, nom: 'Fennecs Fès', coach: 'Coach C', ville: 'Fès' }],
       tournois: [{ idTournois: 1, nom: 'Coupe du Printemps', sport: 'Football' }, { idTournois: 2, nom: "Tournoi d'Été", sport: 'Basketball' }],
-      matchs: [{ idMatch: 1, idTournois: 1, idEquipe1: 1, idEquipe2: 2, scoreEquipe1: 0, scoreEquipe2: 0 }, { idMatch: 2, idTournois: 2, idEquipe1: 2, idEquipe2: 3, scoreEquipe1: 0, scoreEquipe2: 0 }] });
+      matchs: [{ idMatch: 1, idTournois: 1, idEquipe1: 1, idEquipe2: 2, scoreEquipe1: null, scoreEquipe2: null, statut: 'PLANIFIE' }, { idMatch: 2, idTournois: 2, idEquipe1: 2, idEquipe2: 3, scoreEquipe1: null, scoreEquipe2: null, statut: 'PLANIFIE' }] });
     let db = seed(); const hist = [];
     vis.innerHTML = `<span class="fake">${esc(ui('fake'))}</span><div class="rest-grid"><div class="pg-ctl" style="direction:ltr"><select id="rsM"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select>
       <input type="text" id="rsU" value="/api/matchs/1/detail" style="flex:1;min-width:180px" aria-label="Endpoint"><button type="button" class="pg-btn on" id="rsGo">${esc(ui('send'))}</button></div>
@@ -319,7 +363,7 @@ public void run(){
 
   /* ================= coquille de l'IDE ================= */
   const DEMOS = [
-    { id: 'elevator', k: 'elev', f: demoElevator, code: () => [['elevatorStep.js', src(elevatorStep), 'js'], ['Ascenseur.java', JAVA_ELEV, 'java']] },
+    { id: 'elevator', k: 'elev', f: demoElevator, code: () => [['cabine.js', [avancer, prochaineDirection, demandeVers].map(src).join('\n\n'), 'js'], ['strategie.js', [choisir, tempsTotal].map(src).join('\n\n'), 'js'], ['Cabine.java', JAVA_CABINE, 'java'], ['Strategie.java', JAVA_STRAT, 'java']] },
     { id: 'algo', k: 'algo', f: demoAlgo },
     { id: 'iot', k: 'iot', f: demoIoT, code: () => [['iot-engine.js', 'reading() · togglePump() · step(dt)\n// source complète : js/simulations/iot-engine.js', 'js']] },
     { id: 'rest', k: 'rest', f: demoRest, code: () => [['restHandler.js', src(restHandler), 'js']] },

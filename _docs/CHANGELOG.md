@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 4.10 — 23 décembre 2026
+
+- Projets tournois, e-commerce et ascenseur : fiches, études techniques et exemples alignés sur les nouvelles versions des dépôts (FR/EN/AR).
+- Architecture Lab : commande e-commerce avec réservation du stock, nouveau scénario « stock insuffisant », repli Feign par appel.
+- Code Playground : l'ascenseur a trois cabines, huit étages et trois stratégies au choix.
+- Ascenseur : capture et démonstration animée de l'interface.
+
 ## 4.9.1 — 23 décembre 2026
 
 - Stage Syskat : Java, Spring Boot et MySQL ajoutés (parcours, fiche projet, filtre Java) et dans les deux CV.

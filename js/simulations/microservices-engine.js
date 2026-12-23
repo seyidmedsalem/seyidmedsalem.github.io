@@ -44,7 +44,7 @@
   };
 
   function scenarios() {
-    const m1 = { idMatch: 1, idTournois: 1, idEquipe1: 1, idEquipe2: 2, dateMatch: isoT(day(15)), scoreEquipe1: 0, scoreEquipe2: 0 };
+    const m1 = { idMatch: 1, idTournois: 1, idEquipe1: 1, idEquipe2: 2, dateMatch: isoT(day(15)), scoreEquipe1: null, scoreEquipe2: null, statut: 'PLANIFIE' };
     const e1 = { idEquipe: 1, nom: 'Lions Rabat', coach: 'Coach A', ville: 'Rabat' }, e2 = { idEquipe: 2, nom: 'Atlas Casa', coach: 'Coach B', ville: 'Casablanca' };
     const t1 = { idTournois: 1, nom: 'Coupe du Printemps', dateDebut: iso(day(10)), sport: 'Football' };
     const detail = [
@@ -61,27 +61,37 @@
       { from: 'match', to: 'gateway', kind: 'resp', code: 200, ms: 2, res: { match: m1, equipe1: e1, equipe2: e2, tournoi: t1 }, d: T('match-service assemble la réponse (LinkedHashMap) et la renvoie.', 'match-service assembles the response (LinkedHashMap) and returns it.', 'تجمّع match-service الرد (LinkedHashMap) وتعيده.') },
       { from: 'gateway', to: 'client', kind: 'resp', code: 200, ms: 1, res: { match: m1, equipe1: e1, equipe2: e2, tournoi: t1 }, d: T('La passerelle renvoie la réponse au client.', 'The gateway returns the response to the client.', 'تعيد البوابة الرد إلى العميل.') }
     ];
-    const warn = 'Impossible de récupérer certains détails via Feign: [503] during [GET] to [http://tournoi-service/tournois/1]';
+    const warn = "Certains détails n'ont pas pu être récupérés via Feign";
+    const partial = { match: m1, equipe1: e1, equipe2: e2, tournoi: null, warning: warn };
     const fail = detail.slice(0, 8).concat([
       { from: 'match', to: 'tournoi', kind: 'feign', method: 'GET', url: '/tournois/1', ms: 30, code: 503, fail: true, res: { error: 'Load balancer does not contain an instance for the service tournoi-service' }, d: T('Scénario simulé : tournoi-service est arrêté, l\'appel Feign échoue.', 'Simulated scenario: tournoi-service is down, the Feign call fails.', 'سيناريو محاكى: tournoi-service متوقفة، فيفشل استدعاء Feign.') },
-      { from: 'match', to: 'gateway', kind: 'resp', code: 200, ms: 2, res: { match: m1, warning: warn }, d: T('Le bloc try/catch du contrôleur renvoie quand même le match, avec un avertissement : c\'est le comportement codé dans MatchController.', 'The controller\'s try/catch still returns the match, with a warning: this is the behaviour coded in MatchController.', 'يعيد try/catch في وحدة التحكم المباراة مع تحذير: هذا هو السلوك المبرمج في MatchController.') },
-      { from: 'gateway', to: 'client', kind: 'resp', code: 200, ms: 1, res: { match: m1, warning: warn }, d: T('Le client reçoit une réponse partielle au lieu d\'une erreur 500.', 'The client gets a partial response instead of a 500 error.', 'يتلقى العميل ردًا جزئيًا بدل خطأ 500.') }
+      { from: 'match', to: 'gateway', kind: 'resp', code: 200, ms: 2, res: partial, d: T("ReferenceService isole chaque appel : le match et les deux équipes sont renvoyés, le tournoi vaut null et un avertissement est ajouté.", "ReferenceService isolates each call: the match and both teams are returned, the tournament is null and a warning is added.", "تعزل ReferenceService كل استدعاء: تُعاد المباراة والفريقان، وتكون البطولة null ويُضاف تحذير.")},
+      { from: 'gateway', to: 'client', kind: 'resp', code: 200, ms: 1, res: partial, d: T('Le client reçoit une réponse partielle au lieu d\'une erreur 500.', 'The client gets a partial response instead of a 500 error.', 'يتلقى العميل ردًا جزئيًا بدل خطأ 500.') }
     ]);
-    const body = { productId: 1, customerId: 1, quantity: 2 };
-    const prod = { id: 1, name: 'Laptop', price: 1200 }, cust = { id: 1, name: 'Alice', email: 'alice@example.com' };
-    const order = { id: 1, productId: 1, customerId: 1, quantity: 2, total: 2400 };
-    const ecom = [
-      { from: 'client', to: 'gateway', kind: 'http', method: 'POST', url: 'http://localhost:8080/orders-service/api/orders', req: body, ms: 2, d: T('Le client envoie une commande à la passerelle.', 'The client sends an order to the gateway.', 'يرسل العميل طلبًا إلى البوابة.') },
+    const body = { customerId: 1, items: [{ productId: 1, quantity: 2 }] };
+    const cust = { id: 1, name: 'Alice', email: 'alice@example.com' }, stock = { items: [{ productId: 1, quantity: 2 }] };
+    const order = { id: 1, customerId: 1, status: 'CREATED', total: 2400, lines: [{ productId: 1, productName: 'Laptop', unitPrice: 1200, quantity: 2, subtotal: 2400 }] };
+    const order1 = [
+      { from: 'client', to: 'gateway', kind: 'http', method: 'POST', url: 'http://localhost:8080/orders-service/api/orders', req: body, ms: 2, d: T("Le client envoie une commande à la passerelle.", "The client sends an order to the gateway.", "يرسل العميل طلبًا إلى البوابة.") },
       { from: 'gateway', to: 'eureka', kind: 'lookup', url: 'lb://orders-service', ms: 3, res: { service: 'ORDERS-SERVICE', instances: ['orders-service:<port aléatoire>'] }, d: T('Les services métier démarrent sur un port aléatoire (server.port: 0) : seul Eureka sait où ils sont.', 'Business services start on a random port (server.port: 0): only Eureka knows where they are.', 'تبدأ خدمات الأعمال على منفذ عشوائي (server.port: 0): وحده Eureka يعرف مكانها.') },
       { from: 'gateway', to: 'orders', kind: 'http', method: 'POST', url: '/api/orders', req: body, ms: 4, d: T('StripPrefix=1 retire « /orders-service » ; OrderController reçoit CreateOrderReq.', 'StripPrefix=1 drops "/orders-service"; OrderController receives CreateOrderReq.', 'يحذف StripPrefix=1 الجزء ‎/orders-service‎؛ وتستقبل OrderController الطلب CreateOrderReq.') },
-      { from: 'orders', to: 'products', kind: 'feign', method: 'GET', url: '/api/products/1', ms: 9, res: prod, code: 200, d: T('ProductClient.getProduct(1) : il faut le prix.', 'ProductClient.getProduct(1): the price is needed.', 'ProductClient.getProduct(1): نحتاج السعر.') },
-      { from: 'products', to: 'dbp', kind: 'sql', sql: 'select * from product p where p.id=1', ms: 2, d: T('products-service lit le produit dans sa base.', 'products-service reads the product from its database.', 'تقرأ products-service المنتج من قاعدتها.') },
-      { from: 'orders', to: 'customers', kind: 'feign', method: 'GET', url: '/api/customers/1', ms: 8, res: cust, code: 200, d: T('CustomerClient.getCustomer(1) : le client doit exister.', 'CustomerClient.getCustomer(1): the customer must exist.', 'CustomerClient.getCustomer(1): يجب أن يوجد الزبون.') },
-      { from: 'customers', to: 'dbc', kind: 'sql', sql: 'select * from customer c where c.id=1', ms: 2, d: T('customers-service lit le client dans sa base.', 'customers-service reads the customer from its database.', 'تقرأ customers-service الزبون من قاعدتها.') },
-      { from: 'orders', to: 'dbo', kind: 'sql', sql: 'insert into orders (customer_id, product_id, quantity, total) values (1, 1, 2, 2400)', ms: 3, d: T('OrderService calcule total = 1200 × 2 = 2400 puis enregistre la commande.', 'OrderService computes total = 1200 × 2 = 2400 and saves the order.', 'تحسب OrderService المجموع = 1200 × 2 = 2400 ثم تحفظ الطلب.') },
-      { from: 'orders', to: 'gateway', kind: 'resp', code: 200, ms: 2, res: order, d: T('La commande enregistrée est renvoyée.', 'The saved order is returned.', 'يُعاد الطلب المحفوظ.') },
-      { from: 'gateway', to: 'client', kind: 'resp', code: 200, ms: 1, res: order, d: T('Le client reçoit la commande créée.', 'The client receives the created order.', 'يتلقى العميل الطلب المُنشأ.') }
+      { from: 'orders', to: 'customers', kind: 'feign', method: 'GET', url: '/api/customers/1', ms: 8, res: cust, code: 200, d: T("CustomerClient.getCustomer(1) : le client doit exister.", "CustomerClient.getCustomer(1): the customer must exist.", "CustomerClient.getCustomer(1): يجب أن يوجد الزبون.") },
+      { from: 'customers', to: 'dbc', kind: 'sql', sql: 'select * from customer c where c.id=1', ms: 2, d: T("customers-service lit le client dans sa base.", "customers-service reads the customer from its database.", "تقرأ customers-service الزبون من قاعدتها.") }
     ];
+    const ecom = order1.concat([
+      { from: 'orders', to: 'products', kind: 'feign', method: 'POST', url: '/internal/stock/reserve', req: stock, ms: 9, res: [{ id: 1, name: 'Laptop', price: 1200 }], code: 200, d: T("ProductClient.reserve : réserve tout le stock demandé ou rien, et renvoie les prix actuels.", "ProductClient.reserve: reserves all the requested stock or nothing, and returns current prices.", "ProductClient.reserve: يحجز كل المخزون المطلوب أو لا شيء، ويعيد الأسعار الحالية.") },
+      { from: 'products', to: 'dbp', kind: 'sql', sql: 'update product set stock = stock - 2 where id = 1 and stock >= 2', ms: 2, d: T("Décrément atomique : le stock passe de 10 à 8, sans survente possible.", "Atomic decrement: stock goes from 10 to 8, with no possible overselling.", "إنقاص ذرّي: ينتقل المخزون من 10 إلى 8 دون إمكانية بيع زائد.") },
+      { from: 'orders', to: 'dbo', kind: 'sql', sql: "insert into orders (customer_id, status, total) values (1, 'CREATED', 2400)", ms: 3, d: T("La commande est enregistrée avec le nom et le prix du moment. Si cette étape échouait, le stock serait rendu.", "The order is saved with the current name and price. If this step failed, the stock would be returned.", "يُحفظ الطلب بالاسم والسعر الحاليين. ولو فشلت هذه الخطوة لأُعيد المخزون.") },
+      { from: 'orders', to: 'gateway', kind: 'resp', code: 201, ms: 2, res: order, d: T("La commande enregistrée est renvoyée.", "The saved order is returned.", "يُعاد الطلب المحفوظ.") },
+      { from: 'gateway', to: 'client', kind: 'resp', code: 201, ms: 1, res: order, d: T("Le client reçoit la commande créée.", "The client receives the created order.", "يتلقى العميل الطلب المُنشأ.") }
+    ]);
+    const refus = { status: 409, detail: 'Stock insuffisant pour cette commande' };
+    const ecomStock = order1.concat([
+      { from: 'orders', to: 'products', kind: 'feign', method: 'POST', url: '/internal/stock/reserve', req: stock, ms: 9, code: 409, fail: true, d: T("Scénario simulé : il ne reste qu'un article, et la commande en demande deux.", "Simulated scenario: only one item is left and the order asks for two.", "سيناريو محاكى: بقيت قطعة واحدة والطلب يريد اثنتين.") },
+      { from: 'products', to: 'dbp', kind: 'sql', sql: 'update product set stock = stock - 2 where id = 1 and stock >= 2', ms: 2, d: T("Aucune ligne modifiée : le stock est insuffisant et reste intact.", "No row updated: there is not enough stock, and it stays unchanged.", "لم يُعدَّل أي سطر: المخزون غير كافٍ ويبقى كما هو.") },
+      { from: 'orders', to: 'gateway', kind: 'resp', code: 409, ms: 2, res: refus, d: T("OrderService traduit l'erreur en 409, et aucune commande n'est créée.", "OrderService turns the error into a 409, and no order is created.", "تحوّل OrderService الخطأ إلى 409 ولا يُنشأ أي طلب.") },
+      { from: 'gateway', to: 'client', kind: 'resp', code: 409, ms: 1, res: refus, d: T("Le client reçoit un message clair.", "The client receives a clear message.", "يتلقى العميل رسالة واضحة.") }
+    ]);
     const boot = arch => {
       const svc = arch === 'tournois' ? ['equipe', 'tournoi', 'match'] : ['products', 'customers', 'orders'];
       const cfg = arch === 'tournois' ? 'http://config-service:9999' : 'http://config-server:8888';
@@ -98,6 +108,7 @@
       'tournois-fail': { arch: 'tournois', title: T('Panne d\'un service (repli)', 'A service goes down (fallback)', 'تعطل خدمة (حل احتياطي)'), steps: fail },
       'tournois-boot': { arch: 'tournois', title: T('Démarrage : Config + Eureka', 'Start-up: Config + Eureka', 'الإقلاع: Config وEureka'), steps: boot('tournois') },
       'ecommerce': { arch: 'ecommerce', title: T('POST créer une commande', 'POST create an order', 'POST إنشاء طلب'), steps: ecom },
+      'ecommerce-stock': { arch: 'ecommerce', title: T('Stock insuffisant (409)', 'Not enough stock (409)', 'مخزون غير كافٍ (409)'), steps: ecomStock },
       'ecommerce-boot': { arch: 'ecommerce', title: T('Démarrage : Config + Eureka', 'Start-up: Config + Eureka', 'الإقلاع: Config وEureka'), steps: boot('ecommerce') }
     };
   }
