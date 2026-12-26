@@ -1,10 +1,22 @@
-<section class="band page-top" id="projets">
+<section class="band page-top" id="projets-top">
   <div class="wrap">
     <h1 data-i18n="proj.title"></h1>
     <p class="lead" data-i18n="proj.lead"></p>
+    <nav class="chnav" data-i18n-aria="proj.quick" aria-label="Accès rapide aux projets"><ul><li><a href="{{slug:irrigation}}"><span class="emo" aria-hidden="true">💧</span><span data-i18n="pjn.irrigation"></span></a></li><li><a href="{{slug:odeurs}}"><span class="emo" aria-hidden="true">👃</span><span data-i18n="pjn.odeurs"></span></a></li><li><a href="{{slug:examai}}"><span class="emo" aria-hidden="true">📚</span><span data-i18n="pjn.examai"></span></a></li><li><a href="{{slug:depenses}}"><span class="emo" aria-hidden="true">💳</span><span data-i18n="pjn.depenses"></span></a></li><li><a href="{{slug:tournois}}"><span class="emo" aria-hidden="true">🏆</span><span data-i18n="pjn.tournois"></span></a></li><li><a href="{{slug:ecommerce}}"><span class="emo" aria-hidden="true">🛒</span><span data-i18n="pjn.ecommerce"></span></a></li><li><a href="{{slug:ascenseur}}"><span class="emo" aria-hidden="true">🛗</span><span data-i18n="pjn.ascenseur"></span></a></li><li><a href="{{slug:dari}}"><span class="emo" aria-hidden="true">🏠</span><span data-i18n="pjn.dari"></span></a></li><li><a href="{{slug:pharmacie}}"><span class="emo" aria-hidden="true">💊</span><span data-i18n="pjn.pharmacie"></span></a></li><li><a href="{{slug:nicmr}}"><span class="emo" aria-hidden="true">🌐</span><span data-i18n="pjn.nicmr"></span></a></li></ul></nav>
+  </div>
+</section>
+<section class="band soft" id="projets">
+  <div class="wrap">
+    <h2 data-i18n="proj.lineT"></h2>
     <label class="pick" for="pfsel"><span data-i18n="pf.label"></span><select id="pfsel"></select></label>
     <div class="pfilters" id="pfilters" role="group" data-i18n-aria="pf.label"></div>
     <p class="pcount small" id="pcount" role="status"></p>
-    <div class="pgrid" id="projs" aria-live="polite"></div>
+    <div class="pgrid lineup" id="projs" aria-live="polite"></div>
+  </div>
+</section>
+<section class="band" id="pres">
+  <div class="wrap">
+    <h2 data-i18n="proj.closeT"></h2>
+    {{part:closer}}
   </div>
 </section>

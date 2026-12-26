@@ -10,7 +10,7 @@
   T('ecommerce', 'E-commerce en microservices', 'E-commerce in microservices', 'تجارة إلكترونية بالخدمات المصغّرة');
   /* trois technologies principales, dans l'ordre affiché */
   const MAIN = { irrigation: ['ESP32', 'MQTT', 'React'], odeurs: ['FastAPI', 'Random Forest', 'SwiftUI'], examai: ['SwiftUI', 'Kotlin', 'Cloudflare'], depenses: ['SwiftUI', 'SwiftData', 'Swift Charts'], tournois: ['Spring Boot', 'Spring Cloud', 'Docker'], ecommerce: ['Spring Boot', 'OpenFeign', 'Docker'], ascenseur: ['Java', 'Threads', 'Swing'], dari: ['Laravel', 'Flutter', 'Dart'], pharmacie: ['Java', 'Spring Boot', 'MySQL'], nicmr: ['Web', 'Dashboard'] };
-  K.projects.forEach(p => { p.main = MAIN[p.id] || p.tags.slice(0, 3); ['fr', 'en', 'ar'].forEach(l => { I[l]['pjt.' + p.id] = p.t[l]; }); });
+  K.projects.forEach(p => { p.main = MAIN[p.id] || p.tags.slice(0, 3); ['fr', 'en', 'ar'].forEach(l => { I[l]['pjt.' + p.id] = p.t[l]; I[l]['pjd.' + p.id] = p.d[l]; }); });
 
   add({
     'lang.title': 'Langues', 'gh.lead': 'Mes contributions publiques, mises à jour chaque jour.', 'gh.title': 'Activité GitHub', 'master.title': 'Modules du Master', 'master.lead': 'Deux semestres étudiés, le troisième en cours, puis le stage de fin d\'études.', 'sk.also': 'J\'utilise ou j\'étudie aussi', 'hero.ctaCVs': 'Mon CV', 'nav.explorer': 'Explorer', 'nav.settings': 'Réglages', 'nav.exitxp': 'Quitter l\'exploration', 'nav.exitrec': 'Quitter le mode recruteur', 'page.explorer': 'Explorer',
@@ -20,6 +20,10 @@
     'home.projT': 'Mes projets', 'home.projS': 'Trois projets personnels, avec leur code sur GitHub.', 'home.discover': 'Cliquer pour voir', 'home.touch': 'Toucher pour voir', 'term.homeT': 'Terminal', 'term.homeS': 'Découvrez mon profil en ligne de commande : choisissez une commande ou écrivez-la.', 'term.full': 'Ouvrir le terminal complet', 'home.allP': 'Voir tous mes projets',
     'pjs.irrigation': 'Système IoT qui surveille l\'humidité du sol et automatise l\'arrosage.',
     'pjs.odeurs': 'Nez électronique qui reconnaît les odeurs, sur iPhone, Watch et web.',
+    'set.dark': 'Sombre', 'set.light': 'Clair', 'home.state': 'Du capteur à l’iPhone. Je conçois des objets connectés, des services web et des applications mobiles.',
+    'proj.lineT': 'Tous mes projets, d’un coup d’œil.', 'proj.closeT': 'Regardez de plus près.', 'proj.prev': 'Précédent', 'proj.next': 'Suivant', 'proj.quick': 'Accès rapide aux projets',
+    'pjn.irrigation': 'Arrosage', 'pjn.odeurs': 'Odeurs', 'pjn.examai': 'Exam AI', 'pjn.depenses': 'Mes Dépenses', 'pjn.tournois': 'Tournois', 'pjn.ecommerce': 'E-commerce', 'pjn.ascenseur': 'Ascenseur', 'pjn.dari': 'Dari', 'pjn.pharmacie': 'Pharmacie', 'pjn.nicmr': 'Domaines .mr',
+    'home.more': 'En savoir plus',
     'pjs.examai': 'Transforme un cours en résumé, QCM, cartes mémoire et examen blanc.',
     'pjs.depenses': 'Suivi des dépenses et des budgets sur iPhone, avec statistiques.',
     'pjs.tournois': 'Calendrier automatique, scores et classement, en services indépendants.',
@@ -67,6 +71,10 @@
     'home.projT': 'My projects', 'home.projS': 'Three personal projects, with their code on GitHub.', 'home.discover': 'Click to view', 'home.touch': 'Tap to view', 'term.homeT': 'Terminal', 'term.homeS': 'Explore my profile from the command line: pick a command or type it.', 'term.full': 'Open the full terminal', 'home.allP': 'See all my projects',
     'pjs.irrigation': 'IoT system that monitors soil moisture and automates watering.',
     'pjs.odeurs': 'Electronic nose that recognises smells, on iPhone, Watch and web.',
+    'set.dark': 'Dark', 'set.light': 'Light', 'home.state': 'From sensor to iPhone. I build connected devices, web services and mobile apps.',
+    'proj.lineT': 'All my projects at a glance.', 'proj.closeT': 'Take a closer look.', 'proj.prev': 'Previous', 'proj.next': 'Next', 'proj.quick': 'Quick access to projects',
+    'pjn.irrigation': 'Watering', 'pjn.odeurs': 'Smells', 'pjn.examai': 'Exam AI', 'pjn.depenses': 'Mes Dépenses', 'pjn.tournois': 'Tournaments', 'pjn.ecommerce': 'E-commerce', 'pjn.ascenseur': 'Elevator', 'pjn.dari': 'Dari', 'pjn.pharmacie': 'Pharmacy', 'pjn.nicmr': '.mr domains',
+    'home.more': 'Learn more',
     'pjs.examai': 'Turns a course into a summary, quiz, flashcards and mock exam.',
     'pjs.depenses': 'Expense and budget tracking on iPhone, with statistics.',
     'pjs.tournois': 'Automatic fixtures, scores and standings, as independent services.',
@@ -114,6 +122,10 @@
     'home.projT': 'مشاريعي', 'home.projS': 'ثلاثة مشاريع شخصية، وشيفرتها على GitHub.', 'home.discover': 'انقر للعرض', 'home.touch': 'المس للعرض', 'term.homeT': 'الطرفية', 'term.homeS': 'اكتشف ملفي عبر سطر الأوامر: اختر أمرًا أو اكتبه.', 'term.full': 'فتح الطرفية الكاملة', 'home.allP': 'عرض كل مشاريعي',
     'pjs.irrigation': 'نظام إنترنت أشياء يراقب رطوبة التربة ويؤتمت الري عن بُعد.',
     'pjs.odeurs': 'أنف إلكتروني يتعرّف على الروائح، على iPhone وWatch والويب.',
+    'set.dark': 'داكن', 'set.light': 'فاتح', 'home.state': 'من المستشعر إلى iPhone. أصمّم أجهزة متصلة وخدمات ويب وتطبيقات جوال.',
+    'proj.lineT': 'كل مشاريعي في لمحة.', 'proj.closeT': 'ألقِ نظرة أقرب.', 'proj.prev': 'السابق', 'proj.next': 'التالي', 'proj.quick': 'وصول سريع إلى المشاريع',
+    'pjn.irrigation': 'الري', 'pjn.odeurs': 'الروائح', 'pjn.examai': 'Exam AI', 'pjn.depenses': 'Mes Dépenses', 'pjn.tournois': 'البطولات', 'pjn.ecommerce': 'المتجر', 'pjn.ascenseur': 'المصعد', 'pjn.dari': 'Dari', 'pjn.pharmacie': 'الصيدلية', 'pjn.nicmr': 'نطاقات ‎.mr',
+    'home.more': 'اعرف المزيد',
     'pjs.examai': 'يحوّل الدرس إلى ملخّص واختبار وبطاقات ذاكرة وامتحان تجريبي.',
     'pjs.depenses': 'متابعة المصاريف والميزانيات على iPhone مع إحصاءات.',
     'pjs.tournois': 'جدول تلقائي ونتائج وترتيب في خدمات مستقلة خلف بوابة واحدة.',
@@ -161,21 +173,29 @@
   const o = 'fill="none" stroke="var(--art)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"', a = 'fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
   const orbit = '<g fill="none" stroke="var(--line)" stroke-width="1.5"><circle cx="160" cy="90" r="74"/><circle cx="160" cy="90" r="118"/></g>';
   const node = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--panel)"/>`;
+  /* classes : dr goutte, lf feuille, wv onde, fl lumière qui voyage le long du trait, pop petit rebond, br barre, lift cabine, pt point (animées dans css/art.css) */
+  const fl = (...d) => d.map((x, i) => `<path class="fl" style="--i:${i}" d="${x}"/>`).join('');
   const art = {
-    irrigation: `<g ${o}><path d="M104 138h112"/><path d="M160 138V96"/><path d="M160 112c-4-16-18-22-32-21 1 14 13 24 32 21Z"/><path d="M160 104c3-18 17-27 33-26 0 16-13 28-33 26Z"/></g><g ${a}><path d="M160 30c9 12 14 19 14 26a14 14 0 0 1-28 0c0-7 5-14 14-26Z"/><path d="M196 44a24 24 0 0 1 0 26M208 35a40 40 0 0 1 0 44"/></g>`,
-    odeurs: `<g ${o}><path d="M172 34c-4 22-22 38-30 58-5 13 2 26 16 27 5 11 19 13 27 5"/><path d="M185 124c4 8 4 14 2 20"/></g><g ${a}><path d="M66 74c12-10 22 10 34 0s16-6 20-2M58 96c12-10 22 10 34 0s22 10 32 1M70 118c12-10 22 10 34 0s18 6 26 4"/><circle cx="214" cy="80" r="5"/><circle cx="244" cy="62" r="5"/><circle cx="246" cy="100" r="5"/><path d="m219 77 20-12M219 83l22 14"/></g>`,
+    irrigation: `<g ${o} style="stroke:var(--a2,var(--art))"><path d="M104 138h112"/><path d="M160 138V96"/><path class="lf l" d="M160 112c-4-16-18-22-32-21 1 14 13 24 32 21Z"/><path class="lf r" d="M160 104c3-18 17-27 33-26 0 16-13 28-33 26Z"/></g><g ${a}><path class="dr" d="M160 30c9 12 14 19 14 26a14 14 0 0 1-28 0c0-7 5-14 14-26Z"/><path class="wv" d="M196 44a24 24 0 0 1 0 26"/><path class="wv" style="--i:1" d="M208 35a40 40 0 0 1 0 44"/></g>`,
+    odeurs: `<g ${o}><path d="M172 34c-4 22-22 38-30 58-5 13 2 26 16 27 5 11 19 13 27 5"/><path d="M185 124c4 8 4 14 2 20"/></g><g ${a}><path class="wv" d="M66 74c12-10 22 10 34 0s16-6 20-2"/><path class="wv" style="--i:1" d="M58 96c12-10 22 10 34 0s22 10 32 1"/><path class="wv" style="--i:2" d="M70 118c12-10 22 10 34 0s18 6 26 4"/><circle cx="214" cy="80" r="5"/><circle cx="244" cy="62" r="5"/><circle cx="246" cy="100" r="5"/><path d="m219 77 20-12M219 83l22 14"/></g>`,
     examai: `<g ${o}><rect x="126" y="24" width="68" height="132" rx="12"/><path d="M150 34h20M140 104h40M140 118h28"/><path d="M92 60h18M92 74h18M92 88h12"/><rect x="82" y="46" width="44" height="58" rx="6"/></g><g ${a}><path d="m138 66 22-10 22 10-22 10Z" fill="var(--panel)"/><path d="M147 71v12c8 6 18 6 26 0V71"/><rect x="208" y="58" width="44" height="32" rx="6"/><path d="m220 74 7 7 13-14"/></g>`,
     depenses: `<g ${o}><rect x="126" y="24" width="68" height="132" rx="12"/><path d="M150 34h20M140 112h40M140 126h26"/><path d="M212 122V98M228 122V84M244 122V68M204 122h48"/></g><g ${a}><circle cx="160" cy="74" r="20" fill="var(--panel)"/><path d="M160 54v20l15 13"/><circle cx="92" cy="90" r="17"/><path d="M92 81v18M86 86h9a4 4 0 0 1 0 8h-9"/></g>`,
-    tournois: `<g ${o}><path d="M72 46h40v28h32M72 74h40M72 106h40v28h32M72 134h40"/><path d="M248 46h-40v28h-32M248 74h-40M248 106h-40v28h-32M248 134h-40"/></g><g ${a}><circle cx="160" cy="90" r="17" fill="var(--panel)"/><path d="m153 90 5 5 9-10"/></g>`,
-    ecommerce: `<g ${o}><path d="M160 72v20M160 92H92v14M160 92h68v14M160 92v14"/>${node(64, 106, 56, 34)}${node(132, 106, 56, 34)}${node(200, 106, 56, 34)}<path d="M80 123h24M148 123h24M216 123h24"/></g><g ${a}>${node(122, 38, 76, 34)}<path d="M138 55h44m-7-6 7 6-7 6"/></g>`,
-    ascenseur: `<g ${o}><rect x="116" y="26" width="88" height="128" rx="6"/><path d="M116 58h26M116 90h26M116 122h26M178 58h26M178 90h26M178 122h26M160 26v38"/></g><g ${a}><rect x="142" y="64" width="36" height="42" rx="5" fill="var(--panel)"/><path d="M160 64v42M222 78l8-10 8 10M222 102l8 10 8-10"/></g>`,
-    dari: `<g ${o}><path d="M84 88 142 42l58 46"/><path d="M98 78v62h88V78"/><path d="M128 140v-34h28v34"/></g><g ${a}><rect x="196" y="84" width="36" height="58" rx="7" fill="var(--panel)"/><path d="M209 133h10"/></g>`,
-    pharmacie: `<g ${o}><rect x="92" y="38" width="136" height="104" rx="8"/><path d="M92 64h136M110 122h32M110 106h22"/><path d="M168 126v-14M184 126v-26M200 126v-36"/></g><g ${a}><path d="M121 74v20M111 84h20"/></g>`,
-    nicmr: `<g ${o}><circle cx="150" cy="90" r="48"/><path d="M102 90h96M150 42c17 14 25 30 25 48s-8 34-25 48c-17-14-25-30-25-48s8-34 25-48Z"/></g><g ${a}><rect x="182" y="102" width="58" height="32" rx="8" fill="var(--panel)"/><path d="m199 118 7 7 14-14"/></g>`,
-    arch: `<g ${o}><path d="M100 90h28M192 90h28"/>${node(52, 70, 48, 40)}${node(220, 70, 48, 40)}<circle cx="76" cy="90" r="6"/><path d="M234 98V86M244 98V80M254 98v-8"/></g><g ${a}>${node(128, 64, 64, 52)}<path d="M146 90h28m-8-7 8 7-8 7"/></g>`,
-    play: `<g ${o}><rect x="84" y="36" width="152" height="108" rx="8"/><path d="M84 58h152"/><circle cx="96" cy="47" r="1.5"/><circle cx="106" cy="47" r="1.5"/><path d="M160 80h52M160 98h36M160 116h44"/></g><g ${a}><path d="m108 84 16 14-16 14"/></g>`,
-    data: `<g ${o}><path d="M92 38v104h136"/><g fill="var(--art)" stroke="none"><circle cx="116" cy="118" r="3.5"/><circle cx="130" cy="108" r="3.5"/><circle cx="146" cy="114" r="3.5"/><circle cx="160" cy="92" r="3.5"/><circle cx="178" cy="86" r="3.5"/><circle cx="190" cy="66" r="3.5"/><circle cx="208" cy="62" r="3.5"/></g></g><g ${a}><path d="M104 128 220 52"/></g>`
+    tournois: `<g ${o}><path d="M72 46h40v28h32M72 74h40M72 106h40v28h32M72 134h40"/><path d="M248 46h-40v28h-32M248 74h-40M248 106h-40v28h-32M248 134h-40"/></g><g ${a}>${fl('M72 46h40v28h32', 'M248 134h-40', 'M72 134h40', 'M248 46h-40v28h-32', 'M72 106h40v28h32', 'M248 106h-40v28h-32')}<g class="pop"><circle cx="160" cy="90" r="17" fill="var(--panel)"/><path d="m153 90 5 5 9-10"/></g></g>`,
+    ecommerce: `<g ${o}><path d="M160 72v20M160 92H92v14M160 92h68v14M160 92v14"/>${node(64, 106, 56, 34)}${node(132, 106, 56, 34)}${node(200, 106, 56, 34)}<path d="M80 123h24M148 123h24M216 123h24"/></g><g ${a}>${fl('M160 72v20H92v14', 'M160 72v34', 'M160 72v20h68v14')}${node(122, 38, 76, 34)}<path class="sh" d="M138 55h44m-7-6 7 6-7 6"/></g>`,
+    ascenseur: `<g ${o}><rect x="116" y="26" width="88" height="128" rx="6"/><path d="M116 58h26M116 90h26M116 122h26M178 58h26M178 90h26M178 122h26M160 26v38"/></g><g ${a}><g class="lift"><rect x="142" y="64" width="36" height="42" rx="5" fill="var(--panel)"/><path d="M160 64v42"/></g><path d="M222 78l8-10 8 10M222 102l8 10 8-10"/></g>`,
+    dari: `<g ${o}><path d="M84 88 142 42l58 46"/><path d="M98 78v62h88V78"/><path class="glow" d="M128 140v-34h28v34"/></g><g ${a}><rect x="196" y="84" width="36" height="58" rx="7" fill="var(--panel)"/><path d="M209 133h10"/><path class="wv" d="M205 72a13 13 0 0 1 18 0"/><path class="wv" style="--i:1" d="M198 63a23 23 0 0 1 32 0"/></g>`,
+    pharmacie: `<g ${o}><rect x="92" y="38" width="136" height="104" rx="8"/><path d="M92 64h136M110 122h32M110 106h22"/><path class="br" d="M168 126v-14"/><path class="br" style="--i:1" d="M184 126v-26"/><path class="br" style="--i:2" d="M200 126v-36"/></g><g ${a}><path class="pop" d="M121 74v20M111 84h20"/></g>`,
+    nicmr: `<g ${o}><circle cx="150" cy="90" r="48"/><path d="M102 90h96M150 42c17 14 25 30 25 48s-8 34-25 48c-17-14-25-30-25-48s8-34 25-48Z"/></g><g ${a}>${fl('M150 42c17 14 25 30 25 48s-8 34-25 48', 'M102 90h96', 'M150 138c-17-14-25-30-25-48s8-34 25-48')}<g class="pop"><rect x="182" y="102" width="58" height="32" rx="8" fill="var(--panel)"/><path d="m199 118 7 7 14-14"/></g></g>`,
+    arch: `<g ${o}><path d="M100 90h28M192 90h28"/>${node(52, 70, 48, 40)}${node(220, 70, 48, 40)}<circle cx="76" cy="90" r="6"/><path class="br" d="M234 98V86"/><path class="br" style="--i:1" d="M244 98V80"/><path class="br" style="--i:2" d="M254 98v-8"/></g><g ${a}>${fl('M100 90h28', 'M192 90h28')}${node(128, 64, 64, 52)}<path class="sh" d="M146 90h28m-8-7 8 7-8 7"/></g>`,
+    play: `<g ${o}><rect x="84" y="36" width="152" height="108" rx="8"/><path d="M84 58h152"/><circle cx="96" cy="47" r="1.5"/><circle cx="106" cy="47" r="1.5"/><path class="ty" d="M160 80h52"/><path class="ty" style="--i:1" d="M160 98h36"/><path class="ty" style="--i:2" d="M160 116h44"/></g><g ${a}><path class="sh" d="m108 84 16 14-16 14"/></g>`,
+    data: `<g ${o}><path d="M92 38v104h136"/><g fill="var(--art)" stroke="none">${[[116, 118], [130, 108], [146, 114], [160, 92], [178, 86], [190, 66], [208, 62]].map(([x, y], i) => `<circle class="pt" style="--i:${i}" cx="${x}" cy="${y}" r="3.5"/>`).join('')}</g></g><g ${a}><path d="M104 128 220 52"/>${fl('M104 128 220 52')}</g>`
   };
-  K.art = {}; Object.keys(art).forEach(k => { K.art[k] = `<svg class="art" viewBox="0 0 320 180"  aria-hidden="true" focusable="false">${orbit}${art[k]}</svg>`; });
+  K.art = {}; Object.keys(art).forEach(k => { K.art[k] = `<svg class="art" viewBox="0 0 320 180"  aria-hidden="true" focusable="false">${orbit}${art[k].replace(/<(path|rect|circle) /g, '<$1 pathLength="1" ')}</svg>`; });
+  /* grandes cartes de projet : couleur, puis vraie capture quand elle existe, sinon l'illustration au trait (jamais de fausse capture) */
+  const ph = (f, c) => `<img class="ph${c || ''}" src="/assets/projets/${f}.webp" width="640" height="1399" alt="" loading="lazy" decoding="async">`, scr = (f, w, h) => `<img class="scr" src="/assets/projets/${f}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`;
+  const watch = '<span class="wt"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></span>';
+  const SHOT = { irrigation: ['lunar', '#e6f6e3', '#c3e8cb', '', '#1767ad;--a2:#3f8a50'], odeurs: ['lunar', '#dfedff', '#b8d6ff', scr('bibliotheque-odeurs/web-resultats', 800, 537) + watch], examai: ['deep', '#2a2350', '#0f0d1c', ph('exam-ai/cours')], depenses: ['lunar', '#fdf1d3', '#f8dda0', ph('mes-depenses/statistiques')],
+    tournois: ['lunar', '#ffe9d6', '#ffcfa6', '', '#b04a18'], ecommerce: ['lunar', '#eee8ff', '#d3c6ff', '', '#5b3bc4'], ascenseur: ['deep', '#232a52', '#0b0e20', scr('ascenseur-intelligent/interface', 925, 622)], dari: ['lunar', '#f7e8dc', '#e8c8ad', '', '#9a4a1c'], pharmacie: ['lunar', '#dcf4f3', '#b2e2e2', '', '#0f7377'], nicmr: ['deep', '#2c2c30', '#101012'] };
+  K.shot = {}; Object.keys(SHOT).forEach(k => { const [th, c1, c2, m, ac] = SHOT[k]; K.shot[k] = `<span class="shot${m ? '' : ' line'}" data-theme="${th}" style="--c1:${c1};--c2:${c2}${ac ? ';--ac:' + ac : ''}" aria-hidden="true">${m || K.art[k]}</span>`; });
   K.labs.forEach((l, i) => { l.key = ['arch', 'play', 'data'][i]; });
 })();

@@ -215,7 +215,6 @@
     datalab: R('datalab', '/laboratoires/data/', { fr: 'Data Lab', en: 'Data Lab', ar: 'مختبر البيانات' }, { fr: 'K-Means, KNN, régression, arbres, Apriori, BI.', en: 'K-Means, KNN, regression, trees, Apriori, BI.', ar: 'K-Means وKNN والانحدار والأشجار وApriori وBI.' }),
     master: R('master', '/parcours/#formation', { fr: 'Modules du Master', en: 'Master\'s modules', ar: 'وحدات الماستر' }, { fr: 'Data science, ML, BI, Big Data : le programme réel.', en: 'Data science, ML, BI, Big Data: the actual syllabus.', ar: 'علم البيانات والتعلّم الآلي وذكاء الأعمال: البرنامج الفعلي.' }),
     bi: R('bi', '/laboratoires/data/?module=bi', { fr: 'Mini tableau de bord BI', en: 'Mini BI dashboard', ar: 'لوحة ذكاء أعمال مصغّرة' }, { fr: 'Filtres, comparaison de périodes, export CSV.', en: 'Filters, period comparison, CSV export.', ar: 'مرشّحات ومقارنة فترات وتصدير CSV.' }),
-    universe: R('universe', '/univers/', { fr: 'Explorer mon univers', en: 'Explore my universe', ar: 'استكشف كوني' }, { fr: 'Pilotez un vaisseau entre les planètes du portfolio.', en: 'Fly a ship between the portfolio planets.', ar: 'قُد مركبة بين كواكب الموقع.' }),
     terminal: R('terminal', '/terminal/', { fr: 'Terminal', en: 'Terminal', ar: 'الطرفية' }, { fr: 'Le portfolio en ligne de commande.', en: 'The portfolio from the command line.', ar: 'الموقع عبر سطر الأوامر.' }),
     journal: R('journal', '/journal/', { fr: 'Journal de bord', en: 'Logbook', ar: 'دفتر الرحلة' }, { fr: 'Articles techniques.', en: 'Technical articles.', ar: 'مقالات تقنية.' }),
   };
@@ -224,6 +223,6 @@
     eng: ['arch', 'tournois', 'stories', 'play'],
     iot: ['iotlab', 'irrigation', 'mqttStory', 'stories'],
     data: ['datalab', 'bi', 'master', 'journal'],
-    explorer: ['universe', 'terminal', 'iotlab', 'play'],
+    explorer: ['datalab', 'terminal', 'iotlab', 'play'],
   };
 })();

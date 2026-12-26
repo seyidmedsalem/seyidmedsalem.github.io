@@ -1,7 +1,7 @@
 <header class="hero" id="top">
   <div class="hero-txt">
     <p class="badge"><i aria-hidden="true"></i><span data-i18n="hero.badge"></span></p>
-    <h1>Seyid Ahmedsalem Cheikh</h1>
+    <h1><span dir="ltr"><span class="nm">Seyid</span> <span class="nm">Ahmedsalem</span> <span class="nm">Cheikh</span></span></h1>
     <p class="job" data-i18n="hero.job"></p>
     <p class="lead" data-i18n="hero.intro"></p>
     <div class="btns">
@@ -11,41 +11,39 @@
     <p class="quick"><a href="https://github.com/seyidmedsalem" rel="me">GitHub</a><a href="https://www.linkedin.com/in/seyid-cheikh/" rel="me">LinkedIn</a><a data-mail href="mailto:seyidahmedsalem@gmail.com" data-i18n="hero.mail"></a><button type="button" class="linkbtn rec-only" data-print data-i18n="ctl.print"></button></p>
   </div>
   <div class="hero-side">
-    <div id="pw" class="fx"><canvas id="gl" aria-hidden="true"></canvas><svg id="planet" viewBox="0 0 560 560" aria-hidden="true">
-      <defs>
-        <radialGradient id="pg" cx=".32" cy=".26" r=".85"><stop offset="0" stop-color="var(--p1)"/><stop offset=".5" stop-color="var(--p2)"/><stop offset="1" stop-color="var(--p3)"/></radialGradient>
-        <linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="var(--ring2)" stop-opacity=".15"/><stop offset=".45" stop-color="var(--ring2)" stop-opacity=".95"/><stop offset="1" stop-color="var(--ring2)" stop-opacity=".25"/></linearGradient>
-        <clipPath id="pc"><circle cx="280" cy="280" r="150"/></clipPath>
-      </defs>
-      <g transform="rotate(-17 280 280)">
-        <path d="M26 280a254 52 0 0 1 508 0" fill="none" stroke="url(#ring)" stroke-width="13"/><path d="M52 280a228 44 0 0 1 456 0" fill="none" stroke="url(#ring)" stroke-width="5" opacity=".6"/>
-        <circle cx="280" cy="280" r="150" fill="url(#pg)"/>
-        <g clip-path="url(#pc)" fill="none" stroke="var(--p4)" opacity=".22"><path d="M120 214q160 34 320 0" stroke-width="12"/><path d="M120 252q160 38 320 0" stroke-width="5"/><path d="M120 326q160 40 320 0" stroke-width="18"/><path d="M130 366q150 34 300 0" stroke-width="6"/></g>
-        <path d="M26 280a254 52 0 0 0 508 0" fill="none" stroke="url(#ring)" stroke-width="13"/><path d="M52 280a228 44 0 0 0 456 0" fill="none" stroke="url(#ring)" stroke-width="5" opacity=".6"/>
-      </g>
-    </svg></div>
-    <div id="fx" class="xp-only"><button type="button" id="fxBtn" aria-expanded="false" aria-controls="fxPanel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span data-i18n="fx.btn"></span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
-      <div id="fxPanel" role="group" data-i18n-aria="fx.btn" hidden><button type="button" data-fx="spin" data-i18n="fx.spin"></button><button type="button" data-fx="warp" data-i18n="hero.warp"></button><button type="button" data-fx="name" data-i18n="hero.cons"></button><button type="button" data-fx="shoot" data-i18n="fx.shoot"></button><button type="button" data-fx="sky" id="fxSky"></button><button type="button" data-fx="ai" data-i18n="fx.ai"></button><p class="small" data-i18n="fx.tip"></p></div></div>
+    <div class="phones" aria-hidden="true"><img class="ph p1" src="/assets/projets/mes-depenses/accueil.webp" width="640" height="1399" alt="" decoding="async"><img class="ph p2" src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" decoding="async"><img class="ph p3" src="/assets/projets/mes-depenses/statistiques.webp" width="640" height="1399" alt="" decoding="async"></div>
     <aside id="recap" class="rec-only"><h2 data-i18n="rec.title"></h2><dl id="recdl"></dl></aside>
   </div>
 </header>
+<div class="dunes" aria-hidden="true"></div>
 
-<section class="band" id="projets">
+<section class="band soft" id="projets">
   <div class="wrap">
-    <h2 data-i18n="home.projT"></h2>
+    <span class="emo big" aria-hidden="true">🛠️</span><h2 data-i18n="home.projT"></h2>
     <p class="lead" data-i18n="home.projS"></p>
-    <div class="pgrid">
-      <a class="pcard" href="{{slug:irrigation}}">{{art:irrigation}}<span class="pc-in"><h3 class="ptitle" data-i18n="pjt.irrigation"></h3><span class="pc-d" data-i18n="pjs.irrigation"></span><span class="pc-t">ESP32 · MQTT · React</span><span class="go"><span class="g-m" data-i18n="home.discover"></span><span class="g-t" data-i18n="home.touch"></span> <i aria-hidden="true">→</i></span></span></a>
-      <a class="pcard" href="{{slug:odeurs}}">{{art:odeurs}}<span class="pc-in"><h3 class="ptitle" data-i18n="pjt.odeurs"></h3><span class="pc-d" data-i18n="pjs.odeurs"></span><span class="pc-t">FastAPI · Random Forest · SwiftUI</span><span class="go"><span class="g-m" data-i18n="home.discover"></span><span class="g-t" data-i18n="home.touch"></span> <i aria-hidden="true">→</i></span></span></a>
-      <a class="pcard" href="{{slug:tournois}}">{{art:tournois}}<span class="pc-in"><h3 class="ptitle" data-i18n="pjt.tournois"></h3><span class="pc-d" data-i18n="pjs.tournois"></span><span class="pc-t">Spring Boot · Spring Cloud · Docker</span><span class="go"><span class="g-m" data-i18n="home.discover"></span><span class="g-t" data-i18n="home.touch"></span> <i aria-hidden="true">→</i></span></span></a>
+    <div class="pgrid lineup">
+      <a class="pcard" href="{{slug:irrigation}}">{{shot:irrigation}}<span class="pc-in"><h3 class="ptitle"><span class="emo" aria-hidden="true">💧</span> <span data-i18n="pjt.irrigation"></span></h3><span class="pc-d" data-i18n="pjs.irrigation"></span><span class="pc-t">ESP32 · MQTT · React</span><span class="go"><span class="g-m" data-i18n="home.discover"></span><span class="g-t" data-i18n="home.touch"></span> <i aria-hidden="true">→</i></span></span></a>
+      <a class="pcard" href="{{slug:odeurs}}">{{shot:odeurs}}<span class="pc-in"><h3 class="ptitle"><span class="emo" aria-hidden="true">👃</span> <span data-i18n="pjt.odeurs"></span></h3><span class="pc-d" data-i18n="pjs.odeurs"></span><span class="pc-t">FastAPI · Random Forest · SwiftUI</span><span class="go"><span class="g-m" data-i18n="home.discover"></span><span class="g-t" data-i18n="home.touch"></span> <i aria-hidden="true">→</i></span></span></a>
+      <a class="pcard" href="{{slug:tournois}}">{{shot:tournois}}<span class="pc-in"><h3 class="ptitle"><span class="emo" aria-hidden="true">🏆</span> <span data-i18n="pjt.tournois"></span></h3><span class="pc-d" data-i18n="pjs.tournois"></span><span class="pc-t">Spring Boot · Spring Cloud · Docker</span><span class="go"><span class="g-m" data-i18n="home.discover"></span><span class="g-t" data-i18n="home.touch"></span> <i aria-hidden="true">→</i></span></span></a>
     </div>
     <p class="more-link"><a class="tlink" href="/projets/"><span data-i18n="home.allP"></span> <i aria-hidden="true">→</i></a></p>
   </div>
 </section>
 
+<section class="band" id="phrase">
+  <div class="wrap"><p class="state"><span data-i18n="home.state"></span></p>{{part:frise}}</div>
+</section>
+
+<section class="band" id="pres">
+  <div class="wrap">
+    <h2 data-i18n="proj.closeT"></h2>
+    {{part:closer}}
+  </div>
+</section>
+
 <section class="band" id="parcours">
   <div class="wrap">
-    <h2 data-i18n="tl.title"></h2>
+    <span class="emo big" aria-hidden="true">🎓</span><h2 data-i18n="tl.title"></h2>
     <ol class="tl"><li><time data-i18n="tl.1y"></time><div><h3 data-i18n="tl.1t"></h3><p data-i18n="tl.1o"></p></div></li><li><time data-i18n="tl.5y"></time><div><h3 data-i18n="tl.5t"></h3><p data-i18n="tl.5o"></p></div></li><li><time data-i18n="tl.2y"></time><div><h3 data-i18n="tl.2t"></h3><p data-i18n="tl.2o"></p></div></li><li><time data-i18n="tl.3y"></time><div><h3 data-i18n="tl.3t"></h3><p data-i18n="tl.3o"></p></div></li><li><time data-i18n="tl.4y"></time><div><h3 data-i18n="tl.4t"></h3><p data-i18n="tl.4o"></p></div></li></ol>
     <p class="more-link"><a class="tlink" href="/parcours/"><span data-i18n="tl.all"></span> <i aria-hidden="true">→</i></a></p>
   </div>
@@ -53,7 +51,7 @@
 
 <section class="band" id="skills">
   <div class="wrap">
-    <h2 data-i18n="sk4.title"></h2>
+    <span class="emo big" aria-hidden="true">💡</span><h2 data-i18n="sk4.title"></h2>
     {{part:skills}}
     <p class="more-link"><a class="tlink" href="/competences/"><span data-i18n="sk4.all"></span> <i aria-hidden="true">→</i></a></p>
   </div>
@@ -61,7 +59,7 @@
 
 <section class="band fx" id="terminal">
   <div class="wrap">
-    <h2 data-i18n="term.homeT"></h2>
+    <span class="emo big" aria-hidden="true">💻</span><h2 data-i18n="term.homeT"></h2>
     <p class="lead" data-i18n="term.homeS"></p>
     {{part:terminal}}
     <p class="more-link"><a class="tlink" href="/terminal/"><span data-i18n="term.full"></span> <i aria-hidden="true">→</i></a></p>
@@ -70,7 +68,7 @@
 
 <section class="band" id="contact">
   <div class="wrap ct">
-    <h2 data-i18n="ct.title"></h2>
+    <span class="emo big wave" aria-hidden="true">👋</span><h2 data-i18n="ct.title"></h2>
     <p class="lead" data-i18n="ct.text"></p>
     <div class="btns"><a class="btn" href="/contact/" data-i18n="ct.cta"></a></div>
     <p class="quick"><a data-mail href="mailto:seyidahmedsalem@gmail.com">seyidahmedsalem@gmail.com</a><button type="button" class="linkbtn" data-copy-mail><span data-i18n="ctl.copyMail"></span></button><a href="https://github.com/seyidmedsalem">GitHub</a><a href="https://www.linkedin.com/in/seyid-cheikh/">LinkedIn</a></p>

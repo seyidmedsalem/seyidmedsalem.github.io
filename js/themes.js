@@ -1,7 +1,7 @@
 /* Thèmes visuels : choix, préférence système, et couleurs des scènes dessinées (ciel, planètes, trou noir).
    Les couleurs d'interface sont dans css/themes.css. js/boot.js pose le thème avant le premier affichage. */
 window.THEMES=(()=>{
-const root=document.documentElement,LIST=['deep','lunar','aurora','mars'],KEY='theme';
+const root=document.documentElement,LIST=['deep','lunar'],KEY='theme';
 const light=matchMedia('(prefers-color-scheme: light)');
 const read=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
 const auto=()=>light.matches?'lunar':'deep';

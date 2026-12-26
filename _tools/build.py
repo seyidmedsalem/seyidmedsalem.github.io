@@ -28,7 +28,7 @@ def write(rel, s):
 FR = json.loads(subprocess.run(['node', '-e', '''
 global.window = {};
 require(process.argv[1] + '/js/i18n.js'); require(process.argv[1] + '/js/content-extra.js'); require(process.argv[1] + '/js/content-v3.js'); require(process.argv[1] + '/js/content-v4.js');
-process.stdout.write(JSON.stringify({art: window.CONTENT.art, fr: window.I18N.fr, projects: window.CONTENT.projects.map(p => ({slug: p.slug, id: p.id, t: p.t.fr || p.t, d: p.d.fr || p.d, repo: p.repo || null, tags: p.tags})), docs: window.CONTENT.documents || [], labs: window.CONTENT.labs.map(l => ({url: l.url, key: l.key, c: l.c, t: l.t.fr, d: l.d.fr, tags: l.tags, real: !!l.real}))}));
+process.stdout.write(JSON.stringify({art: window.CONTENT.art, shot: window.CONTENT.shot, fr: window.I18N.fr, projects: window.CONTENT.projects.map(p => ({slug: p.slug, id: p.id, t: p.t.fr || p.t, d: p.d.fr || p.d, repo: p.repo || null, tags: p.tags})), docs: window.CONTENT.documents || [], labs: window.CONTENT.labs.map(l => ({url: l.url, key: l.key, c: l.c, t: l.t.fr, d: l.d.fr, tags: l.tags, real: !!l.real}))}));
 ''', ROOT], capture_output=True, text=True, check=True).stdout)
 T = FR['fr']
 
@@ -123,7 +123,7 @@ articles.sort(key=lambda a: a['date'], reverse=True)
 write('data/journal.json', json.dumps([{k: a[k] for k in ('slug', 'title', 'desc', 'date', 'cat', 'tags', 'lang', 'draft', 'min')} for a in articles], ensure_ascii=False, indent=1) + '\n')
 
 # ---------- pages ----------
-SHELL = read('_src/shell.html')
+SHELL = read('_src/shell.html').replace('{{part:frise}}', read('_src/partials/frise.html'))
 PERSON = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/", "inLanguage": ["fr", "en", "ar"],
   "mainEntity": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "jobTitle": "Développeur Full-Stack & IoT",
     "description": "Étudiant en Master 2 Ingénierie du Développement Logiciel et Décisionnel à l'Université Mohammed V de Rabat, en recherche d'un stage de fin d'études (PFE) en 2027.",
@@ -135,16 +135,17 @@ PERSON = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE 
     "knowsAbout": ["Java", "Spring Boot", "Spring Cloud", "Microservices", "Docker", "IoT", "ESP32", "MQTT", "Node.js", "React", "Python", "Django", "PHP", "Laravel", "Swift", "Machine Learning", "Business Intelligence"]}}
 THREE = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>'
 S = lambda *names: '\n'.join(f'<script src="/js/{n}?v={V}" defer></script>' for n in names)
-docs_row = '<li><a class="row" href="/documents/"><span class="rw-t"><b data-i18n="ex.doc"></b><span data-i18n="ex.docD"></span></span><i aria-hidden="true">→</i></a></li>' if FR['docs'] else ''
+docs_row = '<li><a class="row" href="/documents/"><span class="rw-t"><b><span class="emo" aria-hidden="true">📄</span> <span data-i18n="ex.doc"></span></b><span data-i18n="ex.docD"></span></span><i aria-hidden="true">→</i></a></li>' if FR['docs'] else ''
 docs_link = '<a class="tlink" href="/documents/"><span data-i18n="jn.docs"></span> <i aria-hidden="true">→</i></a>' if FR['docs'] else ''
 SLUG = {p['id']: p['slug'] for p in FR['projects']}
 
 def expand(s):
-    """{{part:x}} : fragment partagé ; {{art:x}} : illustration ; {{slug:x}} : adresse d'un projet."""
+    """{{part:x}} : fragment partagé ; {{art:x}} : illustration ; {{shot:x}} : visuel d'une grande carte ; {{slug:x}} : adresse d'un projet."""
     # sur la page Compétences, ces titres suivent directement le h1
     s = s.replace('{{part:skills}}', read('_src/partials/skills.html').replace('<h3>', '<h3 aria-level="2">')) if 'id="vue"' in s else s
     s = re.sub(r'\{\{part:(\w+)\}\}', lambda m: read(f'_src/partials/{m.group(1)}.html'), s)
     s = re.sub(r'\{\{art:(\w+)\}\}', lambda m: FR['art'][m.group(1)], s)
+    s = re.sub(r'\{\{shot:(\w+)\}\}', lambda m: FR['shot'][m.group(1)], s)
     s = re.sub(r'\{\{slug:(\w+)\}\}', lambda m: f'/projets/{SLUG[m.group(1)]}/', s)
     return s.replace('{{docsrow}}', docs_row).replace('{{docslink}}', docs_link)
 
@@ -152,12 +153,12 @@ def expand(s):
 def css_min(s):
     s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)
     return '\n'.join(l.strip() for l in s.split('\n') if l.strip())
-write('css/site.css', '/* Généré par _tools/build.py à partir des autres feuilles de css/. Ne pas modifier ici. */\n' + '\n'.join(css_min(read(f'css/{n}.css')) for n in ('global', 'sections', 'v3', 'mobile', 'themes', 'design')) + '\n')
+write('css/site.css', '/* Généré par _tools/build.py à partir des autres feuilles de css/. Ne pas modifier ici. */\n' + '\n'.join(css_min(read(f'css/{n}.css')) for n in ('global', 'sections', 'v3', 'mobile', 'themes', 'design', 'apple', 'art')) + '\n')
 
 PAGES = [
   # chemin, fragment, page, section (menu), clé du titre, description, scripts avant le noyau, scripts après
-  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT, étudiant en Master 2 à l'Université Mohammed V de Rabat. Projets Java/Spring Boot, microservices, ESP32 et data. Recherche un stage PFE en 2027.", '', S('planet.js')),
-  ('/explorer/', 'explorer', 'explorer', 'explorer', 'page.explorer', "Explorer le portfolio de Seyid Ahmedsalem Cheikh : laboratoires, univers 3D, présentation de 30 secondes, terminal, études techniques et journal.", '', S('home.js', 'explorer.js')),
+  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT, étudiant en Master 2 à l'Université Mohammed V de Rabat. Projets Java/Spring Boot, microservices, ESP32 et data. Recherche un stage PFE en 2027.", '', ''),
+  ('/explorer/', 'explorer', 'explorer', 'explorer', 'page.explorer', "Explorer le portfolio de Seyid Ahmedsalem Cheikh : laboratoires, terminal, assistant, études techniques et journal.", '', S('home.js', 'explorer.js')),
   ('/projets/', 'projects', 'projects', 'projects', 'page.projects', "Les projets de Seyid Ahmedsalem Cheikh : objets connectés, applications iPhone et Android, microservices Spring Boot, Java, et applications développées en stage.", '', ''),
   ('/laboratoires/', 'labs', 'labs', 'labs', 'page.labs', "Trois laboratoires interactifs : Architecture Lab (IoT et microservices simulés), Code Playground et Data Lab (machine learning et BI).", '', S('home.js')),
   ('/laboratoires/architecture/', 'lab-arch', 'lab-arch', 'labs', 'page.labArch', "Architecture Lab : suivez une mesure ESP32 jusqu'au tableau de bord via MQTT et WebSocket, ou une requête HTTP à travers une architecture Spring Cloud.", '', S('simulations/iot-engine.js', 'simulations/microservices-engine.js', 'architecture-lab.js', 'lab-page.js')),
@@ -169,7 +170,6 @@ PAGES = [
   ('/journal/', 'journal', 'journal', 'more', 'page.journal', "Journal de bord technique : articles sur Java, Spring Boot, IoT, microservices, data science et retours d'expérience.", '', S('journal.js')),
   ('/terminal/', 'terminal', 'terminal', 'more', 'page.terminal', "Explorez le portfolio de Seyid Ahmedsalem Cheikh en ligne de commande.", '', ''),
   ('/contact/', 'contact', 'contact', 'contact', 'page.contact', "Contacter Seyid Ahmedsalem Cheikh pour un stage PFE 2027, un projet ou une question.", '', S('contact.js')),
-  ('/univers/', 'universe', 'universe', 'more', 'page.universe', "Explorer mon univers : pilotez un vaisseau entre les planètes du portfolio (projets IoT, Java, compétences, Data Lab).", THREE, S('universe.js')),
 ]
 if FR['docs']:
     PAGES.append(('/documents/', 'documents', 'documents', 'more', 'page.docs', "CV et documents professionnels publics de Seyid Ahmedsalem Cheikh.", '', S('documents.js')))
@@ -255,6 +255,9 @@ for k, a in enumerate(articles):
 
 # page 404 (GitHub Pages) : redirige les anciens liens connus, sinon propose la recherche
 built.append(render('/404.html', read('_src/pages/404.html'), '404', '', 'page.404', "Page introuvable.", '', '', robots='noindex'))
+
+# ancienne page « univers 3D », retirée : les liens déjà partagés mènent à l'accueil
+write('univers/index.html', '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Seyid Ahmedsalem Cheikh</title><meta name="robots" content="noindex"><link rel="canonical" href="' + SITE + '/"><meta http-equiv="refresh" content="0; url=/"></head><body><a href="/">Accueil</a></body></html>\n')
 
 today = datetime.date.today().isoformat()
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +

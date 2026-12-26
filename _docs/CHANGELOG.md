@@ -1,5 +1,13 @@
 # Historique des versions
 
+## 5.0 — 26 décembre 2026
+
+- Nouvelle identité « Le trait » : dunes de soie dorée animées sur l'accueil (vent, reflet, caravane, réaction à la souris et au doigt), or sur noir en thème sombre, bronze sur blanc en thème clair.
+- Projets : rangée d'icônes, grandes cartes à faire défiler, liste « Regardez de plus près » avec les vraies captures ; les dessins se tracent puis s'animent.
+- Accueil : vraies captures d'Exam AI et de Mes Dépenses, nom et téléphones animés à l'arrivée, frise inspirée des maisons peintes de Oualata.
+- Mode espace retiré (planète, astronaute, effets, univers 3D, thèmes Aurora et Mars) ; `/univers/` renvoie vers l'accueil.
+- Animations réduites respectées partout ; rien ne tourne hors de l'écran.
+
 ## 4.10 — 23 décembre 2026
 
 - Projets tournois, e-commerce et ascenseur : fiches, études techniques et exemples alignés sur les nouvelles versions des dépôts (FR/EN/AR).

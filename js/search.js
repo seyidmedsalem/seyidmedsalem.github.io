@@ -37,20 +37,17 @@
     ['fr', 'en', 'ar'].filter(l => l !== A.lang).forEach(l => add('cmd', { fr: 'Français', en: 'English', ar: 'العربية' }[l], T('Changer la langue', 'Change language', 'تغيير اللغة'), () => A.applyLang(l), 'langue language lang ' + l + ' ' + { fr: 'francais french فرنسية', en: 'anglais english انجليزية', ar: 'arabe arabic عربية' }[l]));
     add('cmd', A.isRec() ? T('Quitter le mode recruteur', 'Leave recruiter mode', 'مغادرة وضع المُوظِّف') : T('Activer le mode recruteur', 'Switch to recruiter mode', 'تفعيل وضع المُوظِّف'),
       T('Version compacte, à lire ou à imprimer', 'Compact version, to read or print', 'نسخة مختصرة للقراءة أو الطباعة'), () => A.setRec(!A.isRec()), 'recruteur recruiter rh mode imprimer');
-    add('cmd', A.isXp() ? T('Quitter l\'exploration', 'Leave exploration', 'مغادرة الاستكشاف') : T('Activer l\'exploration', 'Turn on exploration', 'تفعيل الاستكشاف'),
-      T('Ciel animé, astronaute et effets spatiaux', 'Animated sky, astronaut and space effects', 'سماء متحركة ورائد فضاء ومؤثرات'), () => A.setMode(A.isXp() ? 'pro' : 'explore'), 'exploration ciel espace effets');
     add('cmd', A.motion() ? T('Réduire les animations', 'Reduce animations', 'تقليل الحركات') : T('Réactiver les animations', 'Turn animations back on', 'إعادة تفعيل الحركات'),
       '', () => A.setCalm(A.motion()), 'animation motion calme');
-    add('cmd', T('Mon parcours en 30 secondes', 'My journey in 30 seconds', 'مساري في 30 ثانية'), T('Présentation interactive', 'Interactive presentation', 'عرض تفاعلي'), () => A.load('/js/cinema.js').then(() => window.Cinema.open()), 'presentation cinema video film parcours intro 30 secondes seconds');
     add('cmd', T('Télécharger le CV (PDF)', 'Download the CV (PDF)', 'تنزيل السيرة الذاتية (PDF)'), '', A.cv(), 'cv resume pdf curriculum');
     add('cmd', T('Copier l\'adresse e-mail', 'Copy the email address', 'نسخ البريد الإلكتروني'), '', () => navigator.clipboard && navigator.clipboard.writeText(A.mailAddr()), 'mail email courriel');
     add('cmd', T('Ouvrir l\'assistant SEYID AI', 'Open the SEYID AI assistant', 'فتح المساعد SEYID AI'), T('Questions sur le profil, sans envoi de données', 'Questions about the profile, no data sent', 'أسئلة عن الملف الشخصي دون إرسال بيانات'),
       () => A.load('/js/assistant.js').then(() => window.SeyidAI && SeyidAI.open()), 'assistant ai chat question aide help');
-    add('cmd', T('Réglages d\'affichage', 'Display settings', 'إعدادات العرض'), T('Langue, mode, animations, qualité, astronaute', 'Language, mode, animations, quality, astronaut', 'اللغة والوضع والحركات والجودة ورائد الفضاء'),
+    add('cmd', T('Réglages d\'affichage', 'Display settings', 'إعدادات العرض'), T('Langue, mode, animations, qualité', 'Language, mode, animations, quality', 'اللغة والوضع والحركات والجودة'),
       () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres qualite');
     /* pages du menu */
     const P = [['/', 'nav.home'], ['/projets/', 'nav.projects'], ['/explorer/', 'nav.explorer'], ['/laboratoires/', 'nav.labsAll'], ['/parcours/', 'nav.journey'],
-      ['/competences/', 'nav.skills'], ['/etudes-techniques/', 'nav.stories'], ['/journal/', 'nav.journal'], ['/terminal/', 'nav.terminal'], ['/univers/', 'nav.universe'], ['/contact/', 'nav.contact']];
+      ['/competences/', 'nav.skills'], ['/etudes-techniques/', 'nav.stories'], ['/journal/', 'nav.journal'], ['/terminal/', 'nav.terminal'], ['/contact/', 'nav.contact']];
     if (document.querySelector('a[href="/documents/"]')) P.push(['/documents/', 'nav.docs']);
     P.forEach(([u, k]) => add('page', t(k), u, u));
     /* projets */

@@ -195,7 +195,7 @@ gc.addEventListener('pointermove',e=>{if(!ship)return;const r=gc.getBoundingClie
 gc.addEventListener('pointerdown',e=>{if(!alive)gReset();const r=gc.getBoundingClientRect();ship.tx=e.clientX-r.left});
 addEventListener('keydown',e=>{if(G.hidden)return;keys[e.key]=true;if(e.key==='Escape')closeGame();if(e.key===' '){e.preventDefault();if(!alive)gReset()}if(e.key.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key]=false);
-let typed='';addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,select,dialog,[contenteditable]'))return;typed=(typed+e.key.toLowerCase()).slice(-6);if(typed.endsWith('fusee')||typed.endsWith('fusée'))openGame()});
+let typed='';addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,select,dialog,[contenteditable]'))return;typed=(typed+e.key.toLowerCase()).slice(-6);if(false)openGame()});
 
 /* ---------- langue ---------- */
 /* CV : anglais pour les visiteurs en anglais, français pour les autres. La page Documents (#docs) garde les deux. */
@@ -223,19 +223,19 @@ function updateMotion(){const calm=calmPref()||isRec(),was=body.classList.contai
 /* trois modes : 'explore' (par défaut), 'pro' (classique), 'rec' (recruteur). boot.js a déjà posé la classe du mode de départ.
    Tout choix du visiteur est enregistré, y compris le mode classique ; il remplace alors le mode venu de l'adresse. */
 const mode=()=>isRec()?'rec':isXp()?'explore':'pro';
-function setMode(m,silent){const on=m==='rec',xp=m==='explore';body.classList.toggle('rec',on);body.classList.toggle('xp',xp);body.classList.remove('sky-on');
+function setMode(m,silent){if(m!=='rec')m='pro';const on=m==='rec',xp=m==='explore';body.classList.toggle('rec',on);body.classList.toggle('xp',xp);body.classList.remove('sky-on');
   if(!silent){store.set('mode',m);try{sessionStorage.removeItem('mode')}catch(e){}const u=new URL(location.href);if(u.searchParams.has('mode')){u.searchParams.delete('mode');history.replaceState(history.state,'',u)}}
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   if(xp&&!W)size();syncAstro();
   if(on){closeGame();if(sound){sound=false;langCbs.forEach(f=>f.snd&&f())}}
   applyTexts();updateMotion();if(xp){startTicker();if(!motion())skyFrame()}modeCbs.forEach(f=>{try{f(on)}catch(e){console.error(e)}});dispatchEvent(new Event('experiencechange'));requestAnimationFrame(fitNav)}
-/* quitter le mode recruteur : retour au choix enregistré, sinon à l'exploration */
-const setRec=on=>{const v=store.get('mode');setMode(on?'rec':v==='pro'?'pro':'explore')};
+/* quitter le mode recruteur : retour au mode classique */
+const setRec=on=>{const v=store.get('mode');setMode(on?'rec':'pro')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMenu(false);const m=b.dataset.mode;if(m==='exit')setRec(false);else if(m!==mode())setMode(m)});
 const setCalm=on=>{store.set('calm',on?'1':'0');updateMotion()};
 const setQuality=q=>{if(!QUAL.includes(q))return;quality=q;store.set('quality',q);size();dispatchEvent(new Event('qualitychange'));syncSettings()};
 /* astronaute : masqué par défaut. Il apparaît en exploration (ordinateur et téléphone), ou si le visiteur l'active dans les réglages. */
-const astroNow=()=>{const v=store.get('astro');if(isRec())return'hidden';return['left','right','hidden'].includes(v)?v:isXp()?(LANG==='ar'&&matchMedia('(max-width:860px)').matches?'left':'right'):'hidden'};
+const astroNow=()=>{return'hidden';const v=store.get('astro');if(isRec())return'hidden';return['left','right','hidden'].includes(v)?v:isXp()?(LANG==='ar'&&matchMedia('(max-width:860px)').matches?'left':'right'):'hidden'};
 function syncAstro(){const v=astroNow();body.classList.toggle('astro-off',v==='hidden');body.classList.toggle('astro-left',v==='left');
   if(v!=='hidden'&&window.APP)load('/js/astro.js').catch(()=>{});dispatchEvent(new Event('astrochange'))}
 const setAstro=v=>{store.set('astro',v);syncAstro();syncSettings()};
