@@ -1,0 +1,117 @@
+/* =====================================================================
+   Terminal de l'accueil : une fenêtre de verre posée devant des lumières lentes (js/verre.js).
+   Le relief est fait de couches : 1. la toile (fond, réfraction des bords, ombre portée) ; 2. la matière teintée ;
+   3. la tranche du verre ; 4. le reflet qui suit le curseur ; 5. le texte, toujours net, sans aucun filtre.
+   Sans WebGL : mêmes couches, avec un vrai flou d'arrière-plan CSS à la place de la réfraction.
+   ===================================================================== */
+.vr{--gx:rgb(255 255 255);--vt:#F2F4F8;--vs:#D9DEE8;--va:#B9C0CE;--vd:#A7AFBF;--vh:#D3D9E5;--vu:#8FBCFF;--vl:#8FBCFF;--ve:#FFB4AB;--fond0:#04060B;position:absolute;inset:0;overflow:clip;border-radius:inherit;background:var(--fond0);color:var(--vt);isolation:isolate}
+[data-theme=lunar] .vr{--vt:#15171C;--vs:#2B2F38;--va:#4B5160;--vd:#525968;--vh:#474E5C;--vu:#1746B8;--vl:#1746B8;--ve:#9F231A;--fond0:#EEF3FB}
+.vr [hidden]{display:none!important}
+.vr-f{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.lab-v:has(.lab-t:not([hidden])),[data-theme=lunar] .lab-v:has(.lab-t:not([hidden])){background:none;box-shadow:none}
+.lab-v:has(.lab-t:not([hidden])) .lab-s{border-radius:20px}
+.lab-s{height:clamp(500px,45vw,600px)}
+body .lab-v:has(.lab-t:not([hidden])) .lab-f p{padding-inline:0}
+
+#terminal{--deb:-88px}   /* arrivée par #terminal : la fenêtre reste sous les boutons du site */
+
+/* ---------- la fenêtre ---------- */
+.vr-w{--mx:30%;--my:0%;position:absolute;left:0;top:0;z-index:2;width:78%;height:calc(100% - 130px);border-radius:26px;transform-origin:50% 50%}
+.vr:not(.pret) .vr-w{left:11%;top:32px;visibility:hidden}
+.vr-v,.vr-v::before,.vr-v::after,.vr-v>i{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.vr-v{background:linear-gradient(180deg,rgb(255 255 255/.075),rgb(255 255 255/.012) 34%,rgb(3 7 18/.16));box-shadow:inset 0 1px 0 rgb(255 255 255/.30),inset 0 0 0 .5px rgb(255 255 255/.16),inset 0 26px 34px -30px rgb(210 228 255/.60),inset 0 -26px 40px -34px rgb(96 165 250/.50),inset 0 -1px 0 rgb(255 255 255/.12)}
+[data-theme=lunar] .vr-v{background:linear-gradient(180deg,rgb(255 255 255/.46),rgb(255 255 255/.10) 36%,rgb(255 255 255/.18));box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgb(255 255 255/.9),inset 0 26px 34px -28px #fff,inset 0 -26px 40px -34px rgb(59 130 246/.40),inset 0 -1px 0 rgb(120 140 175/.35),0 0 0 .5px rgb(96 116 152/.35)}
+/* reflet doux sous le curseur */
+.vr-v::before{background:radial-gradient(260px circle at var(--mx) var(--my),rgb(214 230 255/.10),transparent 72%)}[data-theme=lunar] .vr-v::before{background:radial-gradient(260px circle at var(--mx) var(--my),rgb(255 255 255/.75),transparent 72%)}
+/* liseré : plus lumineux du côté de la lumière */
+.vr-v::after{padding:1.2px;background:radial-gradient(360px circle at var(--mx) var(--my),rgb(255 255 255/.95),rgb(190 215 255/.34) 42%,rgb(255 255 255/.10) 78%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+[data-theme=lunar] .vr-v::after{background:radial-gradient(360px circle at var(--mx) var(--my),#fff,rgb(148 170 208/.55) 46%,rgb(148 170 208/.28) 80%)}
+/* tranche : l'épaisseur du verre, un halo qui s'éteint vers l'intérieur */
+.vr-v>i{box-shadow:inset 6px 6px 14px -8px rgb(255 255 255/.20),inset -6px -6px 16px -8px rgb(125 180 255/.20),inset 0 0 22px -8px rgb(150 190 255/.16)}
+[data-theme=lunar] .vr-v>i{box-shadow:inset 7px 7px 16px -7px #fff,inset -7px -7px 18px -7px rgb(96 140 215/.34),inset 0 0 26px -6px rgb(255 255 255/.75)}
+/* sans WebGL : lumières en CSS et flou d'arrière-plan */
+.vr.sans{background:radial-gradient(42% 60% at 18% 30%,rgb(37 99 235/.75),transparent 70%),radial-gradient(38% 46% at 82% 66%,rgb(96 165 250/.60),transparent 70%),radial-gradient(26% 20% at 60% 12%,rgb(255 255 255/.34),transparent 70%),var(--fond0);background-size:140% 140%}
+[data-theme=lunar] .vr.sans{background:radial-gradient(42% 60% at 18% 30%,rgb(96 165 250/.55),transparent 70%),radial-gradient(38% 46% at 82% 66%,rgb(147 197 253/.65),transparent 70%),var(--fond0);background-size:140% 140%}
+.vr.sans .vr-f{display:none}
+.vr:is(.sans,.nu) .vr-v{-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);background-color:rgb(9 13 24/.66)}[data-theme=lunar] .vr:is(.sans,.nu) .vr-v{background-color:rgb(248 250 254/.74)}
+.vr.sans .vr-v{box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 0 0 .5px rgb(255 255 255/.16),0 30px 60px -20px rgb(0 0 0/.55)}[data-theme=lunar] .vr.sans .vr-v{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgb(255 255 255/.9),0 30px 60px -20px rgb(60 84 130/.45)}
+@media(prefers-reduced-motion:no-preference){body:not(.calm) .vr.sans{animation:vr-lum 26s ease-in-out infinite alternate}}@keyframes vr-lum{to{background-position:100% 70%,0 30%,60% 100%,0 0}}
+
+/* ---------- barre ---------- */
+.vr-k{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;overflow:clip;border-radius:inherit;transition:opacity .16s linear}
+.vr-w.hors .vr-k{opacity:0;visibility:hidden}
+.vr-h{position:relative;flex:none;display:grid;grid-template-columns:104px minmax(0,1fr) 108px;align-items:center;gap:8px;height:46px;padding:0 10px;border-bottom:.5px solid rgb(255 255 255/.13);background:linear-gradient(180deg,rgb(255 255 255/.10),rgb(255 255 255/.035));direction:ltr;user-select:none;-webkit-user-select:none}
+[data-theme=lunar] .vr-h{border-bottom-color:rgb(84 104 140/.22);background:linear-gradient(180deg,rgb(255 255 255/.46),rgb(255 255 255/.16))}
+.vr.libre .vr-h{cursor:grab;touch-action:none}.vr.tenu .vr-h{cursor:grabbing}
+.vr-t{text-align:center;color:var(--vh);font:500 13px/1 var(--mono);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(.vr-b,.vr-o){display:flex;align-items:center}.vr-o{justify-content:flex-end}
+.vr-h button{flex:none;display:grid;place-items:center;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:none;color:var(--vh);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vr-b button{width:22px}.vr-b button:first-child{width:28px;padding-left:4px}
+.vr-b i{display:grid;place-items:center;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:inset 0 .5px 0 rgb(255 255 255/.55),inset 0 0 0 .5px rgb(0 0 0/.22);transition:scale .2s var(--ease)}
+.vr-b>:nth-child(1){--c:#FF5F57}.vr-b>:nth-child(2){--c:#FEBC2E}.vr-b>:nth-child(3){--c:#28C840}
+.vr-b svg{width:8px;height:8px;opacity:0;fill:none;stroke:rgb(0 0 0/.66);stroke-width:1.4;stroke-linecap:round}
+.vr-b:hover svg,.vr-b button:focus-visible svg{opacity:1}.vr-b button:active i{scale:.84}
+.vr-o button{width:36px;transition:color .18s,scale .2s var(--ease)}.vr-o svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}.vr-o button:active{scale:.88}
+.vr-o button.fait{color:var(--vl)}
+@media(hover:hover){.vr-o button:hover{color:var(--vt)}}
+.vr button:focus-visible{outline:2px solid var(--vl);outline-offset:-3px}
+
+/* ---------- texte : aucun filtre, aucune transparence d'ensemble ---------- */
+.vr .tw{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:auto;padding:18px 22px 20px;font:400 14px/1.62 var(--mono);letter-spacing:-.015em;cursor:text;scrollbar-width:thin;scrollbar-color:rgb(150 165 195/.45) transparent;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
+.vr #out{height:auto!important;max-height:none;min-height:0;overflow:visible;padding:0;color:var(--vs);font:inherit;letter-spacing:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.vr #out>div{animation:vr-ln .28s var(--ease) backwards}@keyframes vr-ln{from{opacity:0;transform:translateY(5px)}}
+.vr #out>div:has(>.ps):not(:first-child){margin-top:14px}
+.vr :is(.u,.d,.k,.n){font-weight:400}.vr .u{color:var(--vu)}.vr .d{color:var(--vd)}.vr .k{color:var(--vt);font-weight:500}.vr .n{color:var(--va)}
+.vr #out .c{color:var(--vu)}.vr #out .g{color:var(--vt);font-weight:500}.vr #out .r{color:var(--ve)}.vr #out .q{color:var(--vd)}
+.vr #out a{color:var(--vl);text-decoration:underline;text-decoration-color:rgb(125 170 250/.45);text-decoration-thickness:1px;text-underline-offset:3px}@media(hover:hover){.vr #out a:hover{text-decoration-color:currentColor}}
+.vr .hi{color:var(--vt);font-weight:500}
+.vr ::selection{background:rgb(59 130 246/.55);color:#fff}[data-theme=lunar] .vr ::selection{background:#2563EB}
+.vr form{direction:ltr;display:flex;align-items:baseline;gap:1ch;margin:0;padding:0;border:0;background:none;font:inherit}.vr #out:not(:empty)+form{margin-top:12px}
+.vr label{flex:none;margin:0;color:var(--vd);font:inherit;letter-spacing:inherit}
+.vr .cw{position:relative;flex:1;min-width:0;overflow:hidden}
+.vr #cmd,.vr #cmd:is(:focus,:focus-visible){display:block;box-sizing:border-box;width:100%;min-height:0;padding:0;border:0;border-radius:0;outline:0;background:none;box-shadow:none;color:var(--vt);font:500 14px/1.62 var(--mono);letter-spacing:-.015em;caret-color:transparent}
+.vr .cw::after{content:"";position:absolute;left:calc(var(--cx,0)*(1ch - .015em));top:.22em;width:2px;height:1.2em;border-radius:1px;background:var(--cyan);opacity:.5;pointer-events:none}.vr .cw:focus-within::after{opacity:1;box-shadow:0 0 10px rgb(59 130 246/.75)}
+@media(prefers-reduced-motion:no-preference){body:not(.calm) .vr .cw:focus-within::after{animation:vr-cur 1.15s ease-in-out infinite}}@keyframes vr-cur{0%,45%{opacity:1}60%,85%{opacity:.12}100%{opacity:1}}
+html[lang=ar] .vr #out>div{font-family:var(--mono),"Noto Sans Arabic";letter-spacing:0;line-height:1.75}
+
+/* ---------- commandes rapides : un verre plus fin ---------- */
+.lab-t .vr-c{position:absolute;z-index:3;inset:auto 0 0;display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;margin:0;padding:10px 18px 20px;overflow-x:auto;scrollbar-width:none;direction:ltr}.vr-c::-webkit-scrollbar{display:none}
+#chips.vr-c button{flex:none;min-height:38px;margin:0;padding:0 14px;border:0;border-radius:12px;background:rgb(200 220 255/.09);color:var(--vt);font:400 13px/1 var(--mono);letter-spacing:-.02em;cursor:pointer;box-shadow:inset 0 1px 0 rgb(255 255 255/.24),inset 0 0 0 .5px rgb(255 255 255/.16);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);transition:background .2s,transform .3s cubic-bezier(.3,1.6,.4,1);-webkit-tap-highlight-color:transparent}
+[data-theme=lunar] #chips.vr-c button{background:rgb(255 255 255/.60);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgb(255 255 255/.8),0 0 0 .5px rgb(96 116 152/.28)}
+@media(hover:hover){#chips.vr-c button:hover{border:0;background:rgb(200 220 255/.18);color:var(--vt);transform:translateY(-2px)}[data-theme=lunar] #chips.vr-c button:hover{background:rgb(255 255 255/.85)}}
+body:not(.calm) .vr-c button:active{transform:scale(.95)}
+.vr.serre .vr-c{display:none}
+
+/* ---------- réduit, fermé ---------- */
+.vr-i{position:absolute;z-index:4;left:0;top:0;display:grid;place-items:center;width:64px;height:64px;margin:0;padding:0;border:0;border-radius:18px;background:none;color:var(--vt);cursor:pointer;animation:vr-ic .35s var(--ease)}
+.vr-i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.6,.4,1)}@media(hover:hover){.vr-i:hover svg{transform:translateX(2px)}}
+.vr-r{position:absolute;z-index:4;left:50%;top:calc(50% - 30px);translate:-50% -50%;display:inline-flex;align-items:center;gap:10px;min-height:46px;margin:0;padding:0 18px 0 15px;border:0;border-radius:14px;background:rgb(200 220 255/.10);color:var(--vt);font:500 15px/1 var(--sys);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 0 0 .5px rgb(255 255 255/.18);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);animation:vr-ic .45s .12s var(--ease) backwards}
+[data-theme=lunar] .vr-r{background:rgb(255 255 255/.66);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(96 116 152/.30)}html[lang=ar] .vr-r{font-family:"Noto Sans Arabic",var(--sys)}
+.vr-r svg{width:18px;height:18px;fill:none;stroke:var(--vl);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes vr-ic{from{opacity:0;scale:.9}}
+.vr-s{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- plein écran ---------- */
+.vr.plein{position:fixed;inset:auto;left:0;top:var(--vy,0px);z-index:90;width:100vw;height:var(--vh,100dvh);border-radius:0;background:none}
+/* la page reste cachée aussi derrière la barre d'état et le clavier du téléphone */
+.vr.plein:not(.nu){box-shadow:0 0 0 100vmax var(--fond0)}
+.vr.plein .vr-f{transition:opacity .34s linear}.vr.plein.nu .vr-f{opacity:0}
+.vr-on{overflow:hidden}.vr-on :is(.cmd,.fil){visibility:hidden}
+/* la scène passe devant les autres sections le temps du plein écran */
+.vr-on #lab,.vr-on #lab :is(.lab,.lab-v,.lab-s,.lab-t){z-index:90;transform:none;filter:none;contain:none;overflow:visible}.vr-on #lab{position:relative}
+.vr.plein .tw{padding-inline:max(26px,calc((100% - 1080px)/2));font-size:15px}.vr.plein #cmd{font-size:15px}
+@media(prefers-reduced-motion:reduce){.vr *,.vr *::before,.vr *::after{animation:none!important;transition-duration:.01s!important}}
+body.calm .vr :is(*,*::before,*::after){animation:none!important;transition-duration:.01s!important}
+
+/* ---------- tablette, téléphone : la fenêtre prend la largeur, sans déplacement libre ---------- */
+@media(max-width:860px){
+  .lab-s{height:min(128vw,540px)}.lab-s:has(.lab-t[hidden]){height:min(100vw,440px)}
+  .vr-w{border-radius:24px}.vr .tw,.vr.plein .tw{padding:16px 16px 18px;font-size:13px}.vr #cmd,.vr #cmd:is(:focus,:focus-visible),.vr.plein #cmd{font-size:16px;line-height:1.4}
+  .vr form{flex-wrap:wrap;gap:0 1ch}.vr .cw{flex:1 1 9ch;min-width:9ch}
+  .vr-h{grid-template-columns:auto minmax(0,1fr) auto;gap:4px;padding:0 6px}.vr-b button{width:26px}.vr-b button:first-child{width:30px}.vr-o button{width:30px}.vr-t{font-size:11.500px;letter-spacing:-.055em}.vr-v>i{opacity:.6}
+  .lab-t .vr-c{justify-content:flex-start;gap:7px;padding:8px 12px 14px;scroll-padding-inline:12px;overscroll-behavior-x:contain}#chips.vr-c button{min-height:44px;font-size:14px}
+}
+@media(max-width:380px){.vr-t span{display:none}}
+@media(max-height:520px) and (orientation:landscape){.lab-s{height:min(92svh,420px)}}
+@media(forced-colors:active){.vr-v{background:Canvas;border:1px solid CanvasText}.vr-f{display:none}}
+@media print{.vr{display:none}}

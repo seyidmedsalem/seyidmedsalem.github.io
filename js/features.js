@@ -48,18 +48,19 @@ if(A.page==='home'||A.page==='projects'){
   /* accueil : le panneau reprend l'essentiel de la fiche (contribution, résultats, captures), pour tout voir sans quitter la page */
   const X='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>';
   function full(p,href){
-    const ul=o=>o&&L(o).length?`<ul>${L(o).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'',sec=(k,h)=>h?`<section><h3>${esc(t(k))}</h3>${h}</section>`:'',i=K.projects.indexOf(p),nx=K.projects[(i+1)%K.projects.length];
+    const ul=o=>o&&L(o).length?`<ul>${L(o).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'',sec=(k,h)=>h?`<section><h3>${esc(t(k))}</h3>${h}</section>`:'',od=K.accueil?K.accueil.ordre:K.projects.map(x=>x.id),nx=K.projects.find(x=>x.id===od[(od.indexOf(p.id)+1)%od.length]);
     dlg.className='sheet pjx';
     dlg.innerHTML=`<div class="sheet-head"><p>${esc(t(p.ent?'proj.ent':p.acad?'proj.acad':'proj.perso'))}</p><button type="button" class="vue-x" data-close aria-label="${esc(t('mx.close'))}">${X}</button></div>
-      <div class="pjv"><h2 id="pjvT" tabindex="-1">${esc(L(p.t))}</h2><p class="lead">${esc(L(p.d))}</p><div class="pjx-m">${K.shot[p.id]||K.art[p.id]||''}</div>
+      <div class="pjv"><h2 id="pjvT" tabindex="-1">${esc(L(p.t))}</h2><p class="lead">${esc(L(p.d))}</p><div class="lens" data-lens="${p.id}"><div class="lens-r"><div class="pjx-m">${K.shot[p.id]||K.art[p.id]||''}</div></div></div>
       ${sec('pi.mine',p.mine?`<p>${esc(L(p.mine))}</p>`:'')}${sec('pjv.feats',ul(p.feats))}${sec('pi.res',ul(p.res))}${sec('m.tech',`<p class="pjv-t" dir="ltr">${(p.stack||p.tags).map(esc).join(', ')}</p>`)}
       <div class="btns"><a class="btn" href="${href}"><span>${esc(t('pjv.full'))}</span> <i aria-hidden="true">→</i></a>${p.repo&&!p.priv?`<a class="btn alt" href="https://github.com/seyidmedsalem/${esc(p.repo)}" target="_blank" rel="noopener">${esc(t('m.code4'))}</a>`:''}</div>
       <a class="pjx-n" href="/projets/${nx.slug}/" data-pj="${nx.id}"><small>${esc(t('proj.next'))}</small><span>${esc(L(nx.t))}</span> <i aria-hidden="true">→</i></a></div>`;
-    if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelector('#pjvT').focus({preventScroll:true});
+    if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelector('#pjvT').focus({preventScroll:true});if(window.LENS)LENS(dlg.querySelector('.lens'));
     /* les captures réelles, quand le projet en a */
     A.load('/js/media.js').then(()=>{const m=((window.MEDIA||{})[p.slug]||[]).filter(x=>x.type==='image'),box=dlg.querySelector('.pjx-m');if(!m.length||!dlg.open||dlg.querySelector('#pjvT').textContent!==L(p.t))return;box.classList.add('g');box.innerHTML=m.map(x=>`<img src="${esc(x.src)}" alt="${esc(L(x.alt))}" loading="lazy" decoding="async">`).join('');
       box.querySelectorAll('img').forEach(im=>{const f=()=>im.classList.toggle('p',im.naturalHeight>im.naturalWidth);im.complete?f():im.addEventListener('load',f)})}).catch(()=>{});
   }
+  if(A.page==='home')A.fiche=id=>{const p=K.projects.find(x=>x.id===id);if(p&&'showModal' in HTMLDialogElement.prototype)show({getAttribute:()=>'/projets/'+p.slug+'/'},p);else if(p)location.href='/projets/'+p.slug+'/'};   /* terminal, recherche */
   $$('.pcard').forEach(c=>c.setAttribute('aria-haspopup','dialog'));
   document.addEventListener('click',e=>{const c=e.target.closest('.pcard,a[data-pj]'),p=c&&K.projects.find(x=>c.getAttribute('href')==='/projets/'+x.slug+'/');
     if(!p||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!('showModal' in HTMLDialogElement.prototype))return;e.preventDefault();show(c,p)});
@@ -94,11 +95,12 @@ const caseURL=p=>`/projets/${p.slug}/`;
 if($('#projs')){
   const projs=$('#projs'),limit=projs.dataset.limit;
   let pFilter=A.qs.get('filtre')||'all';
-  const PF=['all','java','iot','web','mobile','micro','desktop','pro'];
-  const visibleProjects=()=>limit==='featured'?K.featured.map(id=>K.projects.find(p=>p.id===id)):K.projects.filter(p=>pFilter==='all'||(p.cats||[]).includes(pFilter));
-  function renderFilters(){const f=$('#pfilters');if(!f)return;const n=x=>x==='all'?K.projects.length:K.projects.filter(p=>(p.cats||[]).includes(x)).length;f.innerHTML=PF.map(x=>`<button type="button" class="chip" data-f="${x}" aria-pressed="${x===pFilter}">${esc(t('pf.'+x))} <small>${n(x)}</small></button>`).join('');
+  /* l'accueil a son propre ordre et trois catégories de plus (content-v6.js) ; la page Projets garde les siens */
+  const H1=A.page==='home'&&K.accueil,PF=H1?H1.filtres:['all','java','iot','web','mobile','micro','desktop','pro'],nomF=x=>t(H1&&H1.noms[x]||'pf.'+x),catsOf=p=>(H1?H1.cats[p.id]:p.cats)||[],ALL=H1?H1.ordre.map(id=>K.projects.find(p=>p.id===id)):K.projects;
+  const visibleProjects=()=>limit==='featured'?K.featured.map(id=>K.projects.find(p=>p.id===id)):ALL.filter(p=>pFilter==='all'||catsOf(p).includes(pFilter));
+  function renderFilters(){const f=$('#pfilters');if(!f)return;const n=x=>x==='all'?ALL.length:ALL.filter(p=>catsOf(p).includes(x)).length;f.innerHTML=PF.map(x=>`<button type="button" class="chip" data-f="${x}" aria-pressed="${x===pFilter}">${esc(nomF(x))} <small>${n(x)}</small></button>`).join('');
     /* téléphone : le même filtre dans un seul sélecteur */
-    $('#pfsel').innerHTML=PF.map(x=>`<option value="${x}">${esc(t('pf.'+x))} (${n(x)})</option>`).join('')}
+    $('#pfsel').innerHTML=PF.map(x=>`<option value="${x}">${esc(nomF(x))} (${n(x)})</option>`).join('')}
   /* une carte = un lien : illustration, nom, description courte, trois technologies */
   const H='h3';
   function renderProjects(){const list=visibleProjects();projs.innerHTML=list.map(p=>`<a class="pcard" aria-haspopup="dialog" href="${caseURL(p)}">${K.shot[p.id]||K.art[p.id]||''}<span class="pc-in"><${H} class="ptitle">${esc(L(p.t))}</${H}><span class="pc-d">${esc(t('pjs.'+p.id))}</span><span class="pc-t">${p.main.map(esc).join(' · ')}${p.ent?`<em>${esc(t('proj.ent'))}</em>`:''}</span><span class="go"><span class="g-m">${esc(t('home.discover'))}</span><span class="g-t">${esc(t('home.touch'))}</span> <i aria-hidden="true">→</i></span></span></a>`).join('');
@@ -326,7 +328,7 @@ if($('#launch')){
 
 /* ---------- terminal ---------- */
 if($('#out')){
-  const out=$('#out'),cmd=$('#cmd'),hist=[],win=$('.term'),tw=$('.term .tw');let hi=0,off=false;
+  const out=$('#out'),cmd=$('#cmd'),hist=[],win=$('.term,.vr-w'),tw=win.querySelector('.tw');let hi=0,off=false;
   const print=(h,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;d.dir='auto';d.innerHTML=h;out.appendChild(d);tw.scrollTop=tw.scrollHeight};
   const HELP={fr:{whoami:'qui suis-je',apropos:'mon parcours',projets:'mes projets',fiche:'ouvrir une fiche (ex. fiche irrigation)',simulateur:"lancer le simulateur d'arrosage",experiences:'mes stages',competences:'mes domaines techniques',master:'les modules de mon Master',langues:'les langues que je parle',contact:'me joindre',cv:'ouvrir mon CV',langue:'changer de langue (fr, en, ar)',constellation:'mon nom dans les étoiles',ciel:"changer l'ambiance du ciel",hyperespace:'passer à la vitesse lumière',jeu:'lancer le mini-jeu secret',date:'la date et l\'heure',effacer:"vider l'écran",title:'Commandes disponibles :',unknown:'Commande inconnue :',type:'Tapez',sudo:'Permission refusée : seul Seyid a les droits root sur ce site.',welcome:'Bienvenue dans la console de <span class="g">Seyid</span>',cons:'Alignement des étoiles en cours… regardez le ciel.',warp:'Accrochez-vous… saut en cours !',game:'Chargement de la fusée…',sky:'Ciel réglé sur :',opts:'options',open:'Ouverture de la fiche :',notfound:'Projet introuvable. Essayez :',ent:'projet réalisé en stage',lang:'Langue :',},
    en:{whoami:'who am I',apropos:'my background',projets:'my projects',fiche:'open a project sheet (e.g. fiche irrigation)',simulateur:'launch the irrigation simulator',experiences:'my internships',competences:'my technical areas',master:"my Master's modules",langues:'languages I speak',contact:'reach me',cv:'open my CV',langue:'change language (fr, en, ar)',constellation:'my name in the stars',ciel:'change the sky',hyperespace:'go to light speed',jeu:'launch the secret mini-game',date:'date and time',effacer:'clear the screen',title:'Available commands:',unknown:'Unknown command:',type:'Type',sudo:'Permission denied: only Seyid has root on this site.',welcome:'Welcome to the console of <span class="g">Seyid</span>',cons:'Aligning the stars… look at the sky.',warp:'Hold on… jumping!',game:'Loading the rocket…',sky:'Sky set to:',opts:'options',open:'Opening sheet:',notfound:'Project not found. Try:',ent:'internship project',lang:'Language:',},
@@ -362,9 +364,10 @@ if($('#out')){
   Object.assign(HELP.en,{data:'open the Data Lab (machine learning and BI)',journal:'read my logbook'});
   Object.assign(HELP.ar,{data:'فتح مختبر البيانات (التعلّم الآلي وذكاء الأعمال)',journal:'قراءة دفتر رحلتي'});
   const alias={help:'aide',clear:'effacer',cls:'effacer',projects:'projets',skills:'competences','compétences':'competences',about:'apropos',ls:'aide',open:'fiche',sim:'simulateur',simulator:'simulateur',lang:'langue',language:'langue',experience:'experiences','expériences':'experiences',languages:'langues'};
-  function run(line){const raw=line.trim();if(!raw)return;print(`<span class="ps" dir="ltr">seyid@portfolio ~ % ${esc(raw)}</span>`);hist.push(raw);hi=hist.length;
+  let ligne=raw=>`<span class="ps" dir="ltr">seyid@portfolio ~ % ${esc(raw)}</span>`;
+  function run(line){const raw=line.trim();if(!raw)return;print(ligne(raw));hist.push(raw);hi=hist.length;
     let [c,...a]=raw.toLowerCase().split(/\s+/);c=alias[c]||c;const f=C[c];
-    if(!f){print(`<span class="r">${h_('unknown')}</span> ${esc(c)}. ${h_('type')} <span class="c">aide</span>.`);return}
+    if(!f){print(`<span class="r">${h_('unknown')}</span> ${esc(c)}. ${h_('type')} <span class="c">${A.page==='home'?'help':'aide'}</span>.`);return}
     const r=f(a.join(' '));if(r!=null)print(r)}
   $('#tform').addEventListener('submit',e=>{e.preventDefault();run(cmd.value);cmd.value='';caret()});
   cmd.addEventListener('keydown',e=>{
@@ -375,6 +378,7 @@ if($('#out')){
   const caret=()=>{const w=win.querySelector('.cw'),ch=parseFloat(getComputedStyle(cmd).fontSize)*.584;w.style.setProperty('--cx',Math.max(0,(cmd.selectionStart||0)-cmd.scrollLeft/ch).toFixed(2))};
   ['input','keyup','click','focus','scroll'].forEach(n=>cmd.addEventListener(n,caret));
   document.addEventListener('selectionchange',()=>{if(document.activeElement===cmd)caret()});
+  if(A.page!=='home'){
   /* titre de la fenêtre : nombre réel de colonnes et de lignes, comme sur Mac */
   const dims=()=>{const c=getComputedStyle(tw),m=document.createElement('span');m.textContent='0'.repeat(50);m.style.cssText='position:absolute;visibility:hidden';tw.appendChild(m);const cw=m.offsetWidth/50,lh=parseFloat(c.lineHeight);m.remove();const w=tw.clientWidth-parseFloat(c.paddingLeft)*2,h=tw.clientHeight-parseFloat(c.paddingTop)*2;if(w>0&&h>20&&cw)$('#ttl').textContent=`seyid — -zsh — ${Math.floor(w/cw)}×${Math.floor(h/lh)}`};
   if('ResizeObserver' in window)new ResizeObserver(dims).observe(tw);dims();
@@ -384,10 +388,13 @@ if($('#out')){
     if(k==='close'){win.classList.remove('min','max');if(off){termWelcome();cmd.focus({preventScroll:true})}else shut(true);return}
     const on=win.classList.toggle(k);win.classList.remove(k==='min'?'max':'min');win.querySelectorAll('[data-tw=min],[data-tw=max]').forEach(x=>x.setAttribute('aria-pressed',x===b&&on))});
   win.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(off){termWelcome()}win.classList.remove('min');if(!String(getSelection()))cmd.focus({preventScroll:true})});
-  $('#chips').innerHTML=(A.page==='home'?['projets','competences','experiences','cv','aide']:['whoami','projets','simulateur','experiences','cv','master','competences','contact','aide']).map(k=>`<button type="button" data-c="${k}">${k}</button>`).join('');
+  $('#chips').innerHTML=['whoami','projets','simulateur','experiences','cv','master','competences','contact','aide'].map(k=>`<button type="button" data-c="${k}">${k}</button>`).join('');
   $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(off)termWelcome();win.classList.remove('min');run(b.dataset.c)}});
-  const termWelcome=()=>{off=false;$('#tform').hidden=false;out.innerHTML='';print(`<span class="ll" dir="ltr">Last login: ${new Date().toString().slice(0,24).replace(/ \d{4} /,' ')} on ttys000</span>`);print(`${h_('welcome')}\n${h_('type')} <span class="c">aide</span>.`);run('whoami')};
-  A.onLang(termWelcome);
+  }
+  /* accueil : verre.js reprend le moteur, ajoute ses commandes et dessine la fenêtre */
+  A.term={C,HELP,alias,print,run,hist,out,cmd,tw,caret,set prompt(f){ligne=f},set welcome(f){accueil=f}};let accueil=null;
+  function termWelcome(){if(accueil)return accueil();off=false;$('#tform').hidden=false;out.innerHTML='';print(`<span class="ll" dir="ltr">Last login: ${new Date().toString().slice(0,24).replace(/ \d{4} /,' ')} on ttys000</span>`);print(`${h_('welcome')}\n${h_('type')} <span class="c">aide</span>.`);run('whoami')}
+  if(A.page!=='home')A.onLang(termWelcome);
 }
 
 /* ---------- présentation « 30 secondes » : chargée et lancée au clic seulement ---------- */

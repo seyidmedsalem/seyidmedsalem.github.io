@@ -149,4 +149,4 @@
   K.projects.forEach(p => Object.assign(p, X[p.id] || {}));
   K.featured = ['irrigation', 'odeurs', 'tournois'];
 })();
-(function(){const I=window.I18N;I.fr['meta.title']='Seyid Ahmedsalem Cheikh | Développeur Full-Stack & IoT';I.en['meta.title']='Seyid Ahmedsalem Cheikh | Full-Stack & IoT Developer';I.ar['meta.title']='سيد أحمد سالم الشيخ | مطوّر Full-Stack وإنترنت الأشياء';})();
+(function(){const I=window.I18N;I.fr['meta.title']='Seyid Ahmedsalem Cheikh — Développeur Full-Stack';I.en['meta.title']='Seyid Ahmedsalem Cheikh — Full-Stack Developer';I.ar['meta.title']='سيد أحمد سالم الشيخ — مطوّر Full-Stack';})();

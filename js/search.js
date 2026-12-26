@@ -13,7 +13,7 @@
     count: T('{n} résultat(s)', '{n} result(s)', '{n} نتيجة'),
     close: T('Fermer la recherche', 'Close search', 'إغلاق البحث'),
     g: {
-      cmd: T('Commandes', 'Commands', 'أوامر'), page: T('Pages', 'Pages', 'الصفحات'), proj: T('Projets', 'Projects', 'المشاريع'),
+      cmd: T('Commandes', 'Commands', 'أوامر'), sect: T('Sur cette page', 'On this page', 'في هذه الصفحة'), page: T('Pages', 'Pages', 'الصفحات'), proj: T('Projets', 'Projects', 'المشاريع'),
       lab: T('Laboratoires', 'Labs', 'المختبرات'), story: T('Études techniques', 'Technical stories', 'الدراسات التقنية')
     }
   };
@@ -39,7 +39,13 @@
     add('cmd', T('Copier l\'adresse e-mail', 'Copy the email address', 'نسخ البريد الإلكتروني'), '', () => navigator.clipboard && navigator.clipboard.writeText(A.mailAddr()), 'mail email courriel');
     add('cmd', T('Ouvrir l\'assistant SEYID AI', 'Open the SEYID AI assistant', 'فتح المساعد SEYID AI'), T('Questions sur le profil, sans envoi de données', 'Questions about the profile, no data sent', 'أسئلة عن الملف الشخصي دون إرسال بيانات'),
       () => A.load('/js/assistant.js').then(() => window.SeyidAI && SeyidAI.open()), 'assistant ai chat question aide help');
-    add('cmd', T('Réglages d\'affichage', 'Display settings', 'إعدادات العرض'), T('Langue, thème et son', 'Language, theme and sound', 'اللغة والمظهر والصوت'),
+    if (A.page === 'home') {
+      /* accueil : tout se passe dans la page */
+      add('cmd', T('Changer de thème', 'Switch theme', 'تغيير المظهر'), THEMES.name === 'lunar' ? T('Passer au thème sombre', 'Go to the dark theme', 'الانتقال إلى المظهر الداكن') : T('Passer au thème clair', 'Go to the light theme', 'الانتقال إلى المظهر الفاتح'), () => THEMES.set(THEMES.name === 'lunar' ? 'deep' : 'lunar'), 'theme sombre clair dark light nuit jour مظهر');
+      add('cmd', T('Ouvrir le terminal', 'Open the terminal', 'فتح الطرفية'), T('Explorer le portfolio en ligne de commande', 'Explore the portfolio from the command line', 'استكشاف الموقع عبر سطر الأوامر'), () => { const b = document.querySelector('[data-lab=term]'); if (b) b.click(); A.aller('terminal'); if (window.VERRE) setTimeout(VERRE.focus, 700); }, 'terminal zsh shell console commande طرفية');
+      add('cmd', T('Me contacter', 'Contact me', 'تواصل معي'), 'E-mail, LinkedIn, GitHub', () => A.aller('contact'), 'contact message email stage pfe hire');
+      [['about', 'ab.t'], ['projets', 'hp.t'], ['expertises', 'xp.t'], ['competences', 'co.title'], ['parcours', 'ci.title'], ['lab', 'la.t'], ['contact', 'mc.contact']].forEach(([id, k]) => { const h = document.querySelector('#' + id + ' h2,#' + id + ' h1'); if (h) add('sect', h.textContent.trim(), '', () => A.aller(id), id); });
+    } else add('cmd', T('Réglages d\'affichage', 'Display settings', 'إعدادات العرض'), T('Langue, thème et son', 'Language, theme and sound', 'اللغة والمظهر والصوت'),
       () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres theme son');
     /* pages du menu */
     const P = [['/', 'nav.home'], ['/projets/', 'nav.projects'], ['/explorer/', 'nav.explorer'], ['/laboratoires/', 'nav.labsAll'], ['/parcours/', 'nav.journey'],
@@ -47,7 +53,8 @@
     if (document.querySelector('a[href="/documents/"]')) P.push(['/documents/', 'nav.docs']);
     P.forEach(([u, k]) => add('page', t(k), u, u));
     /* projets */
-    (K.projects || []).forEach(p => add('proj', L(p.t), L(p.d), '/projets/' + p.slug + '/', (p.tags || []).join(' ') + ' ' + (p.stack || []).map(lx).join(' ')));
+    const home = A.page === 'home' && A.fiche, liste = home ? K.accueil.ordre.map(id => K.projects.find(p => p.id === id)) : K.projects || [];
+    liste.forEach(p => add('proj', L(p.t), L(p.d), home ? () => { const f = () => A.fiche(p.id); if (window.VERRE) VERRE.sortir(f); else f(); } : '/projets/' + p.slug + '/', p.id + ' ' + (p.tags || []).join(' ') + ' ' + (p.stack || []).map(lx).join(' ')));
     /* laboratoires et modules du Data Lab */
     (K.labs || []).forEach(l => add('lab', L(l.t), L(l.d), l.url, (l.tags || []).join(' ')));
     DL.forEach(([id, n, d]) => add('lab', 'Data Lab · ' + lx(n), lx(d), '/laboratoires/data/?module=' + id, id));
@@ -64,11 +71,12 @@
       sc += i === 0 ? 3 : (it.key[i - 1] === ' ' ? 2 : 1);
       if (norm(lx(it.title)).includes(w)) sc += 3;
     }
-    return sc;
+    /* accueil : ce qui se passe dans la page d'abord */
+    return A.page === 'home' && /^(cmd|sect|proj)$/.test(it.g) ? sc + 3 : sc;
   }
 
   let dlg, input, list, info, all = [], shown = [], cur = 0, lastFocus;
-  const ORDER = ['cmd', 'page', 'proj', 'lab', 'story'];
+  const ORDER = A.page === 'home' ? ['cmd', 'sect', 'proj', 'page', 'lab', 'story'] : ['cmd', 'page', 'proj', 'lab', 'story'];
 
   function build() {
     dlg = document.createElement('dialog');
@@ -101,7 +109,7 @@
   function render() {
     const q = norm(input.value).trim(), words = q.split(/\s+/).filter(Boolean);
     let res;
-    if (!words.length) res = all.filter(i => i.g === 'cmd' || i.g === 'page');
+    if (!words.length) res = all.filter(i => i.g === 'cmd' || i.g === (A.page === 'home' ? 'sect' : 'page') || (A.page === 'home' && i.g === 'proj'));
     else res = all.map(i => [i, score(i, words)]).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1] || ORDER.indexOf(a[0].g) - ORDER.indexOf(b[0].g)).map(x => x[0]).slice(0, 30);
     /* regroupe par catégorie en gardant l'ordre de pertinence des groupes */
     const groups = []; res.forEach(i => { if (!groups.includes(i.g)) groups.push(i.g); });

@@ -1,5 +1,17 @@
 # Historique des versions
 
+## 6.2 — 26 décembre 2026
+
+- Accueil plus court : 10 109 px au lieu de 14 268 en 1280×720, 13 913 au lieu de 17 121 en 390×844. Ordre : ouverture, à propos, projets, expertises, compétences, parcours, laboratoire, contact.
+- Ouverture : disponibilité pour le stage PFE, présentation Full-Stack ; la sphère devient le logo SAC quand on la touche.
+- « Derrière le code » : présentation, carte animée de Nouakchott à Rabat, « Quand je ne code pas… ».
+- « Mes projets » remplace « Dix projets » ; index resserré et filtres.
+- « Derrière un clic » : une commande simulée traverse les services du projet e-commerce, avec le cas du stock insuffisant. Aucune requête n'est envoyée.
+- « Voir le code » dans cinq fiches de projet : extraits réels des dépôts publics (`js/extraits.js`, fait par `tools/extraits.py`).
+- Terminal « Liquid Glass » sur l'accueil (`js/verre.js`, `css/verre.css`, `_src/partials/verre.html`) : vitre qui déforme le fond, boutons rouge, jaune et vert, copier, effacer, plein écran, déplacement à la souris, historique, Tab et Ctrl+L. La page `/terminal/` garde l'ancien.
+- Recherche (Cmd/Ctrl+K) : sections, thème, terminal et projets ouverts sur place depuis l'accueil.
+- Corrections : débordements du dessin des appareils et des noms DevOps, écrans des téléphones en animations réduites, logo sans WebGL, « Découvrir » caché par la barre de Safari sur iPhone.
+
 ## 6.1 — 26 décembre 2026
 
 - Accueil d'une seule page, en noir, blanc et bleu : ouverture, à propos, expertises, projets, compétences, parcours, laboratoire, contact. Les autres pages et leurs adresses ne changent pas.

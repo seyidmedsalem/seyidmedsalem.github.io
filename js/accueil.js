@@ -36,12 +36,18 @@
 
   /* ---------- ancres : défilement doux, adresse à jour, lecteur d'écran et clavier placés au bon endroit ---------- */
   const goTo = (id, push = true, calme = false) => {
-    const el = document.getElementById(id); if (!el) return false;
-    const top = id === 'accueil' ? 0 : el.getBoundingClientRect().top + scrollY + (parseFloat(getComputedStyle(el).getPropertyValue('--deb')) || 0);
+    let el = document.getElementById(id); if (!el) return false;
+    let bas = 0;
+    if (/^exp-/.test(id)) {
+      /* on montre le début de la rubrique, ou plus bas s'il le faut pour que le domaine choisi soit entier à l'écran (téléphone) */
+      choisir(id.slice(4)); const i = xs.indexOf(el); bas = xl.getBoundingClientRect().top + scrollY + xs.slice(0, i + 1).reduce((s, x) => s + x.querySelector('h3').offsetHeight + 1, 0) + el.querySelector('.xi-b>div').scrollHeight - innerHeight + 24; el = $('#expertises');
+    }
+    const top = id === 'accueil' ? 0 : Math.max(bas, el.getBoundingClientRect().top + scrollY + (parseFloat(getComputedStyle(el).getPropertyValue('--deb')) || 0));
     scrollTo({ top, behavior: motion() && !calme ? 'smooth' : 'instant' });
     if (push && location.hash !== '#' + id) history.pushState(null, '', id === 'accueil' ? location.pathname + location.search : '#' + id);
     if (el.matches('section,main')) { if (!el.hasAttribute('tabindex')) el.tabIndex = -1; el.focus({ preventScroll: true }); } return true;
   };
+  A.aller = id => { const f = () => goTo(id, id !== 'terminal'); if (window.VERRE) VERRE.sortir(f); else f(); };   /* recherche rapide et terminal */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.closest('dialog')) return;
     const id = a.getAttribute('href').slice(1); if (!document.getElementById(id)) return; e.preventDefault();
@@ -62,12 +68,27 @@
   /* filet de progression : piloté par le CSS quand c'est possible */
   if (!CSS.supports('animation-timeline:scroll()')) { const f = $('.fil'), p = () => { f.style.setProperty('--av', scrollY / Math.max(1, root.scrollHeight - innerHeight)); }; A.onScroll(p); p(); }
 
-  /* ---------- à propos : faits tirés de content-v3.js ---------- */
-  const facts = $('#faits');
+  /* ---------- à propos : deux faits, la carte, et ce que je fais quand je ne code pas ---------- */
+  const virg = () => A.lang === 'ar' ? '، ' : ', ', facts = $('#faits'), carte = $('#carte'), hbB = $('#hbB');
   if (facts) A.onLang(() => {
     const row = (k, v) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`;
-    facts.innerHTML = row('ab.loc', t('rec.locV')) + row('ab.edu', t('ab.eduV')) + row('ab.free', t('ab.freeV')) + row('lang.title', K.langs.map(x => `${L(x.n)} (${L(x.l).replace(/^./, c => /^B\d/.test(L(x.l)) ? c : c.toLowerCase())})`).join(A.lang === 'ar' ? '، ' : ', ')) + row('ab.hob', K.hobbies[A.lang].join(A.lang === 'ar' ? '، ' : ', '));
+    facts.innerHTML = row('ab.st', [['NIC.mr', '3'], ['Syskat', '2'], ['NIC.mr', '5']].map(([n, k]) => `${n} (${t(`tl.${k}y`)})`).join(virg())) + row('lang.title', K.langs.map(x => `${L(x.n)} (${L(x.l).replace(/^./, c => /^B\d/.test(L(x.l)) ? c : c.toLowerCase())})`).join(virg()));
   });
+  if (carte) {
+    const card = $('#ct-d'), pts = $$('.ct-p', carte); let at = 'rba';
+    const f = (y, a, b) => `<p class="an">${esc(y)}</p><p>${esc(a)}${b ? `<br>${esc(b)}` : ''}</p>`, ed = K.education;
+    const show = () => { pts.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === at)); card.innerHTML = `<div><b>${esc(t('mp.' + at))}</b>${at === 'rba' ? f(L(ed[0].when), L(ed[0].t), L(ed[0].o)) : f(L(ed[1].when), L(ed[1].t), 'ISCAE') + f(`${t('tl.3y')}${virg()}${t('tl.2y')}`, `${t('tl.3t')}${virg()}${t('tl.2t').replace(/^./, c => A.lang === 'ar' ? c : c.toLowerCase())}`)}</div>`; };
+    const pick = e => { const b = e.target.closest('.ct-p'); if (!b || b.dataset.v === at) return; at = b.dataset.v; show(); };
+    ['click', 'focusin'].forEach(k => carte.addEventListener(k, pick)); carte.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') pick(e); }); A.onLang(show);
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { carte.classList.add('vu'); o.disconnect(); } }, { threshold: .3 }).observe(carte);
+  }
+  if (hbB) {
+    const box = $('#hbL'), its = $$('.hb-i', box); let on = false;
+    const play = b => { if (!motion() || b.classList.contains('jeu')) return; b.classList.add('jeu'); setTimeout(() => b.classList.remove('jeu'), 1350); };
+    hbB.addEventListener('click', () => { on = !on; hbB.setAttribute('aria-expanded', on); box.classList.toggle('on', on); box.inert = !on; if (!on) return; its.forEach((b, i) => setTimeout(() => on && play(b), 650 + i * 260));
+      setTimeout(() => { const d = box.getBoundingClientRect().bottom - innerHeight + 24; if (on && d > 0) scrollBy({ top: d, behavior: motion() ? 'smooth' : 'instant' }); }, motion() ? 620 : 30); });
+    box.addEventListener('click', e => { const b = e.target.closest('.hb-i'); if (b) play(b); }); box.addEventListener('pointerover', e => { const b = e.target.closest('.hb-i'); if (b && e.pointerType === 'mouse' && !b.contains(e.relatedTarget)) play(b); });
+  }
 
   /* ---------- projets : à côté de l'index, le visuel du projet survolé (grands écrans) ; les lignes arrivent l'une après l'autre au changement de filtre ---------- */
   const list = $('#projs'), view = $('.pi-v');
@@ -98,13 +119,23 @@
   const ask = () => { if (!tick) tick = setTimeout(under, 60); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask();
 
-  /* ---------- panneau d'un projet : même recadrage ; signature du contact : elle se trace quand on la voit ---------- */
+  /* ---------- panneau d'un projet : même recadrage ---------- */
   new MutationObserver(() => { const m = $('#pjv[open] .pjx-m'); if (m && !m.classList.contains('g')) { m.querySelectorAll('.wait').forEach(e => e.classList.remove('wait')); cadre(m); } }).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
-  const sig = $('.cx-l'); if (sig && window.IntersectionObserver) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { sig.classList.add('fait'); o.disconnect(); } }, { threshold: .6 }).observe(sig);
 
-  /* ---------- expertises : un lien atteint au clavier amène son étape à l'écran ---------- */
-  const xp = $('.sav');
-  if (xp) xp.addEventListener('focusin', e => { const li = e.target.closest('.xi'); if (!li || !xp.classList.contains('pin') || li.classList.contains('on') || !e.target.matches(':focus-visible')) return; const m = document.getElementById('exp-' + li.dataset.k); if (m) scrollTo({ top: m.getBoundingClientRect().top + scrollY, behavior: 'instant' }); });
+  /* ---------- expertises : un domaine ouvert à la fois ; la sculpture (signal.js) suit le choix ---------- */
+  const xl = $('.sav-l'), xs = $$('.xi', xl);
+  function choisir(k) {
+    const i = Math.max(0, xs.findIndex(x => x.dataset.k === k));
+    xs.forEach((x, n) => { const on = n === i; x.classList.toggle('on', on); x.querySelector('button').setAttribute('aria-expanded', on); x.querySelector('.xi-b').inert = !on; });
+    const dire = n => { if (window.SIGNAL) SIGNAL.show(i); else if (n) setTimeout(dire, 150, n - 1); }; dire(20);
+  }
+  if (xl) {
+    /* la liste garde la hauteur du plus long texte : rien ne bouge dessous quand on change de domaine */
+    const hauteur = () => { const m = Math.max(...xs.map(x => x.querySelector('.xi-b>div').scrollHeight)), r = xs.reduce((s, x) => s + x.querySelector('h3').offsetHeight + 1, 1); xl.style.setProperty('--mh', Math.ceil(m + r) + 'px'); };
+    xl.addEventListener('click', e => { const b = e.target.closest('h3 button'); if (b) choisir(b.closest('.xi').dataset.k); });
+    xl.addEventListener('keydown', e => { const b = e.target.closest('h3 button'), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!b || !d) return; e.preventDefault(); const n = xs[(xs.indexOf(b.closest('.xi')) + d + xs.length) % xs.length]; n.querySelector('button').focus(); choisir(n.dataset.k); });
+    choisir((/^#exp-(\w+)/.exec(location.hash) || [])[1]); A.onLang(() => setTimeout(hauteur, 0)); let lw = 0; new ResizeObserver(() => { if (xl.offsetWidth !== lw) { lw = xl.offsetWidth; hauteur(); } }).observe(xl); if (document.fonts) document.fonts.ready.then(hauteur);
+  }
 
   /* ---------- parcours : le détail des stages et des modules, replié ---------- */
   const more = $$('.cir [data-x]');

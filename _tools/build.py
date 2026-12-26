@@ -130,17 +130,17 @@ SHELL_HOME = _cut(SHELL, '<nav id="nav"', '</div></nav>\n', read('_src/partials/
 SHELL_HOME = _cut(SHELL_HOME, '<nav class="tabbar"', '</nav>\n', '')
 SHELL_HOME = SHELL_HOME.replace('/css/site.css', '/css/home.css').replace('family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&', 'family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&')
 SHELL_HOME = SHELL_HOME.replace('/assets/brand/favicon.svg', '/assets/brand/favicon-accueil.svg').replace('/assets/brand/favicon-32.png', '/assets/brand/favicon-accueil-32.png')
-SHELL_HOME = SHELL_HOME.replace('<script src="/js/relief.js?v={{v}}" defer></script>\n', '')
-assert SHELL_HOME.count('<main') == 1 and '<footer' in SHELL_HOME and 'tabbar' not in SHELL_HOME and SHELL_HOME.count('Geist+Mono') == 2 and '/css/home.css' in SHELL_HOME and SHELL_HOME.count('favicon-accueil') == 2
+SHELL_HOME = SHELL_HOME.replace('<script src="/js/relief.js?v={{v}}" defer></script>\n', '').replace(read('_src/partials/frise.html'), read('_src/partials/signature.html')).replace('développeur Full-Stack et IoT', 'développeur Full-Stack')
+assert SHELL_HOME.count('<main') == 1 and '<footer' in SHELL_HOME and 'tabbar' not in SHELL_HOME and SHELL_HOME.count('Geist+Mono') == 2 and '/css/home.css' in SHELL_HOME and SHELL_HOME.count('favicon-accueil') == 2 and 'id="signature"' in SHELL_HOME and 'IoT' not in SHELL_HOME
 PERSON = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/", "inLanguage": ["fr", "en", "ar"],
-  "mainEntity": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "jobTitle": "Développeur Full-Stack & IoT",
+  "mainEntity": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "jobTitle": "Développeur Full-Stack",
     "description": "Étudiant en Master 2 Ingénierie du Développement Logiciel et Décisionnel à l'Université Mohammed V de Rabat, en recherche d'un stage de fin d'études (PFE) en 2027.",
     "url": SITE + "/", "image": SITE + "/assets/brand/og.png", "email": "mailto:seyidahmedsalem@gmail.com",
     "address": {"@type": "PostalAddress", "addressLocality": "Rabat", "addressCountry": "MA"}, "nationality": {"@type": "Country", "name": "Mauritanie"},
     "sameAs": ["https://github.com/seyidmedsalem", "https://www.linkedin.com/in/seyid-cheikh/"],
     "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Université Mohammed V de Rabat"}, {"@type": "CollegeOrUniversity", "name": "ISCAE"}],
     "knowsLanguage": ["ar", "fr", "en"],
-    "knowsAbout": ["Java", "Spring Boot", "Spring Cloud", "Microservices", "Docker", "IoT", "ESP32", "MQTT", "Node.js", "React", "Python", "Django", "PHP", "Laravel", "Swift", "Machine Learning", "Business Intelligence"]}}
+    "knowsAbout": ["Java", "Spring Boot", "Spring Cloud", "Microservices", "Node.js", "React", "Python", "Django", "PHP", "Laravel", "Swift", "Docker", "Machine Learning", "Business Intelligence", "IoT", "ESP32", "MQTT"]}}
 THREE = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>'
 S = lambda *names: '\n'.join(f'<script src="/js/{n}?v={V}" defer></script>' for n in names)
 docs_row = '<li><a class="row" href="/documents/"><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span> <span data-i18n="ex.doc"></span></b><span data-i18n="ex.docD"></span></span><i aria-hidden="true">→</i></a></li>' if FR['docs'] else ''
@@ -166,11 +166,11 @@ def sheet(name, parts):
     write(f'css/{name}.css', '/* Généré par _tools/build.py à partir des autres feuilles de css/. Ne pas modifier ici. */\n' + '\n'.join(css_min(read(f'css/{n}.css')) for n in parts) + '\n')
 sheet('site', BASE + ('relief', 'terminal'))
 # l'accueil a sa propre identité (noir, blanc, bleu) : sans relief, avec css/accueil.css. Pour l'étendre à tout le site : la même liste pour les deux.
-sheet('home', BASE + ('terminal', 'accueil'))
+sheet('home', BASE + ('accueil', 'verre'))
 
 PAGES = [
   # chemin, fragment, page, section (menu), clé du titre, description, scripts avant le noyau, scripts après
-  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT, étudiant en Master 2 à l'Université Mohammed V de Rabat. Projets Java/Spring Boot, microservices, ESP32 et data. Recherche un stage PFE en 2027.", S('github-data.js'), S('accueil.js', 'signal.js', 'volume.js', 'scenes.js', 'contact.js')),
+  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", S('github-data.js'), S('accueil.js', 'signal.js', 'volume.js', 'scenes.js', 'clic.js', 'verre.js', 'contact.js')),
   ('/explorer/', 'explorer', 'explorer', 'explorer', 'page.explorer', "Explorer le portfolio de Seyid Ahmedsalem Cheikh : laboratoires, terminal, assistant, études techniques et journal.", '', S('home.js', 'explorer.js')),
   ('/projets/', 'projects', 'projects', 'projects', 'page.projects', "Les projets de Seyid Ahmedsalem Cheikh : objets connectés, applications iPhone et Android, microservices Spring Boot, Java, et applications développées en stage.", '', ''),
   ('/laboratoires/', 'labs', 'labs', 'labs', 'page.labs', "Trois laboratoires interactifs : Architecture Lab (IoT et microservices simulés), Code Playground et Data Lab (machine learning et BI).", '', S('home.js')),

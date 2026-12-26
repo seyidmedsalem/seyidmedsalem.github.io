@@ -239,7 +239,7 @@ if(SD){SD.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;
   $('#sReset')?.addEventListener('click',()=>{['theme','lang','sound','astro','profil','ciel'].forEach(k=>store.del(k));location.href=location.pathname})}
 
 /* ---------- copier l'e-mail, imprimer ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-mail]');if(b){const a=mailAddr(),lab=b.querySelector('span')||b,old=lab.textContent,done=()=>{lab.textContent=t('ctl.copied');setTimeout(()=>lab.textContent=old,1800)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-mail]');if(b){const a=mailAddr(),lab=b.querySelector('span')||b,old=lab.textContent,done=()=>{lab.textContent=t('ctl.copied');b.classList.add('fait');setTimeout(()=>{lab.textContent=old;b.classList.remove('fait')},1800)};
   (navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(done).catch(()=>{location.href=mailHref()})}
   if(e.target.closest('[data-top]')){e.preventDefault();scrollTo({top:0,behavior:motion()?'smooth':'auto'});$('#main').focus({preventScroll:true})}
   if(e.target.closest('[data-game]')){e.preventDefault();openGame()}});
