@@ -19,13 +19,13 @@ manque : il n'y a aucune largeur à régler à la main.
 ## Textes et langues
 
 Chaque texte existe en français, anglais et arabe. Les clés se trouvent dans `js/i18n.js`, `js/content-extra.js`
-et `js/content-v3.js`. Une clé terminée par `.rec` remplace la clé normale en mode recruteur.
+et `js/content-v3.js`.
 Si vous ajoutez une clé, ajoutez-la dans les trois langues.
 
 ## Qualité d'affichage
 
-Trois niveaux (Économique, Standard, Haute) dans les réglages (icône engrenage). Par défaut :
-Économique sur téléphone ou petit processeur (planète en SVG, pas de Three.js sur l'accueil), Standard ailleurs.
+Choisie toute seule selon l'appareil (`quality` dans `js/core.js`) : légère sur téléphone ou petit processeur, normale ailleurs,
+fine sur ordinateur rapide (8 cœurs ou plus). Les animations suivent le réglage « réduire les animations » de l'appareil.
 
 ## Anciennes adresses
 

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* une transition de page interrompue n'est pas une erreur ; écrit ici car « pagereveal » peut arriver avant boot.js */['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var v=e.viewTransition;if(v)['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){})})})});addEventListener('unhandledrejection',function(e){if(e.reason&&/ViewTransition|Transition was (aborted|skipped)/.test(e.reason.message))e.preventDefault()})</script>
 <title>Explorer | Seyid Ahmedsalem Cheikh</title>
 <meta name="description" content="Explorer le portfolio de Seyid Ahmedsalem Cheikh : laboratoires, terminal, assistant, études techniques et journal.">
 <meta name="author" content="Seyid Ahmedsalem Cheikh">
@@ -31,30 +32,33 @@
 <meta name="twitter:title" content="Explorer | Seyid Ahmedsalem Cheikh">
 <meta name="twitter:description" content="Explorer le portfolio de Seyid Ahmedsalem Cheikh : laboratoires, terminal, assistant, études techniques et journal.">
 <meta name="twitter:image" content="https://seyidmedsalem.github.io/assets/brand/og.png">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050505">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Explorer | Seyid Ahmedsalem Cheikh", "url": "https://seyidmedsalem.github.io/explorer/", "isPartOf": {"@type": "WebSite", "name": "Seyid Ahmedsalem Cheikh", "url": "https://seyidmedsalem.github.io/"}, "author": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "url": "https://seyidmedsalem.github.io/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261226185827">
+<!-- polices de secours (Windows, Android, arabe) : chargées sans bloquer l'affichage -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" media="print" data-fonts>
+<script>(function(l){var f=function(){l.media="all"};l.sheet?f():l.addEventListener("load",f)})(document.querySelector("link[data-fonts]"))</script>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/css/site.css?v=20261226213845">
 
-<link rel="stylesheet" href="/css/print.css?v=20261226185827" media="print">
+<link rel="stylesheet" href="/css/print.css?v=20261226213845" media="print">
 </head>
 <body data-page="explorer" data-sec="explorer" data-title="page.explorer">
-<script src="/js/boot.js?v=20261226185827"></script>
+<script src="/js/boot.js?v=20261226213845"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
 <nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label"><script>if(matchMedia("(max-width:860px),(max-height:500px) and (pointer:coarse)").matches)document.getElementById("nav").classList.add("collapsed")</script><div class="nav-in">
-  <a class="brand" href="/"><svg class="logo-sac" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg#sac"/></svg><span class="bn">Seyid Cheikh</span><span class="sr">, <span data-i18n="nav.home">Accueil</span></span></a>
+  <a class="brand" href="/"><svg class="logo-sac" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg?v=6#sac"/></svg><span class="bn">Seyid Cheikh</span><span class="sr">, <span data-i18n="nav.home">Accueil</span></span></a>
   <div class="menu" id="menu">
     <ul class="links" id="links">
+      <li><a class="home" href="/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span data-i18n="nav.home">Accueil</span></a></li>
       <li><a href="/projets/" data-sec="projects" data-i18n="nav.projects">Projets</a></li>
       <li><a href="/parcours/" data-sec="journey" data-i18n="nav.journey">Parcours</a></li>
       <li><a href="/explorer/" data-sec="explorer" data-i18n="nav.explorer">Explorer</a></li>
       <li><a href="/contact/" data-sec="contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="tools" id="navTools">
-      <button type="button" class="linkbtn rec-only" data-mode="exit" data-i18n="nav.exitrec">Quitter le mode recruteur</button>
       <a class="cvpill" href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><span data-i18n="nav.cv">CV</span></a>
       <button type="button" class="ibtn" data-settings data-i18n-aria="nav.settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span class="lbl" data-i18n="nav.settings">Réglages</span></button>
       <button type="button" class="ibtn m-search" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl" data-i18n="nav.search">Rechercher</span></button>
@@ -73,13 +77,13 @@
     <p class="ex-search"><button type="button" class="searchbtn" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="ex.search">Rechercher sur le site</span><kbd class="kbd">⌘K</kbd></button></p>
     <div class="ex">
       <section aria-labelledby="exg1"><h2 id="exg1" data-i18n="ex.g1">Laboratoires</h2><ul>
-        <li><a class="row" href="/laboratoires/architecture/"><span class="rw-t"><b><span class="emo" aria-hidden="true">🏗️</span> <span data-i18n="nav.lab">Architecture Lab</span></b><span data-i18n="lbs.arch">Suivez un message à travers une architecture IoT ou des microservices.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/laboratoires/playground/"><span class="rw-t"><b><span class="emo" aria-hidden="true">👨‍💻</span> <span data-i18n="nav.play">Code Playground</span></b><span data-i18n="lbs.play">Lancez du code et observez ce qu'il fait, étape par étape.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/laboratoires/data/"><span class="rw-t"><b><span class="emo" aria-hidden="true">📊</span> <span data-i18n="nav.data">Data Lab</span></b><span data-i18n="lbs.data">Manipulez des algorithmes de machine learning et de BI.</span></span><i aria-hidden="true">→</i></a></li>
+        <li><a class="row" href="/laboratoires/architecture/"><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v5H4zM15 6h5v5h-5zM9.500 15h5v5h-5zM9 8.500h6M6.500 11v3.500L9.500 17M17.500 11v3.500L14.500 17"/></svg></span> <span data-i18n="nav.lab">Architecture Lab</span></b><span data-i18n="lbs.arch">Suivez un message à travers une architecture IoT ou des microservices.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/laboratoires/playground/"><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.500 5.500l-3 13"/></svg></span> <span data-i18n="nav.play">Code Playground</span></b><span data-i18n="lbs.play">Lancez du code et observez ce qu'il fait, étape par étape.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/laboratoires/data/"><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-6M12 20V9M17 20V4"/></svg></span> <span data-i18n="nav.data">Data Lab</span></b><span data-i18n="lbs.data">Manipulez des algorithmes de machine learning et de BI.</span></span><i aria-hidden="true">→</i></a></li>
       </ul></section>
       <section aria-labelledby="exg2"><h2 id="exg2" data-i18n="ex.g2">Découvrir</h2><ul>
-        <li><a class="row" href="/terminal/"><span class="rw-t"><b><span class="emo" aria-hidden="true">⌨️</span> <span data-i18n="ex.term">Terminal interactif</span></b><span data-i18n="ex.termD">Le portfolio en ligne de commande.</span></span><i aria-hidden="true">→</i></a></li><li><button type="button" class="row" data-ai><span class="rw-t"><b><span class="emo" aria-hidden="true">💬</span> <span data-i18n="ex.ai">Assistant SEYID AI</span></b><span data-i18n="ex.aiD">Posez une question sur mon profil. Rien n'est envoyé.</span></span><i aria-hidden="true">→</i></button></li>
+        <li><a class="row" href="/terminal/"><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM7 10h.010M11 10h.010M15 10h.010M8 14h8"/></svg></span> <span data-i18n="ex.term">Terminal interactif</span></b><span data-i18n="ex.termD">Le portfolio en ligne de commande.</span></span><i aria-hidden="true">→</i></a></li><li><button type="button" class="row" data-ai><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.500 8.500 0 0 1-12.400 7.600L4 21l1.400-4.400A8.500 8.500 0 1 1 21 12ZM9 12h.010M12.500 12h.010M16 12h.010"/></svg></span> <span data-i18n="ex.ai">Assistant SEYID AI</span></b><span data-i18n="ex.aiD">Posez une question sur mon profil. Rien n'est envoyé.</span></span><i aria-hidden="true">→</i></button></li>
       </ul></section>
       <section aria-labelledby="exg3"><h2 id="exg3" data-i18n="ex.g3">Ressources</h2><ul>
-        <li><a class="row" href="/etudes-techniques/"><span class="rw-t"><b><span class="emo" aria-hidden="true">📐</span> <span data-i18n="ex.st">Études techniques</span></b><span data-i18n="ex.stD">Des décisions tirées du code de mes projets.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/competences/#activite"><span class="rw-t"><b><span class="emo" aria-hidden="true">📈</span> <span data-i18n="ex.gh">Activité GitHub</span></b><span data-i18n="ex.ghD">Mes contributions sur douze mois.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/journal/"><span class="rw-t"><b><span class="emo" aria-hidden="true">📓</span> <span data-i18n="ex.jr">Journal technique</span></b><span data-i18n="ex.jrD">Notes et retours d'expérience.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/documents/"><span class="rw-t"><b><span class="emo" aria-hidden="true">📄</span> <span data-i18n="ex.doc">Documents</span></b><span data-i18n="ex.docD">CV et documents publics.</span></span><i aria-hidden="true">→</i></a></li>
+        <li><a class="row" href="/etudes-techniques/"><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5l15 15zM8 16v-3l3 3zM12 5h7v7"/></svg></span> <span data-i18n="ex.st">Études techniques</span></b><span data-i18n="ex.stD">Des décisions tirées du code de mes projets.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/competences/#activite"><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l4.500-5 4 3L20 5M15.500 5H20v4.500"/></svg></span> <span data-i18n="ex.gh">Activité GitHub</span></b><span data-i18n="ex.ghD">Mes contributions sur douze mois.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/journal/"><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9.500 3v18M12.500 8h3M12.500 12h3"/></svg></span> <span data-i18n="ex.jr">Journal technique</span></b><span data-i18n="ex.jrD">Notes et retours d'expérience.</span></span><i aria-hidden="true">→</i></a></li><li><a class="row" href="/documents/"><span class="rw-t"><b><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span> <span data-i18n="ex.doc">Documents</span></b><span data-i18n="ex.docD">CV et documents publics.</span></span><i aria-hidden="true">→</i></a></li>
       </ul></section>
     </div>
   </div>
@@ -122,9 +126,6 @@
       <label><input type="radio" name="s-theme" value="deep"><span class="th"><span class="th-prev" data-theme="deep"></span><span class="th-name"><span data-i18n="set.dark">Sombre</span><i></i></span></span></label>
       <label><input type="radio" name="s-theme" value="lunar"><span class="th"><span class="th-prev" data-theme="lunar"></span><span class="th-name"><span data-i18n="set.light">Clair</span><i></i></span></span></label>
     </div></fieldset>
-    <fieldset><legend data-i18n="ctl.mode">Mode d'affichage</legend><div class="seg"><label><input type="radio" name="s-mode" value="pro"><span data-i18n="ctl.pro">Classique</span></label><label><input type="radio" name="s-mode" value="rec"><span data-i18n="ctl.recruiterS">Recruteur</span></label></div></fieldset>
-    <fieldset><legend data-i18n="set.anim">Animations</legend><div class="seg"><label><input type="radio" name="s-anim" value="full"><span data-i18n="set.animFull">Complètes</span></label><label><input type="radio" name="s-anim" value="calm"><span data-i18n="set.animCalm">Réduites</span></label></div><p class="s-recnote small" data-i18n="set.recNote" hidden>Le mode recruteur réduit toujours les animations.</p></fieldset>
-    <fieldset><legend data-i18n="set.quality">Qualité graphique</legend><div class="seg"><label><input type="radio" name="s-q" value="eco"><span data-i18n="set.qEco">Économique</span></label><label><input type="radio" name="s-q" value="standard"><span data-i18n="set.qStd">Standard</span></label><label><input type="radio" name="s-q" value="high"><span data-i18n="set.qHigh">Haute</span></label></div></fieldset>
     <fieldset><legend data-i18n="set.sound">Son</legend><label class="sw"><input type="checkbox" name="s-snd"><span data-i18n="set.soundOn">Effets sonores</span></label></fieldset>
     <fieldset><legend data-i18n="set.perso">Personnalisation</legend><p><a class="tlink" href="/explorer/#profil"><span data-i18n="set.persoB">Choisir un profil de visite</span> <i aria-hidden="true">→</i></a></p></fieldset>
     <p class="small" data-i18n="set.saved">Vos choix sont enregistrés dans ce navigateur uniquement.</p>
@@ -140,20 +141,22 @@
   </div>
 </div>
 <div id="zoom" hidden aria-hidden="true"><i></i></div>
-<noscript><style>#sky,#astro{display:none}</style></noscript>
+<noscript><style>#sky,#astro,.sky,.co-seg{display:none}.sky-list[hidden]{display:block!important}</style></noscript>
 
-<script src="/js/i18n.js?v=20261226185827" defer></script>
-<script src="/js/content-extra.js?v=20261226185827" defer></script>
-<script src="/js/content-v3.js?v=20261226185827" defer></script>
-<script src="/js/content-v4.js?v=20261226185827" defer></script>
+<script src="/js/i18n.js?v=20261226213845" defer></script>
+<script src="/js/content-extra.js?v=20261226213845" defer></script>
+<script src="/js/content-v3.js?v=20261226213845" defer></script>
+<script src="/js/content-v4.js?v=20261226213845" defer></script>
+<script src="/js/content-v6.js?v=20261226213845" defer></script>
 
-<script src="/js/themes.js?v=20261226185827" defer></script>
-<script src="/js/core.js?v=20261226185827" defer></script>
-<script src="/js/features.js?v=20261226185827" defer></script>
-<script src="/js/search-boot.js?v=20261226185827" defer></script>
-<script src="/js/mobile.js?v=20261226185827" defer></script>
-<script src="/js/art.js?v=20261226185827" defer></script>
-<script src="/js/home.js?v=20261226185827" defer></script>
-<script src="/js/explorer.js?v=20261226185827" defer></script>
+<script src="/js/themes.js?v=20261226213845" defer></script>
+<script src="/js/core.js?v=20261226213845" defer></script>
+<script src="/js/features.js?v=20261226213845" defer></script>
+<script src="/js/search-boot.js?v=20261226213845" defer></script>
+<script src="/js/mobile.js?v=20261226213845" defer></script>
+<script src="/js/art.js?v=20261226213845" defer></script>
+<script src="/js/relief.js?v=20261226213845" defer></script>
+<script src="/js/home.js?v=20261226213845" defer></script>
+<script src="/js/explorer.js?v=20261226213845" defer></script>
 </body>
 </html>

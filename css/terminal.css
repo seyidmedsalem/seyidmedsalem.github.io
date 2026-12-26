@@ -1,0 +1,41 @@
+/* ---------- terminal : la vraie fenêtre du Mac ----------
+   Relevé sur le Terminal de macOS 27, profil « Clear Dark » : barre #262626 de 32 px, titre à gauche après les trois boutons, fond ardoise #2e323d,
+   texte #e0e0e0 en SF Mono serré, coins de 16 px. Même fenêtre dans les deux thèmes du site. */
+.term{--tb:#2e323d;--tt:#e0e0e0;--tw:#ededed;--tg:#a9acb5;--tc:#7ccbcd;--tr:#f2988a;--tl:#3d4049;--tm:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,Consolas,monospace;--tk:-.018em;
+  position:relative;border:0;border-radius:16px;background:var(--tb);color:var(--tt);box-shadow:0 0 0 .5px rgb(0 0 0/.75),0 26px 60px -6px rgb(0 0 0/.6),0 6px 18px rgb(0 0 0/.35)}
+.term::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.24);pointer-events:none}
+[data-theme=lunar] .term{box-shadow:0 0 0 .5px rgb(0 0 0/.4),0 26px 60px -10px rgb(30 32 40/.45),0 6px 18px rgb(30 32 40/.2)}
+.term:focus-within{border:0}
+.term .bar{position:relative;display:flex;align-items:center;gap:9px;height:32px;min-height:32px;padding:0 12px 0 9px;box-sizing:border-box;border:0;border-bottom:1px solid var(--tl);border-radius:16px 16px 0 0;background:#262626;color:#dcdcdc;direction:ltr;user-select:none;-webkit-user-select:none}
+.term .bar button{position:relative;flex:none;display:grid;place-items:center;width:14px;height:14px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;cursor:pointer;background:var(--b);box-shadow:inset 0 0 0 .5px rgb(0 0 0/.28)}
+.term .bar button::after{content:"";position:absolute;inset:-9px -4.5px}.term .bar button:first-child::after{left:-9px}
+.term .bar :nth-child(1){--b:#ff5f57}.term .bar :nth-child(2){--b:#febc2e}.term .bar :nth-child(3){--b:#28c840}
+.term .bar button svg{width:9px;height:9px;opacity:0;stroke:rgb(0 0 0/.62);stroke-width:1.5;fill:none;stroke-linecap:round}
+.term .bar:hover button svg,.term .bar button:focus-visible svg{opacity:1}
+.term .bar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.term .bar .tt{position:static;flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:5px;margin:0 0 0 5px;font:600 13px/1 var(--sys);letter-spacing:0;white-space:nowrap;overflow:hidden;pointer-events:none}
+.term .bar .tt svg{flex:none;width:15px;height:15px;fill:#6cb4ea;stroke:none}.term .bar #ttl{margin:0;padding:0;overflow:hidden;text-overflow:ellipsis}
+.term .tw{height:clamp(360px,56vh,540px);overflow-y:auto;overscroll-behavior:auto;padding:7px 10px 12px;box-sizing:border-box;font:400 14px/1.25 var(--tm);letter-spacing:var(--tk);cursor:text;transition:height .32s var(--ease)}
+.term #out,body[data-page=home] #out,.lab-t #out{height:auto;min-height:0;max-height:none;overflow:visible;padding:0;flex:none;font:inherit;letter-spacing:inherit;color:var(--tt)}
+.term #out .c,.term #out a{color:var(--tc)}.term #out .g{color:var(--tw);font-weight:700}.term #out .r{color:var(--tr)}.term #out :is(.ps,.ll){color:var(--tt)}
+.term ::selection{background:#4a6274;color:#fff}
+.term form{padding:0;gap:1ch;align-items:baseline;font:inherit}.term form[hidden]{display:none}
+.term form label{color:var(--tt);font:inherit;letter-spacing:inherit}
+.term .cw{position:relative;flex:1;min-width:0;overflow:hidden}
+.term #cmd{display:block;width:100%;min-height:0;padding:0;font:inherit;letter-spacing:inherit;color:var(--tt);caret-color:transparent}
+/* le curseur du Mac : bloc plein quand la fenêtre est active, contour sinon */
+.term .cw::after{content:"";position:absolute;left:calc(var(--cx,0)*(1ch + var(--tk)));top:.04em;width:calc(1ch + var(--tk));height:1.17em;box-sizing:border-box;border:1px solid #9b9ea7;pointer-events:none}
+.term .cw:focus-within::after{background:rgb(160 160 165/.75);mix-blend-mode:difference}
+.term.min .tw{height:0;padding-block:0;overflow:hidden}.term.min .bar{border-radius:16px;border-bottom-color:transparent}.term.max .tw{height:min(78vh,780px)}
+/* dans le laboratoire : la fenêtre flotte seule, sans cadre ; les suggestions sont dessous */
+.lab-v:has(.lab-t:not([hidden])){padding:0;border-radius:0;background:none;box-shadow:none}
+.lab-v:has(.lab-t:not([hidden])) .lab-s{overflow:visible;border-radius:0;background:none}
+.lab-t .term{border-radius:16px;background:var(--tb)}.lab-t .term .tw{flex:1;height:auto;min-height:0}
+body .lab-v:has(.lab-t:not([hidden])) .lab-f p{padding-inline:0}
+.lab-t #chips{margin-inline:-4px;padding:var(--s-5) 4px 8px}
+.lab-s:has(.term.max){height:min(82vh,840px)}.lab-s{transition:height .32s var(--ease)}
+.lab-t .term.min{flex:none}.lab-t .term.min .tw{flex:none;height:0}
+@media(max-width:860px){.term .bar{height:36px;min-height:36px;gap:12px;padding-inline:11px}.term .bar button::after{inset:-11px -6px}.term .bar .tt{margin-left:2px}.term .tw{padding-inline:9px;font-size:13px}
+  .term form{position:relative}.term .cw{min-height:24px}.term #cmd{font-size:16px;line-height:1.2}.term .cw::after{font-size:16px;top:0}}
+html[lang=ar] .term #out>div{font-family:"Noto Sans Arabic",ui-monospace,Menlo,monospace;line-height:1.55;letter-spacing:0}.term #out :is(.ps,.ll){font-family:var(--tm);letter-spacing:var(--tk)}
+.term #cmd,.term #cmd:is(:focus,:focus-visible){border:0;outline:0;box-shadow:none;background:none}   /* le bloc plein montre déjà où l'on écrit */

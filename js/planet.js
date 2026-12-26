@@ -93,7 +93,7 @@
     let tx = 0, ty = 0, vis = true, raf = 0, last = 0;
     if (A.fine) wrap.addEventListener('pointermove', e => { const r = wrap.getBoundingClientRect(); tx = ((e.clientY - r.top) / r.height - .5) * .22; ty = ((e.clientX - r.left) / r.width - .5) * .35; });
     wrap.addEventListener('pointerleave', () => { tx = ty = 0; });
-    const go = () => vis && !document.hidden && A.motion() && !A.isRec();
+    const go = () => vis && !document.hidden && A.motion();
     const frame = n => { raf = 0; if (!go()) return; const dt = Math.min(.05, Math.max(0, (n - last) / 1000)); last = n;
       step(dt); planet.rotation.y = P.rot; const k = 1 - Math.pow(.05, dt); sys.rotation.x += ((P.drag ? P.pitch : tx) - sys.rotation.x) * k; sys.rotation.y += ((P.drag ? 0 : ty) - sys.rotation.y) * k; render(); raf = requestAnimationFrame(frame); };
     const kick = () => { if (!raf && go()) { last = performance.now(); raf = requestAnimationFrame(frame); } };
@@ -103,9 +103,9 @@
   }
 
   /* en qualité Économique (téléphone), le dessin SVG tourne lui aussi sous le doigt : Three.js n'est pas chargé */
-  const want = () => !on && !A.isRec() && A.motion() && A.quality !== 'eco' && webgl();
+  const want = () => !on && A.motion() && A.quality !== 'eco' && webgl();
   const start = () => { if (!want()) return; on = A.three().then(init).catch(e => { console.error(e); A.$('#gl').style.display = 'none'; svg.style.display = ''; svgKick(); }); };
   const later = () => ('requestIdleCallback' in window ? requestIdleCallback(() => start(), { timeout: 3000 }) : setTimeout(start, 800));
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
-  ['motionchange', 'qualitychange', 'experiencechange'].forEach(e => addEventListener(e, start));
+  ['motionchange', 'experiencechange'].forEach(e => addEventListener(e, start));
 })();

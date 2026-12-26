@@ -11,5 +11,5 @@
       .catch(() => { box.hidden = true; busy = false; btn.disabled = false; btn.textContent = t('jn.earthB'); });
   }
   btn.addEventListener('click', () => open(true));
-  if (location.hash === '#voyage' && !A.isRec()) open(false);
+  if (location.hash === '#voyage') open(false);
 })();

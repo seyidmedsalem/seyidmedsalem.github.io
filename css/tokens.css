@@ -1,0 +1,62 @@
+/* =====================================================================
+   Système de design : source unique des couleurs, tailles, espacements, arrondis, ombres et durées.
+   Chargé en premier. Les autres feuilles utilisent ces variables, jamais de valeur en dur.
+   --r-* : triplets « R G B », utilisables avec transparence : rgb(var(--r-cyan)/.2)
+   Noms hérités : --cyan, --ice et --blue désignent l'accent (or champagne en sombre, bronze en clair).
+   ===================================================================== */
+:root{
+  /* espacements : grille de 8 px ; 4 et 12 servent seulement à l'intérieur des petits composants */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
+  --sec:96px;                                   /* écart entre deux sections */
+  --gut-min:24px;--gut:max(var(--gut-min),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --maxw:1200px;--navh:56px;
+
+  /* textes */
+  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",sans-serif;
+  --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display",Archivo,Inter,"Segoe UI",sans-serif;  /* titres : chasse large (font-stretch) */
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --fs-xs:12px;--fs-sm:14px;--fs-md:16px;--fs-lg:18px;--fs-xl:20px;--fs-2xl:24px;--fs-3xl:32px;
+  --f-p:clamp(1.0625rem,1rem + .3vw,1.25rem);--f-h3:clamp(1.125rem,1.06rem + .3vw,1.25rem);--f-h2:clamp(1.75rem,1.35rem + 1.7vw,2.75rem);--f-h1:clamp(2.25rem,1.6rem + 2.8vw,3.75rem);--f-name:clamp(2.625rem,1.4rem + 5.2vw,5.5rem);
+
+  /* arrondis : contrôle, champ, carte interne, grande surface, pilule */
+  --rd-s:8px;--rd-m:12px;--rd-l:16px;--rd-xl:24px;--pill:999px;--rad:var(--rd-xl);--rad-s:var(--rd-m);
+
+  /* commandes */
+  --h-lg:48px;--h-md:44px;--h-sm:40px;
+
+  /* mouvement */
+  --ease:cubic-bezier(.28,.11,.32,1);--t:.24s var(--ease);--t-slow:.6s var(--ease)}
+
+/* ---------- sombre : noir profond, anthracite, or champagne ---------- */
+:root,[data-theme=deep],[data-theme=lunar] :is(.voy-stage,.uni,.cine,#launch,#game .box){
+  color-scheme:dark;
+  --r-bg:5 5 5;--r-panel:20 20 22;--r-panel2:30 30 33;--r-ink:245 245 247;--r-soft:168 168 173;--r-dim:133 133 133;--r-line:44 44 48;
+  --r-cyan:232 208 160;--r-ice:227 201 154;--r-blue:227 201 154;--r-coral:235 144 118;--r-gold:227 201 154;--r-mint:142 208 170;--r-violet:178 164 226;--r-shade:0 0 0;
+  --cta:linear-gradient(180deg,#ecd9b4,#d4b47c);--cta-h:linear-gradient(180deg,#f3e4c6,#dec18d);--cta-i:#1a1408;
+  --on:#1a1408;--deep:#0E0E10;--art:#77777D;--pink:#E3A3BF;--peach:#E3C99A;--coral-t:#F6C9BA;--code:#EADFC9;
+  --s1:#0E0E10;--s2:#1E1E21;--s3:#3A3A3F;--card-a:1;--line-a:1;
+  --tk-k:#C3B4EE;--tk-s:#A9D3A4;--tk-n:#EBA886;--tk-c:#8E8E93;--tk-f:#9CC3E4;--tk-t:#E3C99A;
+  /* séries des graphiques : choisies par calcul pour rester distinctes en cas de daltonisme */
+  --k1:#437EB9;--k2:#A96655;--k3:#9F94D2;--k4:#98741A;--k5:#609C71;--k6:#6F86D6;--k7:#C4709C;--k8:#8E8E44;
+  /* protocoles des schémas */
+  --pr-http:#83B8E0;--pr-sql:#6AAF95;--pr-mqtt:#8D81C4;--pr-adc:#C67447;
+  --e-1:0 1px 0 rgb(255 255 255/.04) inset;--e-2:0 16px 48px rgb(0 0 0/.45);--e-3:0 32px 96px rgb(0 0 0/.6);
+  --p1:#ffb08a;--p2:#e2556a;--p3:#3a1748;--p4:#fff3e6;--halo:#E3C99A;--ring1:#E3C99A;--ring2:#FFD9B0}
+
+/* ---------- clair : blanc chaud, bronze ---------- */
+[data-theme=lunar]{
+  color-scheme:light;
+  --r-bg:255 255 255;--r-panel:246 245 243;--r-panel2:236 234 231;--r-ink:29 29 31;--r-soft:94 93 96;--r-dim:104 103 106;--r-line:221 218 213;
+  --r-cyan:122 84 28;--r-ice:122 84 28;--r-blue:122 84 28;--r-coral:168 64 42;--r-gold:122 84 28;--r-mint:31 115 80;--r-violet:98 72 168;--r-shade:48 40 28;
+  --cta:#1d1d1f;--cta-h:#38383b;--cta-i:#fbf5ea;
+  --on:#ffffff;--deep:#F0EEEB;--art:#8C8A87;--pink:#9A3870;--peach:#7A541C;--coral-t:#8E2F1C;--code:#4A3A1E;
+  --s1:#ffffff;--s2:#ECEAE7;--s3:#D6D3CD;--card-a:1;--line-a:1;
+  --tk-k:#6248A8;--tk-s:#2C6418;--tk-n:#A3420E;--tk-c:#66656A;--tk-f:#1F5E94;--tk-t:#7A541C;
+  --k1:#12527A;--k2:#B06B63;--k3:#8176B2;--k4:#AD8604;--k5:#015D2D;--k6:#4557B8;--k7:#A83C78;--k8:#6E6A14;
+  --pr-http:#184687;--pr-sql:#2C725A;--pr-mqtt:#645B8D;--pr-adc:#6C3530;
+  --e-1:none;--e-2:0 16px 40px rgb(48 40 28/.12);--e-3:0 32px 80px rgb(48 40 28/.22);
+  --p1:#f4f6fa;--p2:#b9c1d0;--p3:#5b6680;--p4:#8f99ad;--halo:#7A541C;--ring1:#7A541C;--ring2:#B9A88A}
+
+@media(max-width:1024px){:root{--sec:80px}}
+@media(max-width:860px){:root{--sec:64px;--navh:52px}}
+@media(max-width:359px){:root{--gut-min:16px;--sec:56px}}

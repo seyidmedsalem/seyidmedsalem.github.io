@@ -1,6 +1,6 @@
 /* Noyau commun à toutes les pages : préférences, langue, modes, ciel étoilé,
    navigation, réglages, son, mini-jeu et chargement des modules à la demande.
-   Les fonctionnalités propres à une page s'enregistrent via APP.onLang / APP.onMode. */
+   Les fonctionnalités propres à une page s'enregistrent via APP.onLang. */
 const CORE_SRC=(document.currentScript&&document.currentScript.src)||'';
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -10,20 +10,18 @@ const coarse=matchMedia('(pointer:coarse)').matches,fine=matchMedia('(pointer:fi
 const PAGE=body.dataset.page||'home';
 
 /* ---------- préférences (localStorage) ---------- */
-const QUAL=['eco','standard','high'];
-const autoQuality=()=>coarse||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4?'eco':'standard';
-let quality=QUAL.includes(store.get('quality'))?store.get('quality'):autoQuality();
+/* finesse des dessins : choisie toute seule selon l'appareil (téléphone ou petit processeur, ordinateur courant, ordinateur rapide) */
+const cores=navigator.hardwareConcurrency||4,quality=coarse||cores<=4||(navigator.deviceMemory||8)<=4?'eco':cores>=8?'high':'standard';
 const qf=()=>({eco:.5,standard:1,high:1.5}[quality]);
 const DPR=()=>Math.min(devicePixelRatio||1,quality==='eco'?1.25:quality==='high'?3:2);
 
 let LANG=root.lang||'fr';
-const isRec=()=>body.classList.contains('rec'),isXp=()=>body.classList.contains('xp');
+const isXp=()=>body.classList.contains('xp');
 /* le ciel animé n'existe qu'en mode exploration, ou le temps d'un effet demandé (constellation, hyperespace) */
-const skyOn=()=>!isRec()&&(isXp()||body.classList.contains('sky-on'));
-const tk=k=>isRec()&&((I[LANG]&&I[LANG][k+'.rec'])!=null||I.fr[k+'.rec']!=null)?k+'.rec':k;
+const skyOn=()=>isXp()||body.classList.contains('sky-on');
 /* français : espaces insécables devant : ; ? ! » et après «, pour qu'aucun signe ne se retrouve seul en début de ligne */
 const nb=s=>Array.isArray(s)?s.map(nb):LANG==='fr'&&typeof s==='string'?s.replace(/ ([:;?!»])(?=[\s<.,)]|$)/g,'\u00a0$1').replace(/« /g,'«\u00a0'):s;
-const t=(k,v)=>{const key=tk(k);let s=(I[LANG]&&I[LANG][key])??I.fr[key]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return nb(s)};
+const t=(k,v)=>{const key=k;let s=(I[LANG]&&I[LANG][key])??I.fr[key]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return nb(s)};
 const L=o=>o==null?'':typeof o==='string'?o:nb(o[LANG]??o.fr);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const locale=()=>LANG==='ar'?'ar-MA':LANG==='en'?'en-GB':'fr-FR';
@@ -108,12 +106,12 @@ loops.add(skyFrame);statics.add(skyFrame);
 addEventListener('themechange',()=>{if(syncSky())langCbs.forEach(f=>f.sky&&f());if(skyOn()&&W){paintNebula(nebula.getContext('2d'));if(!motion()||!rafOn)skyFrame()}syncSettings()});
 size();
 /* effet demandé hors du mode exploration : le ciel s'affiche le temps de l'effet, puis disparaît */
-let skyT=0;const borrowSky=ms=>{if(isRec()||isXp())return;body.classList.add('sky-on');if(!W||cv.width<2)size();startTicker();clearTimeout(skyT);if(ms)skyT=setTimeout(()=>body.classList.remove('sky-on'),ms)};
-const warp=(d=2200)=>{if(!motion()||isRec())return;borrowSky(d+1600);target=4;dispatchEvent(new Event('hyperespace'));rumble(2);setTimeout(()=>target=0,d)};
+let skyT=0;const borrowSky=ms=>{if(isXp())return;body.classList.add('sky-on');if(!W||cv.width<2)size();startTicker();clearTimeout(skyT);if(ms)skyT=setTimeout(()=>body.classList.remove('sky-on'),ms)};
+const warp=(d=2200)=>{if(!motion())return;borrowSky(d+1600);target=4;dispatchEvent(new Event('hyperespace'));rumble(2);setTimeout(()=>target=0,d)};
 
 /* ---------- constellation du nom ---------- */
 function makeCons(txt){const oc=document.createElement('canvas');oc.width=W;oc.height=H;const o=oc.getContext('2d',{willReadFrequently:true});
-  let fs=Math.min(W*.24,H*.4,240);o.font=`700 ${fs}px "Space Grotesk",sans-serif`;const tw=o.measureText(txt).width;if(tw>W*.9){fs*=W*.9/tw;o.font=`700 ${fs}px "Space Grotesk",sans-serif`}
+  let fs=Math.min(W*.24,H*.4,240);o.font=`700 ${fs}px -apple-system,"SF Pro Display",Inter,sans-serif`;const tw=o.measureText(txt).width;if(tw>W*.9){fs*=W*.9/tw;o.font=`700 ${fs}px -apple-system,"SF Pro Display",Inter,sans-serif`}
   o.fillStyle='#fff';o.textAlign='center';o.textBaseline='middle';o.fillText(txt,W/2,H*.45);
   const img=o.getImageData(0,0,W,H).data;let step=Math.max(5,Math.round(fs/22)),pts=[];
   /* peu d'étoiles sur téléphone : on en ajoute le temps d'écrire le nom, elles s'effacent ensuite */
@@ -122,7 +120,7 @@ function makeCons(txt){const oc=document.createElement('canvas');oc.width=W;oc.h
   consStep=step;const pool=stars.slice().sort(()=>Math.random()-.5);stars.forEach(s=>s.tx=null);cons=[];
   pts.forEach(([x,y],k)=>{const s=pool[k];s.tx=x;s.ty=y;s.dx=x;s.dy=y;cons.push(s)})}
 let consTimer=0;
-function constellation(){if(isRec())return;borrowSky(6200);if(!W)size();makeCons('SEYID');formT=1;body.classList.add('cons');chime();if(!motion())skyFrame();
+function constellation(){borrowSky(6200);if(!W)size();makeCons('SEYID');formT=1;body.classList.add('cons');chime();if(!motion())skyFrame();
   clearTimeout(consTimer);consTimer=setTimeout(()=>{formT=0;body.classList.remove('cons');if(!motion()){dropTmp();skyFrame()}else consTimer=setTimeout(dropTmp,2500)},5000)}
 const dropTmp=()=>{stars=stars.filter(s=>!s.tmp)};
 const setSky=n=>{borrowSky(0);skyPick=skyMode=((n%4)+4)%4;store.set('ciel',String(skyPick));langCbs.forEach(f=>f.sky&&f());if(!motion())skyFrame()};
@@ -131,15 +129,16 @@ const setSky=n=>{borrowSky(0);skyPick=skyMode=((n%4)+4)%4;store.set('ciel',Strin
 let AC=null,sound=store.get('sound')==='1';
 const ensureAC=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}return !!AC};
 addEventListener('pointerdown',()=>{if(sound)ensureAC()},{once:true});
-const tone=(f1,f2,d,v=.05,type='sine')=>{if(!sound||!AC||isRec())return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.02)};
-const rumble=(d=1.6)=>{if(!sound||!AC||isRec())return;const n=AC.currentTime,b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;const src=AC.createBufferSource(),lp=AC.createBiquadFilter(),g=AC.createGain();src.buffer=b;lp.type='lowpass';lp.frequency.setValueAtTime(120,n);lp.frequency.linearRampToValueAtTime(600,n+d*.6);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.35,n+.3);g.gain.exponentialRampToValueAtTime(.0001,n+d);src.connect(lp).connect(g).connect(AC.destination);src.start(n)};
+const tone=(f1,f2,d,v=.05,type='sine')=>{if(!sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.02)};
+const rumble=(d=1.6)=>{if(!sound||!AC)return;const n=AC.currentTime,b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;const src=AC.createBufferSource(),lp=AC.createBiquadFilter(),g=AC.createGain();src.buffer=b;lp.type='lowpass';lp.frequency.setValueAtTime(120,n);lp.frequency.linearRampToValueAtTime(600,n+d*.6);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.35,n+.3);g.gain.exponentialRampToValueAtTime(.0001,n+d);src.connect(lp).connect(g).connect(AC.destination);src.start(n)};
 const chime=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f*1.01,.6,.04,'triangle'),i*120));
 const setSound=on=>{sound=on&&ensureAC();store.set('sound',sound?'1':'0');syncSettings();langCbs.forEach(f=>f.snd&&f());if(sound)chime()};
 let lastBlip=0,lastEl=null;
 document.addEventListener('pointerover',e=>{const el=e.target.closest?.('a,button,.proj');if(!el||el===lastEl)return;lastEl=el;const n=performance.now();if(n-lastBlip<90)return;lastBlip=n;tone(880,1500,.07,.03)});
 
 /* ---------- navigation : menus déroulants, passage automatique au menu hamburger ---------- */
-const nav=$('#nav'),burger=$('#burger'),menu=$('#menu');
+/* l'accueil n'a pas d'en-tête (son menu plein écran est dans accueil.js) : des éléments détachés tiennent la place */
+const nav=$('#nav')||document.createElement('nav'),burger=$('#burger')||document.createElement('button'),menu=$('#nav #menu')||document.createElement('div');
 const setMenu=open=>{if(open&&!nav.classList.contains('collapsed'))return;nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',t(open?'nav.close':'nav.menu'));body.classList.toggle('menu-open',open)};
 burger.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
 menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
@@ -151,8 +150,10 @@ function fitNav(){const c=NARROW.matches;nav.classList.toggle('collapsed',c);if(
 addEventListener('resize',fitNav);addEventListener('pageshow',fitNav);   /* au cas où le navigateur ne signale pas le changement de largeur */
 NARROW.addEventListener('change',fitNav);fitNav();
 $$('#links a').forEach(a=>{const p=a.getAttribute('href');if(p===location.pathname||(a.dataset.sec&&(body.dataset.sec===a.dataset.sec||(a.dataset.sec==='explorer'&&['labs','more'].includes(body.dataset.sec)))))a.setAttribute('aria-current','page')});
+/* déjà sur l'accueil : « Accueil » remonte en haut au lieu de recharger la page */
+$('#links .home')?.addEventListener('click',e=>{if(location.pathname!=='/'||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();setMenu(false);scrollTo({top:0,behavior:motion()?'smooth':'auto'})});
 let scrollQ=false;
-addEventListener('scroll',()=>{if(scrollQ)return;scrollQ=true;requestAnimationFrame(()=>{scrollQ=false;$('#prog').style.width=(root.scrollTop/Math.max(1,root.scrollHeight-root.clientHeight)*100)+'%';if(!rafOn&&skyOn())skyFrame();scrollCbs.forEach(f=>f())})},{passive:true});
+addEventListener('scroll',()=>{if(scrollQ)return;scrollQ=true;requestAnimationFrame(()=>{scrollQ=false;if($('#prog'))$('#prog').style.width=(root.scrollTop/Math.max(1,root.scrollHeight-root.clientHeight)*100)+'%';if(!rafOn&&skyOn())skyFrame();scrollCbs.forEach(f=>f())})},{passive:true});
 
 /* ---------- curseur en orbite ---------- */
 const cur=$('#cur');let cxp=-100,cyp=-100,ux=-100,uy=-100;
@@ -184,10 +185,10 @@ function gLoop(){gt++;gx.fillStyle=col('bg',1,gc);gx.fillRect(0,0,gw,gh);
     if(alive&&Math.hypot(o.x-ship.x,o.y-ship.y)<o.r*.85+12){alive=false;const sc=Math.floor(score/10);if(sc>best){best=sc;store.set('fusee-record',best);$('#gb').textContent=best}}});
   rocks=rocks.filter(o=>o.y<gh+50);
   if(alive)drawShip(ship.x,ship.y);
-  else{gx.fillStyle='rgba(255,111,97,.9)';gx.beginPath();gx.arc(ship.x,ship.y,18+Math.sin(gt*.3)*4,0,7);gx.fill();gx.fillStyle='#eef2ff';gx.textAlign='center';gx.font='700 30px "Space Grotesk","Noto Sans Arabic",sans-serif';gx.fillText(t('game.boom'),gw/2,gh/2-20);gx.font='16px Inter,"Noto Sans Arabic",sans-serif';gx.fillText(t('game.score')+' : '+Math.floor(score/10),gw/2,gh/2+14);gx.fillText(t('game.again'),gw/2,gh/2+38)}
+  else{gx.fillStyle='rgba(255,111,97,.9)';gx.beginPath();gx.arc(ship.x,ship.y,18+Math.sin(gt*.3)*4,0,7);gx.fill();gx.fillStyle='#eef2ff';gx.textAlign='center';gx.font='700 30px -apple-system,"Noto Sans Arabic",sans-serif';gx.fillText(t('game.boom'),gw/2,gh/2-20);gx.font='16px Inter,"Noto Sans Arabic",sans-serif';gx.fillText(t('game.score')+' : '+Math.floor(score/10),gw/2,gh/2+14);gx.fillText(t('game.again'),gw/2,gh/2+38)}
   gRaf=requestAnimationFrame(gLoop)}
 let gLast=null;
-function openGame(){if(isRec())return;gLast=document.activeElement;G.hidden=false;gsize();gReset();cancelAnimationFrame(gRaf);gLoop();$('#gx').focus()}
+function openGame(){gLast=document.activeElement;G.hidden=false;gsize();gReset();cancelAnimationFrame(gRaf);gLoop();$('#gx').focus()}
 function closeGame(){if(G.hidden)return;G.hidden=true;cancelAnimationFrame(gRaf);gLast&&gLast.isConnected&&gLast.focus()}
 $('#gx').addEventListener('click',closeGame);
 G.addEventListener('click',e=>{if(e.target===G)closeGame()});
@@ -215,27 +216,13 @@ function applyLang(l,silent){if(!I[l])l='fr';LANG=l;root.lang=l;root.dir=l==='ar
   langCbs.forEach(f=>{try{f(l)}catch(e){console.error(e)}});cvLinks();if(window.APP)syncAstro();syncSettings();if(!motion())drawStatics();requestAnimationFrame(fitNav)}
 $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==LANG)applyLang(b.dataset.lang)}));
 
-/* ---------- mode recruteur, animations réduites, qualité ---------- */
-const sysReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const calmPref=()=>{const v=store.get('calm');return v==='1'||(v===null&&sysReduce)};
-function updateMotion(){const calm=calmPref()||isRec(),was=body.classList.contains('calm');body.classList.toggle('calm',calm);
-  if(calm){target=speed=0;drawStatics()}else startTicker();if(was!==calm)dispatchEvent(new Event('motionchange'));syncSettings()}
-/* trois modes : 'explore' (par défaut), 'pro' (classique), 'rec' (recruteur). boot.js a déjà posé la classe du mode de départ.
-   Tout choix du visiteur est enregistré, y compris le mode classique ; il remplace alors le mode venu de l'adresse. */
-const mode=()=>isRec()?'rec':isXp()?'explore':'pro';
-function setMode(m,silent){if(m!=='rec')m='pro';const on=m==='rec',xp=m==='explore';body.classList.toggle('rec',on);body.classList.toggle('xp',xp);body.classList.remove('sky-on');
-  if(!silent){store.set('mode',m);try{sessionStorage.removeItem('mode')}catch(e){}const u=new URL(location.href);if(u.searchParams.has('mode')){u.searchParams.delete('mode');history.replaceState(history.state,'',u)}}
-  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
-  if(xp&&!W)size();syncAstro();
-  if(on){closeGame();if(sound){sound=false;langCbs.forEach(f=>f.snd&&f())}}
-  applyTexts();updateMotion();if(xp){startTicker();if(!motion())skyFrame()}modeCbs.forEach(f=>{try{f(on)}catch(e){console.error(e)}});dispatchEvent(new Event('experiencechange'));requestAnimationFrame(fitNav)}
-/* quitter le mode recruteur : retour au mode classique */
-const setRec=on=>{const v=store.get('mode');setMode(on?'rec':'pro')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMenu(false);const m=b.dataset.mode;if(m==='exit')setRec(false);else if(m!==mode())setMode(m)});
-const setCalm=on=>{store.set('calm',on?'1':'0');updateMotion()};
-const setQuality=q=>{if(!QUAL.includes(q))return;quality=q;store.set('quality',q);size();dispatchEvent(new Event('qualitychange'));syncSettings()};
+/* ---------- animations : elles suivent le réglage « réduire les animations » de l'appareil, même s'il change en cours de visite ---------- */
+const sysReduce=matchMedia('(prefers-reduced-motion: reduce)');
+function updateMotion(){const calm=sysReduce.matches,was=body.classList.contains('calm');body.classList.toggle('calm',calm);
+  if(calm){target=speed=0;drawStatics()}else startTicker();if(was!==calm)dispatchEvent(new Event('motionchange'))}
+sysReduce.addEventListener?.('change',updateMotion);
 /* astronaute : masqué par défaut. Il apparaît en exploration (ordinateur et téléphone), ou si le visiteur l'active dans les réglages. */
-const astroNow=()=>{return'hidden';const v=store.get('astro');if(isRec())return'hidden';return['left','right','hidden'].includes(v)?v:isXp()?(LANG==='ar'&&matchMedia('(max-width:860px)').matches?'left':'right'):'hidden'};
+const astroNow=()=>{return'hidden';const v=store.get('astro');return['left','right','hidden'].includes(v)?v:isXp()?(LANG==='ar'&&matchMedia('(max-width:860px)').matches?'left':'right'):'hidden'};
 function syncAstro(){const v=astroNow();body.classList.toggle('astro-off',v==='hidden');body.classList.toggle('astro-left',v==='left');
   if(v!=='hidden'&&window.APP)load('/js/astro.js').catch(()=>{});dispatchEvent(new Event('astrochange'))}
 const setAstro=v=>{store.set('astro',v);syncAstro();syncSettings()};
@@ -243,33 +230,32 @@ const setAstro=v=>{store.set('astro',v);syncAstro();syncSettings()};
 /* ---------- panneau de réglages ---------- */
 var SD=$('#settings');
 function syncSettings(){if(!SD)return;const set=(n,v)=>{const r=SD.querySelector(`input[name="${n}"][value="${v}"]`);if(r)r.checked=true};
-  set('s-lang',LANG);set('s-mode',mode());set('s-anim',calmPref()?'calm':'full');set('s-q',quality);set('s-astro',astroNow());set('s-theme',TH.pref);
-  const sn=SD.querySelector('input[name="s-snd"]');if(sn)sn.checked=sound;SD.querySelector('.s-recnote').hidden=!isRec()}
+  set('s-lang',LANG);set('s-astro',astroNow());set('s-theme',TH.pref);
+  const sn=SD.querySelector('input[name="s-snd"]');if(sn)sn.checked=sound}
 if(SD){SD.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;
-    if(n==='s-lang')applyLang(v);else if(n==='s-mode')setMode(v);else if(n==='s-anim')setCalm(v==='calm');else if(n==='s-q')setQuality(v);else if(n==='s-snd')setSound(e.target.checked);else if(n==='s-astro')setAstro(v);else if(n==='s-theme')TH.set(v)});
+    if(n==='s-lang')applyLang(v);else if(n==='s-snd')setSound(e.target.checked);else if(n==='s-astro')setAstro(v);else if(n==='s-theme')TH.set(v)});
   document.addEventListener('click',e=>{if(e.target.closest('[data-settings]')){setMenu(false);syncSettings();SD.showModal()}});
   SD.addEventListener('click',e=>{if(e.target===SD||e.target.closest('[data-close]'))SD.close()});
-  $('#sReset')?.addEventListener('click',()=>{['theme','lang','mode','calm','quality','sound','astro','profil','ciel'].forEach(k=>store.del(k));try{sessionStorage.removeItem('mode')}catch(e){}location.href=location.pathname})}
+  $('#sReset')?.addEventListener('click',()=>{['theme','lang','sound','astro','profil','ciel'].forEach(k=>store.del(k));location.href=location.pathname})}
 
 /* ---------- copier l'e-mail, imprimer ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-mail]');if(b){const a=mailAddr(),lab=b.querySelector('span')||b,old=lab.textContent,done=()=>{lab.textContent=t('ctl.copied');setTimeout(()=>lab.textContent=old,1800)};
   (navigator.clipboard?navigator.clipboard.writeText(a):Promise.reject()).then(done).catch(()=>{location.href=mailHref()})}
-  if(e.target.closest('[data-print]'))window.print();
   if(e.target.closest('[data-top]')){e.preventDefault();scrollTo({top:0,behavior:motion()?'smooth':'auto'});$('#main').focus({preventScroll:true})}
   if(e.target.closest('[data-game]')){e.preventDefault();openGame()}});
 
 /* ---------- chargement à la demande ---------- */
-var langCbs=new Set(),modeCbs=new Set(),scrollCbs=new Set(),loaded={};
+var langCbs=new Set(),scrollCbs=new Set(),loaded={};
 /* même suffixe de version que core.js : un module chargé plus tard n'est jamais servi depuis un ancien cache */
 const VQ=(CORE_SRC.split('?')[1]||'');
 const load=src=>loaded[src]||(loaded[src]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src+(VQ&&src.startsWith('/')?(src.includes('?')?'&':'?')+VQ:'');s.onload=ok;s.onerror=()=>{delete loaded[src];ko(new Error(src))};document.head.appendChild(s)}));
 const THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const qs=new URLSearchParams(location.search);
-window.APP={cv:cvUrl,c:TH.c,hex:TH.hex,themes:TH,t,L,esc,$,$$,store,loops,statics,startTicker,drawStatics,motion,isRec,coarse,fine,DPR,locale,tone,chime,rumble,addShoot,warp,constellation,setSky,openGame,closeGame,mailHref,mailAddr,load,page:PAGE,qs,
+window.APP={cv:cvUrl,c:TH.c,hex:TH.hex,themes:TH,t,L,esc,$,$$,store,loops,statics,startTicker,drawStatics,motion,coarse,fine,DPR,locale,tone,chime,rumble,addShoot,warp,constellation,setSky,openGame,closeGame,mailHref,mailAddr,load,page:PAGE,qs,
   get lang(){return LANG},get quality(){return quality},get sound(){return sound},get skyMode(){return skyMode},
   three:()=>window.THREE?Promise.resolve(window.THREE):load(THREE_URL).then(()=>window.THREE),
-  onLang:f=>langCbs.add(f),onMode:f=>modeCbs.add(f),onScroll:f=>scrollCbs.add(f),mods:{},
-  isXp,mode,setMode,applyLang,setRec,setCalm,setQuality,setSound,setAstro,setMenu,
+  onLang:f=>langCbs.add(f),onScroll:f=>scrollCbs.add(f),mods:{},
+  isXp,applyLang,setSound,setAstro,setMenu,
   /* changement de page avec la transition hyperespace (si les animations sont actives) */
   go(url){if(!motion()||!isXp()){location.href=url;return}const z=$('#zoom');if(z){z.hidden=false;z.classList.remove('go');void z.offsetWidth;z.classList.add('go')}target=2.5;setTimeout(()=>location.href=url,420)}};
 addEventListener('pageshow',e=>{if(e.persisted){target=0;const z=$('#zoom');if(z)z.hidden=true}});
@@ -277,10 +263,10 @@ addEventListener('pageshow',e=>{if(e.persisted){target=0;const z=$('#zoom');if(z
 /* ---------- démarrage (après les scripts de page, qui s'enregistrent avant) ---------- */
 addEventListener('DOMContentLoaded',()=>{
   const ql=qs.get('lang'),okl=['fr','en','ar'].includes(ql);
-  setMode(mode(),true);
+  updateMotion();
   applyLang(okl?ql:(store.get('lang')||'fr'),!okl);
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
   /* ancre dans l'URL : on s'y place une fois le contenu rendu */
-  if(/^#[\w-]+$/.test(location.hash)){const el=document.getElementById(location.hash.slice(1));if(el){if(el.tagName==='DETAILS')el.open=true;const go=()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav.offsetHeight||64)-8,behavior:'instant'});requestAnimationFrame(go);addEventListener('load',()=>setTimeout(go,60),{once:true})}}
+  if(/^#[\w-]+$/.test(location.hash)){const el=document.getElementById(location.hash.slice(1));if(el){if(el.tagName==='DETAILS')el.open=true;const go=()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav.isConnected?(nav.offsetHeight||64)+8:0),behavior:'instant'});requestAnimationFrame(go);addEventListener('load',()=>setTimeout(go,60),{once:true})}}
   startTicker();body.classList.add('ready')});
 }

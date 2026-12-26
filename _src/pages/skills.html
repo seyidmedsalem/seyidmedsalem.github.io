@@ -2,7 +2,9 @@
   <div class="wrap">
     <h1 data-i18n="sk.title"></h1>
     <p class="lead" data-i18n="sk.lead"></p>
-    {{part:skills}}
+    <p class="lead co-l" data-i18n="co.lead"></p><div class="co-seg" role="group" data-i18n-aria="co.view"><button type="button" aria-pressed="true" data-co="map" data-i18n="co.map"></button><button type="button" aria-pressed="false" data-co="list" data-i18n="co.list"></button></div>
+    <div class="sky" id="sky-map"></div>
+    <div class="sky-list" hidden>{{part:skills}}</div>
     <p class="also"><b data-i18n="sk.also"></b> : Node.js, Spring Cloud, Eureka, Gateway, OpenFeign, PHP, C++, XML, Swift, Xcode, Big Data.</p>
   </div>
 </section>

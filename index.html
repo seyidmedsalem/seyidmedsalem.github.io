@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* une transition de page interrompue n'est pas une erreur ; écrit ici car « pagereveal » peut arriver avant boot.js */['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var v=e.viewTransition;if(v)['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){})})})});addEventListener('unhandledrejection',function(e){if(e.reason&&/ViewTransition|Transition was (aborted|skipped)/.test(e.reason.message))e.preventDefault()})</script>
 <title>Seyid Ahmedsalem Cheikh | Développeur Full-Stack &amp; IoT</title>
 <meta name="description" content="Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT, étudiant en Master 2 à l&#x27;Université Mohammed V de Rabat. Projets Java/Spring Boot, microservices, ESP32 et data. Recherche un stage PFE en 2027.">
 <meta name="author" content="Seyid Ahmedsalem Cheikh">
@@ -12,8 +13,8 @@
 <link rel="alternate" hreflang="en" href="https://seyidmedsalem.github.io/?lang=en">
 <link rel="alternate" hreflang="ar" href="https://seyidmedsalem.github.io/?lang=ar">
 <link rel="alternate" hreflang="x-default" href="https://seyidmedsalem.github.io/">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon-accueil.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon-accueil-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seyid Ahmedsalem Cheikh">
@@ -31,136 +32,201 @@
 <meta name="twitter:title" content="Seyid Ahmedsalem Cheikh | Développeur Full-Stack &amp; IoT">
 <meta name="twitter:description" content="Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT, étudiant en Master 2 à l&#x27;Université Mohammed V de Rabat. Projets Java/Spring Boot, microservices, ESP32 et data. Recherche un stage PFE en 2027.">
 <meta name="twitter:image" content="https://seyidmedsalem.github.io/assets/brand/og.png">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050505">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://seyidmedsalem.github.io/", "inLanguage": ["fr", "en", "ar"], "mainEntity": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "jobTitle": "Développeur Full-Stack & IoT", "description": "Étudiant en Master 2 Ingénierie du Développement Logiciel et Décisionnel à l'Université Mohammed V de Rabat, en recherche d'un stage de fin d'études (PFE) en 2027.", "url": "https://seyidmedsalem.github.io/", "image": "https://seyidmedsalem.github.io/assets/brand/og.png", "email": "mailto:seyidahmedsalem@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Rabat", "addressCountry": "MA"}, "nationality": {"@type": "Country", "name": "Mauritanie"}, "sameAs": ["https://github.com/seyidmedsalem", "https://www.linkedin.com/in/seyid-cheikh/"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Université Mohammed V de Rabat"}, {"@type": "CollegeOrUniversity", "name": "ISCAE"}], "knowsLanguage": ["ar", "fr", "en"], "knowsAbout": ["Java", "Spring Boot", "Spring Cloud", "Microservices", "Docker", "IoT", "ESP32", "MQTT", "Node.js", "React", "Python", "Django", "PHP", "Laravel", "Swift", "Machine Learning", "Business Intelligence"]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261226185827">
+<!-- polices de secours (Windows, Android, arabe) : chargées sans bloquer l'affichage -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" media="print" data-fonts>
+<script>(function(l){var f=function(){l.media="all"};l.sheet?f():l.addEventListener("load",f)})(document.querySelector("link[data-fonts]"))</script>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/css/home.css?v=20261226213845">
 
-<link rel="stylesheet" href="/css/print.css?v=20261226185827" media="print">
+<link rel="stylesheet" href="/css/print.css?v=20261226213845" media="print">
 </head>
 <body data-page="home" data-sec="home" data-title="meta.title">
-<script src="/js/boot.js?v=20261226185827"></script>
+<script src="/js/boot.js?v=20261226213845"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
-<nav id="nav" aria-label="Navigation principale" data-i18n-aria="nav.label"><script>if(matchMedia("(max-width:860px),(max-height:500px) and (pointer:coarse)").matches)document.getElementById("nav").classList.add("collapsed")</script><div class="nav-in">
-  <a class="brand" href="/"><svg class="logo-sac" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg#sac"/></svg><span class="bn">Seyid Cheikh</span><span class="sr">, <span data-i18n="nav.home">Accueil</span></span></a>
-  <div class="menu" id="menu">
-    <ul class="links" id="links">
-      <li><a href="/projets/" data-sec="projects" data-i18n="nav.projects">Projets</a></li>
-      <li><a href="/parcours/" data-sec="journey" data-i18n="nav.journey">Parcours</a></li>
-      <li><a href="/explorer/" data-sec="explorer" data-i18n="nav.explorer">Explorer</a></li>
-      <li><a href="/contact/" data-sec="contact" data-i18n="nav.contact">Contact</a></li>
-    </ul>
-    <div class="tools" id="navTools">
-      <button type="button" class="linkbtn rec-only" data-mode="exit" data-i18n="nav.exitrec">Quitter le mode recruteur</button>
-      <a class="cvpill" href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><span data-i18n="nav.cv">CV</span></a>
-      <button type="button" class="ibtn" data-settings data-i18n-aria="nav.settings" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span class="lbl" data-i18n="nav.settings">Réglages</span></button>
-      <button type="button" class="ibtn m-search" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl" data-i18n="nav.search">Rechercher</span></button>
-    </div>
+<i class="fil" aria-hidden="true"></i>
+<div class="cmd">
+  <a class="cmd-logo" href="#accueil" data-i18n-aria="mx.top" aria-label="Seyid Cheikh, retour au début"><i class="inv"></i></a>
+  <button type="button" class="cmd-th" id="themeT" data-i18n-aria="nav.theme" aria-label="Changer de thème"><i class="inv su"></i><i class="inv mo"></i></button>
+  <button type="button" class="cmd-me" id="menuB" aria-expanded="false" aria-controls="menu" data-i18n-aria="nav.menu" aria-label="Ouvrir le menu"><i class="inv"></i><i class="inv"></i></button>
+</div>
+<div class="mx" id="menu" role="dialog" aria-modal="true" data-i18n-aria="nav.label" aria-label="Navigation principale" inert>
+  <nav class="mx-n" data-i18n-aria="nav.label" aria-label="Navigation principale">
+    <ol class="mx-l" id="links">
+      <li style="--i:0"><a href="#accueil" data-at="accueil"><small aria-hidden="true">01</small><span class="tx"><span data-i18n="nav.home">Accueil</span></span></a></li>
+      <li style="--i:1"><a href="#about" data-at="about"><small aria-hidden="true">02</small><span class="tx"><span data-i18n="nav.about">À propos</span></span></a></li>
+      <li style="--i:2"><a href="#expertises" data-at="expertises"><small aria-hidden="true">03</small><span class="tx"><span data-i18n="mx.exp">Expertises</span></span></a></li>
+      <li style="--i:3"><a href="#projets" data-at="projets"><small aria-hidden="true">04</small><span class="tx"><span data-i18n="nav.projects">Projets</span></span></a></li>
+      <li style="--i:4"><a href="#competences" data-at="competences"><small aria-hidden="true">05</small><span class="tx"><span data-i18n="nav.skills">Compétences</span></span></a></li>
+      <li style="--i:5"><a href="#parcours" data-at="parcours"><small aria-hidden="true">06</small><span class="tx"><span data-i18n="nav.journey">Parcours</span></span></a></li>
+      <li style="--i:6"><a href="#lab" data-at="lab"><small aria-hidden="true">07</small><span class="tx"><span data-i18n="mx.lab">Laboratoire</span></span></a></li>
+      <li style="--i:7"><a href="#contact" data-at="contact"><small aria-hidden="true">08</small><span class="tx"><span data-i18n="nav.contact">Contact</span></span></a></li>
+    </ol>
+  </nav>
+  <div class="mx-b">
+    <p><a href="https://github.com/seyidmedsalem" rel="me">GitHub</a><a href="https://www.linkedin.com/in/seyid-cheikh/" rel="me">LinkedIn</a><a href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf" data-i18n="hero.ctaCV">Télécharger mon CV</a></p>
+    <p class="mx-g" role="group" data-i18n-aria="ctl.lang" aria-label="Langue"><button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="ar" lang="ar" aria-label="العربية">AR</button></p>
+    <p><button type="button" data-search data-i18n="nav.search">Rechercher</button><button type="button" data-settings data-i18n="nav.settings">Réglages</button></p>
   </div>
-  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="nav.menu" aria-label="Ouvrir le menu"><span></span></button>
-  <div id="prog"></div>
-</div></nav>
+</div>
 <div id="cur" aria-hidden="true"></div>
 
 <main id="main" tabindex="-1">
-<header class="hero" id="top">
-  <div class="hero-txt">
-    <p class="badge"><i aria-hidden="true"></i><span data-i18n="hero.badge">Disponible pour un stage PFE en 2027</span></p>
-    <h1><span dir="ltr"><span class="nm">Seyid</span> <span class="nm">Ahmedsalem</span> <span class="nm">Cheikh</span></span></h1>
-    <p class="job" data-i18n="hero.job">Développeur Full-Stack &amp; IoT</p>
+<div class="voyage" id="recit">
+<div class="vs-w" aria-hidden="true"><div class="vs"><div class="vs-lab" dir="ltr"><span>Client</span><span>Gateway</span><span>Orders</span><span>Products</span><span>Customers</span></div></div></div>
+
+<section class="ouv" id="accueil" aria-labelledby="nom-h"><i id="top"></i>
+  <div class="ouv-t">
+    <h1 id="nom-h" dir="ltr"><span class="nm">Seyid</span> <span class="nm">Ahmedsalem</span> <span class="nm">Cheikh</span></h1>
+    <p class="job" data-i18n-html="hh.job">Développeur <em>Full-Stack</em></p>
     <p class="lead" data-i18n="hero.intro">Étudiant en Master 2 à Rabat, je développe des applications web, des architectures distribuées et des objets connectés.</p>
-    <div class="btns">
-      <a class="btn" href="/projets/" data-i18n="hero.ctaProjects">Voir mes projets</a>
-      <a class="btn alt cv" href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg><span class="cv-l" data-i18n="hero.ctaCV">Télécharger mon CV</span><span class="cv-s" data-i18n="hero.ctaCVs">Mon CV</span></a>
-    </div>
-    <p class="quick"><a href="https://github.com/seyidmedsalem" rel="me">GitHub</a><a href="https://www.linkedin.com/in/seyid-cheikh/" rel="me">LinkedIn</a><a data-mail href="mailto:seyidahmedsalem@gmail.com" data-i18n="hero.mail">E-mail</a><button type="button" class="linkbtn rec-only" data-print data-i18n="ctl.print">Version imprimable</button></p>
+    <p class="liens"><a href="https://github.com/seyidmedsalem" rel="me">GitHub <i aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/seyid-cheikh/" rel="me">LinkedIn <i aria-hidden="true"></i></a><a href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><span data-i18n="hero.ctaCVs">Mon CV</span> <i aria-hidden="true"></i></a></p>
   </div>
-  <div class="hero-side">
-    <div class="phones" aria-hidden="true"><img class="ph p1" src="/assets/projets/mes-depenses/accueil.webp" width="640" height="1399" alt="" decoding="async"><img class="ph p2" src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" decoding="async"><img class="ph p3" src="/assets/projets/mes-depenses/statistiques.webp" width="640" height="1399" alt="" decoding="async"></div>
-    <aside id="recap" class="rec-only"><h2 data-i18n="rec.title">En bref pour les recruteurs</h2><dl id="recdl"></dl></aside>
-  </div>
-</header>
-<div class="dunes" aria-hidden="true"></div>
+  <a class="dec" href="#about"><span data-i18n="mx.dec">Découvrir</span><i aria-hidden="true"></i></a>
+</section>
 
-<section class="band soft" id="projets">
-  <div class="wrap">
-    <span class="emo big" aria-hidden="true">🛠️</span><h2 data-i18n="home.projT">Mes projets</h2>
-    <p class="lead" data-i18n="home.projS">Trois projets personnels, avec leur code sur GitHub.</p>
-    <div class="pgrid lineup">
-      <a class="pcard" href="/projets/arrosage-intelligent/"><span class="shot line" data-theme="lunar" style="--c1:#e6f6e3;--c2:#c3e8cb;--ac:#1767ad;--a2:#3f8a50" aria-hidden="true"><svg class="art" viewBox="0 0 320 180"  aria-hidden="true" focusable="false"><g fill="none" stroke="var(--line)" stroke-width="1.5"><circle cx="160" cy="90" r="74"/><circle cx="160" cy="90" r="118"/></g><g fill="none" stroke="var(--art)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--a2,var(--art))"><path pathLength="1" d="M104 138h112"/><path pathLength="1" d="M160 138V96"/><path pathLength="1" class="lf l" d="M160 112c-4-16-18-22-32-21 1 14 13 24 32 21Z"/><path pathLength="1" class="lf r" d="M160 104c3-18 17-27 33-26 0 16-13 28-33 26Z"/></g><g fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" class="dr" d="M160 30c9 12 14 19 14 26a14 14 0 0 1-28 0c0-7 5-14 14-26Z"/><path pathLength="1" class="wv" d="M196 44a24 24 0 0 1 0 26"/><path pathLength="1" class="wv" style="--i:1" d="M208 35a40 40 0 0 1 0 44"/></g></svg></span><span class="pc-in"><h3 class="ptitle"><span class="emo" aria-hidden="true">💧</span> <span data-i18n="pjt.irrigation">Arrosage intelligent</span></h3><span class="pc-d" data-i18n="pjs.irrigation">Système IoT qui surveille l'humidité du sol et automatise l'arrosage.</span><span class="pc-t">ESP32 · MQTT · React</span><span class="go"><span class="g-m" data-i18n="home.discover">Cliquer pour voir</span><span class="g-t" data-i18n="home.touch">Toucher pour voir</span> <i aria-hidden="true">→</i></span></span></a>
-      <a class="pcard" href="/projets/bibliotheque-odeurs/"><span class="shot" data-theme="lunar" style="--c1:#dfedff;--c2:#b8d6ff" aria-hidden="true"><img class="scr" src="/assets/projets/bibliotheque-odeurs/web-resultats.webp" width="800" height="537" alt="" loading="lazy" decoding="async"><span class="wt"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></span></span><span class="pc-in"><h3 class="ptitle"><span class="emo" aria-hidden="true">👃</span> <span data-i18n="pjt.odeurs">Bibliothèque des odeurs</span></h3><span class="pc-d" data-i18n="pjs.odeurs">Nez électronique qui reconnaît les odeurs, sur iPhone, Watch et web.</span><span class="pc-t">FastAPI · Random Forest · SwiftUI</span><span class="go"><span class="g-m" data-i18n="home.discover">Cliquer pour voir</span><span class="g-t" data-i18n="home.touch">Toucher pour voir</span> <i aria-hidden="true">→</i></span></span></a>
-      <a class="pcard" href="/projets/tournois-sportifs/"><span class="shot line" data-theme="lunar" style="--c1:#ffe9d6;--c2:#ffcfa6;--ac:#b04a18" aria-hidden="true"><svg class="art" viewBox="0 0 320 180"  aria-hidden="true" focusable="false"><g fill="none" stroke="var(--line)" stroke-width="1.5"><circle cx="160" cy="90" r="74"/><circle cx="160" cy="90" r="118"/></g><g fill="none" stroke="var(--art)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M72 46h40v28h32M72 74h40M72 106h40v28h32M72 134h40"/><path pathLength="1" d="M248 46h-40v28h-32M248 74h-40M248 106h-40v28h-32M248 134h-40"/></g><g fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" class="fl" style="--i:0" d="M72 46h40v28h32"/><path pathLength="1" class="fl" style="--i:1" d="M248 134h-40"/><path pathLength="1" class="fl" style="--i:2" d="M72 134h40"/><path pathLength="1" class="fl" style="--i:3" d="M248 46h-40v28h-32"/><path pathLength="1" class="fl" style="--i:4" d="M72 106h40v28h32"/><path pathLength="1" class="fl" style="--i:5" d="M248 106h-40v28h-32"/><g class="pop"><circle pathLength="1" cx="160" cy="90" r="17" fill="var(--panel)"/><path pathLength="1" d="m153 90 5 5 9-10"/></g></g></svg></span><span class="pc-in"><h3 class="ptitle"><span class="emo" aria-hidden="true">🏆</span> <span data-i18n="pjt.tournois">Tournois sportifs en microservices</span></h3><span class="pc-d" data-i18n="pjs.tournois">Calendrier automatique, scores et classement, en services indépendants.</span><span class="pc-t">Spring Boot · Spring Cloud · Docker</span><span class="go"><span class="g-m" data-i18n="home.discover">Cliquer pour voir</span><span class="g-t" data-i18n="home.touch">Toucher pour voir</span> <i aria-hidden="true">→</i></span></span></a>
-    </div>
-    <p class="more-link"><a class="tlink" href="/projets/"><span data-i18n="home.allP">Voir tous mes projets</span> <i aria-hidden="true">→</i></a></p>
+<section class="ap" id="about" aria-labelledby="ap-h">
+  <div class="ap-in">
+    <h2 id="ap-h" data-i18n="ab.t">Je construis des applications complètes, du capteur à l'écran.</h2>
+    <p class="ap-t" data-i18n="ab.p1">Je m'appelle Seyid. J'ai étudié l'informatique et la gestion à Nouakchott, à l'ISCAE, puis j'ai rejoint Rabat pour un Master en ingénierie du développement logiciel et décisionnel.</p>
+    <p class="ap-t" data-i18n="ab.p2">Trois stages en entreprise et dix projets m'ont fait passer par le firmware, les microservices, le web et le mobile. Je cherche maintenant une équipe pour mon stage de fin d'études.</p>
+    <dl class="faits" id="faits"></dl>
   </div>
 </section>
 
-<section class="band" id="phrase">
-  <div class="wrap"><p class="state"><span data-i18n="home.state">Du capteur à l’iPhone. Je conçois des objets connectés, des services web et des applications mobiles.</span></p><svg class="frise" viewBox="0 0 1320 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g style="--k:5" transform="translate(0 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:4" transform="translate(120 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:3" transform="translate(240 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:2" transform="translate(360 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:1" transform="translate(480 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:0" transform="translate(600 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:1" transform="translate(720 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:2" transform="translate(840 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:3" transform="translate(960 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:4" transform="translate(1080 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g><g style="--k:5" transform="translate(1200 0)"><path pathLength="1" d="M60 7 83 30 60 53 37 30Z"/><path pathLength="1" d="M60 18.500 71.500 30 60 41.500 48.500 30Z"/><path pathLength="1" d="M82 30C87 14 103 9 110 19C114 27 104 32 101 25"/><path pathLength="1" d="M82 30C87 46 103 51 110 41C114 33 104 28 101 35"/><path pathLength="1" d="M38 30C33 14 17 9 10 19C6 27 16 32 19 25"/><path pathLength="1" d="M38 30C33 46 17 51 10 41C6 33 16 28 19 35"/><path pathLength="1" d="M53 5.500h14M53 54.500h14"/><path pathLength="1" d="M120 25.500l4.500 4.500-4.500 4.500-4.500-4.500Z"/><circle cx="60" cy="30" r="2.400"/></g></svg></div>
+<section class="sav" id="expertises" aria-labelledby="xp-h">
+  <i class="sav-m" id="exp-frontend" style="--i:0"></i><i class="sav-m" id="exp-backend" style="--i:1"></i><i class="sav-m" id="exp-mobile" style="--i:2"></i><i class="sav-m" id="exp-devops" style="--i:3"></i><i class="sav-m" id="exp-ia" style="--i:4"></i><i class="sav-m" id="exp-iot" style="--i:5"></i>
+  <div class="sav-in">
+    <h2 id="xp-h" data-i18n="mx.exp">Expertises</h2>
+    <ol class="sav-l">
+    <li class="xi xi-frontend" data-k="frontend">
+      <h3><a href="#exp-frontend">Frontend</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.frontend">Des tableaux de bord qui suivent les capteurs en temps réel, et ce site, écrit sans framework.</p><p class="xi-t" dir="ltr"><span>JavaScript</span><i> / </i><span>React</span><i> / </i><span>TypeScript</span><i> / </i><span>Tailwind</span><i> / </i><span>HTML</span><i> / </i><span>CSS</span></p><p class="xi-p"><a href="/projets/arrosage-intelligent/" data-pj="irrigation" data-i18n="pjn.irrigation">Arrosage</a><a href="/projets/bibliotheque-odeurs/" data-pj="odeurs" data-i18n="pjn.odeurs">Odeurs</a></p></div></div>
+    </li>
+    <li class="xi xi-backend" data-k="backend">
+      <h3><a href="#exp-backend">Backend</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.backend">Un service par métier, une seule entrée, et un stock qui reste juste même quand deux clients achètent en même temps.</p><p class="xi-t" dir="ltr"><span>Java</span><i> / </i><span>Spring Boot</span><i> / </i><span>Spring Cloud</span><i> / </i><span>Node.js</span><i> / </i><span>Python</span><i> / </i><span>FastAPI</span><i> / </i><span>Laravel</span></p><p class="xi-p"><a href="/projets/ecommerce-microservices/" data-pj="ecommerce" data-i18n="pjn.ecommerce">E-commerce</a><a href="/projets/tournois-sportifs/" data-pj="tournois" data-i18n="pjn.tournois">Tournois</a><a href="/projets/arrosage-intelligent/" data-pj="irrigation" data-i18n="pjn.irrigation">Arrosage</a></p></div></div>
+    </li>
+    <li class="xi xi-mobile" data-k="mobile">
+      <h3><a href="#exp-mobile">Mobile</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.mobile">Des applications natives sur iPhone, une version Android, et une montre qui prévient en cas de danger.</p><p class="xi-t" dir="ltr"><span>Swift</span><i> / </i><span>SwiftUI</span><i> / </i><span>Kotlin</span><i> / </i><span>Flutter</span></p><p class="xi-p"><a href="/projets/exam-ai/" data-pj="examai" data-i18n="pjn.examai">Exam AI</a><a href="/projets/mes-depenses/" data-pj="depenses" data-i18n="pjn.depenses">Mes Dépenses</a><a href="/projets/bibliotheque-odeurs/" data-pj="odeurs" data-i18n="pjn.odeurs">Odeurs</a></p></div></div>
+      <div class="devs">
+    <a class="dev" href="/projets/mes-depenses/"><img src="/assets/projets/mes-depenses/accueil.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"><span class="dev-n" data-i18n="pjt.depenses">Mes Dépenses</span></a>
+    <a class="dev big" href="/projets/exam-ai/"><img src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"><span class="dev-n" data-i18n="pjt.examai">Exam AI</span></a>
+    <a class="dev watch" href="/projets/bibliotheque-odeurs/"><span class="wface"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></span><span class="dev-n" data-i18n="pjt.odeurs">Bibliothèque des odeurs</span></a>
+  </div>
+    </li>
+    <li class="xi xi-devops" data-k="devops">
+      <h3><a href="#exp-devops">DevOps</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.devops">Tous les services d'un projet démarrent avec une commande. Les tests repartent à chaque modification du code.</p><p class="xi-t" dir="ltr"><span>Docker</span><i> / </i><span>GitHub Actions</span><i> / </i><span>Maven</span><i> / </i><span>Cloudflare</span></p><p class="xi-p"><a href="/projets/ecommerce-microservices/" data-pj="ecommerce" data-i18n="pjn.ecommerce">E-commerce</a><a href="/projets/tournois-sportifs/" data-pj="tournois" data-i18n="pjn.tournois">Tournois</a><a href="/projets/arrosage-intelligent/" data-pj="irrigation" data-i18n="pjn.irrigation">Arrosage</a></p></div></div>
+    </li>
+    <li class="xi xi-ia" data-k="ia">
+      <h3><a href="#exp-ia"><span data-i18n="xs.iaN">IA</span></a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.ia">200 arbres de décision votent pour reconnaître une odeur. Sous 70 % de confiance, la réponse reste « odeur inconnue ».</p><p class="xi-t" dir="ltr"><span>scikit-learn</span><i> / </i><span>Gemini</span><i> / </i><span>Machine Learning</span><i> / </i><span>Data Mining</span></p><p class="xi-p"><a href="/projets/bibliotheque-odeurs/" data-pj="odeurs" data-i18n="pjn.odeurs">Odeurs</a><a href="/projets/exam-ai/" data-pj="examai" data-i18n="pjn.examai">Exam AI</a></p></div></div>
+    </li>
+    <li class="xi xi-iot" data-k="iot">
+      <h3><a href="#exp-iot">IoT</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.iot">Une carte ESP32 lit le sol, décide et arrose. Les limites de sécurité de la pompe sont écrites dans son code.</p><p class="xi-t" dir="ltr"><span>ESP32</span><i> / </i><span>C++</span><i> / </i><span>MQTT</span><i> / </i><span>WebSocket</span></p><p class="xi-p"><a href="/projets/arrosage-intelligent/" data-pj="irrigation" data-i18n="pjn.irrigation">Arrosage</a><a href="/projets/bibliotheque-odeurs/" data-pj="odeurs" data-i18n="pjn.odeurs">Odeurs</a></p></div></div>
+    </li>
+    </ol>
+    <p class="sav-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></p>
+  </div>
+</section>
+</div>
+
+<section class="cp" id="projets">
+  <div class="wrap pi">
+    <div class="pi-h"><h2 data-i18n="pi.t">Dix projets.</h2><p class="lead" data-i18n="pi.l">Choisissez un domaine, puis ouvrez un projet sans quitter la page.</p></div>
+    <label class="pick" for="pfsel"><span data-i18n="pf.label">Filtrer les projets</span><select id="pfsel"></select></label>
+    <div class="pfilters" id="pfilters" role="group" data-i18n-aria="pf.label"></div>
+    <div class="pi-g"><div class="pi-l" id="projs"></div><div class="pi-v" aria-hidden="true"></div></div>
+    <p class="pcount" id="pcount" role="status"></p>
+  </div>
+  <h3 class="wrap pi-s" data-i18n="pi.s">Quatre d'entre eux, en mouvement.</h3>
+
+  <article class="pj pj-o"><canvas class="pj-c" aria-hidden="true"></canvas><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.odeurs">Bibliothèque des odeurs</h4><p class="pj-d" data-i18n="cp.o1">Chaque odeur laisse une empreinte. Ce nez électronique apprend à la reconnaître, et sait dire « odeur inconnue ».</p><p class="pj-k">FastAPI · Random Forest · SwiftUI</p><a class="tlink" href="/projets/bibliotheque-odeurs/" data-pj="odeurs"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.oN">Mesures simulées : le montage des capteurs n'est pas encore fait. Molécules et courbes : illustration.</p></div>
+    <div class="pj-v" aria-hidden="true"><div class="iph"><img src="/assets/projets/bibliotheque-odeurs/ios-widget.webp" width="721" height="470" alt="" loading="lazy" decoding="async"></div><div class="wat"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></div></div></div></article>
+
+  <article class="pj pj-i"><div class="wrap pj-in"><div class="pj-v"><canvas class="pj-c" aria-hidden="true"></canvas><p class="hum" aria-hidden="true"><b>58</b><i>%</i><span data-i18n="cp.hum">Humidité du sol</span><em></em></p></div><div class="pj-t"><h4 data-i18n="pjt.irrigation">Arrosage intelligent</h4><p class="pj-d" data-i18n="cp.i1">Le sol sèche, la carte le mesure, la pompe se déclenche. Même sans réseau, la plante est arrosée.</p><p class="pj-k">ESP32 · MQTT · Node.js · React</p><a class="tlink" href="/projets/arrosage-intelligent/" data-pj="irrigation"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a><figure class="fw" dir="ltr"><pre><span data-l=busy><i>332</i>if (<b>pumpActive</b>) return;</span><span class="g">⋯</span><span data-l=test><i>340</i>if (currentSoilMoisture &gt; 0 &amp;&amp;</span><span data-l=test><i></i>    currentSoilMoisture &lt; <b>humidityThreshold</b>) {</span><span class="g">⋯</span><span data-l=start><i>344</i>  startPump(12000, <q>Seuil automatique atteint</q>);</span><span><i>345</i>}</span></pre><figcaption data-i18n="cp.src">Extrait du code de la carte</figcaption></figure><p class="pj-n" data-i18n="cp.iN">Valeurs simulées. Seuil et sécurités repris du code.</p></div></div></article>
+
+  <article class="pj pj-e"><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.examai">Exam AI</h4><p class="pj-d" data-i18n="cp.e1">Un cours en PDF entre. Un résumé, un QCM et des cartes mémoire en sortent.</p><p class="pj-k">SwiftUI · Kotlin · Cloudflare</p><a class="tlink" href="/projets/exam-ai/" data-pj="examai"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.eN">Captures réelles du cours d'exemple intégré à l'application.</p></div>
+    <div class="pj-v" aria-hidden="true"><div class="sheet3"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><b data-i18n="cp.pdf">Cours en PDF</b></div><div class="mob l"><img src="/assets/projets/exam-ai/qcm.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div><div class="mob r"><img src="/assets/projets/exam-ai/cartes.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div><div class="mob c"><img src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div></div></div></article>
+
+  <article class="pj pj-m"><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.ecommerce">E-commerce en microservices</h4><p class="pj-d" data-i18n="cp.m1">Une commande traverse six services. Suivez-la, ou touchez un module pour voir son rôle.</p><p class="pj-k">Spring Boot · OpenFeign · Docker</p><a class="tlink" href="/projets/ecommerce-microservices/" data-pj="ecommerce"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.mN">Parcours repris du code, à vitesse ralentie. Rien n'est envoyé.</p></div>
+    <div class="pj-v"><div class="iso"></div><div class="iso-b"><button type="button" class="chip" data-req="order" data-i18n="cp.bO">Passer une commande</button><button type="button" class="chip" data-req="list" data-i18n="cp.bP">Voir les produits</button><p class="iso-s" role="status"></p></div></div></div></article>
+
 </section>
 
-<section class="band" id="pres">
+<section class="band" id="competences"><i id="skills"></i>
   <div class="wrap">
-    <h2 data-i18n="proj.closeT">Regardez de plus près.</h2>
-    <div class="closer">
-      <details class="cl" name="closer" open><summary><h3 data-i18n="pjt.examai">Exam AI</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-        <div class="cl-b"><p data-i18n="pjd.examai">Application de révision pour iPhone et Android : un cours en PDF devient un résumé, un QCM, des cartes mémoire et un examen blanc.</p><p class="cl-t">SwiftUI · Kotlin · Cloudflare</p><a class="tlink" href="/projets/exam-ai/"><span data-i18n="home.more">En savoir plus</span> <i aria-hidden="true">→</i></a></div>
-        <div class="cl-fig" aria-hidden="true"><img class="ph" src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"><img class="ph sm" src="/assets/projets/exam-ai/qcm.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div></details>
-      <details class="cl" name="closer"><summary><h3 data-i18n="pjt.odeurs">Bibliothèque des odeurs</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-        <div class="cl-b"><p data-i18n="pjd.odeurs">Nez électronique IoT : un serveur Python reconnaît les odeurs avec un modèle Random Forest et les affiche en direct sur iPhone, Apple Watch et le web.</p><p class="cl-t">FastAPI · Random Forest · SwiftUI</p><a class="tlink" href="/projets/bibliotheque-odeurs/"><span data-i18n="home.more">En savoir plus</span> <i aria-hidden="true">→</i></a></div>
-        <div class="cl-fig wide" aria-hidden="true"><img class="scr" src="/assets/projets/bibliotheque-odeurs/web-fuite-gaz.webp" width="800" height="537" alt="" loading="lazy" decoding="async"><span class="wt"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></span></div></details>
-      <details class="cl" name="closer"><summary><h3 data-i18n="pjt.depenses">Mes Dépenses</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-        <div class="cl-b"><p data-i18n="pjd.depenses">Application iPhone pour suivre ses dépenses, ses revenus et ses budgets, avec des statistiques et des rappels de paiement.</p><p class="cl-t">SwiftUI · SwiftData · Swift Charts</p><a class="tlink" href="/projets/mes-depenses/"><span data-i18n="home.more">En savoir plus</span> <i aria-hidden="true">→</i></a></div>
-        <div class="cl-fig" aria-hidden="true"><img class="ph" src="/assets/projets/mes-depenses/accueil.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"><img class="ph sm" src="/assets/projets/mes-depenses/statistiques.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div></details>
-      <details class="cl" name="closer"><summary><h3 data-i18n="pjt.ascenseur">Ascenseur intelligent</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-        <div class="cl-b"><p data-i18n="pjd.ascenseur">Simulation d'un immeuble à plusieurs ascenseurs : un thread par cabine et un algorithme prédictif qui choisit la meilleure.</p><p class="cl-t">Java · Threads · Swing</p><a class="tlink" href="/projets/ascenseur-intelligent/"><span data-i18n="home.more">En savoir plus</span> <i aria-hidden="true">→</i></a></div>
-        <div class="cl-fig wide" aria-hidden="true"><img class="scr" src="/assets/projets/ascenseur-intelligent/interface.webp" width="925" height="622" alt="" loading="lazy" decoding="async"></div></details>
-    </div>
-
+    <div class="co-h"><div><h2 data-i18n="co.title">Ce qui se connecte.</h2><p class="lead" data-i18n="co.lead">Touchez une technologie : ses liens et ses projets apparaissent.</p></div>
+    <div class="co-seg" role="group" data-i18n-aria="co.view"><button type="button" aria-pressed="true" data-co="map" data-i18n="co.map">Constellation</button><button type="button" aria-pressed="false" data-co="list" data-i18n="co.list">Liste</button></div></div>
+    <div class="sky" id="sky-map"></div>
+    <div class="sky-list" hidden><div class="skills"><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v5H4zM4 14h16v5H4zM7.500 7.500h.010M7.500 16.500h.010"/></svg></span><span data-i18n="co.f.back">Backend</span></h3><ul><li>Java</li><li>Spring Boot</li><li>Spring Cloud</li><li>Python</li><li>FastAPI</li><li>Node.js</li><li>Laravel</li><li>Django</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-7M12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7.500 15.500a6 6 0 0 1 0-9M16.500 6.500a6 6 0 0 1 0 9M4.700 18a10 10 0 0 1 0-14M19.300 4a10 10 0 0 1 0 14"/></svg></span><span data-i18n="co.f.iot">IoT</span></h3><ul><li>ESP32</li><li>MQTT</li><li>C++</li><li>WebSocket</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM10.500 18h3"/></svg></span><span data-i18n="co.f.mob">Mobile</span></h3><ul><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Flutter</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14 6 9M12 14l6-5M6 9 3.500 5M6 9l2.500-4M18 9l-2.500-4M18 9l2.500-4"/></svg></span><span data-i18n="co.f.ia">IA et données</span></h3><ul><li>scikit-learn</li><li>Gemini</li><li>Machine Learning</li><li>Data Mining</li><li>Business Intelligence</li><li class="nt" data-i18n="co.note">Machine Learning, Data Mining et BI : étudiés pendant mon Master.</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.700 3.600-3 8-3s8 1.300 8 3-3.600 3-8 3-8-1.300-8-3ZM4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></svg></span><span data-i18n="co.f.db">Bases de données</span></h3><ul><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Firestore</li><li>SwiftData</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a5 5 0 1 0 0 8c2.500-1.600 7.500-6.400 10-8a5 5 0 1 1 0 8c-2.500-1.600-7.500-6.400-10-8Z"/></svg></span><span data-i18n="co.f.ops">DevOps</span></h3><ul><li>Docker</li><li>GitHub Actions</li><li>Maven</li><li>Cloudflare</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M6 7h.010M8.500 7h.010"/></svg></span><span data-i18n="co.f.front">Frontend</span></h3><ul><li>JavaScript</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>HTML</li><li>CSS</li></ul></div></div>
+</div>
+    <p class="more-link"><a class="tlink" href="/competences/"><span data-i18n="sk4.all">Explorer mes compétences</span> <i aria-hidden="true">→</i></a></p>
   </div>
 </section>
 
 <section class="band" id="parcours">
   <div class="wrap">
-    <span class="emo big" aria-hidden="true">🎓</span><h2 data-i18n="tl.title">Mon parcours</h2>
-    <ol class="tl"><li><time data-i18n="tl.1y">2025 – 2027</time><div><h3 data-i18n="tl.1t">Master Ingénierie du Développement Logiciel et Décisionnel</h3><p data-i18n="tl.1o">Université Mohammed V de Rabat</p></div></li><li><time data-i18n="tl.5y">2026</time><div><h3 data-i18n="tl.5t">Stage chez NIC.mr</h3><p data-i18n="tl.5o">Réseaux et services Internet</p></div></li><li><time data-i18n="tl.2y">2024</time><div><h3 data-i18n="tl.2t">Stage chez Syskat</h3><p data-i18n="tl.2o">Développement d'une application de gestion de pharmacie</p></div></li><li><time data-i18n="tl.3y">2023</time><div><h3 data-i18n="tl.3t">Stage chez NIC.mr</h3><p data-i18n="tl.3o">Développement d'une application de suivi des domaines .mr</p></div></li><li><time data-i18n="tl.4y">2022 – 2025</time><div><h3 data-i18n="tl.4t">Licence Informatique et Gestion</h3><p data-i18n="tl.4o">ISCAE, Nouakchott</p></div></li></ol>
+    <h2 data-i18n="ci.title">Le circuit.</h2>
+    <p class="lead" data-i18n="ci.lead">Études et stages, de Nouakchott à Rabat.</p>
+    <ol class="cir"><li><time data-i18n="tl.4y">2022 – 2025</time><h3 data-i18n="tl.4t">Licence Informatique et Gestion</h3><p data-i18n="tl.4o">ISCAE, Nouakchott</p></li><li><time data-i18n="tl.3y">2023</time><h3 data-i18n="tl.3t">Stage chez NIC.mr</h3><p data-i18n="tl.3o">Développement d'une application de suivi des domaines .mr</p><div data-x="2"></div></li><li><time data-i18n="tl.2y">2024</time><h3 data-i18n="tl.2t">Stage chez Syskat</h3><p data-i18n="tl.2o">Développement d'une application de gestion de pharmacie</p><div data-x="1"></div></li><li><time data-i18n="tl.1y">2025 – 2027</time><h3 data-i18n="tl.1t">Master Ingénierie du Développement Logiciel et Décisionnel</h3><p data-i18n="tl.1o">Université Mohammed V de Rabat</p><div data-x="m"></div></li><li><time data-i18n="tl.5y">2026</time><h3 data-i18n="tl.5t">Stage chez NIC.mr</h3><p data-i18n="tl.5o">Réseaux et services Internet</p><div data-x="0"></div></li><li class="end"><time>2027</time><h3 data-i18n="ci.next">La prochaine connexion</h3><p data-i18n="ci.team">Et si c'était votre équipe ?</p><a class="btn" href="#contact"><span data-i18n="ct.cta">Me contacter</span> <i aria-hidden="true">→</i></a></li></ol>
     <p class="more-link"><a class="tlink" href="/parcours/"><span data-i18n="tl.all">Découvrir mon parcours complet</span> <i aria-hidden="true">→</i></a></p>
   </div>
 </section>
 
-<section class="band" id="skills">
+<section class="band" id="lab"><i id="labo"></i>
   <div class="wrap">
-    <span class="emo big" aria-hidden="true">💡</span><h2 data-i18n="sk4.title">Compétences</h2>
-    <div class="skills"><div class="skg"><h3><span class="emo" aria-hidden="true">⚙️</span><span data-i18n="sk4.back">Backend</span></h3><ul><li>Java</li><li>Spring Boot</li><li>Python</li><li>Django</li><li>Laravel</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true">🌐</span><span data-i18n="sk4.front">Frontend</span></h3><ul><li>JavaScript</li><li>React</li><li>HTML</li><li>CSS</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true">📡</span><span data-i18n="sk4.iot">IoT et infrastructure</span></h3><ul><li>ESP32</li><li>MQTT</li><li>Docker</li><li>WebSocket</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true">📊</span><span data-i18n="sk4.data">Data et décisionnel</span></h3><ul><li>Machine Learning</li><li>Business Intelligence</li><li>Data Mining</li></ul><p class="small" data-i18n="sk4.dataNote">Étudié pendant mon Master</p></div></div>
-
-    <p class="more-link"><a class="tlink" href="/competences/"><span data-i18n="sk4.all">Explorer mes compétences</span> <i aria-hidden="true">→</i></a></p>
-  </div>
-</section>
-
-<section class="band fx" id="terminal">
-  <div class="wrap">
-    <span class="emo big" aria-hidden="true">💻</span><h2 data-i18n="term.homeT">Terminal</h2>
-    <p class="lead" data-i18n="term.homeS">Découvrez mon profil en ligne de commande : choisissez une commande ou écrivez-la.</p>
-    <div class="term">
-      <div class="bar"><i style="background:var(--coral)"></i><i style="background:var(--gold)"></i><i style="background:var(--mint)"></i><span>seyid@portfolio : ~</span></div>
-      <div id="out" aria-live="polite"></div>
-      <form id="tform"><label for="cmd">seyid@portfolio:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria="term.input" aria-label="Commande"></form>
+    <h2 data-i18n="la.title">Le laboratoire.</h2>
+    <p class="lead" data-i18n="la.lead">Sept instruments qui fonctionnent vraiment, dans votre navigateur.</p>
+    <div class="lab">
+      <div class="lab-l" role="tablist" aria-orientation="vertical" data-i18n-aria="la.list"><button type="button" role="tab" id="lt-term" aria-controls="lab-v" aria-selected="true" tabindex="0" data-lab="term"><span data-i18n="ex.term">Terminal interactif</span></button><button type="button" role="tab" id="lt-arch" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="arch"><span data-i18n="nav.lab">Architecture Lab</span></button><button type="button" role="tab" id="lt-play" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="play"><span data-i18n="nav.play">Code Playground</span></button><button type="button" role="tab" id="lt-data" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="data"><span data-i18n="nav.data">Data Lab</span></button><button type="button" role="tab" id="lt-ai" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="ai"><span data-i18n="ex.ai">Assistant SEYID AI</span></button><button type="button" role="tab" id="lt-gh" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="gh"><span data-i18n="ex.gh">Activité GitHub</span></button><button type="button" role="tab" id="lt-jr" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="jr"><span data-i18n="ex.jr">Journal technique</span></button></div>
+      <div class="lab-v" id="lab-v" role="tabpanel" aria-labelledby="lt-term">
+        <div class="lab-s"><canvas aria-hidden="true" hidden></canvas><div class="lab-t" id="terminal"><div class="term">
+      <div class="bar"><button type="button" data-tw="close" data-i18n-aria="term.close" aria-label="Fermer la session"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.6 1.6l4.8 4.8M6.4 1.6L1.6 6.4"/></svg></button><button type="button" data-tw="min" data-i18n-aria="term.min" aria-label="Réduire"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.200 4h5.600"/></svg></button><button type="button" data-tw="max" data-i18n-aria="term.max" aria-label="Agrandir"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 1.200v5.600M1.200 4h5.600"/></svg></button><span class="tt"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4.200C1 3 1.800 2.500 2.700 2.500h3.100l1.500 1.600h6c1 0 1.700.6 1.700 1.600v6.100c0 1-.7 1.700-1.700 1.700H2.700c-1 0-1.700-.7-1.700-1.700z"/></svg><span id="ttl">seyid — -zsh</span></span></div>
+      <div class="tw"><div id="out" aria-live="polite"></div>
+      <form id="tform"><label for="cmd">seyid@portfolio ~ %</label><span class="cw"><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" data-i18n-aria="term.input" aria-label="Commande"></span></form></div>
     </div>
     <div class="chips" id="chips"></div>
-
-    <p class="more-link"><a class="tlink" href="/terminal/"><span data-i18n="term.full">Ouvrir le terminal complet</span> <i aria-hidden="true">→</i></a></p>
+</div></div>
+        <div class="lab-f"><p data-for="term"><span data-i18n="ex.termD">Le portfolio en ligne de commande.</span><a class="btn sm alt" href="/terminal/" data-vue="ex.term"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="arch" hidden><span data-i18n="lbs.arch">Suivez un message à travers une architecture IoT ou des microservices.</span><a class="btn sm alt" href="/laboratoires/architecture/" data-vue="nav.lab"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="play" hidden><span data-i18n="lbs.play">Lancez du code et observez ce qu'il fait, étape par étape.</span><a class="btn sm alt" href="/laboratoires/playground/" data-vue="nav.play"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="data" hidden><span data-i18n="lbs.data">Manipulez des algorithmes de machine learning et de BI.</span><a class="btn sm alt" href="/laboratoires/data/" data-vue="nav.data"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="ai" hidden><span data-i18n="ex.aiD">Posez une question sur mon profil. Rien n'est envoyé.</span><button type="button" class="btn sm alt" data-ai><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></button></p><p data-for="gh" hidden><span data-i18n="ex.ghD">Mes contributions sur douze mois.</span><a class="btn sm alt" href="/competences/#activite" data-vue="gh.title"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="jr" hidden><span data-i18n="ex.jrD">Notes et retours d'expérience.</span><a class="btn sm alt" href="/journal/" data-vue="nav.journal"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band" id="contact">
-  <div class="wrap ct">
-    <span class="emo big wave" aria-hidden="true">👋</span><h2 data-i18n="ct.title">Travaillons ensemble</h2>
-    <p class="lead" data-i18n="ct.text">Je recherche un stage de fin d'études en 2027. Vous souhaitez discuter d'une opportunité ou d'un projet ? Écrivez-moi.</p>
-    <div class="btns"><a class="btn" href="/contact/" data-i18n="ct.cta">Me contacter</a></div>
-    <p class="quick"><a data-mail href="mailto:seyidahmedsalem@gmail.com">seyidahmedsalem@gmail.com</a><button type="button" class="linkbtn" data-copy-mail><span data-i18n="ctl.copyMail">Copier l'e-mail</span></button><a href="https://github.com/seyidmedsalem">GitHub</a><a href="https://www.linkedin.com/in/seyid-cheikh/">LinkedIn</a></p>
+<section class="cx" id="contact" aria-labelledby="cx-h">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap cx-in">
+    <div class="cx-t">
+      <h2 id="cx-h" data-i18n="cx.t">Les grandes idées commencent par une connexion.</h2>
+      <p class="lead" data-i18n="contact.lead">Je recherche un stage de fin d'études en 2027. Écrivez-moi, je réponds par e-mail.</p>
+      <dl class="faits">
+        <div><dt data-i18n="f.email">E-mail</dt><dd><a data-mail href="mailto:seyidahmedsalem@gmail.com">seyidahmedsalem@gmail.com</a> <button type="button" class="linkbtn" data-copy-mail><span data-i18n="ctl.copyMail">Copier l'e-mail</span></button></dd></div>
+        <div><dt data-i18n="mx.net">Réseaux</dt><dd><a href="https://www.linkedin.com/in/seyid-cheikh/">LinkedIn</a><a href="https://github.com/seyidmedsalem">GitHub</a></dd></div>
+        <div><dt>CV</dt><dd><a href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf" data-i18n="hero.ctaCV">Télécharger mon CV</a></dd></div>
+        <div><dt data-i18n="rec.locV">Rabat, Maroc</dt><dd class="cx-h"><time id="rabat">--:--</time></dd></div>
+      </dl>
+      <svg class="cx-l" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="o" pathLength="1" d="M58.8 19.7A29 10.500 -22 1 1 5.200 44.300A29 10.500 -22 1 1 58.800 19.700"/><path class="a" pathLength="1" d="M21.500 23.600c-1.600-2.200-4.200-3-6.700-2.500-3 .600-4.800 3.400-3.500 5.900 1 1.900 3.600 2.700 5.800 3.400 2.600.900 4.700 2.900 3.900 5.800-.800 2.800-3.900 4.100-6.900 3.500-2.100-.400-3.800-1.500-5-3.100"/><path class="a" style="--i:1" pathLength="1" d="M25.400 43.600 32 20.400l6.600 23.200M28 35.600h8"/><path class="a" style="--i:2" pathLength="1" d="M55.600 25c-1.700-2.800-4.400-4.400-7.400-4.200-4.800.400-7.600 5-7.600 11.200s2.800 10.800 7.600 11.200c3 .200 5.700-1.400 7.400-4.200"/></g><circle class="s" cx="58.800" cy="19.700" r="1.900"/></svg>
+    </div>
+    <!-- Service d'envoi : _config/contact.json (voir _docs/GUIDE-formulaire.md) -->
+    <form id="form" novalidate data-endpoint="https://formspree.io/f/mnpvoqlw" action="https://formspree.io/f/mnpvoqlw" method="post">
+      
+      <div class="fld"><label for="nom" data-i18n="f.name">Nom</label><input id="nom" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="nom-err"><p class="err" id="nom-err"></p></div>
+      <div class="fld"><label for="mail" data-i18n="f.email">E-mail</label><input id="mail" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="mail-err"><p class="err" id="mail-err"></p></div>
+      <div class="fld"><label for="sujet" data-i18n="f.subject">Objet</label><select id="sujet" name="subject"><option value="Stage PFE" data-i18n="f.sPfe">Stage PFE 2027</option><option value="Projet" data-i18n="f.sProj">Projet ou collaboration</option><option value="Question" data-i18n="f.sQ">Question</option><option value="Autre" data-i18n="f.sOther">Autre</option></select></div>
+      <div class="fld"><label for="msg" data-i18n="f.msg">Message</label><textarea id="msg" name="message" required minlength="10" maxlength="5000" aria-describedby="msg-err msgCount"></textarea><p class="err" id="msg-err"></p><p class="small" id="msgCount"></p></div>
+      <div class="hp" aria-hidden="true"><label for="hp">Ne pas remplir</label><input id="hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit" id="sendBtn"><span class="spin" aria-hidden="true"></span><span class="lbl" data-i18n="f.send">Envoyer le message</span></button>
+      <div id="ok" class="fstatus" role="status" aria-live="polite"></div>
+      <p class="small" id="formPriv" data-i18n="f.privacyFs">Votre nom, votre e-mail et votre message sont transmis à Formspree, qui me les envoie par e-mail et en garde une copie dans mon compte. Ils servent uniquement à vous répondre. Un brouillon reste dans cet onglet jusqu'à l'envoi ou sa fermeture.</p>
+    </form>
   </div>
 </section>
 
@@ -174,14 +240,6 @@
   </div>
 </footer>
 
-<nav class="tabbar" aria-label="Navigation rapide" data-i18n-aria="tab.label">
-  <div class="tb-in">
-    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span data-i18n="nav.home">Accueil</span></a>
-    <a href="/projets/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span data-i18n="nav.projects">Projets</span></a>
-    <a href="/explorer/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-i18n="nav.explorer">Explorer</span></a>
-    <a href="/contact/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg><span data-i18n="nav.contact">Contact</span></a>
-  </div>
-</nav>
 
 
 <dialog id="settings" class="sheet" aria-labelledby="setTitle">
@@ -193,9 +251,6 @@
       <label><input type="radio" name="s-theme" value="deep"><span class="th"><span class="th-prev" data-theme="deep"></span><span class="th-name"><span data-i18n="set.dark">Sombre</span><i></i></span></span></label>
       <label><input type="radio" name="s-theme" value="lunar"><span class="th"><span class="th-prev" data-theme="lunar"></span><span class="th-name"><span data-i18n="set.light">Clair</span><i></i></span></span></label>
     </div></fieldset>
-    <fieldset><legend data-i18n="ctl.mode">Mode d'affichage</legend><div class="seg"><label><input type="radio" name="s-mode" value="pro"><span data-i18n="ctl.pro">Classique</span></label><label><input type="radio" name="s-mode" value="rec"><span data-i18n="ctl.recruiterS">Recruteur</span></label></div></fieldset>
-    <fieldset><legend data-i18n="set.anim">Animations</legend><div class="seg"><label><input type="radio" name="s-anim" value="full"><span data-i18n="set.animFull">Complètes</span></label><label><input type="radio" name="s-anim" value="calm"><span data-i18n="set.animCalm">Réduites</span></label></div><p class="s-recnote small" data-i18n="set.recNote" hidden>Le mode recruteur réduit toujours les animations.</p></fieldset>
-    <fieldset><legend data-i18n="set.quality">Qualité graphique</legend><div class="seg"><label><input type="radio" name="s-q" value="eco"><span data-i18n="set.qEco">Économique</span></label><label><input type="radio" name="s-q" value="standard"><span data-i18n="set.qStd">Standard</span></label><label><input type="radio" name="s-q" value="high"><span data-i18n="set.qHigh">Haute</span></label></div></fieldset>
     <fieldset><legend data-i18n="set.sound">Son</legend><label class="sw"><input type="checkbox" name="s-snd"><span data-i18n="set.soundOn">Effets sonores</span></label></fieldset>
     <fieldset><legend data-i18n="set.perso">Personnalisation</legend><p><a class="tlink" href="/explorer/#profil"><span data-i18n="set.persoB">Choisir un profil de visite</span> <i aria-hidden="true">→</i></a></p></fieldset>
     <p class="small" data-i18n="set.saved">Vos choix sont enregistrés dans ce navigateur uniquement.</p>
@@ -211,19 +266,24 @@
   </div>
 </div>
 <div id="zoom" hidden aria-hidden="true"><i></i></div>
-<noscript><style>#sky,#astro{display:none}</style></noscript>
+<noscript><style>#sky,#astro,.sky,.co-seg{display:none}.sky-list[hidden]{display:block!important}</style></noscript>
 
-<script src="/js/i18n.js?v=20261226185827" defer></script>
-<script src="/js/content-extra.js?v=20261226185827" defer></script>
-<script src="/js/content-v3.js?v=20261226185827" defer></script>
-<script src="/js/content-v4.js?v=20261226185827" defer></script>
-
-<script src="/js/themes.js?v=20261226185827" defer></script>
-<script src="/js/core.js?v=20261226185827" defer></script>
-<script src="/js/features.js?v=20261226185827" defer></script>
-<script src="/js/search-boot.js?v=20261226185827" defer></script>
-<script src="/js/mobile.js?v=20261226185827" defer></script>
-<script src="/js/art.js?v=20261226185827" defer></script>
-
+<script src="/js/i18n.js?v=20261226213845" defer></script>
+<script src="/js/content-extra.js?v=20261226213845" defer></script>
+<script src="/js/content-v3.js?v=20261226213845" defer></script>
+<script src="/js/content-v4.js?v=20261226213845" defer></script>
+<script src="/js/content-v6.js?v=20261226213845" defer></script>
+<script src="/js/github-data.js?v=20261226213845" defer></script>
+<script src="/js/themes.js?v=20261226213845" defer></script>
+<script src="/js/core.js?v=20261226213845" defer></script>
+<script src="/js/features.js?v=20261226213845" defer></script>
+<script src="/js/search-boot.js?v=20261226213845" defer></script>
+<script src="/js/mobile.js?v=20261226213845" defer></script>
+<script src="/js/art.js?v=20261226213845" defer></script>
+<script src="/js/accueil.js?v=20261226213845" defer></script>
+<script src="/js/signal.js?v=20261226213845" defer></script>
+<script src="/js/volume.js?v=20261226213845" defer></script>
+<script src="/js/scenes.js?v=20261226213845" defer></script>
+<script src="/js/contact.js?v=20261226213845" defer></script>
 </body>
 </html>

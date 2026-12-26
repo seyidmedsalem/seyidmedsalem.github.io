@@ -1,27 +1,14 @@
 /* « Le trait » : dunes de soie dorée, dessins vivants, frise. Chargé en dernier, après apple.css. Pour revenir en arrière : retirer 'art' de la liste dans _tools/build.py. */
 
-/* ---------- palette : or sur noir, bronze sur blanc (à la place du bleu) ---------- */
-@media not all and (prefers-contrast:more){
-  :root:not([data-theme]),[data-theme=deep]{--r-cyan:232 196 132;--r-ice:232 196 132;--r-blue:232 196 132;--on:#1a1206;--cta:linear-gradient(180deg,#f3dcb0,#d8ae6a);--cta-h:linear-gradient(180deg,#f8e6c3,#e2bb7a);--cta-i:#1a1206}
-  [data-theme=lunar]{--r-cyan:132 86 20;--r-ice:132 86 20;--r-blue:132 86 20;--on:#fff;--cta:#1d1d1f;--cta-h:#000;--cta-i:#fbf3e4}
-}
-:is([data-theme=deep],[data-theme=lunar],:root:not([data-theme])) .btn:not(.alt,.gold){background:var(--cta,var(--cyan));border-color:transparent;color:var(--cta-i,var(--on))}
-:is([data-theme=deep],[data-theme=lunar],:root:not([data-theme])) .btn:not(.alt,.gold):hover{background:var(--cta-h,var(--cyan));border-color:transparent}
-#projets .lineup .pcard:is(:active,:focus-visible) .go{background:var(--cta,var(--cyan));color:var(--cta-i,var(--on))}#projets .lineup .pcard:is(:active,:focus-visible) .go i{background:none;color:inherit}
-@media(hover:hover){#projets .lineup .pcard:hover .go{background:var(--cta,var(--cyan));color:var(--cta-i,var(--on))}#projets .lineup .pcard:hover .go i{background:none;color:inherit}}
-.shot.line{--cyan:var(--ac,rgb(var(--r-cyan)))}
-
 /* ---------- dunes : au premier plan de l'accueil, elles deviennent le sol de la section suivante ---------- */
 @media(min-width:1100px){body:not(.rec) .hero .hero-txt{max-width:1080px}}
 .dunes{--dh:clamp(250px,30vw,440px);position:relative;z-index:2;height:var(--dh);margin-top:calc(-.86*var(--dh));margin-bottom:-1px;pointer-events:none}
 .dunes canvas{display:block;width:100%;height:100%}
-body.rec .dunes{display:none}
 
 /* ---------- frise inspirée des maisons peintes de Oualata ---------- */
 .frise{display:block;width:100%;height:clamp(40px,4.6vw,50px);margin-top:clamp(40px,6vw,80px);fill:none;stroke:var(--cyan);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
 .frise circle{fill:var(--cyan);stroke:none}
 .foot .frise{margin:0 auto var(--s-5);max-width:var(--maxw);height:34px;opacity:.6}
-body.rec .frise{display:none}
 
 /* ---------- parcours : le fil se dore pendant la lecture ---------- */
 @media(prefers-reduced-motion:no-preference){

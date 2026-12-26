@@ -9,8 +9,8 @@ dialog.cine::backdrop{background:#000}
 .cn-stage,.cn-subs,.cn-ctl{position:relative;z-index:1}
 .cn-top{z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
 .cn-ch{padding:7px 14px;border-radius:99px;background:rgb(var(--r-bg)/.85);color:var(--soft);font-size:14.5px;font-weight:600}
-.cine button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:46px;min-height:46px;border-radius:99px;border:1px solid var(--line);background:rgb(var(--r-panel2)/.75);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;padding:0}
-html[lang=ar] .cine button{font-family:"Noto Sans Arabic",Inter,sans-serif}
+.cine button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:46px;min-height:46px;border-radius:99px;border:1px solid var(--line);background:rgb(var(--r-panel2)/.75);color:var(--ink);font:600 15px var(--sys);cursor:pointer;padding:0}
+html[lang=ar] .cine button{font-family:"Noto Sans Arabic",var(--sys)}
 .cine button:hover{border-color:var(--ice)}
 .cine button svg{width:20px;height:20px;flex:none}
 .cine .cn-skip{padding:0 16px;background:rgb(var(--r-panel2)/.94);flex:none}
@@ -24,7 +24,7 @@ html[dir=rtl] .cn-skip svg{transform:scaleX(-1)}
 .cn-mid{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
 .cine h2,.cine h3,.cine p,.cine ul{margin:0;padding:0}
 .cine ul{list-style:none}
-.cine h2{font-family:"Space Grotesk","Noto Sans Arabic",Inter,sans-serif;color:var(--ink)}
+.cine h2{font-family:var(--sys);color:var(--ink)}
 
 .cn-logo{width:min(46vh,62vw,420px);overflow:visible;filter:drop-shadow(0 0 calc(var(--g,0)*26px) rgb(var(--r-ice)/.55))}
 .cn-logo .st{transform-box:fill-box;transform-origin:center}
@@ -64,7 +64,7 @@ html[dir=rtl] .cn-skip svg{transform:scaleX(-1)}
 .cn-cards .vis{border-radius:14px;background:rgb(var(--r-bg)/.6);overflow:hidden;aspect-ratio:330/150;display:grid;place-items:center}
 .cn-cards .vis img{width:100%;height:100%;object-fit:cover}
 .cn-arch{width:100%;display:block;direction:ltr}
-.cn-arch text{fill:var(--ink);font:600 11px Inter,sans-serif}
+.cn-arch text{fill:var(--ink);font:600 11px var(--sys)}
 .cn-cards h3{font-size:20px;color:var(--ink)}
 .cn-cards .tg{font-size:14px;color:var(--soft)}
 html[dir=rtl] .cn-cards .tg{text-align:right}
@@ -84,7 +84,7 @@ html[dir=rtl] .cn-cards .tg{text-align:right}
 .cn-subs{min-height:58px;display:grid;place-items:center;text-align:center;padding:6px 0}
 .cn-subs[hidden]{display:grid;visibility:hidden}
 .cn-subs span{background:rgb(var(--r-bg)/.82);color:var(--ink);font-size:clamp(16px,1.45vw,21px);line-height:1.45;padding:6px 16px;border-radius:12px;max-width:min(860px,100%);text-wrap:balance}
-.cn-subs span[lang=ar]{font-family:"Noto Sans Arabic",Inter,sans-serif}
+.cn-subs span[lang=ar]{font-family:"Noto Sans Arabic",var(--sys)}
 .cn-bar{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:center;height:30px}
 .cn-bar>i{height:6px;border-radius:6px;background:rgb(var(--r-soft)/.28);overflow:hidden}
 .cn-bar b{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transform:scaleX(0);transform-origin:left}
@@ -96,7 +96,7 @@ html[dir=rtl] .cn-cards .tg{text-align:right}
 .cn-time{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14.5px;color:var(--soft)}
 .cn-cc{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding-inline:14px 6px;border:1px solid var(--line);border-radius:99px;background:rgb(var(--r-panel2)/.75)}
 .cn-cc>span{font-weight:800;font-size:13px;letter-spacing:.04em}
-.cn-cc select{appearance:auto;border:0;background:transparent;color:var(--ink);font:600 15px Inter,"Noto Sans Arabic",sans-serif;min-height:44px;cursor:pointer;color-scheme:dark}
+.cn-cc select{appearance:auto;border:0;background:transparent;color:var(--ink);font:600 15px var(--sys);min-height:44px;cursor:pointer;color-scheme:dark}
 .cn-cc select option{background:var(--deep);color:var(--ink)}
 .cn-cc:focus-within{outline:3px solid var(--coral);outline-offset:2px}
 .cn-cc select:focus{outline:none}

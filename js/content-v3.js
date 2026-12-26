@@ -1,5 +1,5 @@
 /* Contenus de la version 3 : navigation multipage, réglages, profils de visite, laboratoires, documents.
-   Les clés « xxx.rec » remplacent « xxx » en mode recruteur (titres professionnels). */
+*/
 (function () {
   const I = window.I18N, K = window.CONTENT;
   const add = (fr, en, ar) => { Object.assign(I.fr, fr); Object.assign(I.en, en); Object.assign(I.ar, ar); };
@@ -14,17 +14,17 @@
     'nav.journey': 'Parcours', 'nav.more': 'Plus', 'nav.skills': 'Compétences', 'nav.edu': 'Formation', 'nav.github': 'Activité GitHub', 'nav.stories': 'Comment je résous les problèmes',
     'nav.journal': 'Journal de bord', 'nav.docs': 'Documents et CV', 'nav.terminal': 'Terminal', 'nav.universe': 'Explorer mon univers', 'nav.contact': 'Contact', 'nav.cv': 'CV',
     'nav.search': 'Rechercher', 'nav.settings': 'Réglages', 'foot.nav': 'Pied de page', 'foot.made': 'Conçu et codé par moi, sans framework', 'foot.game': 'Mini-jeu',
-    'ctl.recruiterS': 'Recruteur', 'ctl.exploreT': 'Mode exploration : univers 3D, effets et démonstrations', 'ctl.recruiterT': 'Mode recruteur : lecture rapide et professionnelle',
-    'set.title': 'Réglages', 'set.anim': 'Animations', 'set.animFull': 'Complètes', 'set.animCalm': 'Réduites', 'set.recNote': 'Le mode recruteur réduit toujours les animations.',
-    'set.theme': 'Thème', 'set.thAuto': 'Automatique', 'set.thAutoD': 'Suit le mode clair ou sombre de votre appareil.', 'set.quality': 'Qualité graphique', 'set.qEco': 'Économique', 'set.qStd': 'Standard', 'set.qHigh': 'Haute', 'set.astro': 'Astronaute', 'set.right': 'À droite', 'set.left': 'À gauche', 'set.hidden': 'Masqué',
+    'ctl.exploreT': 'Mode exploration : univers 3D, effets et démonstrations',
+    'set.title': 'Réglages',
+    'set.theme': 'Thème', 'set.thAuto': 'Automatique', 'set.thAutoD': 'Suit le mode clair ou sombre de votre appareil.', 'set.astro': 'Astronaute', 'set.right': 'À droite', 'set.left': 'À gauche', 'set.hidden': 'Masqué',
     'set.sound': 'Son', 'set.soundOn': 'Effets sonores', 'set.saved': 'Vos choix sont enregistrés dans ce navigateur uniquement.', 'set.reset': 'Tout réinitialiser', 'set.done': 'Terminé',
     'hero.universe': 'Explorer mon univers', 'hero.cine': 'Découvrir mon parcours en 30 secondes',
-    'home.projLead': 'Trois projets représentatifs : objets connectés, microservices et Java concurrent.', 'home.projLead.rec': 'Les trois projets les plus représentatifs de mon profil.',
+    'home.projLead': 'Trois projets représentatifs : objets connectés, microservices et Java concurrent.',
     'home.allProjects': 'Voir les 10 projets', 'home.journeyTitle': 'De Nouakchott à Rabat', 'home.journeyLead': 'Sept étapes, de la licence à l\'ISCAE au stage de fin d\'études.',
     'home.journeyCta': 'Voir mon parcours complet', 'home.write': 'Écrire un message',
-    'proj.title.rec': 'Projets sélectionnés', 'proj.lead': 'Chaque projet a sa fiche : problème, ma contribution, architecture, résultats vérifiables et démonstration quand elle existe.', 'proj.perso': 'Projet personnel', 'proj.open': 'Voir l\'étude de cas',
-    'sk.title.rec': 'Compétences', 'lang.title.rec': 'Langues', 'contact.title.rec': 'Me contacter', 'contact.lead.rec': 'Disponible pour un stage de fin d\'études (PFE) en 2027. Je réponds rapidement par e-mail.',
-    'gh.title.rec': 'Activité GitHub', 'voy.title.rec': 'Parcours', 'edu.title.rec': 'Formation', 'exp.title.rec': 'Expérience professionnelle',
+    'proj.lead': 'Chaque projet a sa fiche : problème, ma contribution, architecture, résultats vérifiables et démonstration quand elle existe.', 'proj.perso': 'Projet personnel', 'proj.open': 'Voir l\'étude de cas',
+   
+   
     'm.details': 'Détails du projet', 'm.shots': 'Captures et démonstration', 'm.stories': 'Décisions techniques',
     'prof.title': 'Que souhaitez-vous découvrir ?', 'prof.lead': 'Choisissez un profil pour voir les contenus les plus utiles pour vous. Tout le reste reste accessible.',
     'prof.none': 'Choisissez un profil ci-dessus, ou explorez librement.', 'prof.reset': 'Effacer le profil', 'prof.share': 'Lien de ce parcours', 'prof.copied': 'Lien copié',
@@ -69,17 +69,17 @@
     'nav.journey': 'Journey', 'nav.more': 'More', 'nav.skills': 'Skills', 'nav.edu': 'Education', 'nav.github': 'GitHub activity', 'nav.stories': 'How I solve problems',
     'nav.journal': 'Logbook', 'nav.docs': 'Documents and CV', 'nav.terminal': 'Terminal', 'nav.universe': 'Explore my universe', 'nav.contact': 'Contact', 'nav.cv': 'CV',
     'nav.search': 'Search', 'nav.settings': 'Settings', 'foot.nav': 'Footer', 'foot.made': 'Designed and coded by me, no framework', 'foot.game': 'Mini-game',
-    'ctl.recruiterS': 'Recruiter', 'ctl.exploreT': 'Exploration mode: 3D universe, effects and demos', 'ctl.recruiterT': 'Recruiter mode: quick, professional reading',
-    'set.title': 'Settings', 'set.anim': 'Animations', 'set.animFull': 'Full', 'set.animCalm': 'Reduced', 'set.recNote': 'Recruiter mode always reduces animations.',
-    'set.theme': 'Theme', 'set.thAuto': 'Automatic', 'set.thAutoD': 'Follows your device\'s light or dark mode.', 'set.quality': 'Graphics quality', 'set.qEco': 'Economy', 'set.qStd': 'Standard', 'set.qHigh': 'High', 'set.astro': 'Astronaut', 'set.right': 'Right', 'set.left': 'Left', 'set.hidden': 'Hidden',
+    'ctl.exploreT': 'Exploration mode: 3D universe, effects and demos',
+    'set.title': 'Settings',
+    'set.theme': 'Theme', 'set.thAuto': 'Automatic', 'set.thAutoD': 'Follows your device\'s light or dark mode.', 'set.astro': 'Astronaut', 'set.right': 'Right', 'set.left': 'Left', 'set.hidden': 'Hidden',
     'set.sound': 'Sound', 'set.soundOn': 'Sound effects', 'set.saved': 'Your choices are stored in this browser only.', 'set.reset': 'Reset everything', 'set.done': 'Done',
     'hero.universe': 'Explore my universe', 'hero.cine': 'Discover my journey in 30 seconds',
-    'home.projLead': 'Three representative projects: connected devices, microservices and concurrent Java.', 'home.projLead.rec': 'The three projects that best represent my profile.',
+    'home.projLead': 'Three representative projects: connected devices, microservices and concurrent Java.',
     'home.allProjects': 'See all 10 projects', 'home.journeyTitle': 'From Nouakchott to Rabat', 'home.journeyLead': 'Seven steps, from my bachelor\'s at ISCAE to my final-year internship.',
     'home.journeyCta': 'See my full journey', 'home.write': 'Write a message',
-    'proj.title.rec': 'Selected projects', 'proj.lead': 'Each project has its own page: problem, my contribution, architecture, verifiable results and a demo when there is one.', 'proj.perso': 'Personal project', 'proj.open': 'Read the case study',
-    'sk.title.rec': 'Skills', 'lang.title.rec': 'Languages', 'contact.title.rec': 'Contact me', 'contact.lead.rec': 'Available for a final-year internship (PFE) in 2027. I reply quickly by email.',
-    'gh.title.rec': 'GitHub activity', 'voy.title.rec': 'Journey', 'edu.title.rec': 'Education', 'exp.title.rec': 'Professional experience',
+    'proj.lead': 'Each project has its own page: problem, my contribution, architecture, verifiable results and a demo when there is one.', 'proj.perso': 'Personal project', 'proj.open': 'Read the case study',
+   
+   
     'm.details': 'Project details', 'm.shots': 'Screenshots and demo', 'm.stories': 'Technical decisions',
     'prof.title': 'What would you like to discover?', 'prof.lead': 'Pick a profile to see the most useful content for you. Everything else stays one click away.',
     'prof.none': 'Pick a profile above, or explore freely.', 'prof.reset': 'Clear profile', 'prof.share': 'Link to this path', 'prof.copied': 'Link copied',
@@ -124,17 +124,17 @@
     'nav.journey': 'المسار', 'nav.more': 'المزيد', 'nav.skills': 'المهارات', 'nav.edu': 'التكوين', 'nav.github': 'نشاط GitHub', 'nav.stories': 'كيف أحلّ المشكلات',
     'nav.journal': 'دفتر الرحلة', 'nav.docs': 'الوثائق والسيرة', 'nav.terminal': 'الطرفية', 'nav.universe': 'استكشف كوني', 'nav.contact': 'تواصل', 'nav.cv': 'السيرة',
     'nav.search': 'بحث', 'nav.settings': 'الإعدادات', 'foot.nav': 'تذييل الصفحة', 'foot.made': 'صمّمته وبرمجته بنفسي، دون إطار عمل', 'foot.game': 'لعبة صغيرة',
-    'ctl.recruiterS': 'مُوظِّف', 'ctl.exploreT': 'وضع الاستكشاف: كون ثلاثي الأبعاد ومؤثرات وعروض', 'ctl.recruiterT': 'وضع المُوظِّف: قراءة سريعة ومهنية',
-    'set.title': 'الإعدادات', 'set.anim': 'الحركة', 'set.animFull': 'كاملة', 'set.animCalm': 'مخفّفة', 'set.recNote': 'وضع المُوظِّف يخفّف الحركة دائمًا.',
-    'set.theme': 'المظهر', 'set.thAuto': 'تلقائي', 'set.thAutoD': 'يتبع الوضع الفاتح أو الداكن لجهازك.', 'set.quality': 'جودة الرسوم', 'set.qEco': 'اقتصادية', 'set.qStd': 'عادية', 'set.qHigh': 'عالية', 'set.astro': 'رائد الفضاء', 'set.right': 'يمينًا', 'set.left': 'يسارًا', 'set.hidden': 'مخفي',
+    'ctl.exploreT': 'وضع الاستكشاف: كون ثلاثي الأبعاد ومؤثرات وعروض',
+    'set.title': 'الإعدادات',
+    'set.theme': 'المظهر', 'set.thAuto': 'تلقائي', 'set.thAutoD': 'يتبع الوضع الفاتح أو الداكن لجهازك.', 'set.astro': 'رائد الفضاء', 'set.right': 'يمينًا', 'set.left': 'يسارًا', 'set.hidden': 'مخفي',
     'set.sound': 'الصوت', 'set.soundOn': 'المؤثرات الصوتية', 'set.saved': 'تُحفظ اختياراتك في هذا المتصفح فقط.', 'set.reset': 'إعادة ضبط الكل', 'set.done': 'تم',
     'hero.universe': 'استكشف كوني', 'hero.cine': 'اكتشف مساري في 30 ثانية',
-    'home.projLead': 'ثلاثة مشاريع تمثّلني: أجهزة متصلة وخدمات مصغّرة وجافا متزامنة.', 'home.projLead.rec': 'المشاريع الثلاثة الأكثر تمثيلًا لملفي.',
+    'home.projLead': 'ثلاثة مشاريع تمثّلني: أجهزة متصلة وخدمات مصغّرة وجافا متزامنة.',
     'home.allProjects': 'عرض المشاريع العشرة', 'home.journeyTitle': 'من نواكشوط إلى الرباط', 'home.journeyLead': 'سبع محطات، من الإجازة في ISCAE إلى تدريب نهاية الدراسة.',
     'home.journeyCta': 'مساري كاملًا', 'home.write': 'اكتب رسالة',
-    'proj.title.rec': 'مشاريع مختارة', 'proj.lead': 'لكل مشروع صفحته: المشكلة ومساهمتي والبنية والنتائج القابلة للتحقق وعرض تجريبي إن وُجد.', 'proj.perso': 'مشروع شخصي', 'proj.open': 'دراسة الحالة',
-    'sk.title.rec': 'المهارات', 'lang.title.rec': 'اللغات', 'contact.title.rec': 'تواصل معي', 'contact.lead.rec': 'متاح لتدريب نهاية الدراسة (PFE) في 2027. أردّ بسرعة عبر البريد الإلكتروني.',
-    'gh.title.rec': 'نشاط GitHub', 'voy.title.rec': 'المسار', 'edu.title.rec': 'التكوين', 'exp.title.rec': 'الخبرة المهنية',
+    'proj.lead': 'لكل مشروع صفحته: المشكلة ومساهمتي والبنية والنتائج القابلة للتحقق وعرض تجريبي إن وُجد.', 'proj.perso': 'مشروع شخصي', 'proj.open': 'دراسة الحالة',
+   
+   
     'm.details': 'تفاصيل المشروع', 'm.shots': 'لقطات وعرض', 'm.stories': 'القرارات التقنية',
     'prof.title': 'ماذا تريد أن تكتشف؟', 'prof.lead': 'اختر ملفًا لترى المحتوى الأنسب لك. يبقى كل شيء آخر في متناولك.',
     'prof.none': 'اختر ملفًا أعلاه، أو تجوّل بحرية.', 'prof.reset': 'مسح الملف', 'prof.share': 'رابط هذا المسار', 'prof.copied': 'تم نسخ الرابط',
@@ -202,7 +202,6 @@
   const R = (id, url, t, d) => ({ id, url, t, d });
   K.reco = {
     cv: R('cv', '/cv-seyid-cheikh.pdf', { fr: 'Télécharger le CV', en: 'Download the CV', ar: 'تنزيل السيرة' }, { fr: 'PDF, sans numéro de téléphone.', en: 'PDF, without phone number.', ar: 'ملف PDF دون رقم هاتف.' }),
-    rec: R('rec', '/?mode=recruteur', { fr: 'Activer le mode recruteur', en: 'Switch to recruiter mode', ar: 'تفعيل وضع المُوظِّف' }, { fr: 'Le profil en 30 secondes : disponibilité, formation, expériences.', en: 'The profile in 30 seconds: availability, education, experience.', ar: 'الملف في 30 ثانية: التوفّر والتكوين والخبرات.' }),
     journey: R('journey', '/parcours/', { fr: 'Parcours et expériences', en: 'Journey and experience', ar: 'المسار والخبرات' }, { fr: 'Licence ISCAE, stages NIC.mr et Syskat, Master UM5.', en: 'ISCAE bachelor, NIC.mr and Syskat internships, UM5 Master.', ar: 'إجازة ISCAE وتدريبات NIC.mr وSyskat وماستر UM5.' }),
     contact: R('contact', '/contact/', { fr: 'Me contacter', en: 'Contact me', ar: 'تواصل معي' }, { fr: 'Formulaire, e-mail et LinkedIn.', en: 'Form, email and LinkedIn.', ar: 'النموذج والبريد وLinkedIn.' }),
     arch: R('arch', '/laboratoires/architecture/?scn=tournois#lab', { fr: 'Architecture microservices', en: 'Microservices architecture', ar: 'بنية الخدمات المصغّرة' }, { fr: 'Gateway, Eureka, Config Server et Feign, requête par requête.', en: 'Gateway, Eureka, Config Server and Feign, request by request.', ar: 'Gateway وEureka وConfig Server وFeign، طلبًا بطلب.' }),
@@ -219,7 +218,7 @@
     journal: R('journal', '/journal/', { fr: 'Journal de bord', en: 'Logbook', ar: 'دفتر الرحلة' }, { fr: 'Articles techniques.', en: 'Technical articles.', ar: 'مقالات تقنية.' }),
   };
   K.profiles = {
-    rh: ['cv', 'rec', 'journey', 'contact'],
+    rh: ['cv', 'journey', 'master', 'contact'],
     eng: ['arch', 'tournois', 'stories', 'play'],
     iot: ['iotlab', 'irrigation', 'mqttStory', 'stories'],
     data: ['datalab', 'bi', 'master', 'journal'],

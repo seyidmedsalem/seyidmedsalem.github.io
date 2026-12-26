@@ -166,8 +166,7 @@
       cam.aspect = w / h; cam.updateProjectionMatrix();
     }
     size(); addEventListener('resize', size);
-    addEventListener('qualitychange', () => { size(); makeStars(); });
-    let last = performance.now(), time = 0, running = true, mapT = 0;
+      let last = performance.now(), time = 0, running = true, mapT = 0;
     function frame(now) {
       if (!running) return;
       const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;

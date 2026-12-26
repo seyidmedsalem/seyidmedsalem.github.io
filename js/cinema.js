@@ -3,7 +3,7 @@
    - Toute l'image est une fonction du temps T : la pause, la reprise et la barre de progression en découlent.
    - Textes, projets, technologies et villes viennent de window.CONTENT : rien n'est recopié ici.
    - Terre 3D en Three.js avec les textures du site ; carte plate si WebGL manque ou en qualité « Économique » choisie.
-   - Animations réduites ou mode recruteur : mêmes scènes, sans mouvement. */
+   - Animations réduites : mêmes scènes, sans mouvement. */
 (() => {
   const A = window.APP, K = window.CONTENT, { esc, L } = A;
   const VQ = ((document.currentScript && document.currentScript.src) || '').split('?')[1] || '';
@@ -75,7 +75,7 @@
       `<div class="cn-globe"><canvas role="img" aria-label="${esc(tx('map'))}"></canvas><div class="cn-flat" hidden></div>${city('nkc', v[0])}${city('rba', v[3])}</div>`,
       `<div class="cn-mid cn-tech"><h2>${esc(tx('tech'))}</h2><ul class="cn-logos">${techs.map(([n, i]) => `<li><i class="logo" style="--src:url(/assets/icons/${i}.svg)"></i><span dir="ltr">${esc(n)}</span></li>`).join('')}</ul><ul class="cn-dom">${K.skills.map(s => `<li style="--c:${s.c}"><i></i>${esc(L(s.n))}</li>`).join('')}</ul></div>`,
       `<div class="cn-mid cn-projs"><h2>${esc(tx('proj'))}</h2><div class="cn-cards">${feat.map(p => { const m = shot(p); return `<article style="--c:${p.c[0]}"><div class="vis">${m ? `<img src="${esc(m.src)}" alt="${esc(L(m.alt))}">` : archMini(p)}</div><h3>${esc(L(p.t))}</h3><p class="tg" dir="ltr">${p.tags.slice(0, 4).map(esc).join(' · ')}</p><div class="ac"><a href="/projets/${p.slug}/">${esc(tx('caseS'))}</a><a href="https://github.com/seyidmedsalem/${p.repo}">${esc(tx('code'))}</a>${p.lab ? `<a href="/laboratoires/architecture/?scn=${p.lab}#lab">${esc(tx('lab'))}</a>` : ''}</div></article>`; }).join('')}</div></div>`,
-      `<div class="cn-mid cn-end"><svg class="cn-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg#sac"/></svg><p class="cn-badge"><i></i>${esc(A.t('rh.avail'))}</p><h2>${esc(A.t('rec.availV'))}</h2><p class="cn-sub">${esc(A.t('rec.eduV'))}</p><div class="cn-cta"><a class="btn gold" href="${A.cv()}" download>${IC.cv}<span>${esc(A.t('hero.ctaCV'))}</span></a><a class="btn" href="/contact/">${IC.mail}<span>${esc(A.t('hero.ctaContact'))}</span></a></div></div>`
+      `<div class="cn-mid cn-end"><svg class="cn-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg?v=6#sac"/></svg><p class="cn-badge"><i></i>${esc(A.t('rh.avail'))}</p><h2>${esc(A.t('rec.availV'))}</h2><p class="cn-sub">${esc(A.t('rec.eduV'))}</p><div class="cn-cta"><a class="btn gold" href="${A.cv()}" download>${IC.cv}<span>${esc(A.t('hero.ctaCV'))}</span></a><a class="btn" href="/contact/">${IC.mail}<span>${esc(A.t('hero.ctaContact'))}</span></a></div></div>`
     ];
   }
 
@@ -174,10 +174,9 @@
   /* ---------- préparation (feuille de style, Three.js, textures) ---------- */
   let cssP; const css = () => cssP || (cssP = new Promise((ok, ko) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/css/cinema.css' + (VQ ? '?' + VQ : ''); l.onload = ok; l.onerror = () => { cssP = null; l.remove(); ko(new Error('cinema.css')); }; document.head.appendChild(l); }));
   const img = s => new Promise((ok, ko) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = () => ko(new Error(s)); i.src = s; });
-  /* sur téléphone la qualité « Économique » est automatique : elle évite la 3D au chargement des pages, pas ici, où le
-     visiteur a demandé la présentation. Si elle a été choisie dans les réglages, elle est respectée. */
+  /* le visiteur a demandé la présentation : la 3D est là, même sur téléphone, sauf sans WebGL ou en économie de données */
   const webgl = () => { try { const g = document.createElement('canvas').getContext('webgl'); if (!g) return false; const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch (e) { return false; } };
-  const flatOnly = () => !webgl() || A.store.get('quality') === 'eco' || !!(navigator.connection && navigator.connection.saveData);
+  const flatOnly = () => !webgl() || !!(navigator.connection && navigator.connection.saveData);
 
   /* ---------- lecteur ---------- */
   let live = null;

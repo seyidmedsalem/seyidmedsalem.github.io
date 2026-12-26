@@ -35,16 +35,12 @@
     const add = (g, title, sub, act, extra) => out.push({ g, title, sub: sub || '', act, key: norm([title, sub, extra || ''].join(' ')) });
     /* commandes */
     ['fr', 'en', 'ar'].filter(l => l !== A.lang).forEach(l => add('cmd', { fr: 'Français', en: 'English', ar: 'العربية' }[l], T('Changer la langue', 'Change language', 'تغيير اللغة'), () => A.applyLang(l), 'langue language lang ' + l + ' ' + { fr: 'francais french فرنسية', en: 'anglais english انجليزية', ar: 'arabe arabic عربية' }[l]));
-    add('cmd', A.isRec() ? T('Quitter le mode recruteur', 'Leave recruiter mode', 'مغادرة وضع المُوظِّف') : T('Activer le mode recruteur', 'Switch to recruiter mode', 'تفعيل وضع المُوظِّف'),
-      T('Version compacte, à lire ou à imprimer', 'Compact version, to read or print', 'نسخة مختصرة للقراءة أو الطباعة'), () => A.setRec(!A.isRec()), 'recruteur recruiter rh mode imprimer');
-    add('cmd', A.motion() ? T('Réduire les animations', 'Reduce animations', 'تقليل الحركات') : T('Réactiver les animations', 'Turn animations back on', 'إعادة تفعيل الحركات'),
-      '', () => A.setCalm(A.motion()), 'animation motion calme');
     add('cmd', T('Télécharger le CV (PDF)', 'Download the CV (PDF)', 'تنزيل السيرة الذاتية (PDF)'), '', A.cv(), 'cv resume pdf curriculum');
     add('cmd', T('Copier l\'adresse e-mail', 'Copy the email address', 'نسخ البريد الإلكتروني'), '', () => navigator.clipboard && navigator.clipboard.writeText(A.mailAddr()), 'mail email courriel');
     add('cmd', T('Ouvrir l\'assistant SEYID AI', 'Open the SEYID AI assistant', 'فتح المساعد SEYID AI'), T('Questions sur le profil, sans envoi de données', 'Questions about the profile, no data sent', 'أسئلة عن الملف الشخصي دون إرسال بيانات'),
       () => A.load('/js/assistant.js').then(() => window.SeyidAI && SeyidAI.open()), 'assistant ai chat question aide help');
-    add('cmd', T('Réglages d\'affichage', 'Display settings', 'إعدادات العرض'), T('Langue, mode, animations, qualité', 'Language, mode, animations, quality', 'اللغة والوضع والحركات والجودة'),
-      () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres qualite');
+    add('cmd', T('Réglages d\'affichage', 'Display settings', 'إعدادات العرض'), T('Langue, thème et son', 'Language, theme and sound', 'اللغة والمظهر والصوت'),
+      () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres theme son');
     /* pages du menu */
     const P = [['/', 'nav.home'], ['/projets/', 'nav.projects'], ['/explorer/', 'nav.explorer'], ['/laboratoires/', 'nav.labsAll'], ['/parcours/', 'nav.journey'],
       ['/competences/', 'nav.skills'], ['/etudes-techniques/', 'nav.stories'], ['/journal/', 'nav.journal'], ['/terminal/', 'nav.terminal'], ['/contact/', 'nav.contact']];

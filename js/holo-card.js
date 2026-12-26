@@ -131,7 +131,7 @@
       <div class="holo-in">
         <section class="holo-face holo-front" aria-label="${esc(L(S.face))}" ${flipped ? 'hidden' : ''}>
           <div class="holo-shine" aria-hidden="true"></div>
-          <div class="holo-top"><svg class="holo-logo" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg#sac"/></svg><span class="holo-chip" aria-hidden="true"></span></div>
+          <div class="holo-top"><svg class="holo-logo" viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg?v=6#sac"/></svg><span class="holo-chip" aria-hidden="true"></span></div>
           <h3 class="holo-name">Seyid Ahmedsalem Cheikh</h3>
           <p class="holo-role">${esc(L(S.role))}</p>
           <p class="holo-line">${esc(L(S.edu))}</p>

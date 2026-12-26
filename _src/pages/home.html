@@ -1,76 +1,146 @@
-<header class="hero" id="top">
-  <div class="hero-txt">
-    <p class="badge"><i aria-hidden="true"></i><span data-i18n="hero.badge"></span></p>
-    <h1><span dir="ltr"><span class="nm">Seyid</span> <span class="nm">Ahmedsalem</span> <span class="nm">Cheikh</span></span></h1>
-    <p class="job" data-i18n="hero.job"></p>
+<div class="voyage" id="recit">
+<div class="vs-w" aria-hidden="true"><div class="vs"><div class="vs-lab" dir="ltr"><span>Client</span><span>Gateway</span><span>Orders</span><span>Products</span><span>Customers</span></div></div></div>
+
+<section class="ouv" id="accueil" aria-labelledby="nom-h"><i id="top"></i>
+  <div class="ouv-t">
+    <h1 id="nom-h" dir="ltr"><span class="nm">Seyid</span> <span class="nm">Ahmedsalem</span> <span class="nm">Cheikh</span></h1>
+    <p class="job" data-i18n-html="hh.job"></p>
     <p class="lead" data-i18n="hero.intro"></p>
-    <div class="btns">
-      <a class="btn" href="/projets/" data-i18n="hero.ctaProjects"></a>
-      <a class="btn alt cv" href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></svg><span class="cv-l" data-i18n="hero.ctaCV"></span><span class="cv-s" data-i18n="hero.ctaCVs"></span></a>
-    </div>
-    <p class="quick"><a href="https://github.com/seyidmedsalem" rel="me">GitHub</a><a href="https://www.linkedin.com/in/seyid-cheikh/" rel="me">LinkedIn</a><a data-mail href="mailto:seyidahmedsalem@gmail.com" data-i18n="hero.mail"></a><button type="button" class="linkbtn rec-only" data-print data-i18n="ctl.print"></button></p>
+    <p class="liens"><a href="https://github.com/seyidmedsalem" rel="me">GitHub <i aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/seyid-cheikh/" rel="me">LinkedIn <i aria-hidden="true"></i></a><a href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><span data-i18n="hero.ctaCVs"></span> <i aria-hidden="true"></i></a></p>
   </div>
-  <div class="hero-side">
-    <div class="phones" aria-hidden="true"><img class="ph p1" src="/assets/projets/mes-depenses/accueil.webp" width="640" height="1399" alt="" decoding="async"><img class="ph p2" src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" decoding="async"><img class="ph p3" src="/assets/projets/mes-depenses/statistiques.webp" width="640" height="1399" alt="" decoding="async"></div>
-    <aside id="recap" class="rec-only"><h2 data-i18n="rec.title"></h2><dl id="recdl"></dl></aside>
-  </div>
-</header>
-<div class="dunes" aria-hidden="true"></div>
+  <a class="dec" href="#about"><span data-i18n="mx.dec"></span><i aria-hidden="true"></i></a>
+</section>
 
-<section class="band soft" id="projets">
-  <div class="wrap">
-    <span class="emo big" aria-hidden="true">🛠️</span><h2 data-i18n="home.projT"></h2>
-    <p class="lead" data-i18n="home.projS"></p>
-    <div class="pgrid lineup">
-      <a class="pcard" href="{{slug:irrigation}}">{{shot:irrigation}}<span class="pc-in"><h3 class="ptitle"><span class="emo" aria-hidden="true">💧</span> <span data-i18n="pjt.irrigation"></span></h3><span class="pc-d" data-i18n="pjs.irrigation"></span><span class="pc-t">ESP32 · MQTT · React</span><span class="go"><span class="g-m" data-i18n="home.discover"></span><span class="g-t" data-i18n="home.touch"></span> <i aria-hidden="true">→</i></span></span></a>
-      <a class="pcard" href="{{slug:odeurs}}">{{shot:odeurs}}<span class="pc-in"><h3 class="ptitle"><span class="emo" aria-hidden="true">👃</span> <span data-i18n="pjt.odeurs"></span></h3><span class="pc-d" data-i18n="pjs.odeurs"></span><span class="pc-t">FastAPI · Random Forest · SwiftUI</span><span class="go"><span class="g-m" data-i18n="home.discover"></span><span class="g-t" data-i18n="home.touch"></span> <i aria-hidden="true">→</i></span></span></a>
-      <a class="pcard" href="{{slug:tournois}}">{{shot:tournois}}<span class="pc-in"><h3 class="ptitle"><span class="emo" aria-hidden="true">🏆</span> <span data-i18n="pjt.tournois"></span></h3><span class="pc-d" data-i18n="pjs.tournois"></span><span class="pc-t">Spring Boot · Spring Cloud · Docker</span><span class="go"><span class="g-m" data-i18n="home.discover"></span><span class="g-t" data-i18n="home.touch"></span> <i aria-hidden="true">→</i></span></span></a>
-    </div>
-    <p class="more-link"><a class="tlink" href="/projets/"><span data-i18n="home.allP"></span> <i aria-hidden="true">→</i></a></p>
+<section class="ap" id="about" aria-labelledby="ap-h">
+  <div class="ap-in">
+    <h2 id="ap-h" data-i18n="ab.t"></h2>
+    <p class="ap-t" data-i18n="ab.p1"></p>
+    <p class="ap-t" data-i18n="ab.p2"></p>
+    <dl class="faits" id="faits"></dl>
   </div>
 </section>
 
-<section class="band" id="phrase">
-  <div class="wrap"><p class="state"><span data-i18n="home.state"></span></p>{{part:frise}}</div>
+<section class="sav" id="expertises" aria-labelledby="xp-h">
+  <i class="sav-m" id="exp-frontend" style="--i:0"></i><i class="sav-m" id="exp-backend" style="--i:1"></i><i class="sav-m" id="exp-mobile" style="--i:2"></i><i class="sav-m" id="exp-devops" style="--i:3"></i><i class="sav-m" id="exp-ia" style="--i:4"></i><i class="sav-m" id="exp-iot" style="--i:5"></i>
+  <div class="sav-in">
+    <h2 id="xp-h" data-i18n="mx.exp"></h2>
+    <ol class="sav-l">
+    <li class="xi xi-frontend" data-k="frontend">
+      <h3><a href="#exp-frontend">Frontend</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.frontend"></p><p class="xi-t" dir="ltr"><span>JavaScript</span><i> / </i><span>React</span><i> / </i><span>TypeScript</span><i> / </i><span>Tailwind</span><i> / </i><span>HTML</span><i> / </i><span>CSS</span></p><p class="xi-p"><a href="{{slug:irrigation}}" data-pj="irrigation" data-i18n="pjn.irrigation"></a><a href="{{slug:odeurs}}" data-pj="odeurs" data-i18n="pjn.odeurs"></a></p></div></div>
+    </li>
+    <li class="xi xi-backend" data-k="backend">
+      <h3><a href="#exp-backend">Backend</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.backend"></p><p class="xi-t" dir="ltr"><span>Java</span><i> / </i><span>Spring Boot</span><i> / </i><span>Spring Cloud</span><i> / </i><span>Node.js</span><i> / </i><span>Python</span><i> / </i><span>FastAPI</span><i> / </i><span>Laravel</span></p><p class="xi-p"><a href="{{slug:ecommerce}}" data-pj="ecommerce" data-i18n="pjn.ecommerce"></a><a href="{{slug:tournois}}" data-pj="tournois" data-i18n="pjn.tournois"></a><a href="{{slug:irrigation}}" data-pj="irrigation" data-i18n="pjn.irrigation"></a></p></div></div>
+    </li>
+    <li class="xi xi-mobile" data-k="mobile">
+      <h3><a href="#exp-mobile">Mobile</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.mobile"></p><p class="xi-t" dir="ltr"><span>Swift</span><i> / </i><span>SwiftUI</span><i> / </i><span>Kotlin</span><i> / </i><span>Flutter</span></p><p class="xi-p"><a href="{{slug:examai}}" data-pj="examai" data-i18n="pjn.examai"></a><a href="{{slug:depenses}}" data-pj="depenses" data-i18n="pjn.depenses"></a><a href="{{slug:odeurs}}" data-pj="odeurs" data-i18n="pjn.odeurs"></a></p></div></div>
+      <div class="devs">
+    <a class="dev" href="{{slug:depenses}}"><img src="/assets/projets/mes-depenses/accueil.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"><span class="dev-n" data-i18n="pjt.depenses"></span></a>
+    <a class="dev big" href="{{slug:examai}}"><img src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"><span class="dev-n" data-i18n="pjt.examai"></span></a>
+    <a class="dev watch" href="{{slug:odeurs}}"><span class="wface"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></span><span class="dev-n" data-i18n="pjt.odeurs"></span></a>
+  </div>
+    </li>
+    <li class="xi xi-devops" data-k="devops">
+      <h3><a href="#exp-devops">DevOps</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.devops"></p><p class="xi-t" dir="ltr"><span>Docker</span><i> / </i><span>GitHub Actions</span><i> / </i><span>Maven</span><i> / </i><span>Cloudflare</span></p><p class="xi-p"><a href="{{slug:ecommerce}}" data-pj="ecommerce" data-i18n="pjn.ecommerce"></a><a href="{{slug:tournois}}" data-pj="tournois" data-i18n="pjn.tournois"></a><a href="{{slug:irrigation}}" data-pj="irrigation" data-i18n="pjn.irrigation"></a></p></div></div>
+    </li>
+    <li class="xi xi-ia" data-k="ia">
+      <h3><a href="#exp-ia"><span data-i18n="xs.iaN"></span></a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.ia"></p><p class="xi-t" dir="ltr"><span>scikit-learn</span><i> / </i><span>Gemini</span><i> / </i><span>Machine Learning</span><i> / </i><span>Data Mining</span></p><p class="xi-p"><a href="{{slug:odeurs}}" data-pj="odeurs" data-i18n="pjn.odeurs"></a><a href="{{slug:examai}}" data-pj="examai" data-i18n="pjn.examai"></a></p></div></div>
+    </li>
+    <li class="xi xi-iot" data-k="iot">
+      <h3><a href="#exp-iot">IoT</a></h3>
+      <div class="xi-b"><div><p data-i18n="xs.iot"></p><p class="xi-t" dir="ltr"><span>ESP32</span><i> / </i><span>C++</span><i> / </i><span>MQTT</span><i> / </i><span>WebSocket</span></p><p class="xi-p"><a href="{{slug:irrigation}}" data-pj="irrigation" data-i18n="pjn.irrigation"></a><a href="{{slug:odeurs}}" data-pj="odeurs" data-i18n="pjn.odeurs"></a></p></div></div>
+    </li>
+    </ol>
+    <p class="sav-g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></p>
+  </div>
+</section>
+</div>
+
+<section class="cp" id="projets">
+  <div class="wrap pi">
+    <div class="pi-h"><h2 data-i18n="pi.t"></h2><p class="lead" data-i18n="pi.l"></p></div>
+    <label class="pick" for="pfsel"><span data-i18n="pf.label"></span><select id="pfsel"></select></label>
+    <div class="pfilters" id="pfilters" role="group" data-i18n-aria="pf.label"></div>
+    <div class="pi-g"><div class="pi-l" id="projs"></div><div class="pi-v" aria-hidden="true"></div></div>
+    <p class="pcount" id="pcount" role="status"></p>
+  </div>
+  <h3 class="wrap pi-s" data-i18n="pi.s"></h3>
+
+  <article class="pj pj-o"><canvas class="pj-c" aria-hidden="true"></canvas><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.odeurs"></h4><p class="pj-d" data-i18n="cp.o1"></p><p class="pj-k">FastAPI · Random Forest · SwiftUI</p><a class="tlink" href="{{slug:odeurs}}" data-pj="odeurs"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.oN"></p></div>
+    <div class="pj-v" aria-hidden="true"><div class="iph"><img src="/assets/projets/bibliotheque-odeurs/ios-widget.webp" width="721" height="470" alt="" loading="lazy" decoding="async"></div><div class="wat"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></div></div></div></article>
+
+  <article class="pj pj-i"><div class="wrap pj-in"><div class="pj-v"><canvas class="pj-c" aria-hidden="true"></canvas><p class="hum" aria-hidden="true"><b>58</b><i>%</i><span data-i18n="cp.hum"></span><em></em></p></div><div class="pj-t"><h4 data-i18n="pjt.irrigation"></h4><p class="pj-d" data-i18n="cp.i1"></p><p class="pj-k">ESP32 · MQTT · Node.js · React</p><a class="tlink" href="{{slug:irrigation}}" data-pj="irrigation"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a><figure class="fw" dir="ltr"><pre><span data-l=busy><i>332</i>if (<b>pumpActive</b>) return;</span><span class="g">⋯</span><span data-l=test><i>340</i>if (currentSoilMoisture &gt; 0 &amp;&amp;</span><span data-l=test><i></i>    currentSoilMoisture &lt; <b>humidityThreshold</b>) {</span><span class="g">⋯</span><span data-l=start><i>344</i>  startPump(12000, <q>Seuil automatique atteint</q>);</span><span><i>345</i>}</span></pre><figcaption data-i18n="cp.src"></figcaption></figure><p class="pj-n" data-i18n="cp.iN"></p></div></div></article>
+
+  <article class="pj pj-e"><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.examai"></h4><p class="pj-d" data-i18n="cp.e1"></p><p class="pj-k">SwiftUI · Kotlin · Cloudflare</p><a class="tlink" href="{{slug:examai}}" data-pj="examai"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.eN"></p></div>
+    <div class="pj-v" aria-hidden="true"><div class="sheet3"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><b data-i18n="cp.pdf"></b></div><div class="mob l"><img src="/assets/projets/exam-ai/qcm.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div><div class="mob r"><img src="/assets/projets/exam-ai/cartes.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div><div class="mob c"><img src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div></div></div></article>
+
+  <article class="pj pj-m"><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.ecommerce"></h4><p class="pj-d" data-i18n="cp.m1"></p><p class="pj-k">Spring Boot · OpenFeign · Docker</p><a class="tlink" href="{{slug:ecommerce}}" data-pj="ecommerce"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.mN"></p></div>
+    <div class="pj-v"><div class="iso"></div><div class="iso-b"><button type="button" class="chip" data-req="order" data-i18n="cp.bO"></button><button type="button" class="chip" data-req="list" data-i18n="cp.bP"></button><p class="iso-s" role="status"></p></div></div></div></article>
+
 </section>
 
-<section class="band" id="pres">
+<section class="band" id="competences"><i id="skills"></i>
   <div class="wrap">
-    <h2 data-i18n="proj.closeT"></h2>
-    {{part:closer}}
+    <div class="co-h"><div><h2 data-i18n="co.title"></h2><p class="lead" data-i18n="co.lead"></p></div>
+    <div class="co-seg" role="group" data-i18n-aria="co.view"><button type="button" aria-pressed="true" data-co="map" data-i18n="co.map"></button><button type="button" aria-pressed="false" data-co="list" data-i18n="co.list"></button></div></div>
+    <div class="sky" id="sky-map"></div>
+    <div class="sky-list" hidden>{{part:skills}}</div>
+    <p class="more-link"><a class="tlink" href="/competences/"><span data-i18n="sk4.all"></span> <i aria-hidden="true">→</i></a></p>
   </div>
 </section>
 
 <section class="band" id="parcours">
   <div class="wrap">
-    <span class="emo big" aria-hidden="true">🎓</span><h2 data-i18n="tl.title"></h2>
-    <ol class="tl"><li><time data-i18n="tl.1y"></time><div><h3 data-i18n="tl.1t"></h3><p data-i18n="tl.1o"></p></div></li><li><time data-i18n="tl.5y"></time><div><h3 data-i18n="tl.5t"></h3><p data-i18n="tl.5o"></p></div></li><li><time data-i18n="tl.2y"></time><div><h3 data-i18n="tl.2t"></h3><p data-i18n="tl.2o"></p></div></li><li><time data-i18n="tl.3y"></time><div><h3 data-i18n="tl.3t"></h3><p data-i18n="tl.3o"></p></div></li><li><time data-i18n="tl.4y"></time><div><h3 data-i18n="tl.4t"></h3><p data-i18n="tl.4o"></p></div></li></ol>
+    <h2 data-i18n="ci.title"></h2>
+    <p class="lead" data-i18n="ci.lead"></p>
+    <ol class="cir"><li><time data-i18n="tl.4y"></time><h3 data-i18n="tl.4t"></h3><p data-i18n="tl.4o"></p></li><li><time data-i18n="tl.3y"></time><h3 data-i18n="tl.3t"></h3><p data-i18n="tl.3o"></p><div data-x="2"></div></li><li><time data-i18n="tl.2y"></time><h3 data-i18n="tl.2t"></h3><p data-i18n="tl.2o"></p><div data-x="1"></div></li><li><time data-i18n="tl.1y"></time><h3 data-i18n="tl.1t"></h3><p data-i18n="tl.1o"></p><div data-x="m"></div></li><li><time data-i18n="tl.5y"></time><h3 data-i18n="tl.5t"></h3><p data-i18n="tl.5o"></p><div data-x="0"></div></li><li class="end"><time>2027</time><h3 data-i18n="ci.next"></h3><p data-i18n="ci.team"></p><a class="btn" href="#contact"><span data-i18n="ct.cta"></span> <i aria-hidden="true">→</i></a></li></ol>
     <p class="more-link"><a class="tlink" href="/parcours/"><span data-i18n="tl.all"></span> <i aria-hidden="true">→</i></a></p>
   </div>
 </section>
 
-<section class="band" id="skills">
+<section class="band" id="lab"><i id="labo"></i>
   <div class="wrap">
-    <span class="emo big" aria-hidden="true">💡</span><h2 data-i18n="sk4.title"></h2>
-    {{part:skills}}
-    <p class="more-link"><a class="tlink" href="/competences/"><span data-i18n="sk4.all"></span> <i aria-hidden="true">→</i></a></p>
+    <h2 data-i18n="la.title"></h2>
+    <p class="lead" data-i18n="la.lead"></p>
+    <div class="lab">
+      <div class="lab-l" role="tablist" aria-orientation="vertical" data-i18n-aria="la.list"><button type="button" role="tab" id="lt-term" aria-controls="lab-v" aria-selected="true" tabindex="0" data-lab="term"><span data-i18n="ex.term"></span></button><button type="button" role="tab" id="lt-arch" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="arch"><span data-i18n="nav.lab"></span></button><button type="button" role="tab" id="lt-play" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="play"><span data-i18n="nav.play"></span></button><button type="button" role="tab" id="lt-data" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="data"><span data-i18n="nav.data"></span></button><button type="button" role="tab" id="lt-ai" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="ai"><span data-i18n="ex.ai"></span></button><button type="button" role="tab" id="lt-gh" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="gh"><span data-i18n="ex.gh"></span></button><button type="button" role="tab" id="lt-jr" aria-controls="lab-v" aria-selected="false" tabindex="-1" data-lab="jr"><span data-i18n="ex.jr"></span></button></div>
+      <div class="lab-v" id="lab-v" role="tabpanel" aria-labelledby="lt-term">
+        <div class="lab-s"><canvas aria-hidden="true" hidden></canvas><div class="lab-t" id="terminal">{{part:terminal}}</div></div>
+        <div class="lab-f"><p data-for="term"><span data-i18n="ex.termD"></span><a class="btn sm alt" href="/terminal/" data-vue="ex.term"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="arch" hidden><span data-i18n="lbs.arch"></span><a class="btn sm alt" href="/laboratoires/architecture/" data-vue="nav.lab"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="play" hidden><span data-i18n="lbs.play"></span><a class="btn sm alt" href="/laboratoires/playground/" data-vue="nav.play"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="data" hidden><span data-i18n="lbs.data"></span><a class="btn sm alt" href="/laboratoires/data/" data-vue="nav.data"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="ai" hidden><span data-i18n="ex.aiD"></span><button type="button" class="btn sm alt" data-ai><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></button></p><p data-for="gh" hidden><span data-i18n="ex.ghD"></span><a class="btn sm alt" href="/competences/#activite" data-vue="gh.title"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="jr" hidden><span data-i18n="ex.jrD"></span><a class="btn sm alt" href="/journal/" data-vue="nav.journal"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band fx" id="terminal">
-  <div class="wrap">
-    <span class="emo big" aria-hidden="true">💻</span><h2 data-i18n="term.homeT"></h2>
-    <p class="lead" data-i18n="term.homeS"></p>
-    {{part:terminal}}
-    <p class="more-link"><a class="tlink" href="/terminal/"><span data-i18n="term.full"></span> <i aria-hidden="true">→</i></a></p>
-  </div>
-</section>
-
-<section class="band" id="contact">
-  <div class="wrap ct">
-    <span class="emo big wave" aria-hidden="true">👋</span><h2 data-i18n="ct.title"></h2>
-    <p class="lead" data-i18n="ct.text"></p>
-    <div class="btns"><a class="btn" href="/contact/" data-i18n="ct.cta"></a></div>
-    <p class="quick"><a data-mail href="mailto:seyidahmedsalem@gmail.com">seyidahmedsalem@gmail.com</a><button type="button" class="linkbtn" data-copy-mail><span data-i18n="ctl.copyMail"></span></button><a href="https://github.com/seyidmedsalem">GitHub</a><a href="https://www.linkedin.com/in/seyid-cheikh/">LinkedIn</a></p>
+<section class="cx" id="contact" aria-labelledby="cx-h">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap cx-in">
+    <div class="cx-t">
+      <h2 id="cx-h" data-i18n="cx.t"></h2>
+      <p class="lead" data-i18n="contact.lead"></p>
+      <dl class="faits">
+        <div><dt data-i18n="f.email"></dt><dd><a data-mail href="mailto:seyidahmedsalem@gmail.com">seyidahmedsalem@gmail.com</a> <button type="button" class="linkbtn" data-copy-mail><span data-i18n="ctl.copyMail"></span></button></dd></div>
+        <div><dt data-i18n="mx.net"></dt><dd><a href="https://www.linkedin.com/in/seyid-cheikh/">LinkedIn</a><a href="https://github.com/seyidmedsalem">GitHub</a></dd></div>
+        <div><dt>CV</dt><dd><a href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf" data-i18n="hero.ctaCV"></a></dd></div>
+        <div><dt data-i18n="rec.locV"></dt><dd class="cx-h"><time id="rabat">--:--</time></dd></div>
+      </dl>
+      <svg class="cx-l" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="o" pathLength="1" d="M58.8 19.7A29 10.500 -22 1 1 5.200 44.300A29 10.500 -22 1 1 58.800 19.700"/><path class="a" pathLength="1" d="M21.500 23.600c-1.600-2.200-4.200-3-6.700-2.500-3 .600-4.800 3.400-3.500 5.900 1 1.900 3.600 2.700 5.800 3.400 2.600.900 4.700 2.900 3.900 5.800-.800 2.800-3.900 4.100-6.900 3.500-2.100-.400-3.800-1.500-5-3.100"/><path class="a" style="--i:1" pathLength="1" d="M25.400 43.600 32 20.400l6.600 23.200M28 35.600h8"/><path class="a" style="--i:2" pathLength="1" d="M55.600 25c-1.700-2.800-4.400-4.400-7.400-4.200-4.800.400-7.600 5-7.600 11.200s2.800 10.800 7.600 11.200c3 .200 5.700-1.400 7.400-4.200"/></g><circle class="s" cx="58.800" cy="19.700" r="1.900"/></svg>
+    </div>
+    <!-- Service d'envoi : _config/contact.json (voir _docs/GUIDE-formulaire.md) -->
+    <form id="form" novalidate data-endpoint="">
+      {{formnote}}
+      <div class="fld"><label for="nom" data-i18n="f.name"></label><input id="nom" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="nom-err"><p class="err" id="nom-err"></p></div>
+      <div class="fld"><label for="mail" data-i18n="f.email"></label><input id="mail" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="mail-err"><p class="err" id="mail-err"></p></div>
+      <div class="fld"><label for="sujet" data-i18n="f.subject"></label><select id="sujet" name="subject"><option value="Stage PFE" data-i18n="f.sPfe"></option><option value="Projet" data-i18n="f.sProj"></option><option value="Question" data-i18n="f.sQ"></option><option value="Autre" data-i18n="f.sOther"></option></select></div>
+      <div class="fld"><label for="msg" data-i18n="f.msg"></label><textarea id="msg" name="message" required minlength="10" maxlength="5000" aria-describedby="msg-err msgCount"></textarea><p class="err" id="msg-err"></p><p class="small" id="msgCount"></p></div>
+      <div class="hp" aria-hidden="true"><label for="hp">Ne pas remplir</label><input id="hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit" id="sendBtn"><span class="spin" aria-hidden="true"></span><span class="lbl" data-i18n="{{formsend}}"></span></button>
+      <div id="ok" class="fstatus" role="status" aria-live="polite"></div>
+      <p class="small" id="formPriv" data-i18n="{{formpriv}}"></p>
+    </form>
   </div>
 </section>

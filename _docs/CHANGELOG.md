@@ -1,5 +1,29 @@
 # Historique des versions
 
+## 6.1 — 26 décembre 2026
+
+- Accueil d'une seule page, en noir, blanc et bleu : ouverture, à propos, expertises, projets, compétences, parcours, laboratoire, contact. Les autres pages et leurs adresses ne changent pas.
+- Plus d'en-tête ni de barre du bas sur l'accueil : logo, thème et menu flottent seuls. Menu plein écran numéroté, au clavier comme au doigt.
+- Sculpture redessinée en blanc sur noir et en graphite sur blanc, impulsions bleues ; six expertises avec chacune sa forme.
+- Les dix projets dans un index filtrable, avec aperçu ; détails dans un panneau. Laboratoires ouverts dans un panneau. Formulaire de contact sur l'accueil.
+- Police Geist (titres et textes) et Geist Mono (informations techniques). Plus de doré, de métal ni de relief sur l'accueil.
+
+## 6.0 — 26 décembre 2026
+
+- Nouvelle direction « Connected Intelligence » : noir, blanc doux, champagne et titane ; grands titres élargis ; système de design complet (`css/tokens.css`, `css/system.css`).
+- Accueil : sphère 3D qui devient une carte ESP32, un réseau MQTT/API, un arbre de décision puis trois vraies applications. Le lien « Aller aux projets » permet de passer.
+- Quatre projets, quatre scènes : molécules et signaux, plante arrosée, cours qui se plie en cartes, microservices en volume. Les dix projets restent sur `/projets/`.
+- Compétences en constellation (accueil et `/competences/`), avec une liste classique ; parcours en circuit ; laboratoire de sept instruments, terminal compris ; dernière section « connexion » avec l'heure de Rabat et le logo tracé.
+- Émojis remplacés par des icônes dessinées ; logo, icônes et image de partage aux nouvelles couleurs.
+- Relief (demande du 26/12) : titres en lettres épaisses dont la tranche suit la souris et le défilement ; en-tête et barre du bas en plaque de métal ; boutons qui s'enfoncent.
+- iPhone et montre en vrai volume (`js/volume.js`, WebGL sans bibliothèque) avec les vraies captures : on les fait tourner au doigt ou à la souris, un clic ouvre le projet. Sans WebGL, les captures restent à plat.
+- Terminal refait d'après la vraie fenêtre du Mac (macOS 27, profil « Clear Dark ») : titre à gauche, fond ardoise, SF Mono, trois boutons qui marchent (fermer, réduire, agrandir), invite zsh, curseur en bloc ; plus de cadre autour, suggestions sous la fenêtre. Suggestions « constellation » et « jeu » retirées : elles n'ouvraient plus rien.
+- Réglages simplifiés : mode recruteur, animations et qualité graphique retirés partout (panneau, recherche, terminal, assistant, conseils de visite). Les anciens choix enregistrés sont effacés, `?mode=recruteur` ouvre le site normal, les animations suivent le réglage de l'appareil et la finesse des dessins se choisit seule.
+- Menu du haut : bouton « Accueil » avec une petite maison, dans les trois langues.
+- Téléphone tourné à l'horizontale : texte à gauche, scène à droite.
+- Corrections : la page ne bouge plus quand on ferme une fenêtre, flèches de galerie visibles sur mobile, cartes des études techniques, note du Data Lab, polices non bloquantes.
+- Dunes, phrase et cartes « Regardez de plus près » retirées de l'accueil (la dernière reste sur `/projets/`).
+
 ## 5.0 — 26 décembre 2026
 
 - Nouvelle identité « Le trait » : dunes de soie dorée animées sur l'accueil (vent, reflet, caravane, réaction à la souris et au doigt), or sur noir en thème sombre, bronze sur blanc en thème clair.

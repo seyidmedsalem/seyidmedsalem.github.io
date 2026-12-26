@@ -88,10 +88,6 @@
       'The "How I solve problems" page details six technical decisions taken from the code of his repositories, with their limits.',
       'تعرض صفحة «كيف أحلّ المشكلات» ستة قرارات تقنية مأخوذة من شيفرة مستودعاته، مع حدودها.')),
       links: [link('/etudes-techniques/', t('nav.stories'))] }),
-    rec: () => ({ text: L(T('Le mode recruteur affiche une version sobre : titres professionnels, peu d\'animations, l\'essentiel en premier.',
-      'Recruiter mode shows a plain version: professional headings, few animations, essentials first.',
-      'يعرض وضع المُوظِّف نسخة بسيطة: عناوين مهنية وحركات قليلة والأهم أولاً.')),
-      links: [link('/?mode=recruteur', t('nav.home') + ' · ' + L(T('mode recruteur', 'recruiter mode', 'وضع المُوظِّف')))] }),
     hobbies: () => ({ text: L(T('Centres d\'intérêt : ', 'Interests: ', 'الاهتمامات: ')) + (K.hobbies[lg()] || []).join(lg() === 'ar' ? '، ' : ', ') + '.' }),
     privacy: () => ({ text: L(T('Rien n\'est envoyé : je fonctionne entièrement dans votre navigateur, sans service d\'IA externe. La conversation n\'est pas enregistrée et disparaît quand vous quittez la page.',
       'Nothing is sent: I run entirely in your browser, with no external AI service. The conversation is not saved and disappears when you leave the page.',
@@ -123,7 +119,6 @@
     location: ['ou habite', 'ou est', 'ville', 'pays', 'where', 'based', 'location', 'rabat', 'nouakchott', 'maroc', 'mauritan', 'اين', 'مدين', 'بلد', 'الرباط', 'نواكشوط'],
     labs: ['laborato', 'lab', 'labs', 'demo', 'simulat', 'data lab', 'kmeans', 'k-means', 'machine learning', 'مختبر', 'محاكا', 'عرض'],
     stories: ['probleme', 'resous', 'decision', 'etude technique', 'solve', 'problem', 'مشكل', 'قرار'],
-    rec: ['recruteur', 'recruiter', 'mode rh', 'وضع'],
     hobbies: ['loisir', 'hobb', 'passion', 'interet', 'interest', 'هواي', 'اهتمام'],
     privacy: ['donnee', 'privacy', 'envoy', 'enregistr', 'chatgpt', 'openai', 'api', 'data', 'sent', 'stored', 'saved', 'stock', 'confidential', 'خصوصي', 'بيانات', 'ترسل'],
     thanks: ['merci', 'thank', 'thx', 'شكرا', 'شكر']

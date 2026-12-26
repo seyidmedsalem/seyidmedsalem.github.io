@@ -36,6 +36,7 @@
   function opened(key, close) {
     if (layers.some(l => l.key === key)) return;
     layers.push({ key, close });
+    history.scrollRestoration = 'manual';   /* le retour vers cette entrée ne doit pas déplacer la page */
     history.pushState({ layer: key }, '');
   }
   function closed(key) {
@@ -45,6 +46,7 @@
     if (!leaving && history.state && history.state.layer === key) { ignorePop++; history.back(); }
   }
   addEventListener('popstate', () => {
+    if (!layers.length || layers.length === 1 && !ignorePop) setTimeout(() => { if (!layers.length) history.scrollRestoration = 'auto'; });
     if (ignorePop) { ignorePop--; return; }
     const top = layers.pop(); if (top) top.close();
   });

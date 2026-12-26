@@ -11,12 +11,11 @@ h2{font-size:18pt!important;border-bottom:1px solid #ccd;padding-bottom:2mm;marg
 p,li,dd,dt,span,b,small,time,a{color:#111!important}
 a{text-decoration:none}
 .quick a[href^="mailto"]::after,.quick a[href*="linkedin"]::after,.quick a[href*="github"]::after{content:" (" attr(href) ")";font-size:9pt}
-.glass,.proj,.exp,.edu,.tov>div,#recap{background:#fff!important;border:1px solid #ccd!important;backdrop-filter:none!important;color:#111!important}
+.glass,.proj,.exp,.edu,.tov>div{background:#fff!important;border:1px solid #ccd!important;backdrop-filter:none!important;color:#111!important}
 .grid,.exps,.edus{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4mm!important}
 .proj{transform:none!important;page-break-inside:avoid}
 .tags span,.badge{border:1px solid #99a!important;background:#fff!important;color:#111!important}
 .logo{background:#111!important}
-body:not(.rec) .rec-only{display:none!important}
 .btn{background:#fff!important;border:1px solid #99a!important}
 
 .tabbar,#nav,.pcard .art,.pcard .go,.hero .btns,.linkbtn,#stage,.hero canvas,.hero svg.pl,.foot{display:none!important}

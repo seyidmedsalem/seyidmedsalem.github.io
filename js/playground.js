@@ -120,7 +120,7 @@ private static double tempsTotal(Cabine c) {
     return total;
 }`;
   function demoElevator(vis, con) {
-    const N = 8, COL = ['var(--cyan)', 'var(--gold)', 'var(--mint)'], NOM = ['A', 'B', 'C'];
+    const N = 8, COL = ['var(--cyan)', 'var(--pr-http)', 'var(--pr-sql)'], NOM = ['A', 'B', 'C'];
     let cab, t, id, servis, montees, attente, strategie = 'predictive', auto = true;
     const init = () => { cab = COL.map((_, n) => ({ n, places: 4, etage: 0, y: 0, dir: 0, portes: false, aBord: [], attente: [] })); t = id = servis = montees = attente = 0; };
     const add = (from, dest) => { if (from === dest) return; const p = { id: id++, from, dest, t }, c = choisir(strategie, p, cab); c.attente.push(p); con(`P${p.id + 1} : ${from} → ${dest}, ${ui('cabin').toLowerCase()} ${NOM[c.n]}`, 'info'); draw(); };
@@ -373,8 +373,9 @@ private static double tempsTotal(Cabine c) {
   const host = $('#ide');
   let cur = null, inst = null, timer = 0, playing = false, files = [], tab = 0;
   function shell() {
+    const gi = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
     host.innerHTML = `<div class="ide-bar"><span class="dots"><i style="background:var(--coral)"></i><i style="background:var(--gold)"></i><i style="background:var(--mint)"></i></span><span class="title" id="ideTitle"></span>
-      <button type="button" class="run" id="ideRun">▶ ${esc(ui('run'))}</button><button type="button" id="idePause">❚❚ ${esc(ui('pause'))}</button><button type="button" id="ideStep">⏭ ${esc(ui('step'))}</button><button type="button" id="ideReset">↺ ${esc(ui('reset'))}</button><button type="button" id="ideFull" aria-pressed="false">⤢ ${esc(ui('full'))}</button></div>
+      <button type="button" class="run" id="ideRun">${gi('M8 5.500v13l10-6.500z')}${esc(ui('run'))}</button><button type="button" id="idePause">${gi('M9 6v12M15 6v12')}${esc(ui('pause'))}</button><button type="button" id="ideStep">${gi('M6 5.500v13l9-6.500zM18.500 6v12')}${esc(ui('step'))}</button><button type="button" id="ideReset">${gi('M5 12a7 7 0 1 0 2.300-5.200M5 4v4.500h4.500')}${esc(ui('reset'))}</button><button type="button" id="ideFull" aria-pressed="false">${gi('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}<span>${esc(ui('full'))}</span></button></div>
       <nav class="ide-ex" aria-label="${esc(ui('explorer'))}"><p class="ide-h">${esc(ui('explorer'))}</p>${DEMOS.map(d => `<button type="button" data-d="${d.id}">${ICON}${esc(ui(d.k))}</button>`).join('')}</nav>
       <div class="ide-main"><div class="ide-tabs" role="tablist" id="ideTabs"></div><p class="ide-note" id="ideNote"></p>
         <div class="ide-split"><pre class="ide-code" id="ideCode" tabindex="0"></pre><div class="ide-vis" id="ideVis"></div></div>
@@ -385,7 +386,7 @@ private static double tempsTotal(Cabine c) {
     /* sans API plein écran (iPhone) : on passe par le bouton de la page, qui a un repli en CSS */
     const pageFs = () => { const b = document.querySelector('[data-fullscreen]'); if (b) b.click(); };
     $('#ideFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.body.classList.contains('pseudo-fs')) pageFs(); else if (host.requestFullscreen) host.requestFullscreen().catch(pageFs); else pageFs(); };
-    document.addEventListener('fullscreenchange', () => { const b = $('#ideFull'); if (b) { const on = document.fullscreenElement === host; b.setAttribute('aria-pressed', on); b.textContent = '⤢ ' + ui(on ? 'exitFull' : 'full'); } });
+    document.addEventListener('fullscreenchange', () => { const b = $('#ideFull'); if (b) { const on = document.fullscreenElement === host; b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = ui(on ? 'exitFull' : 'full'); } });
     $('#ideTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { tab = +b.dataset.t; paintCode(); } };
   }
   const con = (m, cls = '') => { const c = $('#ideCon'); if (!c) return; const d = document.createElement('div'); d.className = cls; d.textContent = `[${new Date().toLocaleTimeString(A.locale())}] ${m}`; c.appendChild(d); while (c.children.length > 120) c.firstChild.remove(); c.scrollTop = c.scrollHeight; };
@@ -408,6 +409,5 @@ private static double tempsTotal(Cabine c) {
   let visible = true; new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting)).observe(host);
   shell(); open('elevator');
   A.onLang(() => { const id = cur && cur.id; shell(); open(id); });
-  A.onMode(on => { if (on) pause(); });
   A.mods.playground = { focus(scn) { open(scn || 'elevator'); } };
 })();

@@ -1,6 +1,6 @@
 /* « Mon voyage, de Nouakchott à Rabat » : Terre en Three.js (r128).
    Textures générées pour ce site à partir des contours Natural Earth (domaine public) : voir tools/make_earth.py.
-   Le rendu s'arrête hors écran, onglet caché ou en mode recruteur ; les ressources WebGL sont libérées en mode recruteur. */
+   Le rendu s'arrête hors écran ou onglet caché. */
 (function () {
   const A = window.APP, { esc, $ } = A, K = window.CONTENT;
   const STEPS = K.voyage, C = K.cities;
@@ -167,21 +167,19 @@
     };
   }
 
-  function start() { if (G || A.isRec()) return; G = !window.EARTH_3D && A.quality === 'eco' ? fallback(true) : (window.THREE && globe()) || fallback(); }
+  function start() { if (G) return; G = !window.EARTH_3D && A.quality === 'eco' ? fallback(true) : (window.THREE && globe()) || fallback(); }
   function show3d() {
     if (G) G.dispose(); G = null;
     $('#voyFallback').hidden = true; $('#earth').hidden = false;
     G = (window.THREE && globe()) || fallback(); if (G.focus) G.focus(cur);
   }
   addEventListener('themechange', () => G && G.theme && G.theme());
-  addEventListener('qualitychange', () => { if (G && G.lite && A.quality !== 'eco') show3d(); });
   /* la Terre (texture + géométrie, ~1 s de calcul sur téléphone) est construite après le chargement,
      quand le navigateur est libre : la page devient utilisable tout de suite */
   renderPanel(false);
   const later = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 300));
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
   A.onLang(() => { renderPanel(false); G && G.rerender(); });
-  A.onMode(on => { if (on) { stopAuto(); if (G) { G.dispose(); G = null; } } else { const c = $('#earth'); if (c && !c.hidden) { const n = c.cloneNode(true); c.replaceWith(n); } start(); } });
   addEventListener('motionchange', () => G && G.kick && G.kick());
   A.mods.voyage = { focus(i) { go(i || 0); } };
 })();
