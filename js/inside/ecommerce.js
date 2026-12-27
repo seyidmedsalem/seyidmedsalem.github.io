@@ -7,7 +7,7 @@
   const COUCHES = { ui: T('Frontend', 'Frontend', 'الواجهة'), gw: T('API Gateway', 'API Gateway', 'بوابة API'), sv: T('Services métier', 'Business services', 'خدمات العمل'), co: T('Communication entre services', 'Service-to-service calls', 'التواصل بين الخدمات'), bd: T('Base de données', 'Database', 'قاعدة البيانات'), re: T('Réponse utilisateur', 'User response', 'رد المستخدم') };
   (window.INSIDE = window.INSIDE || { ordre: [], projets: {} }).ordre.push('ecommerce');
   INSIDE.projets.ecommerce = {
-    nom: T('E-commerce', 'E-commerce', 'المتجر'), sous: T('en microservices', 'microservices', 'خدمات مصغّرة'), repo: 'https://github.com/seyidmedsalem/ecommerce-microservices-springboot', fiche: '/projets/ecommerce-microservices/',
+    nom: T('E-commerce', 'E-commerce', 'المتجر'), sous: T('en microservices', 'microservices', 'خدمات مصغّرة'), repo: 'https://github.com/seyidmedsalem/ecommerce-microservices-springboot', fiche: '/#projet/ecommerce-microservices',
     titre: T('Derrière un clic.', 'Behind one click.', 'ما وراء النقرة.'), texte: T('Découvrez ce qui se passe entre votre écran et la base de données.', 'See what happens between your screen and the database.', 'اكتشف ما يحدث بين شاشتك وقاعدة البيانات.'),
     bouton: T('Simuler une commande', 'Simulate an order', 'محاكاة طلب'), note: T('Démonstration locale : aucune commande, aucun paiement, aucune donnée envoyée.', 'Local demo: no order, no payment, no data sent.', 'عرض محلي: لا طلب ولا دفع ولا بيانات تُرسل.'),
     etat0: { stock: 25, num: 1, q: 1, coche: 0 }, facade: 'boutique', couches: COUCHES,

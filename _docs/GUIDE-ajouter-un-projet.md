@@ -25,4 +25,4 @@ Dans `js/content-stories.js`, ajoutez un objet avec `proj` égal à l'`id` du pr
 
 ## 4. Générer
 
-`python3 _tools/build.py` crée `projets/<slug>/index.html` et l'ajoute au plan du site.
+`python3 _tools/build.py` ajoute le projet : sa fiche s'ouvre sur l'accueil, à l'adresse `/#projet/<slug>`.

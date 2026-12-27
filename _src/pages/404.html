@@ -1,11 +1,53 @@
-<section class="band page-top" id="p404">
-  <div class="wrap">
-    <h1 data-i18n="e404.title"></h1>
-    <p class="lead" data-i18n="e404.lead"></p>
-    <div class="btns"><a class="btn" href="/" data-i18n="nav.home"></a><a class="btn alt" href="/projets/" data-i18n="nav.projects"></a><button type="button" class="btn alt" data-search><span data-i18n="nav.search"></span></button></div>
-  </div>
-</section>
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page introuvable | Seyid Ahmedsalem Cheikh</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/assets/brand/favicon-accueil.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon-accueil-32.png" sizes="32x32" type="image/png">
 <script>
-/* anciens chemins éventuels : /projet/<slug> ou /projects/<slug> vers /projets/<slug>/ */
-(function(){var m=location.pathname.match(/^\/(?:projet|projects?)\/([\w-]+)\/?$/);if(m)location.replace('/projets/'+m[1]+'/'+location.search);})();
+/* anciens chemins éventuels : /projet/<nom> ou /projects/<nom> ouvrent la fiche du projet */
+(function(){var m=location.pathname.match(/^\/(?:projet|projects?|projets)\/([\w-]+)\/?$/);if(m)location.replace('/#projet/'+m[1])})();
 </script>
+<style>
+:root{--fond:#050505;--ciel:#0b1b45;--encre:#f5f7fb;--doux:#aeb9d0;--d1:#101d40;--d2:#0a1430;--d3:#050a1b;--bleu:#5b9bff}
+:root[data-theme=lunar]{--fond:#eef3fc;--ciel:#c9dcff;--encre:#0a1020;--doux:#3a4763;--d1:#dbe6fa;--d2:#c3d4f3;--d3:#a9c1ea;--bleu:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-content:center;background:radial-gradient(90% 70% at 74% 8%,var(--ciel),transparent 70%) var(--fond);color:var(--encre);font-family:Geist,Inter,"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{position:relative;z-index:1;padding:24px clamp(24px,7vw,112px) 34vh;max-width:920px}
+h1{margin:0 0 16px;font-size:clamp(2.1rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+[lang=ar] h1{letter-spacing:0;line-height:1.3}
+p{margin:0 0 28px;color:var(--doux);font-size:1.0625rem;line-height:1.55;max-width:44ch}
+a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#2563eb;color:#fff;text-decoration:none;font-weight:500}
+a:hover{background:#1d4ed8}
+a:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+svg{position:fixed;inset:auto 0 0;width:100%;height:46vh;display:block}
+.fil{fill:none;stroke:var(--bleu);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:trace 2.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.fil{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">Cette page s'est perdue dans les dunes.</h1>
+  <p id="p">L'adresse n'existe pas ou a changé.</p>
+  <a id="a" href="/">Revenir à l'accueil</a>
+</main>
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="var(--d1)" d="M0 190C190 92 330 118 520 176S860 246 1200 104V420H0Z"/>
+  <path fill="var(--d2)" d="M0 292C240 222 420 196 640 262S1010 322 1200 236V420H0Z"/>
+  <path class="fil" pathLength="1" d="M300 420C380 356 560 372 610 316S560 262 640 236 800 224 842 201"/>
+  <path fill="var(--d3)" d="M0 372C260 338 520 402 760 384S1060 346 1200 362V420H0Z"/>
+</svg>
+<script>
+/* même langue et même thème que le reste du site */
+(function(){var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},d=document.documentElement,q=new URLSearchParams(location.search).get('lang'),l=/^(fr|en|ar)$/.test(q)?q:g('lang'),
+T={en:['This page got lost in the dunes.','The address does not exist or has changed.','Back to the home page','Page not found'],ar:['ضاعت هذه الصفحة بين الكثبان.','العنوان غير موجود أو تغيّر.','العودة إلى الرئيسية','الصفحة غير موجودة']}[l];
+if(T){d.lang=l;d.dir=l==='ar'?'rtl':'ltr';['t','p','a'].forEach(function(i,k){document.getElementById(i).textContent=T[k]});document.title=T[3]+' | Seyid Ahmedsalem Cheikh'}
+var t=g('theme');if(t==='lunar'||(t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))d.dataset.theme='lunar'})();
+</script>
+</body>
+</html>

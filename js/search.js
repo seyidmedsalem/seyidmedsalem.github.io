@@ -1,6 +1,5 @@
 /* Palette de recherche et de commandes (Cmd/Ctrl + K, « / », bouton loupe).
-   Tout est local : l'index est construit à partir du contenu déjà chargé (pages, projets, laboratoires,
-   études techniques, recommandations) ; aucune requête n'est envoyée. Les études sont chargées à la demande. */
+   Tout est local : l'index est construit à partir du contenu déjà chargé (commandes, parties de la page, projets) ; aucune requête n'est envoyée. */
 (function () {
   const A = window.APP, K = window.CONTENT;
   const { t, L, esc } = A;
@@ -13,19 +12,9 @@
     count: T('{n} résultat(s)', '{n} result(s)', '{n} نتيجة'),
     close: T('Fermer la recherche', 'Close search', 'إغلاق البحث'),
     g: {
-      cmd: T('Commandes', 'Commands', 'أوامر'), sect: T('Sur cette page', 'On this page', 'في هذه الصفحة'), page: T('Pages', 'Pages', 'الصفحات'), proj: T('Projets', 'Projects', 'المشاريع'),
-      lab: T('Laboratoires', 'Labs', 'المختبرات'), story: T('Études techniques', 'Technical stories', 'الدراسات التقنية')
+      cmd: T('Commandes', 'Commands', 'أوامر'), sect: T('Sur cette page', 'On this page', 'في هذه الصفحة'), page: T('Pages', 'Pages', 'الصفحات'), proj: T('Projets', 'Projects', 'المشاريع')
     }
   };
-  const DL = [
-    ['kmeans', 'K-Means', T('Regroupement non supervisé', 'Unsupervised clustering', 'تجميع غير مُوجَّه')],
-    ['knn', 'KNN', T('Classification par voisinage', 'Nearest-neighbour classification', 'تصنيف بالجيران')],
-    ['linreg', T('Régression linéaire', 'Linear regression', 'الانحدار الخطي'), T('Moindres carrés, descente de gradient', 'Least squares, gradient descent', 'المربعات الصغرى والنزول التدريجي')],
-    ['tree', T('Arbre de décision', 'Decision tree', 'شجرة القرار'), T('Gini, entropie, surapprentissage', 'Gini, entropy, overfitting', 'جيني والإنتروبيا والإفراط في التعلّم')],
-    ['confusion', T('Matrice de confusion', 'Confusion matrix', 'مصفوفة الالتباس'), T('Précision, rappel, F1', 'Precision, recall, F1', 'الدقة والاستدعاء وF1')],
-    ['apriori', 'Apriori', T('Règles d\'association', 'Association rules', 'قواعد الارتباط')],
-    ['bi', T('Mini tableau de bord BI', 'Mini BI dashboard', 'لوحة ذكاء أعمال مصغّرة'), T('Indicateurs, tendances, export CSV', 'KPIs, trends, CSV export', 'مؤشرات واتجاهات وتصدير CSV')]
-  ];
   const lx = v => typeof v === 'string' ? v : L(v);
   /* normalisation : minuscules, sans accents latins ni voyelles courtes arabes, alif unifié */
   const norm = s => String(s || '').replace(/\u00a0/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
@@ -47,20 +36,12 @@
       [['about', 'ab.t'], ['projets', 'hp.t'], ['expertises', 'xp.t'], ['competences', 'co.title'], ['parcours', 'ci.title'], ['lab', 'la.t'], ['commits', 'vc.t'], ['contact', 'mc.contact']].forEach(([id, k]) => { const h = document.querySelector('#' + id + ' h2,#' + id + ' h1'); if (h) add('sect', h.textContent.trim(), '', () => A.aller(id), id); });
     } else add('cmd', T('Réglages d\'affichage', 'Display settings', 'إعدادات العرض'), T('Langue, thème et son', 'Language, theme and sound', 'اللغة والمظهر والصوت'),
       () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres theme son');
-    /* pages du menu */
-    const P = [['/', 'nav.home'], ['/projets/', 'nav.projects'], ['/explorer/', 'nav.explorer'], ['/laboratoires/', 'nav.labsAll'], ['/parcours/', 'nav.journey'],
-      ['/competences/', 'nav.skills'], ['/etudes-techniques/', 'nav.stories'], ['/journal/', 'nav.journal'], ['/terminal/', 'nav.terminal'], ['/contact/', 'nav.contact']];
-    if (document.querySelector('a[href="/documents/"]')) P.push(['/documents/', 'nav.docs']);
-    P.forEach(([u, k]) => add('page', t(k), u, u));
+    /* les deux autres pages du site */
+    add('page', t('dz.tout'), '', '/complet/', 'complet version detaillee detailed');
     add('page', 'Inside My Code', T('Entrer dans mes applications, en 3D', 'Step inside my applications, in 3D', 'الدخول إلى تطبيقاتي بالأبعاد الثلاثة'), '/inside/', 'inside explore 3d');
     /* projets */
     const home = A.page === 'home' && A.fiche, liste = home ? K.accueil.ordre.map(id => K.projects.find(p => p.id === id)) : K.projects || [];
-    liste.forEach(p => add('proj', L(p.t), L(p.d), home ? () => { const f = () => A.fiche(p.id); if (window.VERRE) VERRE.sortir(f); else f(); } : '/projets/' + p.slug + '/', p.id + ' ' + (p.tags || []).join(' ') + ' ' + (p.stack || []).map(lx).join(' ')));
-    /* laboratoires et modules du Data Lab */
-    (K.labs || []).forEach(l => add('lab', L(l.t), L(l.d), l.url, (l.tags || []).join(' ')));
-    DL.forEach(([id, n, d]) => add('lab', 'Data Lab · ' + lx(n), lx(d), '/laboratoires/data/?module=' + id, id));
-    /* études techniques (si déjà chargées) */
-    (K.stories || []).forEach(s => add('story', L(s.t), L(s.tag), '/etudes-techniques/#' + s.id, L(s.ctx)));
+    liste.forEach(p => add('proj', L(p.t), L(p.d), home ? () => { const f = () => A.fiche(p.id); if (window.VERRE) VERRE.sortir(f); else f(); } : '/#projet/' + p.slug, p.id + ' ' + (p.tags || []).join(' ') + ' ' + (p.stack || []).map(lx).join(' ')));
     return out;
   }
 
@@ -77,7 +58,7 @@
   }
 
   let dlg, input, list, info, all = [], shown = [], cur = 0, lastFocus;
-  const ORDER = A.page === 'home' ? ['cmd', 'sect', 'proj', 'page', 'lab', 'story'] : ['cmd', 'page', 'proj', 'lab', 'story'];
+  const ORDER = ['cmd', 'sect', 'proj', 'page'];
 
   function build() {
     dlg = document.createElement('dialog');
@@ -147,7 +128,6 @@
     input.value = q || '';
     if (!dlg.open) dlg.showModal();
     render(); input.focus();
-    if (!K.stories) A.load('/js/content-stories.js').then(() => { if (dlg.open) { all = items(); render(); } }).catch(() => {});
   }
   window.Palette = { open, close };
 })();

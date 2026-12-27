@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 8.2 — 27 décembre 2026 — Un site plus simple
+
+- Anciennes pages retirées : Projets et ses 10 fiches, Parcours, Compétences, Contact, Documents, Explorer, Terminal, Journal, Études techniques et les laboratoires. Restent l'accueil, la version détaillée (`/complet/`) et `/inside/`.
+- Les fiches projets s'ouvrent sur l'accueil, avec leur adresse (`/#projet/exam-ai`). Les 24 anciennes adresses mènent à la bonne partie de l'accueil.
+- Recherche, terminal et assistant ne proposent plus que ce qui existe. Page d'erreur refaite en noir, blanc et bleu.
+- Fichiers devenus inutiles supprimés (scripts, styles, textures) : tout est dans `backups/portfolio-v8.1-traversee.zip`.
+
 ## 8.1 — 27 décembre 2026 — « La traversée », décors et interactions
 
 - Travail de Codex : oasis avec palmiers et reflets, ville de pierre, route, Rabat (tour Hassan, pont, tour moderne) ; dessin dans le sable, carte postale de Nouakchott, question d'exemple, match simulé, commande `nouakchott`. La scène de l'arrosage devient celle des tournois.

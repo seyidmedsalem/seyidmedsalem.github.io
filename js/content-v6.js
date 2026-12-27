@@ -62,7 +62,6 @@
     'mx.lab': ['Laboratoire', 'Lab', 'المختبر'],
     'mx.top': ['Seyid Cheikh, retour au début', 'Seyid Cheikh, back to top', 'Seyid Cheikh، العودة إلى البداية'],
     'mx.dec': ['Découvrir', 'Discover', 'اكتشف'],
-    'mx.page': ['Ouvrir la page', 'Open the page', 'فتح الصفحة'],
     'mx.close': ['Fermer', 'Close', 'إغلاق'],
     'mx.net': ['Réseaux', 'Networks', 'الشبكات'],
     'ab.t': ['Derrière le code.', 'Behind the code.', 'ما وراء الكود.'],
@@ -136,7 +135,7 @@
     'co.title': ['Mes compétences.', 'My skills.', 'مهاراتي.'],
     'co.lead': ['Touchez une technologie : ses liens et ses projets apparaissent.', 'Tap a technology to reveal its links and projects.', 'المس تقنية لتظهر روابطها ومشاريعها.'],
     'co.map': ['Constellation', 'Constellation', 'كوكبة'], 'co.list': ['Liste', 'List', 'قائمة'], 'co.view': ['Affichage des compétences', 'Skills view', 'عرض المهارات'],
-    'co.none': ['Pas de projet public associé.', 'No public project attached.', 'لا يوجد مشروع عام مرتبط.'], 'co.lab': ['Voir le Data Lab', 'Open the Data Lab', 'فتح مختبر البيانات'],
+    'co.none': ['Pas de projet public associé.', 'No public project attached.', 'لا يوجد مشروع عام مرتبط.'],
     'co.f.back': ['Backend', 'Backend', 'الواجهة الخلفية'], 'co.f.front': ['Frontend', 'Frontend', 'الواجهة الأمامية'], 'co.f.mob': ['Mobile', 'Mobile', 'الهاتف'], 'co.f.ia': ['IA et données', 'AI and data', 'الذكاء الاصطناعي والبيانات'], 'co.note': ['Machine Learning, Data Mining et BI : étudiés pendant mon Master.', 'Machine Learning, Data Mining and BI: studied in my Master\'s.', 'التعلّم الآلي والتنقيب في البيانات وذكاء الأعمال: درستُها في الماستر.'], 'co.f.iot': ['IoT', 'IoT', 'إنترنت الأشياء'], 'co.f.db': ['Bases de données', 'Databases', 'قواعد البيانات'], 'co.f.ops': ['DevOps', 'DevOps', 'DevOps'],
 
     /* parcours */
@@ -166,7 +165,7 @@
 
     /* laboratoire */
     'la.title': ['Le laboratoire.', 'The laboratory.', 'المختبر.'],
-    'la.lead': ['Sept instruments qui fonctionnent vraiment, dans votre navigateur.', 'Seven instruments that really work, in your browser.', 'سبع أدوات تعمل فعلًا داخل متصفحك.'],
+    'la.lead': ['Un terminal, un assistant et mon activité GitHub, dans votre navigateur.', 'A terminal, an assistant and my GitHub activity, in your browser.', 'طرفية ومساعد ونشاطي على GitHub، داخل متصفحك.'],
     'in.aria': ['Inside My Code : entrer dans mes applications, en 3D', 'Inside My Code: step inside my applications, in 3D', 'Inside My Code: الدخول إلى تطبيقاتي بالأبعاد الثلاثة'],     'la.list': ['Instruments', 'Instruments', 'الأدوات'], 'la.open': ['Ouvrir', 'Open', 'فتح'],
     'la.q': ['Quels projets utilisent Spring Boot ?', 'Which projects use Spring Boot?', 'ما المشاريع التي تستخدم Spring Boot؟'],
     'la.r': ['E-commerce, Tournois sportifs et Gestion de pharmacie.', 'E-commerce, Sports tournaments and Pharmacy management.', 'التجارة الإلكترونية والبطولات الرياضية وإدارة الصيدلية.'],

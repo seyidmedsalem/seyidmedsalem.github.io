@@ -107,7 +107,7 @@
       [...list.children].forEach(x => x.classList.toggle('sel', x === c)); const n0 = [...list.children].indexOf(c), nb = Math.max(1, list.children.length - 1);
       if (window.FOND) FOND.vers('projets', (n0 % 2 ? .05 : -.05), (n0 / nb - .5) * .42, [.16, -.10, .05, -.18][n0 % 4]);   /* la lumière suit le choix */
       const n = v.cloneNode(true); [n, ...n.querySelectorAll('.wait')].forEach(e => e.classList.remove('wait')); n.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); [...view.children].forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 320); }); 
-      const p = K.projects.find(x => k === '/projets/' + x.slug + '/'), ch = p && K.accueil.chaines[p.id] || [], z = document.createElement('div'); z.className = 'pv'; z.append(n); if (ch.length) z.insertAdjacentHTML('beforeend', `<ol class="pv-c" dir="ltr">${ch.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('')}</ol>`); z.style.setProperty('--nb', ch.length); view.append(z); cadre(view);
+      const p = K.projects.find(x => k === '#projet/' + x.slug), ch = p && K.accueil.chaines[p.id] || [], z = document.createElement('div'); z.className = 'pv'; z.append(n); if (ch.length) z.insertAdjacentHTML('beforeend', `<ol class="pv-c" dir="ltr">${ch.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('')}</ol>`); z.style.setProperty('--nb', ch.length); view.append(z); cadre(view);
     };
     ['pointerover', 'focusin'].forEach(e => list.addEventListener(e, x => show(x.target.closest('.pcard'))));
     const fresh = () => { cadre(list); [...list.children].forEach((c, i) => c.style.setProperty('--k', i)); cur = ''; show(list.children[0]); };
@@ -160,29 +160,4 @@
     const inner = k === 'm' ? K.sems.map(s => `<h4>${esc(s.n)} <small>${esc(L(s.lab))}</small></h4><ul>${s.mods.map(m => `<li>${esc(L(m[2]))}</li>`).join('')}</ul>`).join('') : `<ul>${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
     d.innerHTML = `<details${open1 ? ' open' : ''}><summary>${esc(t(k === 'm' ? 'ab.mods' : 'jn.more'))}</summary><div>${inner}</div></details>`;
   }));
-
-  /* ---------- panneaux : un laboratoire s'ouvre par-dessus l'accueil, avec toutes ses fonctions ; le lien garde sa propre adresse ---------- */
-  let pan = null, last = null;
-  const panel = (url, title, from) => {
-    if (!pan) {
-      pan = document.createElement('dialog'); pan.id = 'vue'; pan.className = 'vue'; pan.setAttribute('aria-labelledby', 'vueT'); body.append(pan);
-      pan.addEventListener('click', e => { if (e.target.closest('[data-close]')) pan.close(); });
-      pan.addEventListener('close', () => { pan.querySelector('iframe')?.remove(); if (last && last.isConnected) last.focus({ preventScroll: true }); });
-    }
-    last = from;
-    pan.innerHTML = `<div class="vue-h"><h2 id="vueT">${esc(title)}</h2><a class="tlink" href="${esc(url)}">${esc(t('mx.page'))} <i aria-hidden="true">→</i></a><button type="button" class="vue-x" data-close aria-label="${esc(t('mx.close'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="vue-c" aria-busy="true"></div>`;
-    const f = document.createElement('iframe'); f.name = 'sac-panneau'; f.title = title; const u = new URL(url, location.href); u.searchParams.set('lang', A.lang); u.searchParams.set('theme', TH.name); f.src = u;
-    f.addEventListener('load', () => {
-      try { const w = f.contentWindow, d = w.document; if (!d.body) return; w.dispatchEvent(new w.Event('themechange')); d.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !d.querySelector('dialog[open]')) pan.close(); });
-        /* un lien qui quitte le laboratoire s'ouvre dans la page, pas dans le panneau */
-        d.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || a.target === '_blank' || a.hasAttribute('download') || a.getAttribute('href')[0] === '#' || a.pathname === w.location.pathname) return; e.preventDefault(); location.href = a.href; });
-      } catch (x) { /* page d'erreur du navigateur : rien à régler */ }
-      f.classList.add('ok'); pan.querySelector('.vue-c').removeAttribute('aria-busy');
-    });
-    pan.querySelector('.vue-c').append(f); pan.showModal();
-  };
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[data-vue]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !('showModal' in HTMLDialogElement.prototype)) return;
-    e.preventDefault(); panel(a.getAttribute('href'), a.dataset.vue ? t(a.dataset.vue) : a.textContent.trim(), a);
-  });
 })();

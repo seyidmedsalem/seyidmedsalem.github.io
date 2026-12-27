@@ -47,5 +47,4 @@ Seul le CV en français existe. Un CV anglais (sans téléphone) pourrait être 
 
 ## 6. Articles du journal
 
-Les 7 brouillons de `_content/journal/` attendent votre relecture avant publication
-(voir le [guide](GUIDE-publier-un-article.md)).
+La page Journal a été retirée (8.2). Les 7 brouillons restent dans `_content/journal/`, non publiés sur le site.

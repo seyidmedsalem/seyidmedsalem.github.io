@@ -42,7 +42,6 @@
     'jr.toc': 'Sommaire', 'jr.share': 'Partager', 'jr.copied': 'Lien copié', 'jr.related': 'Articles associés', 'jr.min': '{n} min de lecture', 'jr.draft': 'Brouillon',
     'doc.title': 'Documents et CV', 'doc.lead': 'Les documents que j\'ai choisi de rendre publics. Les certifications et attestations seront ajoutées ici lorsqu\'elles seront disponibles.',
     'doc.view': 'Aperçu', 'doc.download': 'Télécharger', 'doc.verify': 'Vérifier', 'doc.close': 'Fermer l\'aperçu',
-    'e404.title': 'Cette page s\'est perdue dans l\'espace', 'e404.lead': 'L\'adresse n\'existe pas ou a changé. Revenez à l\'accueil, ou cherchez ce qui vous intéresse.',
     'f.subject': 'Objet', 'f.sPfe': 'Stage PFE 2027', 'f.sProj': 'Projet ou collaboration', 'f.sQ': 'Question', 'f.sOther': 'Autre', 'f.subjPrefix': 'Portfolio :',
     'f.errName': 'Indiquez votre nom (2 caractères minimum).', 'f.errMail': 'Indiquez une adresse e-mail valide, par exemple nom@domaine.com.', 'f.errMsg': 'Votre message doit contenir au moins 10 caractères.',
     'f.count': '{n} / {max} caractères', 'f.sendMail': 'Préparer l\'e-mail', 'f.notActive': 'L\'envoi direct n\'est pas encore activé : votre message s\'ouvrira, déjà rédigé, dans votre messagerie.',
@@ -97,7 +96,6 @@
     'jr.toc': 'Contents', 'jr.share': 'Share', 'jr.copied': 'Link copied', 'jr.related': 'Related articles', 'jr.min': '{n} min read', 'jr.draft': 'Draft',
     'doc.title': 'Documents and CV', 'doc.lead': 'The documents I chose to make public. Certifications and certificates will be added here when available.',
     'doc.view': 'Preview', 'doc.download': 'Download', 'doc.verify': 'Verify', 'doc.close': 'Close preview',
-    'e404.title': 'This page got lost in space', 'e404.lead': 'The address does not exist or has changed. Go back home, or search for what you need.',
     'f.subject': 'Subject', 'f.sPfe': 'PFE internship 2027', 'f.sProj': 'Project or collaboration', 'f.sQ': 'Question', 'f.sOther': 'Other', 'f.subjPrefix': 'Portfolio:',
     'f.errName': 'Enter your name (at least 2 characters).', 'f.errMail': 'Enter a valid email address, e.g. name@domain.com.', 'f.errMsg': 'Your message must be at least 10 characters long.',
     'f.count': '{n} / {max} characters', 'f.sendMail': 'Prepare the email', 'f.notActive': 'Direct sending is not enabled yet: your message will open, already written, in your email app.',
@@ -152,7 +150,6 @@
     'jr.toc': 'المحتويات', 'jr.share': 'مشاركة', 'jr.copied': 'تم نسخ الرابط', 'jr.related': 'مقالات ذات صلة', 'jr.min': '{n} د للقراءة', 'jr.draft': 'مسودة',
     'doc.title': 'الوثائق والسيرة', 'doc.lead': 'الوثائق التي اخترت نشرها. ستُضاف الشهادات هنا عند توفرها.',
     'doc.view': 'معاينة', 'doc.download': 'تنزيل', 'doc.verify': 'تحقّق', 'doc.close': 'إغلاق المعاينة',
-    'e404.title': 'ضاعت هذه الصفحة في الفضاء', 'e404.lead': 'العنوان غير موجود أو تغيّر. عد إلى الرئيسية أو ابحث عمّا يهمّك.',
     'f.subject': 'الموضوع', 'f.sPfe': 'تدريب PFE 2027', 'f.sProj': 'مشروع أو تعاون', 'f.sQ': 'سؤال', 'f.sOther': 'أخرى', 'f.subjPrefix': 'الموقع:',
     'f.errName': 'أدخل اسمك (حرفان على الأقل).', 'f.errMail': 'أدخل بريدًا إلكترونيًا صالحًا، مثل name@domain.com.', 'f.errMsg': 'يجب أن تحتوي رسالتك على 10 أحرف على الأقل.',
     'f.count': '{n} / {max} حرفًا', 'f.sendMail': 'تحضير البريد', 'f.notActive': 'الإرسال المباشر غير مفعّل بعد: ستُفتح رسالتك جاهزة في تطبيق البريد.',
@@ -170,58 +167,4 @@
     'dl.leadShort': '7 عروض تُحسب في متصفحك.', 'dl.title': 'مختبر البيانات', 'dl.lead': 'سبعة عروض في علم البيانات وذكاء الأعمال تُحسب مباشرة في متصفحك، مع الشيفرة الزائفة ومقابلها بلغة Python.',
     'dl.truth': 'عروض تعليمية توضّح مفاهيم الماستر (علم البيانات، التعلّم الآلي، ذكاء الأعمال). ليست مشاريع أكاديمية مُسلَّمة. البيانات وهمية ومولّدة هنا.',
   });
-
-  /* ---------- laboratoires ---------- */
-  K.labs = [
-    { id: 'arch', url: '/laboratoires/architecture/', c: 'var(--cyan)', t: { fr: 'Architecture Lab', en: 'Architecture Lab', ar: 'مختبر البنيات' },
-      d: { fr: 'Suivez une mesure ESP32 jusqu\'au tableau de bord (MQTT, SQLite, WebSocket) et une requête HTTP à travers Gateway, Eureka et Feign.', en: 'Follow an ESP32 reading to the dashboard (MQTT, SQLite, WebSocket) and an HTTP request through Gateway, Eureka and Feign.', ar: 'تتبّع قراءة ESP32 حتى لوحة التحكم (MQTT وSQLite وWebSocket) وطلب HTTP عبر Gateway وEureka وFeign.' },
-      tags: ['IoT', 'MQTT', 'Spring Cloud'], real: true },
-    { id: 'play', url: '/laboratoires/playground/', c: 'var(--violet)', t: { fr: 'Code Playground', en: 'Code Playground', ar: 'ساحة الأكواد' },
-      d: { fr: 'Un environnement façon IDE : ascenseur concurrent, tris comparés, client REST sur données fictives et structures de données.', en: 'An IDE-like space: concurrent elevator, sorting compared side by side, a REST client on fake data and data structures.', ar: 'بيئة تشبه محرر الأكواد: مصعد متزامن ومقارنة خوارزميات الترتيب وعميل REST على بيانات وهمية وبنى المعطيات.' },
-      tags: ['Java', 'Algorithmes', 'REST'], real: true },
-    { id: 'data', url: '/laboratoires/data/', c: 'var(--gold)', t: { fr: 'Data Lab', en: 'Data Lab', ar: 'مختبر البيانات' },
-      d: { fr: 'K-Means, KNN, régression, arbres de décision, matrice de confusion, Apriori et tableau de bord BI, avec calculs réels et code Python.', en: 'K-Means, KNN, regression, decision trees, confusion matrix, Apriori and a BI dashboard, with real computations and Python code.', ar: 'K-Means وKNN والانحدار وأشجار القرار ومصفوفة الالتباس وApriori ولوحة ذكاء أعمال، بحسابات حقيقية وشيفرة Python.' },
-      tags: ['Machine Learning', 'BI', 'Python'], real: false },
-  ];
-
-  /* ---------- documents publics (uniquement des fichiers réels destinés à être publics) ---------- */
-  K.documents = [
-    { id: 'cv-fr', type: 'cv', file: '/cv-seyid-cheikh.pdf', lang: 'fr',
-      t: { fr: 'Curriculum vitæ (français)', en: 'Résumé (French)', ar: 'السيرة الذاتية (بالفرنسية)' },
-      org: { fr: 'Seyid Ahmedsalem Cheikh', en: 'Seyid Ahmedsalem Cheikh', ar: 'سيد أحمد سالم الشيخ' },
-      d: { fr: 'Formation, stages, projets et compétences, sans numéro de téléphone.', en: 'Education, internships, projects and skills, without phone number.', ar: 'التكوين والتدريبات والمشاريع والمهارات، دون رقم هاتف.' },
-      skills: ['Java', 'Spring Boot', 'IoT', 'React', 'Django', 'Laravel'] },
-    { id: 'cv-en', type: 'cv', file: '/cv-seyid-cheikh-en.pdf', lang: 'en',
-      t: { fr: 'Curriculum vitæ (anglais)', en: 'Résumé (English)', ar: 'السيرة الذاتية (بالإنجليزية)' },
-      org: { fr: 'Seyid Ahmedsalem Cheikh', en: 'Seyid Ahmedsalem Cheikh', ar: 'سيد أحمد سالم الشيخ' },
-      d: { fr: 'Le même CV, traduit en anglais.', en: 'The same résumé, in English.', ar: 'السيرة نفسها، بالإنجليزية.' },
-      skills: ['Java', 'Spring Boot', 'IoT', 'React', 'Django', 'Laravel'] },
-  ];
-
-  /* ---------- profils de visite : recommandations (aucune information nouvelle, uniquement des liens) ---------- */
-  const R = (id, url, t, d) => ({ id, url, t, d });
-  K.reco = {
-    cv: R('cv', '/cv-seyid-cheikh.pdf', { fr: 'Télécharger le CV', en: 'Download the CV', ar: 'تنزيل السيرة' }, { fr: 'PDF, sans numéro de téléphone.', en: 'PDF, without phone number.', ar: 'ملف PDF دون رقم هاتف.' }),
-    journey: R('journey', '/parcours/', { fr: 'Parcours et expériences', en: 'Journey and experience', ar: 'المسار والخبرات' }, { fr: 'Licence ISCAE, stages NIC.mr et Syskat, Master UM5.', en: 'ISCAE bachelor, NIC.mr and Syskat internships, UM5 Master.', ar: 'إجازة ISCAE وتدريبات NIC.mr وSyskat وماستر UM5.' }),
-    contact: R('contact', '/contact/', { fr: 'Me contacter', en: 'Contact me', ar: 'تواصل معي' }, { fr: 'Formulaire, e-mail et LinkedIn.', en: 'Form, email and LinkedIn.', ar: 'النموذج والبريد وLinkedIn.' }),
-    arch: R('arch', '/laboratoires/architecture/?scn=tournois#lab', { fr: 'Architecture microservices', en: 'Microservices architecture', ar: 'بنية الخدمات المصغّرة' }, { fr: 'Gateway, Eureka, Config Server et Feign, requête par requête.', en: 'Gateway, Eureka, Config Server and Feign, request by request.', ar: 'Gateway وEureka وConfig Server وFeign، طلبًا بطلب.' }),
-    tournois: R('tournois', '/projets/tournois-sportifs/', { fr: 'Étude de cas : tournois sportifs', en: 'Case study: sports tournaments', ar: 'دراسة حالة: البطولات الرياضية' }, { fr: 'Spring Cloud, OpenFeign, Docker.', en: 'Spring Cloud, OpenFeign, Docker.', ar: 'Spring Cloud وOpenFeign وDocker.' }),
-    stories: R('stories', '/etudes-techniques/', { fr: 'Comment je résous les problèmes', en: 'How I solve problems', ar: 'كيف أحلّ المشكلات' }, { fr: 'Décisions techniques tirées du code.', en: 'Technical decisions from the code.', ar: 'قرارات تقنية من الشيفرة.' }),
-    play: R('play', '/laboratoires/playground/', { fr: 'Code Playground', en: 'Code Playground', ar: 'ساحة الأكواد' }, { fr: 'Ascenseur concurrent, algorithmes, REST.', en: 'Concurrent elevator, algorithms, REST.', ar: 'مصعد متزامن وخوارزميات وREST.' }),
-    iotlab: R('iotlab', '/laboratoires/architecture/?scn=iot#lab', { fr: 'Simulateur IoT', en: 'IoT simulator', ar: 'محاكي إنترنت الأشياء' }, { fr: 'ESP32, MQTT, pompe, WebSocket : suivez une mesure.', en: 'ESP32, MQTT, pump, WebSocket: follow a reading.', ar: 'ESP32 وMQTT والمضخة وWebSocket: تتبّع قراءة.' }),
-    irrigation: R('irrigation', '/projets/arrosage-intelligent/', { fr: 'Étude de cas : arrosage intelligent', en: 'Case study: smart irrigation', ar: 'دراسة حالة: الري الذكي' }, { fr: 'Firmware ESP32, Mosquitto, Node.js, React.', en: 'ESP32 firmware, Mosquitto, Node.js, React.', ar: 'برنامج ESP32 وMosquitto وNode.js وReact.' }),
-    mqttStory: R('mqttStory', '/etudes-techniques/#mqtt-deconnexion', { fr: 'Gérer une déconnexion MQTT', en: 'Handling an MQTT disconnection', ar: 'التعامل مع انقطاع MQTT' }, { fr: 'Last Will, état retenu, détection hors ligne.', en: 'Last Will, retained state, offline detection.', ar: 'Last Will والحالة المحفوظة وكشف الانقطاع.' }),
-    datalab: R('datalab', '/laboratoires/data/', { fr: 'Data Lab', en: 'Data Lab', ar: 'مختبر البيانات' }, { fr: 'K-Means, KNN, régression, arbres, Apriori, BI.', en: 'K-Means, KNN, regression, trees, Apriori, BI.', ar: 'K-Means وKNN والانحدار والأشجار وApriori وBI.' }),
-    master: R('master', '/parcours/#formation', { fr: 'Modules du Master', en: 'Master\'s modules', ar: 'وحدات الماستر' }, { fr: 'Data science, ML, BI, Big Data : le programme réel.', en: 'Data science, ML, BI, Big Data: the actual syllabus.', ar: 'علم البيانات والتعلّم الآلي وذكاء الأعمال: البرنامج الفعلي.' }),
-    bi: R('bi', '/laboratoires/data/?module=bi', { fr: 'Mini tableau de bord BI', en: 'Mini BI dashboard', ar: 'لوحة ذكاء أعمال مصغّرة' }, { fr: 'Filtres, comparaison de périodes, export CSV.', en: 'Filters, period comparison, CSV export.', ar: 'مرشّحات ومقارنة فترات وتصدير CSV.' }),
-    terminal: R('terminal', '/terminal/', { fr: 'Terminal', en: 'Terminal', ar: 'الطرفية' }, { fr: 'Le portfolio en ligne de commande.', en: 'The portfolio from the command line.', ar: 'الموقع عبر سطر الأوامر.' }),
-    journal: R('journal', '/journal/', { fr: 'Journal de bord', en: 'Logbook', ar: 'دفتر الرحلة' }, { fr: 'Articles techniques.', en: 'Technical articles.', ar: 'مقالات تقنية.' }),
-  };
-  K.profiles = {
-    rh: ['cv', 'journey', 'master', 'contact'],
-    eng: ['arch', 'tournois', 'stories', 'play'],
-    iot: ['iotlab', 'irrigation', 'mqttStory', 'stories'],
-    data: ['datalab', 'bi', 'master', 'journal'],
-    explorer: ['datalab', 'terminal', 'iotlab', 'play'],
-  };
 })();

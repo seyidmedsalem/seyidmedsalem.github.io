@@ -3,8 +3,7 @@
 ## Le cycle habituel
 
 1. Modifier les fichiers sources (`_src/`, `_content/`, `js/content-*.js`, `css/`).
-2. `python3 _tools/build.py --drafts` puis `python3 -m http.server 8767` pour vérifier.
-3. `python3 _tools/build.py` (sans `--drafts`) juste avant de publier.
+2. `python3 _tools/build.py` puis `python3 -m http.server 8767` pour vérifier.
 4. Committer et pousser sur `main` : GitHub Pages met le site à jour en une à deux minutes.
 
 Le générateur ajoute un numéro de version (`?v=AAAAMMJJhhmmss`) à chaque fichier CSS et JS : les visiteurs

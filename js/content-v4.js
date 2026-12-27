@@ -195,5 +195,4 @@
   const SHOT = { odeurs: scr('bibliotheque-odeurs/web-resultats', 800, 537) + watch, examai: ph('exam-ai/cours'), depenses: ph('mes-depenses/statistiques'), ascenseur: scr('ascenseur-intelligent/interface', 925, 622) };
   /* couleurs : css/system.css (.shot), les mêmes pour tous les projets */
   K.shot = {}; K.projects.forEach(({ id: k }) => { const m = SHOT[k]; if (m || K.art[k]) K.shot[k] = `<span class="shot${m ? '' : ' line'}" aria-hidden="true">${m || K.art[k]}</span>`; });
-  K.labs.forEach((l, i) => { l.key = ['arch', 'play', 'data'][i]; });
 })();

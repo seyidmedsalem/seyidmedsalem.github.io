@@ -13,7 +13,7 @@
   if (!calme()) { const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } }), { threshold: .12 }); document.querySelectorAll('.dz-t').forEach(e => { e.classList.add('at'); io.observe(e); }); }
   /* le formulaire de contact, dans une fenêtre */
   const dlg = $('#ecrire'); let deOu = null;
-  if (dlg) { document.addEventListener('click', e => { const b = e.target.closest('[data-ecrire]'); if (b) { deOu = b; dlg.showModal ? dlg.showModal() : location.assign('/contact/'); } if (e.target === dlg || (dlg.contains(e.target) && e.target.closest('[data-close]'))) dlg.close(); }); dlg.addEventListener('close', () => { if (deOu && deOu.isConnected) deOu.focus({ preventScroll: true }); }); }
+  if (dlg) { document.addEventListener('click', e => { const b = e.target.closest('[data-ecrire]'); if (b) { deOu = b; dlg.showModal(); } if (e.target === dlg || (dlg.contains(e.target) && e.target.closest('[data-close]'))) dlg.close(); }); dlg.addEventListener('close', () => { if (deOu && deOu.isConnected) deOu.focus({ preventScroll: true }); }); }
   /* « Un clic réveille six services » : le trajet du vrai code (passerelle, annuaire, commandes, clients, produits, et retour), ralenti */
   const go = $('#dzGo'), etat = $('#dzS'), NOMS = ['Gateway', 'Eureka', 'Config', 'Orders', 'Customers', 'Products'], RANG = [0, 1, 0, 3, 4, 3, 5, 3, 0];   /* le vrai trajet : la passerelle demande l'adresse à Eureka, puis Orders appelle Customers et Products */
   let blocs = [], enCours = 0, packet = null;

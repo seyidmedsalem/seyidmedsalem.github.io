@@ -49,7 +49,7 @@
     petit = innerWidth < 861; const x = T[sel], k = kin(sel); if (petit) { M.innerHTML = T.map((y, i) => y.f === x.f ? bt(i) : '').join(''); } else M.textContent = '';
     B().forEach(b => { const i = +b.dataset.i; b.setAttribute('aria-pressed', i === sel); b.classList.toggle('kin', k.includes(i)); b.tabIndex = i === sel ? 0 : -1; });
     PL.forEach(p => { const f = +p.dataset.f; p.classList.toggle('on', f === x.f); p.classList.toggle('lie', k.some(j => T[j].f === f)); p.firstChild.tabIndex = petit ? 0 : -1; if (petit) p.firstChild.setAttribute('aria-pressed', f === x.f); else p.firstChild.removeAttribute('aria-pressed'); });
-    const lien = x.p.map(id => { const p = K.projects.find(q => q.id === id); return `<li><a href="/projets/${p.slug}/" data-pj="${id}">${nomP(id)}</a></li>`; }).join('') || (x.lab ? `<li><a href="/laboratoires/data/">${esc(t('co.lab'))}</a></li>` : x.site ? '' : `<li>${esc(t('co.none'))}</li>`);
+    const lien = x.p.map(id => { const p = K.projects.find(q => q.id === id); return `<li><a href="#projet/${p.slug}" data-pj="${id}">${nomP(id)}</a></li>`; }).join('') || (x.lab || x.site ? '' : `<li>${esc(t('co.none'))}</li>`);
     D.innerHTML = `<div class="${anime ? 'va' : ''}"><p class="sy-k">${esc(t('co.f.' + F[x.f].id))}</p><b dir="ltr">${esc(x.n)}</b><p class="sy-x">${esc(L(x.d))}</p>${lien ? `<p class="sy-n">${esc(t('sy.in'))}</p><ul class="sy-j">${lien}</ul>` : ''}${k.length ? `<p class="sy-n">${esc(t('sy.with'))}</p><p class="sy-w" dir="ltr">${k.slice(0, 9).map(j => `<button type="button" data-w="${j}">${esc(T[j].n)}</button>`).join('')}</p>` : ''}</div>`;
     mesurer(); t0 = performance.now(); fini = false; lancer();
   };

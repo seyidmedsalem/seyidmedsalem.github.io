@@ -10,7 +10,7 @@
   const ecrire = () => {
     const f = K.sky.find(x => x.id === FAM[dom]), ids = K.accueil.ordre.filter(id => f.t.some(x => x.p.includes(id)));
     $('.coe-d', box).textContent = t(TXT[dom]); $('.coe-k', box).textContent = f.t.map(x => x.n).join(' / ');
-    $('.coe-l', box).innerHTML = ids.slice(0, 4).map(id => { const p = K.projects.find(x => x.id === id); return p ? `<a href="/projets/${esc(p.slug)}/" data-pj="${esc(id)}">${esc(t('pjn.' + id) !== 'pjn.' + id ? t('pjn.' + id) : L(p.t))}</a>` : ''; }).join('');
+    $('.coe-l', box).innerHTML = ids.slice(0, 4).map(id => { const p = K.projects.find(x => x.id === id); return p ? `<a href="#projet/${esc(p.slug)}" data-pj="${esc(id)}">${esc(t('pjn.' + id) !== 'pjn.' + id ? t('pjn.' + id) : L(p.t))}</a>` : ''; }).join('');
     tabs.forEach(b => { const y = b.dataset.d === dom; b.setAttribute('aria-selected', y); b.tabIndex = y ? 0 : -1; }); $('#coeP').setAttribute('aria-labelledby', 'ce-' + dom);
   };
   const choisir = (d, foc) => { dom = d; ecrire(); const p = $('#coeP'); p.classList.remove('va'); void p.offsetWidth; p.classList.add('va'); if (window.SIGNAL) SIGNAL.ouvrir(d); const b = tabs.find(x => x.dataset.d === d); if (foc) b.focus({ preventScroll: true }); b.scrollIntoView && box.classList.contains('feuille') && b.scrollIntoView({ inline: 'center', block: 'nearest' }); };
