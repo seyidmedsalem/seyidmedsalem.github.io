@@ -1,0 +1,6 @@
+{
+  "_aide": "Empreintes publiées. Ajouter : python3 _tools/commits.py ajouter '<ligne commit reçue par e-mail>'. Voir _docs/GUIDE-visitor-commits.md.",
+  "commits": [
+    { "id": "fcfa5a7", "nom": "Seyid Cheikh", "message": "Portfolio spatial : premier lancement", "reaction": "", "date": "2026-12-20T01:34:21Z", "site": true }
+  ]
+}

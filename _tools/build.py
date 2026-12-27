@@ -130,8 +130,10 @@ SHELL_HOME = _cut(SHELL, '<nav id="nav"', '</div></nav>\n', read('_src/partials/
 SHELL_HOME = _cut(SHELL_HOME, '<nav class="tabbar"', '</nav>\n', '')
 SHELL_HOME = SHELL_HOME.replace('/css/site.css', '/css/home.css').replace('family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&', 'family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&')
 SHELL_HOME = SHELL_HOME.replace('/assets/brand/favicon.svg', '/assets/brand/favicon-accueil.svg').replace('/assets/brand/favicon-32.png', '/assets/brand/favicon-accueil-32.png')
-SHELL_HOME = SHELL_HOME.replace('<script src="/js/relief.js?v={{v}}" defer></script>\n', '').replace(read('_src/partials/frise.html'), read('_src/partials/signature.html')).replace('développeur Full-Stack et IoT', 'développeur Full-Stack')
-assert SHELL_HOME.count('<main') == 1 and '<footer' in SHELL_HOME and 'tabbar' not in SHELL_HOME and SHELL_HOME.count('Geist+Mono') == 2 and '/css/home.css' in SHELL_HOME and SHELL_HOME.count('favicon-accueil') == 2 and 'id="signature"' in SHELL_HOME and 'IoT' not in SHELL_HOME
+# la lumière liquide de la page (js/fond.js) : une toile fixe, première dans la page, donc sous tout le reste
+SHELL_HOME = SHELL_HOME.replace('<canvas id="sky" aria-hidden="true"></canvas>\n', '<canvas id="sky" aria-hidden="true"></canvas>\n<canvas id="fond" aria-hidden="true"></canvas>\n')
+SHELL_HOME = SHELL_HOME.replace('<script src="/js/relief.js?v={{v}}" defer></script>\n', '').replace(read('_src/partials/frise.html'), read('_src/partials/signature.html'))
+assert SHELL_HOME.count('<main') == 1 and SHELL_HOME.count('id="fond"') == 1 and '<footer' in SHELL_HOME and 'tabbar' not in SHELL_HOME and SHELL_HOME.count('Geist+Mono') == 2 and '/css/home.css' in SHELL_HOME and SHELL_HOME.count('favicon-accueil') == 2 and 'id="signature"' in SHELL_HOME and 'IoT' not in SHELL_HOME
 PERSON = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/", "inLanguage": ["fr", "en", "ar"],
   "mainEntity": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "jobTitle": "Développeur Full-Stack",
     "description": "Étudiant en Master 2 Ingénierie du Développement Logiciel et Décisionnel à l'Université Mohammed V de Rabat, en recherche d'un stage de fin d'études (PFE) en 2027.",
@@ -166,11 +168,11 @@ def sheet(name, parts):
     write(f'css/{name}.css', '/* Généré par _tools/build.py à partir des autres feuilles de css/. Ne pas modifier ici. */\n' + '\n'.join(css_min(read(f'css/{n}.css')) for n in parts) + '\n')
 sheet('site', BASE + ('relief', 'terminal'))
 # l'accueil a sa propre identité (noir, blanc, bleu) : sans relief, avec css/accueil.css. Pour l'étendre à tout le site : la même liste pour les deux.
-sheet('home', BASE + ('accueil', 'verre'))
+sheet('home', BASE + ('accueil', 'fond', 'verre', 'seyid'))
 
 PAGES = [
   # chemin, fragment, page, section (menu), clé du titre, description, scripts avant le noyau, scripts après
-  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", S('github-data.js'), S('accueil.js', 'signal.js', 'volume.js', 'scenes.js', 'clic.js', 'verre.js', 'contact.js')),
+  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", S('github-data.js'), S('fond.js', 'accueil.js', 'signal.js', 'coeur.js', 'logo3d.js', 'intro.js', 'volume.js', 'scenes.js', 'clic.js', 'capot.js', 'systeme.js', 'commandes.js', 'verre.js', 'commits.js', 'contact.js', 'details.js')),
   ('/explorer/', 'explorer', 'explorer', 'explorer', 'page.explorer', "Explorer le portfolio de Seyid Ahmedsalem Cheikh : laboratoires, terminal, assistant, études techniques et journal.", '', S('home.js', 'explorer.js')),
   ('/projets/', 'projects', 'projects', 'projects', 'page.projects', "Les projets de Seyid Ahmedsalem Cheikh : objets connectés, applications iPhone et Android, microservices Spring Boot, Java, et applications développées en stage.", '', ''),
   ('/laboratoires/', 'labs', 'labs', 'labs', 'page.labs', "Trois laboratoires interactifs : Architecture Lab (IoT et microservices simulés), Code Playground et Data Lab (machine learning et BI).", '', S('home.js')),
@@ -194,7 +196,7 @@ def render(path, content, page, sec, tkey, desc, pre, post, *, title=None, robot
     rep = {'title': html.escape(title), 'desc': html.escape(desc), 'robots': robots, 'canonical': canonical, 'ogtype': ogtype,
            'jsonld': f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 'v': V, 'page': page, 'sec': sec, 'titlekey': tkey,
            'content': prefill(content), 'prescripts': pre, 'scripts': post, 'css': css, 'year': str(datetime.date.today().year)}
-    out = re.sub(r'\{\{(\w+)\}\}', lambda m: rep[m.group(1)], SHELL_HOME if page == 'home' else SHELL)
+    out = re.sub(r'\{\{(\w+)\}\}', lambda m: rep[m.group(1)], SHELL_HOME if page == 'home' else SHELL_INSIDE if page == 'inside' else SHELL)
     rel = path.strip('/') + '/index.html' if path != '/' else 'index.html'
     if path.endswith('.html'): rel = path.strip('/')
     write(rel, prefill(out))
@@ -267,6 +269,12 @@ for k, a in enumerate(articles):
     if not a['draft']: sitemap.append(f"/journal/{a['slug']}/")
 
 # page 404 (GitHub Pages) : redirige les anciens liens connus, sinon propose la recherche
+# ---------- /inside/ : page plein écran, autonome. Sa 3D n'est chargée que là, jamais par l'accueil ----------
+_head = SHELL_HOME[:SHELL_HOME.index('</head>') + len('</head>\n')]
+_head = _head.replace('/css/home.css', '/css/inside.css'); _head = re.sub(r'\n<link rel="stylesheet" href="/css/print[^\n]*', '', _head)
+SHELL_INSIDE = _head + read('_src/pages/inside.html'); assert SHELL_INSIDE.count('/css/inside.css') == 1 and 'home.css' not in SHELL_INSIDE and SHELL_INSIDE.count('<main') == 1
+INSIDE_JS = S('inside/moteur.js', 'inside/gravures.js', 'inside/extraits.js', 'inside/ecommerce.js', 'inside/projets.js', 'inside/app.js')
+built.append(render('/inside/', '', 'inside', '', 'page.inside', "Et si vous pouviez entrer dans mes applications ? Suivez une commande depuis l'écran jusqu'à la base de données, dans une architecture en verre et en 3D.", '', INSIDE_JS, title='Inside My Code | Seyid Ahmedsalem Cheikh')); sitemap.append('/inside/')
 built.append(render('/404.html', read('_src/pages/404.html'), '404', '', 'page.404', "Page introuvable.", '', '', robots='noindex'))
 
 # ancienne page « univers 3D », retirée : les liens déjà partagés mènent à l'accueil

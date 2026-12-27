@@ -17,6 +17,9 @@ if(!g('v4')){try{if(g('astro')==='right')localStorage.removeItem('astro');localS
 try{['mode','calm','quality'].forEach(function(k){localStorage.removeItem(k)});sessionStorage.removeItem('mode')}catch(e){}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)B.classList.add('calm');
 B.classList.add('astro-off');
+/* introduction de l'accueil : entière à la première visite de la session, courte ensuite. Jamais avec les animations réduites, une adresse à ancre ou un navigateur sans WebGL 2 :
+   la page s'affiche alors directement. Rien n'est bloqué : tout le contenu est déjà là (js/intro.js, css/seyid.css). ?intro=1 la rejoue. */
+if(B.dataset.page==='home'&&!B.classList.contains('calm')&&window.WebGL2RenderingContext&&!location.hash){var vu='1';try{vu=sessionStorage.getItem('signal')}catch(e){}d.classList.add('fs',vu&&!q.get('intro')?'fs-c':'fs-l')}
 /* page ouverte dans un panneau de l'accueil (laboratoires, activité GitHub) : elle prend les couleurs de l'accueil et perd son en-tête */
 if(window.name==='sac-panneau'&&window.self!==window.top){d.classList.add('panneau');var c=document.querySelector('link[href*="/css/site.css"]');if(c)c.href=c.href.replace('/site.css','/home.css')}})();
 

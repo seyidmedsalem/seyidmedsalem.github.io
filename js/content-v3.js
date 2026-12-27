@@ -5,7 +5,7 @@
   const add = (fr, en, ar) => { Object.assign(I.fr, fr); Object.assign(I.en, en); Object.assign(I.ar, ar); };
 
   add({
-    'meta.title': 'Seyid Ahmedsalem Cheikh | Développeur Full-Stack & IoT',
+    'meta.title': 'Seyid Ahmedsalem Cheikh | Développeur Full-Stack',
     'page.projects': 'Projets', 'page.labs': 'Laboratoires', 'page.labArch': 'Architecture Lab', 'page.labPlay': 'Code Playground', 'page.labData': 'Data Lab',
     'page.journey': 'Parcours et expériences', 'page.skills': 'Compétences', 'page.stories': 'Comment je résous les problèmes', 'page.journal': 'Journal de bord',
     'page.terminal': 'Terminal', 'page.contact': 'Contact', 'page.universe': 'Explorer mon univers', 'page.docs': 'Documents', 'page.404': 'Page introuvable',
@@ -60,7 +60,7 @@
     'dl.leadShort': '7 démonstrations calculées dans votre navigateur.', 'dl.title': 'Data Lab', 'dl.lead': 'Sept démonstrations de data science et de business intelligence, calculées en direct dans votre navigateur, avec le pseudo-code et l\'équivalent Python.',
     'dl.truth': 'Démonstrations pédagogiques : elles illustrent les notions de mon Master (data science, machine learning, BI). Ce ne sont pas des projets académiques livrés. Les jeux de données sont fictifs et générés ici.',
   }, {
-    'meta.title': 'Seyid Ahmedsalem Cheikh | Full-Stack & IoT Developer',
+    'meta.title': 'Seyid Ahmedsalem Cheikh | Full-Stack Developer',
     'page.projects': 'Projects', 'page.labs': 'Labs', 'page.labArch': 'Architecture Lab', 'page.labPlay': 'Code Playground', 'page.labData': 'Data Lab',
     'page.journey': 'Journey and experience', 'page.skills': 'Skills', 'page.stories': 'How I solve problems', 'page.journal': 'Logbook',
     'page.terminal': 'Terminal', 'page.contact': 'Contact', 'page.universe': 'Explore my universe', 'page.docs': 'Documents', 'page.404': 'Page not found',
@@ -115,7 +115,7 @@
     'dl.leadShort': '7 demos computed in your browser.', 'dl.title': 'Data Lab', 'dl.lead': 'Seven data science and business intelligence demos, computed live in your browser, with pseudo-code and the Python equivalent.',
     'dl.truth': 'Teaching demos: they illustrate topics from my Master (data science, machine learning, BI). They are not delivered academic projects. Datasets are fictitious and generated here.',
   }, {
-    'meta.title': 'سيد أحمد سالم الشيخ | مطوّر Full-Stack وإنترنت الأشياء',
+    'meta.title': 'سيد أحمد سالم الشيخ | مطوّر Full-Stack',
     'page.projects': 'المشاريع', 'page.labs': 'المختبرات', 'page.labArch': 'مختبر البنيات', 'page.labPlay': 'ساحة الأكواد', 'page.labData': 'مختبر البيانات',
     'page.journey': 'المسار والخبرات', 'page.skills': 'المهارات', 'page.stories': 'كيف أحلّ المشكلات', 'page.journal': 'دفتر الرحلة',
     'page.terminal': 'الطرفية', 'page.contact': 'التواصل', 'page.universe': 'استكشف كوني', 'page.docs': 'الوثائق', 'page.404': 'الصفحة غير موجودة',

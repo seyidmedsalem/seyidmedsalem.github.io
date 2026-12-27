@@ -339,7 +339,7 @@ if($('#out')){
   const h_=k=>HELP[A.lang][k]??HELP.fr[k];
   const findProj=a=>K.projects.find(p=>a&&(p.id.startsWith(a)||(p.repo&&p.repo.startsWith(a))||L(p.t).toLowerCase().includes(a)));
   const C={
-   aide:()=>`<span class="g">${h_('title')}</span>\n`+['whoami','apropos','projets','fiche','simulateur','lab','playground','data','voyage','journal','experiences','competences','master','langues','contact','cv','langue','date','effacer'].map(k=>`  <span class="c">${k.padEnd(14)}</span>${esc(h_(k))}`).join('\n'),
+   aide:()=>`<span class="g">${h_('title')}</span>\n`+['whoami','apropos','projets','fiche','explore','simulateur','lab','playground','data','voyage','journal','experiences','competences','master','langues','contact','cv','langue','date','effacer'].map(k=>`  <span class="c">${k.padEnd(14)}</span>${esc(h_(k))}`).join('\n'),
    whoami:()=>`<span class="g">Seyid Ahmedsalem Cheikh</span>\n${esc(t('hero.pitch'))}\n${esc(t('rec.locV'))} · ${esc(t('hero.badge'))}`,
    apropos:()=>K.education.map(x=>`<span class="c">${esc(L(x.when))}</span>  ${esc(L(x.t))}\n  ${esc(L(x.o))}`).join('\n')+`\n${esc(t('rec.expV'))}`,
    projets:()=>K.projects.map(p=>`<span class="c">▸ ${esc(L(p.t))}</span>  <span class="g">[fiche ${p.id}]</span>  ${esc(p.tags.join(', '))}\n  ${p.repo?`<a href="https://github.com/seyidmedsalem/${esc(p.repo)}">github.com/seyidmedsalem/${esc(p.repo)}</a>`:esc(p.priv?t('m.priv2'):p.acad?t('proj.acad'):h_('ent'))}`).join('\n'),
@@ -359,11 +359,11 @@ if($('#out')){
    sudo:()=>`<span class="r">${esc(h_('sudo'))}</span>`,
    effacer:()=>{out.innerHTML='';return null}};
   Object.assign(C,{data:()=>{setTimeout(()=>go('/laboratoires/data/'),250);return h_('data')},journal:()=>{setTimeout(()=>go('/journal/'),250);return h_('journal')},
-    voyage:()=>{setTimeout(()=>go('/parcours/'),250);return h_('voyage')}});
-  Object.assign(HELP.fr,{data:'ouvrir le Data Lab (machine learning et BI)',journal:'lire mon journal de bord'});
-  Object.assign(HELP.en,{data:'open the Data Lab (machine learning and BI)',journal:'read my logbook'});
-  Object.assign(HELP.ar,{data:'فتح مختبر البيانات (التعلّم الآلي وذكاء الأعمال)',journal:'قراءة دفتر رحلتي'});
-  const alias={help:'aide',clear:'effacer',cls:'effacer',projects:'projets',skills:'competences','compétences':'competences',about:'apropos',ls:'aide',open:'fiche',sim:'simulateur',simulator:'simulateur',lang:'langue',language:'langue',experience:'experiences','expériences':'experiences',languages:'langues'};
+    voyage:()=>{setTimeout(()=>go('/parcours/'),250);return h_('voyage')},explore:()=>{setTimeout(()=>go('/inside/'),250);return h_('explore')}});
+  Object.assign(HELP.fr,{data:'ouvrir le Data Lab (machine learning et BI)',journal:'lire mon journal de bord',explore:'entrer dans mes applications, en 3D'});
+  Object.assign(HELP.en,{data:'open the Data Lab (machine learning and BI)',journal:'read my logbook',explore:'step inside my applications, in 3D'});
+  Object.assign(HELP.ar,{data:'فتح مختبر البيانات (التعلّم الآلي وذكاء الأعمال)',journal:'قراءة دفتر رحلتي',explore:'الدخول إلى تطبيقاتي بالأبعاد الثلاثة'});
+  const alias={help:'aide',clear:'effacer',cls:'effacer',projects:'projets',skills:'competences','compétences':'competences',about:'apropos',ls:'aide',open:'fiche',sim:'simulateur',simulator:'simulateur',explorer:'explore',inside:'explore',lang:'langue',language:'langue',experience:'experiences','expériences':'experiences',languages:'langues'};
   let ligne=raw=>`<span class="ps" dir="ltr">seyid@portfolio ~ % ${esc(raw)}</span>`;
   function run(line){const raw=line.trim();if(!raw)return;print(ligne(raw));hist.push(raw);hi=hist.length;
     let [c,...a]=raw.toLowerCase().split(/\s+/);c=alias[c]||c;const f=C[c];

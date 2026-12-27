@@ -89,13 +89,32 @@
     /* parcours */
     'ci.title': ['Mon parcours.', 'My journey.', 'مساري.'],
     'ci.lead': ['Études et stages, de Nouakchott à Rabat.', 'Studies and internships, from Nouakchott to Rabat.', 'الدراسة والتدريبات، من نواكشوط إلى الرباط.'],
+    'cu.voir': ['Voir sous le capot', 'Look under the hood', 'انظر ما تحت الغطاء'], 'cu.fin': ['Refermer', 'Close it', 'أغلق'], 'cu.go': ['Faire passer une demande', 'Send a request through', 'مرّر طلبًا'], 'cu.in': ['Entrer dans l\'application, en 3D', 'Step inside the app, in 3D', 'ادخل إلى التطبيق بالأبعاد الثلاثة'],
+    'cu.l0': ['Interface', 'Interface', 'الواجهة'], 'cu.l1': ['API', 'API', 'API'], 'cu.l2': ['Services', 'Services', 'الخدمات'], 'cu.l3': ['Base de données', 'Database', 'قاعدة البيانات'],
+    'cu.k1': ['Compte', 'Account', 'الحساب'], 'cu.k2': ['Quota du jour', 'Daily quota', 'حصة اليوم'], 'cu.k3': ['Clé d\'IA', 'AI key', 'مفتاح الذكاء'], 'cu.g1': ['Résumé', 'Summary', 'الملخص'], 'cu.g2': ['QCM', 'Quiz', 'الاختبار'], 'cu.g3': ['Cartes', 'Cards', 'البطاقات'], 'cu.a1': ['200 arbres', '200 trees', '200 شجرة'], 'cu.a2': ['Seuil 70 %', '70% threshold', 'عتبة 70٪'],
+    'sy.map': ['Système', 'System', 'النظام'], 'sy.lead': ['Choisissez une technologie : ce qui travaille avec elle s\'allume.', 'Pick a technology: whatever works with it lights up.', 'اختر تقنية: يضيء كل ما يعمل معها.'], 'sy.in': ['Dans', 'Used in', 'مستعملة في'], 'sy.with': ['Avec', 'Along with', 'مع'],
+    'cm.core': ['Trois couches autour d\'un centre. C\'est la sphère de l\'accueil, vue en coupe.', 'Three layers around a centre. It is the home page sphere, seen in section.', 'ثلاث طبقات حول مركز. إنها كرة الصفحة الرئيسية في مقطع.'], 'cm.coreL': ['Ouvrir la sphère', 'Open the sphere', 'افتح الكرة'],
+    'cm.pts': ['À l\'écran en ce moment : {n} points dans la sphère.', 'On screen right now: {n} points in the sphere.', 'على الشاشة الآن: {n} نقطة في الكرة.'], 'cm.sac': ['Seyid Ahmedsalem Cheikh', 'Seyid Ahmedsalem Cheikh', 'Seyid Ahmedsalem Cheikh'], 'cm.light': ['Thème clair.', 'Light theme.', 'المظهر الفاتح.'], 'cm.dark': ['Thème sombre.', 'Dark theme.', 'المظهر الداكن.'],
+    'mx.com': ['Empreintes', 'Visitors', 'البصمات'],
+    'vc.t': ['Laissez votre empreinte.', 'Leave your mark.', 'اترك بصمتك.'], 'vc.l': ['Vous avez exploré mon univers. Vous pouvez maintenant en faire partie.', 'You have explored my world. Now you can be part of it.', 'لقد استكشفت عالمي. يمكنك الآن أن تكون جزءًا منه.'],
+    'vc.line': ['Les contributions, de la plus ancienne à la plus récente', 'Contributions, from oldest to newest', 'المساهمات من الأقدم إلى الأحدث'], 'vc.vous': ['vous', 'you', 'أنت'], 'vc.anon': ['Anonyme', 'Anonymous', 'مجهول'],
+    'vc.nom': ['Nom ou pseudonyme (facultatif)', 'Name or nickname (optional)', 'الاسم أو اسم مستعار (اختياري)'], 'vc.msg': ['Votre message', 'Your message', 'رسالتك'], 'vc.reac': ['Votre réaction', 'Your reaction', 'رد فعلك'], 'vc.go': ['Commit', 'Commit', 'Commit'],
+    'vc.r.bravo': ['Bravo', 'Well done', 'أحسنت'], 'vc.r.inspirant': ['Inspirant', 'Inspiring', 'ملهم'], 'vc.r.curieux': ['Curieux', 'Curious', 'فضولي'], 'vc.r.suite': ['À suivre', 'To be continued', 'يتبع'],
+    'vc.priv': ['Votre message m\'arrive par Formspree. Je le relis, puis je le publie ici avec le nom choisi, la date et la réaction. Aucune adresse e-mail n\'est demandée.', 'Your message reaches me through Formspree. I read it, then publish it here with the chosen name, the date and the reaction. No e-mail address is requested.', 'تصلني رسالتك عبر Formspree. أقرؤها ثم أنشرها هنا بالاسم المختار والتاريخ ورد الفعل. لا يُطلب أي بريد إلكتروني.'],
+    'vc.att': ['En attente de relecture. Pour le moment, elle n\'est visible que sur cet appareil.', 'Waiting for review. For now it is only visible on this device.', 'في انتظار المراجعة. لا تظهر الآن إلا على هذا الجهاز.'],
+    'vc.ok': ['Commit {id} reçu. Il rejoindra la ligne pour tout le monde après ma relecture.', 'Commit {id} received. It will join the line for everyone once I have reviewed it.', 'وصل الالتزام {id}. سينضم إلى الخط أمام الجميع بعد مراجعتي.'],
+    'vc.court': ['Écrivez au moins trois caractères.', 'Please write at least three characters.', 'اكتب ثلاثة أحرف على الأقل.'], 'vc.lien': ['Les liens et les balises ne sont pas acceptés ici.', 'Links and tags are not accepted here.', 'الروابط والوسوم غير مقبولة هنا.'],
+    'vc.vite': ['Un instant : réessayez dans quelques secondes.', 'One moment: try again in a few seconds.', 'لحظة: أعد المحاولة بعد ثوانٍ.'], 'vc.pause': ['Vous venez de laisser une empreinte. Attendez dix minutes avant la suivante.', 'You have just left a mark. Please wait ten minutes before the next one.', 'لقد تركت بصمة للتو. انتظر عشر دقائق قبل التالية.'], 'vc.jour': ['Trois empreintes par jour au maximum. À demain.', 'Three marks a day at most. See you tomorrow.', 'ثلاث بصمات في اليوم كحد أقصى. إلى الغد.'],
+    'vc.off': ['L\'envoi n\'est pas configuré pour le moment.', 'Sending is not set up at the moment.', 'الإرسال غير مهيأ حاليًا.'], 'vc.err': ['L\'envoi a échoué. Votre message est toujours là : réessayez.', 'Sending failed. Your message is still here: please try again.', 'فشل الإرسال. ما زالت رسالتك هنا: أعد المحاولة.'], 'vc.quota': ['Trop de messages reçus ce mois-ci. Réessayez plus tard, ou écrivez-moi par e-mail.', 'Too many messages received this month. Try again later, or e-mail me.', 'وصلت رسائل كثيرة هذا الشهر. أعد المحاولة لاحقًا أو راسلني بالبريد.'],
+    'hi.edu': ['études', 'studies', 'دراسة'], 'hi.st': ['stage', 'internship', 'تدريب'],
+    'ab.eduR': ['Licence à l\'ISCAE de Nouakchott, puis Master à l\'Université Mohammed V de Rabat', 'Bachelor\'s at ISCAE in Nouakchott, then Master\'s at Mohammed V University in Rabat', 'إجازة من ISCAE بنواكشوط، ثم ماستر بجامعة محمد الخامس بالرباط'],
     'ci.next': ['La prochaine étape.', 'The next step.', 'الخطوة القادمة.'],
     'ci.team': ['Et si c\'était votre équipe ?', 'What if it were your team?', 'ماذا لو كان فريقكم؟'],
 
     /* laboratoire */
     'la.title': ['Le laboratoire.', 'The laboratory.', 'المختبر.'],
     'la.lead': ['Sept instruments qui fonctionnent vraiment, dans votre navigateur.', 'Seven instruments that really work, in your browser.', 'سبع أدوات تعمل فعلًا داخل متصفحك.'],
-    'la.list': ['Instruments', 'Instruments', 'الأدوات'], 'la.open': ['Ouvrir', 'Open', 'فتح'],
+    'in.aria': ['Inside My Code : entrer dans mes applications, en 3D', 'Inside My Code: step inside my applications, in 3D', 'Inside My Code: الدخول إلى تطبيقاتي بالأبعاد الثلاثة'],     'la.list': ['Instruments', 'Instruments', 'الأدوات'], 'la.open': ['Ouvrir', 'Open', 'فتح'],
     'la.q': ['Quels projets utilisent Spring Boot ?', 'Which projects use Spring Boot?', 'ما المشاريع التي تستخدم Spring Boot؟'],
     'la.r': ['E-commerce, Tournois sportifs et Gestion de pharmacie.', 'E-commerce, Sports tournaments and Pharmacy management.', 'التجارة الإلكترونية والبطولات الرياضية وإدارة الصيدلية.'],
     'la.loc': ['Réponse trouvée dans la page. Rien n\'est envoyé.', 'Answer found in the page. Nothing is sent.', 'الجواب موجود في الصفحة. لا يُرسل أي شيء.'],
@@ -108,10 +127,19 @@
     /* ouverture */
     'hh.av': ['Disponible pour un stage PFE en 2027', 'Available for a final-year internship in 2027', 'متاح لتدريب نهاية الدراسة في 2027'],
     'hh.lead': ['Étudiant en Master 2 à Rabat, je développe des applications web et mobiles, des API et des architectures distribuées.', 'Second-year Master\'s student in Rabat, I build web and mobile applications, APIs and distributed architectures.', 'طالب في السنة الثانية من الماستر بالرباط، أطوّر تطبيقات الويب والهاتف وواجهات API والبنيات الموزّعة.'],
-    'hh.sph': ['Former le logo SAC avec les particules de la sphère', 'Form the SAC logo with the sphere\'s particles', 'تشكيل شعار SAC من جسيمات الكرة'],
-    'hh.hint': ['Touchez la sphère', 'Touch the sphere', 'المس الكرة'],
+    'hh.sph': ['Ouvrir la sphère et explorer les couches d\'une application', 'Open the sphere and explore the layers of an application', 'فتح الكرة واستكشاف طبقات التطبيق'],
+    'hh.hint': ['Explorez ce qui se cache derrière.', 'Explore what lies behind.', 'اكتشف ما يختبئ خلفها.'],
+    'hh.tag': ['Je développe ce que vous voyez.<br>Et tout ce qui le fait fonctionner.', 'I build what you see.<br>And everything that makes it work.', 'أطوّر ما تراه،<br>وكل ما يجعله يعمل.'],
+    'hh.pfe': ['Master 2 à Rabat. Stage PFE en 2027.', 'Second-year Master\'s in Rabat. Final-year internship in 2027.', 'السنة الثانية ماستر بالرباط. تدريب نهاية الدراسة في 2027.'],
+    /* introduction, sphère ouverte, traversée */
+    'fs.skip': ['Passer', 'Skip', 'تخطٍّ'],
+    'ce.aria': ['Les couches d\'une application', 'The layers of an application', 'طبقات التطبيق'],
+    'ce.sac': ['Former le logo SAC', 'Form the SAC logo', 'تشكيل شعار SAC'],
+    'ce.front': ['Frontend', 'Frontend', 'الواجهة الأمامية'], 'ce.back': ['Backend', 'Backend', 'الواجهة الخلفية'], 'ce.mob': ['Mobile', 'Mobile', 'الهاتف'], 'ce.db': ['Bases de données', 'Databases', 'قواعد البيانات'], 'ce.ops': ['DevOps', 'DevOps', 'DevOps'], 'ce.ia': ['IA et data', 'AI and data', 'الذكاء الاصطناعي'],
+    'ce.dbD': ['Chaque projet garde ses données dans la base qui lui convient : des séries de mesures, un catalogue, ou un simple fichier dans l\'iPhone.', 'Each project keeps its data in the database that suits it: series of readings, a catalogue, or a simple file on the iPhone.', 'يحفظ كل مشروع بياناته في القاعدة المناسبة له: سلاسل قياسات أو كتالوج أو ملف بسيط داخل iPhone.'],
+    'tv.1': ['Interfaces', 'Interfaces', 'الواجهات'], 'tv.2': ['API et services', 'APIs and services', 'الواجهات البرمجية والخدمات'], 'tv.3': ['Données', 'Data', 'البيانات'],
     /* derrière le code */
-    'ab.s': ['Je développe ce que vous voyez. Et tout ce qui le fait fonctionner.', 'I build what you see. And everything that makes it work.', 'أطوّر ما تراه، وكل ما يجعله يعمل.'],
+    'ab.s': ['Concevoir une application entière, de l\'interface à l\'infrastructure.', 'Designing a whole application, from interface to infrastructure.', 'تصميم تطبيق كامل، من الواجهة إلى البنية التحتية.'],
     'ab.st': ['Stages', 'Internships', 'التدريبات'],
     'mp.nkc': ['Nouakchott', 'Nouakchott', 'نواكشوط'], 'mp.rba': ['Rabat', 'Rabat', 'الرباط'],
     'mp.t': ['Mon trajet, de Nouakchott à Rabat', 'My route, from Nouakchott to Rabat', 'مساري من نواكشوط إلى الرباط'],
@@ -174,6 +202,8 @@
     filtres: ['all', 'full', 'back', 'front', 'mobile', 'web', 'micro', 'java', 'iot', 'desktop', 'pro'],
     noms: { mobile: 'pf.mob2', java: 'pf.java2', desktop: 'pf.desk2', pro: 'pf.pro2' },
     cats: { ecommerce: ['back', 'java', 'micro'], tournois: ['back', 'java', 'micro'], examai: ['full', 'mobile'], odeurs: ['full', 'back', 'front', 'iot', 'mobile', 'web'], depenses: ['mobile'], irrigation: ['full', 'back', 'front', 'iot', 'web'], ascenseur: ['java', 'desktop'], dari: ['full', 'back', 'front', 'mobile', 'web'], pharmacie: ['back', 'java', 'web', 'pro'], nicmr: ['pro'] },
+    /* l'architecture de chaque projet en une ligne, tirée de sa fiche ; vide quand la fiche ne la détaille pas */
+    chaines: { ecommerce: ['Gateway', 'orders-service', 'OpenFeign', 'products-service', 'H2'], tournois: ['Gateway', 'match-service', 'OpenFeign', 'equipe-service', 'H2'], examai: ['iPhone, Android', 'Worker', 'Gemini', 'Firestore'], odeurs: ['MQTT', 'FastAPI', 'scikit-learn', 'PostgreSQL', 'WebSocket'], depenses: ['SwiftUI', 'SwiftData', 'CloudKit'], irrigation: ['ESP32', 'MQTT', 'Node.js', 'SQLite', 'React'], ascenseur: ['Swing', 'ReentrantLock', 'Thread ×3'], dari: ['Flutter', 'Laravel'], pharmacie: ['Spring Boot', 'MySQL'], nicmr: [] },
     ciel: ['back', 'front', 'mob', 'db', 'ops', 'ia', 'iot']
   };
 

@@ -19,9 +19,9 @@
       ch: ['الشعار', 'من أنا', 'نواكشوط ← الرباط', 'التقنيات', 'المشاريع', 'تدريب 2027'], tech: 'تقنياتي', proj: 'مشاريعي', map: 'المسار بين نواكشوط والرباط' }
   };
   const SUBS = {
-    fr: ['Bienvenue dans mon univers.', 'Je suis Seyid Ahmedsalem Cheikh, développeur Full-Stack et IoT.', 'De Nouakchott à Rabat : ma licence en Mauritanie, puis mon Master au Maroc.', 'Java et Spring, web, IoT, cloud, data et mobile : voici mes outils.', 'Trois projets à explorer : étude de cas, code source et simulation.', 'Je cherche un stage PFE pour 2027. Et si on en parlait ?'],
-    en: ['Welcome to my universe.', 'I\'m Seyid Ahmedsalem Cheikh, a Full-Stack and IoT developer.', 'From Nouakchott to Rabat: my Bachelor\'s in Mauritania, then my Master\'s in Morocco.', 'Java and Spring, web, IoT, cloud, data and mobile: these are my tools.', 'Three projects to explore: case study, source code and simulation.', 'I\'m looking for a final-year internship in 2027. Shall we talk?'],
-    ar: ['مرحبًا بكم في كوني.', 'أنا سيد أحمد سالم الشيخ، مطوّر Full-Stack وإنترنت الأشياء.', 'من نواكشوط إلى الرباط: الإجازة في موريتانيا، ثم الماستر في المغرب.', 'Java وSpring والويب وإنترنت الأشياء والسحابة والبيانات والهاتف: هذه أدواتي.', 'ثلاثة مشاريع للاستكشاف: دراسة حالة وكود المصدر ومحاكاة.', 'أبحث عن تدريب نهاية الدراسة سنة 2027. هل نتحدّث؟']
+    fr: ['Bienvenue dans mon univers.', 'Je suis Seyid Ahmedsalem Cheikh, développeur Full-Stack.', 'De Nouakchott à Rabat : ma licence en Mauritanie, puis mon Master au Maroc.', 'Java et Spring, web, IoT, cloud, data et mobile : voici mes outils.', 'Trois projets à explorer : étude de cas, code source et simulation.', 'Je cherche un stage PFE pour 2027. Et si on en parlait ?'],
+    en: ['Welcome to my universe.', 'I\'m Seyid Ahmedsalem Cheikh, a Full-Stack developer.', 'From Nouakchott to Rabat: my Bachelor\'s in Mauritania, then my Master\'s in Morocco.', 'Java and Spring, web, IoT, cloud, data and mobile: these are my tools.', 'Three projects to explore: case study, source code and simulation.', 'I\'m looking for a final-year internship in 2027. Shall we talk?'],
+    ar: ['مرحبًا بكم في كوني.', 'أنا سيد أحمد سالم الشيخ، مطوّر Full-Stack.', 'من نواكشوط إلى الرباط: الإجازة في موريتانيا، ثم الماستر في المغرب.', 'Java وSpring والويب وإنترنت الأشياء والسحابة والبيانات والهاتف: هذه أدواتي.', 'ثلاثة مشاريع للاستكشاف: دراسة حالة وكود المصدر ومحاكاة.', 'أبحث عن تدريب نهاية الدراسة سنة 2027. هل نتحدّث؟']
   };
   const tx = (k, v = {}) => String((TX[A.lang] || TX.fr)[k]).replace(/\{(\w)\}/g, (_, x) => v[x]);
 

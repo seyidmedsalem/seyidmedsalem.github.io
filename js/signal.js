@@ -1,7 +1,10 @@
 /* La sculpture de l'accueil, en WebGL direct (aucune bibliothèque).
    Les mêmes particules, dans une seule toile qui change de place :
-     - ouverture : une sphère. Un clic, un toucher ou la touche Entrée la défait pour écrire le logo SAC, puis elle se reforme ;
-     - à propos : la sphère se défait et ses particules se posent sur les côtes, de Nouakchott à Rabat ;
+     - introduction (intro.js) : des éclats se rassemblent en logo SAC, puis le logo devient la sphère ;
+     - ouverture : une sphère faite comme une application. Dehors les interfaces, dessous les services, au milieu les données, au centre le logo.
+       Un clic l'ouvre (coeur.js) ; un clic au centre défait tout pour écrire le logo SAC, puis elle se reforme ;
+     - traversée : le défilement fait entrer la caméra dans la sphère, couche après couche. Rien n'est joué : c'est le défilement qui place la caméra, dans les deux sens ;
+     - à propos : ses particules se posent sur les côtes, de Nouakchott à Rabat ;
      - expertises : la forme suit le domaine choisi (interface, services, applications, pipeline, classement, carte ESP32) ;
      - pied de page : elles se rassemblent une dernière fois en logo.
    La matière est neutre (blanche sur noir, graphite sur blanc) ; seules les impulsions sont bleues.
@@ -10,7 +13,7 @@
 (() => {
   const A = window.APP, box = document.querySelector('.voyage'); if (!A || !box) return;
   const { $, $$, t: tr } = A, root = document.documentElement, map = $('#carte'), devs = $('.devs'), labels = $$('.sav-s .vs-lab span'), nom = $('#nom-h'), btn = $('#sph');
-  const SPH = 0, PAGE = 1, NET = 2, SCR = 3, PIPE = 4, TREE = 5, BOARD = 6, SAC = 7, MAP = 8, ORDER = [PAGE, NET, SCR, PIPE, TREE, BOARD];
+  const SPH = 0, PAGE = 1, NET = 2, SCR = 3, PIPE = 4, TREE = 5, BOARD = 6, SAC = 7, MAP = 8, ECL = 9, ORDER = [PAGE, NET, SCR, PIPE, TREE, BOARD];
   const live = () => A.motion() && !matchMedia('(prefers-reduced-motion:reduce)').matches;
   const CAM = 5.2, F = 1 / Math.tan(19 * Math.PI / 180), HH = CAM / F, TAU = Math.PI * 2;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => x * x * (3 - 2 * x), mix = (a, b, k) => a + (b - a) * k;
@@ -21,7 +24,8 @@
 
   /* ---------- outils de forme ----------
      Une forme = des éléments pondérés ; chaque particule en tire un. Le 4e nombre range le fil (centaines), la luminosité (partie entière / 10) et la place sur un trajet
-     (décimales ; 0 = pas d'impulsion ; BLEU = toujours allumé). Un fil numéroté a son propre rythme : ses impulsions accélèrent, ralentissent, s'éteignent. */
+     (décimales ; 0 = pas d'impulsion ; BLEU = toujours allumé). Un fil numéroté a son propre rythme : ses impulsions accélèrent, ralentissent, s'éteignent.
+     Dans la sphère, la dizaine du fil donne sa couche : 0 la trame, 1 les fenêtres web, 2 les écrans de téléphone, 3 les services, 4 les données, 5 les modèles, 6 les liaisons, 7 le logo, 8 les filaments de la traversée. */
   const BLEU = .999, enc = (lum, u = 0, id = 0) => id * 100 + Math.round(clamp(lum, 0, 3) * 10) + (u === BLEU ? BLEU : u ? clamp(u % 1, .004, .996) : 0);
   const fill = prims => {
     const sum = prims.reduce((s, p) => s + p[0], 0), out = new Float32Array(N * 4); let i = 0;
@@ -39,21 +43,49 @@
   const curve = (at, n, al, ph = 0, id = 0) => { let p = at(0); for (let i = 1; i <= n; i++) { const q = at(i / n); line(p, q, al, ph ? (i - 1) / n + ph : 0, ph ? i / n + ph : 0, -id); p = q; } };
   const NODE = {};   /* repères écrits sur une forme : [position, texte, alignement] */
 
-  /* sphère tissée. Des fils enroulés autour d'un axe, des poussières, des nœuds reliés ; une impulsion parcourt un fil sur huit, chacune à son rythme */
+  /* la sphère : une application entière, vue de l'extérieur */
+  const fib = (n, k = 0) => Array.from({ length: n }, (_, i) => { const y = 1 - 2 * (i + .5) / n, a = i * 2.39996 + k, r = Math.sqrt(1 - y * y); return [Math.cos(a) * r, y, Math.sin(a) * r]; });
+  const vect = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unite = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
   const sphere = () => {
-    const loops = few ? 42 : 76, axes = Array.from({ length: loops }, (_, i) => { const a = i / loops * TAU * 2.618, inc = .5 + .95 * Math.sqrt((i + .5) / loops); return [Math.sin(inc) * Math.cos(a), Math.cos(inc), Math.sin(inc) * Math.sin(a)]; });
-    const ring = axes.map((n, i) => { const h = Math.abs(n[1]) < .9 ? [0, 1, 0] : [1, 0, 0]; let u = [n[1] * h[2] - n[2] * h[1], n[2] * h[0] - n[0] * h[2], n[0] * h[1] - n[1] * h[0]]; const l = Math.hypot(...u); u = u.map(v => v / l); const v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]], off = (i % 7 - 3) * .045, R = Math.sqrt(1 - off * off); return t => { const c = Math.cos(t * TAU) * R, s = Math.sin(t * TAU) * R; return [0, 1, 2].map(k => u[k] * c + v[k] * s + n[k] * off); }; });
+    const P = [], loops = few ? 36 : 74, axes = Array.from({ length: loops }, (_, i) => { const a = i / loops * TAU * 2.618, inc = .5 + .95 * Math.sqrt((i + .5) / loops); return [Math.sin(inc) * Math.cos(a), Math.cos(inc), Math.sin(inc) * Math.sin(a)]; });
+    /* 0 · la trame : des fils enroulés, une impulsion sur un fil sur huit, chacune à son rythme */
+    const ring = axes.map((n, i) => { const u = unite(vect(n, Math.abs(n[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), v = vect(n, u), off = (i % 7 - 3) * .045, R = Math.sqrt(1 - off * off); return t => { const c = Math.cos(t * TAU) * R, s = Math.sin(t * TAU) * R; return [0, 1, 2].map(k => u[k] * c + v[k] * s + n[k] * off); }; });
     const pls = i => i % 8 === 4 ? (i >> 3) % 9 + 1 : 0;
-    ring.forEach((at, i) => curve(at, few ? 60 : 88, i % 6 ? .13 : .34, pls(i) ? .01 : 0, pls(i)));
-    const M = few ? 110 : 190, node = Array.from({ length: M }, (_, i) => { const y = 1 - 2 * (i + .5) / M, a = i * 2.39996 + (rnd() - .5) * .5, r = Math.sqrt(1 - y * y); return [Math.cos(a) * r * 1.02, y * 1.02, Math.sin(a) * r * 1.02]; });
-    node.forEach((p, i) => node.forEach((q, j) => { if (j > i && Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < (few ? .5 : .4)) { const ph = rnd(); line(p, q, .75, ph, ph, 1); } }));
-    return fill([
-      [58, () => { const i = Math.floor(rnd() * loops), u = rnd(), p = ring[i](u); return [...p.map(v => v * (1 + gauss() * .012)), enc(.5 + rnd() * .35, pls(i) ? u + .01 : 0, pls(i))]; }],
-      [22, () => { const y = 1 - 2 * rnd(), a = rnd() * TAU, r = Math.sqrt(1 - y * y), q = 1 + Math.abs(gauss()) * .16; return [Math.cos(a) * r * q, y * q, Math.sin(a) * r * q, enc(.3)]; }],
-      [12, () => { const y = 1 - 2 * rnd(), a = rnd() * TAU, r = Math.sqrt(1 - y * y), q = .2 + .45 * rnd(); return [Math.cos(a) * r * q, y * q, Math.sin(a) * r * q, enc(.35)]; }],
-      [8, t => { const p = node[Math.floor(t * M) % M]; return [...p, enc(1.3)]; }]
-    ]);
+    ring.forEach((at, i) => curve(at, few ? 56 : 84, i % 6 ? .135 : .34, pls(i) ? .01 : 0, pls(i)));
+    const M = few ? 80 : 130, node = fib(M).map(p => p.map(v => v * 1.015));
+    node.forEach((p, i) => node.forEach((q, j) => { if (j > i && Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < (few ? .56 : .44)) { const ph = rnd(); line(p, q, .70, ph, ph, 1); } }));
+    P.push([44, () => { const i = Math.floor(rnd() * loops), u = rnd(), p = ring[i](u); return [...p.map(v => v * (1 + gauss() * .011)), enc(.46 + rnd() * .34, pls(i) ? u + .01 : 0, pls(i))]; }]);
+    P.push([15, () => { const y = 1 - 2 * rnd(), a = rnd() * TAU, r = Math.sqrt(1 - y * y), q = 1 + Math.abs(gauss()) * .15; return [Math.cos(a) * r * q, y * q, Math.sin(a) * r * q, enc(.28)]; }]);
+    P.push([5, t => [...node[Math.floor(t * M) % M], enc(1.25)]]);
+    /* 1 et 2 · les interfaces : de petites fenêtres et des écrans de téléphone, posés sur la surface, chacun avec son contenu */
+    const nF = few ? 14 : 24;
+    fib(nF, .7).forEach((n, i) => {
+      const tel = i % 3 === 1, id = tel ? 20 : 10, h = tel ? .155 : .105 + .03 * (i % 2), w = tel ? .078 : .165 + .03 * (i % 3), up = Math.abs(n[1]) > .93 ? [1, 0, 0] : [0, 1, 0], u = unite(vect(up, n)), v = vect(n, u), R = 1.045, T = (x, y) => { const p = [0, 1, 2].map(k => n[k] * R + u[k] * x + v[k] * y); return p; };
+      const cadre = [[-w, -h], [w, -h], [w, h], [-w, h], [-w, -h]], c = poly(cadre.map(p => T(...p))), pu = i % 4 === 0 ? 1 + i % 5 : 0; P.push([.85, q => [...jit(c.at(q), .003), enc(.62, pu ? q : 0, id + pu)]]); for (let j = 0; j < 4; j++) line(T(...cadre[j]), T(...cadre[j + 1]), .62, pu ? j / 4 + .01 : 0, pu ? (j + 1) / 4 : 0, -(id + pu));
+      if (tel) { line(T(-.022, h - .020), T(.022, h - .020), .6, 0, 0, -id); [[.045, 1], [-.035, .72], [-.085, .85]].forEach(([y, l]) => { line(T(-w * .72, y), T(-w * .72 + w * 1.44 * l, y), .42, 0, 0, -id); P.push([.22, q => [...T(-w * .72 + w * 1.44 * l * q, y), enc(.8, 0, id)]]); }); }
+      else { line(T(-w, h * .58), T(w, h * .58), .5, 0, 0, -id); P.push([.12, q => [...T(-w + .022 + Math.floor(q * 3) * .02, h * .79), enc(1.2, 0, id)]]); if (i % 2) { const f = x => h * (-.15 + .32 * Math.sin(x * 21 + i) * (1 - Math.abs(x) * 2)); let p = null; for (let j = 0; j <= 14; j++) { const x = -w * .8 + w * 1.6 * j / 14, q = T(x, f(x)); if (p) line(p, q, .6, 0, 0, -id); p = q; } P.push([.45, q => { const x = -w * .8 + w * 1.6 * q; return [...T(x, f(x)), enc(1, 0, id)]; }]); } else [[.18, .9], [-.18, .6], [-.54, .75]].forEach(([y, l]) => { line(T(-w * .8, h * y), T(-w * .8 + w * 1.6 * l, h * y), .4, 0, 0, -id); P.push([.18, q => [...T(-w * .8 + w * 1.6 * l * q, h * y), enc(.7, 0, id)]]); }); }
+    });
+    /* 3 · les services : de petits blocs reliés entre eux ; les messages passent de l'un à l'autre */
+    const nS = few ? 12 : 17, S = fib(nS, 2.1).map(p => p.map(v => v * .665));
+    const bloc = (c, a, id, al) => { const s = [-1, 1].flatMap(i => [-1, 1].flatMap(j => [-1, 1].map(k => [c[0] + i * a, c[1] + j * a, c[2] + k * a])));[[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([i, j]) => line(s[i], s[j], al, 0, 0, -id)); };
+    S.forEach((c, i) => { const a = i % 4 ? .040 : .060; bloc(c, a, 30, .85); P.push([.62, () => [c[0] + (rnd() * 2 - 1) * a, c[1] + (rnd() * 2 - 1) * a, c[2] + (rnd() * 2 - 1) * a, enc(1.05, 0, 30)]]); });
+    let lien = 0; S.forEach((p, i) => S.forEach((q, j) => { if (j <= i || Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) > (few ? .62 : .54)) return; const m = unite(p.map((v, k) => v + q[k])).map(v => v * .74), f = bez(p, m, q), pu = ++lien % 2 ? 1 + lien % 9 : 0; curve(f, 12, .40, pu ? .01 : 0, 30 + pu); P.push([.34, t => [...jit(f(t), .008), enc(.62, pu ? t : 0, 30 + pu)]]); }));
+    /* 4 · les données : des disques empilés, comme on les dessine depuis toujours */
+    const eta = [-.225, -.112, 0, .112, .225]; eta.forEach((y, i) => { const f = R => t => [Math.cos(t * TAU) * R, y, Math.sin(t * TAU) * R], pu = i % 2 ? 0 : 1 + i; curve(f(.275), 52, .72, pu ? .01 : 0, 40 + pu); curve(f(.205), 40, .24, 0, 40); P.push([1.9, t => [...jit(f(.275)(t), .005), enc(1, pu ? t : 0, 40 + pu)]]); P.push([.8, () => { const a = rnd() * TAU, q = .205 + rnd() * .07; return [Math.cos(a) * q, y, Math.sin(a) * q, enc(.42, 0, 40)]; }]); });
+    for (let k = 0; k < 20; k++) { const a = k / 20 * TAU; line([Math.cos(a) * .275, -.225, Math.sin(a) * .275], [Math.cos(a) * .275, .225, Math.sin(a) * .275], k % 5 ? .10 : .40, 0, 0, -40); }
+    /* 5 · les modèles : des mesures rangées en trois groupes, et des arbres de décision qui les séparent */
+    [[.44, .10, .10], [-.30, .22, .33], [-.12, -.26, -.38]].forEach((c, g) => { P.push([1.5, () => [c[0] + gauss() * .060, c[1] + gauss() * .060, c[2] + gauss() * .060, enc(g ? .85 : 1.05, g ? 0 : BLEU, 50)]]); const br = (a, d, dir, l) => { const b = a.map((v, k) => v + dir[k] * l); line(a, b, .65, 0, 0, -50); if (d) [-1, 1].forEach(s => br(b, d - 1, unite([dir[0] + s * .62 * Math.cos(d + g), dir[1] * .9, dir[2] + s * .62 * Math.sin(d + g)]), l * .74)); }; br([c[0], c[1] - .13, c[2]], 2, [0, 1, 0], .085); });
+    /* 6 · les liaisons : ce qui relie toutes les couches, de la modification au déploiement */
+    S.forEach((c, i) => { const n = unite(c), a = n.map(v => v * .32), b = n.map(v => v * 1.0), pu = 1 + i % 9, f = t => a.map((v, k) => mix(v, b[k], t)); curve(f, 8, .30, .01, 60 + pu); P.push([.26, t => [...jit(f(t), .006), enc(.5, t, 60 + pu)]]); });
+    /* 7 · au centre, le logo : toujours face à nous, il ne tourne pas avec le reste */
+    if (logo) { const k = .165, [bord, plein] = encre(), pose = (a, lum) => u => { const [x, y] = a[Math.floor(u * a.length) % a.length]; return [(x - 32) / 30 * k, (32 - y) / 30 * k, (rnd() - .5) * .02, enc(lum, 0, 70)]; }; P.push([1.6, pose(plein, .30)]); P.push([4.6, pose(bord, .62)]); logo.parts.filter(l => l.w > 3).forEach(({ pts }) => { const l = poly(pts), f = u => { const m = l.at(u); return [(m[0] - 32) / 30 * k, (32 - m[1]) / 30 * k, 0]; }; curve(f, 26, 1.7, 0, 70); });
+      logo.parts.filter(l => l.w <= 3).forEach(({ pts }) => { const l = poly(pts), f = u => { const m = l.at(u); return [(m[0] - 32) / 30 * k, (32 - m[1]) / 30 * k, 0]; }; curve(f, 60, .8, .01, 71); P.push([1.3, u => [...f(u), enc(1, u, 71)]]); }); const [cx, cy, r0] = logo.dot; P.push([.5, () => { const a = rnd() * TAU, q = Math.sqrt(rnd()) * r0; return [(cx + Math.cos(a) * q - 32) / 30 * k, (32 - cy - Math.sin(a) * q) / 30 * k, 0, enc(1.6, BLEU, 70)]; }]); }
+    /* 8 · les filaments : invisibles au repos ; dans la traversée, ils filent le long du regard */
+    for (let i = 0; i < (few ? 48 : 120); i++) { const a = i * 2.39996, q = .20 + 1.6 * Math.sqrt((i + .5) / (few ? 48 : 120)), x = Math.cos(a) * q * 1.15, y = Math.sin(a) * q * .8, z0 = -3.4 + rnd() * 2.4, L = 1.6 + rnd() * 2.6, pu = 1 + i % 9; let p = [x, y, z0]; for (let j = 1; j <= 8; j++) { const b = [x, y, z0 + L * j / 8]; line(p, b, i % 3 ? .75 : 1.5, (j - 1) / 8 + .01, j / 8, -(80 + pu)); p = b; } }
+    return fill(P);
   };
+  /* des éclats de lumière, venus de partout : le début de l'introduction */
+  const eclats = () => fill([[86, () => { const a = rnd() * TAU, q = 1.5 + rnd() * 2.6; return [Math.cos(a) * q * 1.35, Math.sin(a) * q * .9, gauss() * 1.7, enc(.5 + rnd() * .8)]; }], [14, () => { const a = rnd() * TAU, q = 1.2 + rnd() * 2; return [Math.cos(a) * q * 1.3, Math.sin(a) * q * .9, gauss() * 1.4, enc(1.2, BLEU)]; }]]);
 
   /* le logo SAC, à partir des tracés du vrai fichier (assets/brand/logo-mono.svg) : chaque lettre garde son épaisseur, l'orbite son impulsion, le point reste bleu */
   let logo = null;
@@ -63,31 +95,43 @@
       e.getAttribute('d').split(/(?=M)/).forEach(s => { p.setAttribute('d', s); const T = p.getTotalLength(), n = Math.max(24, Math.ceil(T / .8)); if (T) parts.push({ w, T, pts: Array.from({ length: n + 1 }, (_, i) => { const q = p.getPointAtLength(T * i / n); return [q.x, q.y]; }) }); }); });
     const c = d.querySelector('circle'); logo = { parts, dot: ['cx', 'cy', 'r'].map(k => +c.getAttribute(k)) };
   } catch (e) { logo = null; } };
-  const sac = () => {
-    if (!logo) return null; const P = [], Q = (x, y, z = 0) => [(x - 32) / 30, (32 - y) / 30, z], S = 16, c = Object.assign(document.createElement('canvas'), { width: 64 * S, height: 64 * S }).getContext('2d', { willReadFrequently: true });
-    /* les lettres sont peintes une fois, à l'abri des regards, avec leur vraie épaisseur : on en tire le contour et l'intérieur */
+  /* les lettres sont peintes une fois, à l'abri des regards, avec leur vraie épaisseur : on en tire le contour et l'intérieur */
+  const encre = () => { if (logo.encre) return logo.encre; const S = 16, c = Object.assign(document.createElement('canvas'), { width: 64 * S, height: 64 * S }).getContext('2d', { willReadFrequently: true });
     c.scale(S, S); c.lineCap = c.lineJoin = 'round'; logo.parts.filter(l => l.w > 3).forEach(({ w, pts }) => { c.lineWidth = w; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); });
     const d = c.getImageData(0, 0, 64 * S, 64 * S).data, on = (x, y) => d[(y * 64 * S + x) * 4 + 3] > 127, bord = [], plein = [];
     for (let y = 2; y < 64 * S - 2; y += 2) for (let x = 2; x < 64 * S - 2; x += 2) if (on(x, y)) (on(x - 2, y) && on(x + 2, y) && on(x, y - 2) && on(x, y + 2) ? plein : bord).push([x / S, y / S]);
-    const un = a => a[Math.floor(rnd() * a.length)];
-    P.push([150, () => { const [x, y] = un(bord); return [...Q(x + gauss() * .10, y + gauss() * .10, (rnd() - .5) * .07), enc(1.15 + rnd() * .35)]; }]);
-    P.push([190, () => { const [x, y] = un(plein); return [...Q(x, y, (rnd() - .5) * .09), enc(.45 + rnd() * .40)]; }]);
-    logo.parts.filter(l => l.w <= 3).forEach(({ T, pts }) => { const l = poly(pts); P.push([T * .5, u => { const m = l.at(u); return [...Q(m[0] + gauss() * .32, m[1] + gauss() * .32, (rnd() - .5) * .1), enc(.75, u)]; }]); curve(u => Q(...l.at(u)), 110, .5, .004); });
-    const [cx, cy, r] = logo.dot; P.push([20, () => { const a = rnd() * TAU, q = Math.sqrt(rnd()) * r; return [...Q(cx + Math.cos(a) * q, cy + Math.sin(a) * q, (rnd() - .5) * .10), enc(1.2, BLEU)]; }]);
+    return logo.encre = [bord, plein]; };
+  const sac = () => {
+    if (!logo) return null; const P = [], [bord, plein] = encre(), Q = (x, y, z = 0) => [(x - 32) / 30, (32 - y) / 30, z], orb = (x, y) => -.16 * (x - 32) / 30 + .30 * (32 - y) / 30 /* même orbite inclinée que le logo en verre (logo3d.js) */;
+    const un = (a, u) => a[Math.floor(u * a.length) % a.length];
+    P.push([150, u => { const [x, y] = un(bord, u); return [...Q(x + gauss() * .10, y + gauss() * .10, (rnd() - .5) * .07), enc(1.15 + rnd() * .35)]; }]);
+    P.push([190, u => { const [x, y] = un(plein, u); return [...Q(x, y, (rnd() - .5) * .09), enc(.45 + rnd() * .40)]; }]);
+    logo.parts.filter(l => l.w <= 3).forEach(({ T, pts }) => { const l = poly(pts); P.push([T * .5, u => { const m = l.at(u); return [...Q(m[0] + gauss() * .32, m[1] + gauss() * .32, orb(...m) + (rnd() - .5) * .05), enc(.75, u)]; }]); curve(u => { const m = l.at(u); return Q(...m, orb(...m)); }, 110, .5, .004); });
+    const [cx, cy, r] = logo.dot; P.push([20, () => { const a = rnd() * TAU, q = Math.sqrt(rnd()) * r; return [...Q(cx + Math.cos(a) * q, cy + Math.sin(a) * q, orb(cx, cy) + (rnd() - .5) * .10), enc(1.2, BLEU)]; }]);
     P.push([12, () => [gauss() * 1.25, gauss() * 1.05, gauss() * .9, enc(.16)]]);
     return fill(P);
   };
 
-  /* la carte : mêmes coordonnées que le dessin de la page (carte.html), posé exactement dessous */
+  /* la carte : le tracé de carte.html, posé sur un plan incliné. Le relief est vrai, à la place des massifs (hauteur exagérée) : Haut Atlas, Moyen Atlas, Anti-Atlas, Rif, Adrar, Kédia d'Idjil, Tagant */
   let vb = [448, 640];
+  const LAT = [[15, 645], [20, 511], [25, 372.4], [30, 228], [35, 76.2], [38, -18]], geo = (lo, la) => { let i = 1; while (i < LAT.length - 1 && LAT[i][0] < la) i++; const [a, b] = [LAT[i - 1], LAT[i]]; return [102.4 + (lo + 15) * 25.6, a[1] + (b[1] - a[1]) * (la - a[0]) / (b[0] - a[0])]; };
+  const MONTS = [[-7.91, 31.06, 4167, 17], [-6.45, 31.51, 4071, 17], [-4.93, 32.48, 3757, 17], [-3.9, 33.57, 3340, 15], [-5.4, 33.1, 2400, 19], [-7.6, 30.73, 3304, 11], [-8.3, 30.05, 2100, 24], [-4.52, 34.85, 2456, 13], [-12.9, 20.5, 800, 30], [-12.52, 22.67, 915, 9], [-11.7, 18.3, 550, 26]].map(([lo, la, m, r]) => [...geo(lo, la), m / 4167 * .235, r]);
+  const haut = (x, y) => { let h = 0; for (const [a, b, m, r] of MONTS) { const d = ((x - a) ** 2 + (y - b) ** 2) / (r * r); if (d < 9) h = Math.max(h, m * Math.exp(-d * .8)) + (d < 4 ? .012 * m * Math.sin(x * .8 + y * .55) : 0); } return h; };
+  const QC = (x, y, z = 0) => [(x - vb[0] / 2) / (vb[1] / 2), (vb[1] / 2 - y) / (vb[1] / 2), z];
   const coast = () => {
-    const g = map && map.querySelector('svg'); if (!g) return null; vb = g.getAttribute('viewBox').split(' ').slice(2).map(Number); const [w, h] = vb, Q = (x, y, z = 0) => [(x - w / 2) / (h / 2), (h / 2 - y) / (h / 2), z];
+    const g = map && map.querySelector('svg'); if (!g) return null; vb = g.getAttribute('viewBox').split(' ').slice(2).map(Number); const [w, h] = vb, Q = QC, bord = (x, y) => clamp((w - x) / (w * .26)) * clamp((h + 6 - y) / 70) * clamp((y + 30) / 60);
     const P = [], read = d => d.split('M').filter(Boolean).map(s => s.replace('Z', '').split('L').map(p => p.trim().split(' ').map(Number)));
-    read(g.querySelector('.ct-c').getAttribute('d')).forEach(pts => { const c = poly(pts.map(p => Q(...p))); P.push([c.len * 6.500, u => [...jit(c.at(u), .006), enc(.42 + rnd() * .38)]]); });
-    const land = new Path2D(g.querySelector('.ct-l').getAttribute('d')), cx = document.createElement('canvas').getContext('2d'), dots = []; for (let y = 5, j = 0; y < h; y += 8.4, j++) for (let x = j % 2 ? 4 : 8.8; x < w; x += 9.6) if (cx.isPointInPath(land, x, y)) dots.push([x, y]);
-    P.push([34, u => { const p = dots[Math.floor(u * dots.length) % dots.length], f = clamp((w - p[0]) / (w * .3)) * clamp(p[1] / 60) * clamp((h - p[1]) / 60); return [...jit(Q(...p), .004), enc(.16 + .42 * f)]; }]);
-    const m = g.querySelector('.ct-t').getAttribute('d').match(/-?[\d.]+/g).map(Number), f = bez(Q(m[0], m[1]), Q(m[2], m[3]), Q(m[4], m[5])); P.push([5, u => [...jit(f(u), .012), enc(.35, u)]]);
-    P.push([5, () => [gauss() * w / h * 1.3, gauss() * 1.2, gauss() * .7, enc(.14)]]);
+    /* la côte, et son épaisseur : deux lignes plus basses, de plus en plus effacées */
+    read(g.querySelector('.ct-c').getAttribute('d')).forEach(pts => { const c = poly(pts.map(p => Q(...p))); P.push([c.len * 6.200, u => { const p = c.at(u); return [...jit(p, .005), enc((.46 + rnd() * .40) * (.35 + .65 * clamp((1 - p[0] / (w / h)) * 2.6)))]; }]); for (let i = 1; i < pts.length; i++) { const f = Math.max(.15, bord(...pts[i])); line(Q(...pts[i - 1]), Q(...pts[i]), .85 * f); line(Q(...pts[i - 1], -.055), Q(...pts[i], -.055), .30 * f); line(Q(...pts[i - 1], -.115), Q(...pts[i], -.115), .14 * f); if (i % 6 === 0) line(Q(...pts[i]), Q(...pts[i], -.115), .12 * f); } });
+    const land = new Path2D(g.querySelector('.ct-l').getAttribute('d')), cx = document.createElement('canvas').getContext('2d'), sol = (x, y) => cx.isPointInPath(land, x, y), dots = []; for (let y = 5, j = 0; y < h; y += 7.4, j++) for (let x = j % 2 ? 4 : 8.2; x < w; x += 8.4) if (sol(x, y) && bord(x, y) > .03) dots.push([x, y]);
+    P.push([42, u => { const p = dots[Math.floor(u * dots.length) % dots.length], z = haut(...p); return [...jit(Q(...p, z), .003), enc((.12 + .34 * bord(...p)) * (1 + z * 5))]; }]);
+    /* les courbes de niveau des massifs (carrés baladeurs) */
+    const pas = 5; [.018, .045, .080, .120, .165, .205].forEach((n, k) => { for (let y = 0; y < h; y += pas) for (let x = 0; x < w; x += pas) { const c = [[x, y], [x + pas, y], [x + pas, y + pas], [x, y + pas]], v = c.map(p => haut(...p) - n), pt = []; for (let i = 0; i < 4; i++) { const a = v[i], b = v[(i + 1) % 4]; if (a > 0 !== b > 0) { const t = a / (a - b), q = c[(i + 1) % 4]; pt.push([mix(c[i][0], q[0], t), mix(c[i][1], q[1], t)]); } } if (pt.length === 2 && sol(...pt[0]) && sol(...pt[1])) line(Q(...pt[0], n), Q(...pt[1], n), (.34 + k * .10) * (.3 + .7 * bord(x, y))); } });
+    /* le plan de la mer : quelques parallèles et méridiens */
+    [20, 25, 30, 35].forEach(la => { const y = geo(0, la)[1]; for (let x = -60; x < w + 40; x += 20) line(Q(x, y, -.115), Q(x + 20, y, -.115), .10 * clamp((x + 60) / 120) * clamp((w + 40 - x) / 160)); }); [-15, -10, -5].forEach(lo => { const x = geo(lo, 20)[0]; for (let y = -10; y < h + 10; y += 20) line(Q(x, y, -.115), Q(x, y + 20, -.115), .10 * clamp((y + 10) / 90) * clamp((h + 10 - y) / 90)); });
+    /* le trajet : un arc au-dessus des terres, parcouru au défilement (fil 90, voir uTr) */
+    const m = g.querySelector('.ct-t').getAttribute('d').match(/-?[\d.]+/g).map(Number), f0 = bez(Q(m[0], m[1]), Q(m[2], m[3]), Q(m[4], m[5])), f = u => { const p = f0(u); p[2] = .22 * Math.sin(u * Math.PI); return p; }; P.push([2.6, u => [...jit(f(u), .003), enc(.5, u, 90)]]); { let p = f(.004); for (let i = 1; i <= 80; i++) { const q = f(i / 80), a = Math.max(.004, (i - 1) / 80), b = Math.min(.996, i / 80); line(p, q, .9, a, b, -90); line([p[0] + .004, p[1], p[2]], [q[0] + .004, q[1], q[2]], .5, a, b, -90); p = q; } } for (let i = 2; i < 40; i++) { const p = f(i / 40); line(p, [p[0], p[1], 0], .10, i / 40, i / 40, -90); }
+    P.push([4, () => [gauss() * w / h * 1.3, gauss() * 1.2, gauss() * .7, enc(.14)]]);
     return fill(P);
   };
 
@@ -198,41 +242,51 @@
   };
 
   /* ---------- rendu ---------- */
-  const HEAD = `precision highp float;uniform float uT,uQ,uPa,uPb,uIn,uA,uZ,uF,uC,uDa,uDb;uniform mat3 uR;uniform vec3 uO,uM,cLo,cHi,cHot,cPu;uniform vec2 uMd;
+  const NC = 9, HEAD = `precision highp float;uniform float uT,uQ,uPa,uPb,uIn,uA,uZ,uF,uC,uB,uDa,uDb,uOu,uAl,uTr;uniform float uL[${NC}],uH[${NC}],uG[${NC}];uniform mat3 uR;uniform vec3 uO,uM,cLo,cHi,cHot,cPu;uniform vec4 uSi;uniform vec2 uMd;
   float org(vec3 p){return .5*sin(p.x*2.3+uT*.5)+.5*sin(p.y*2.9-uT*.37+p.z*1.7)+.4*sin(p.z*3.1+uT*.43+p.x);}
   const vec3 LD=vec3(.42,.74,.53);
   /* sombre : la lumière dessine ; clair : c'est l'ombre qui dessine, comme au crayon */
   float shade(vec3 n,float sp){float d=dot(n,LD),k=mix(.1+1.5*pow(max(0.,d*.5+.5),2.6),1.5-1.32*pow(clamp(d*.5+.5,0.,1.),1.25),uIn);return mix(1.,k,sp);}
-  float haze(float d){return clamp(1.25-(d-uC)*mix(.46,.4,uIn),.12,1.5);}
+  float haze(float d){return clamp(1.25-(d-uB)*mix(.46,.4,uIn),.12,1.5);}
   /* une impulsion : régulière sur les trajets, irrégulière sur les fils numérotés de la sphère (elle accélère, ralentit, s'éteint, repart) */
   float puls(float u,float id){if(u<.002)return 0.;if(u>.9975)return 1.;if(id<.5)return exp(-fract(uT*.2-u)*16.);
     float T=uT*(.09+.022*id)+.11*sin(uT*(.37+.06*id)+id*1.7);return exp(-fract(T-u)*(11.+id))*smoothstep(-.5,.15,sin(uT*(.19+.031*id)+id*2.1));}
   /* le pointeur agit comme un petit aimant : les particules s'écartent et suivent les lignes d'un dipôle, orienté par le geste */
   vec3 aimant(vec3 w,out float m){vec2 q=w.xy-uM.xy;float d2=dot(q,q)+.02;m=exp(-d2*3.8)*uM.z;vec2 k=vec2(q.x*q.x-q.y*q.y,2.*q.x*q.y)/d2;
-    w.xy+=(q/sqrt(d2)*.08+vec2(k.x*uMd.x+k.y*uMd.y,k.y*uMd.x-k.x*uMd.y)*.1)*m;w.z+=m*.2;return w;}\n`;
+    w.xy+=(q/sqrt(d2)*.08+vec2(k.x*uMd.x+k.y*uMd.y,k.y*uMd.x-k.x*uMd.y)*.1)*m;w.z+=m*.2;return w;}
+  /* le signal : un cercle parti du pointeur ; les nœuds qu'il touche s'allument à leur tour */
+  float signe(vec3 w){float d=(length(w.xy-uSi.xy)-uSi.z)*8.5;return exp(-d*d)*uSi.w;}
+  /* une couche de la sphère : sa propre rotation, puis l'ouverture. La face avant glisse vers le bord, comme un iris, et découvre ce qu'il y a dessous */
+  vec3 couche(vec3 p,float c){if(c>7.5)return p;if(c>6.5){float a=.16*sin(uT*.4),k=cos(a),s=sin(a);return vec3(k*p.x+s*p.z,p.y,k*p.z-s*p.x);}
+    p*=uG[int(c)];float a=uL[int(c)],s=sin(a),k=cos(a);vec3 w=uR*vec3(k*p.x+s*p.z,p.y,k*p.z-s*p.x);
+    float o=c<2.5?clamp(uOu,0.,1.):(c<3.5||c>5.5)?clamp(uOu-1.,0.,1.):0.;if(o>.001){float r=length(w)+1e-5,t=acos(clamp(w.z/r,-1.,1.)),q=t/3.14159,b=mix(t,1.26+1.88*pow(q,.62),o);vec2 e=w.xy/(length(w.xy)+1e-5);r*=1.+.07*o;w=vec3(e*sin(b)*r,cos(b)*r);}
+    return w;}
+  float rang(float w){return floor(w*.001);}
+  float proche(float d){return smoothstep(.10,.75,d);}\n`;
   const VP = HEAD + `attribute vec4 a,b,g,r;uniform float uPx;varying vec4 v;
-  float pulse(float w){return puls(fract(w),floor(w*.01));}
-  float lum(float w){return mod(floor(w),100.)*.1;}
-  void main(){float e=clamp(uQ*1.7-r.x*.7,0.,1.);e=e*e*(3.-2.*e);float sp=mix(uPa,uPb,e),m;
-    vec3 n=normalize(g.xyz+1e-4),p=mix(vec3(a.xy,a.z*uDa),vec3(b.xy,b.z*uDb),e);p+=n*sp*(org(g.xyz)*.075+.035*sin(uT*.8));
-    float mid=4.*e*(1.-e)*(1.-uPa*uPb);p+=mid*.3*vec3(sin(r.y*40.+p.y*2.4),cos(r.z*37.+p.x*2.),sin(r.x*31.+p.x*3.));
-    vec3 w=uR*p;float lit=shade(uR*n,sp);w=aimant(w*uZ+uO,m);
-    float d=uC-w.z,pu=mix(pulse(a.w),pulse(b.w),e)*(1.-mid),l=mix(lum(a.w),lum(b.w),e)*lit*haze(d)+m*.35;
-    gl_Position=vec4(w.x*uF/uA,w.y*uF,0.,d);
-    gl_PointSize=clamp((1.05+1.5*r.w*r.w+.9*min(l,1.6)+pu*4.4*(fract(b.w)>.9975||fract(a.w)>.9975?.25:1.))*uPx/d*uC,1.,22.*uPx);
+  float pulse(float w){float u=fract(w);if(rang(w)>8.5)return u<uTr?.50*smoothstep(0.,.05,u)+exp(-(uTr-u)*26.)*step(uTr,.985):0.;return puls(u,mod(floor(w*.01),10.));}
+  float lum(float w,float sp){return mod(floor(w),100.)*.1*mix(1.,uH[int(rang(w)*sp)],sp);}
+  void main(){float e=clamp(uQ*1.7-r.x*.7,0.,1.);e=e*e*(3.-2.*e);float sp=mix(uPa,uPb,e),m;vec3 pa=vec3(a.xy,a.z*uDa),pb=vec3(b.xy,b.z*uDb);
+    vec3 wa=uPa>.5?couche(pa,rang(a.w)):uR*pa,wb=uPb>.5?couche(pb,rang(b.w)):uR*pb,w=mix(wa,wb,e),n=normalize((uPa>.5?wa:wb)+1e-4);
+    float cs=rang(uPa>.5?a.w:b.w),li=cs>6.5?0.:sp;w+=n*li*(org(g.xyz)*.075+.035*sin(uT*.8))*(cs<.5?1.:.35);
+    float mid=4.*e*(1.-e)*(1.-uPa*uPb);w+=mid*.3*vec3(sin(r.y*40.+w.y*2.4),cos(r.z*37.+w.x*2.),sin(r.x*31.+w.x*3.));
+    float lit=shade(n,li);w=w*uZ+uO;float s=signe(w)*sp;w=aimant(w,m);m*=mix(1.,.55,sp);
+    float d=uC-w.z,l0=mix(lum(a.w,uPa),lum(b.w,uPb),e),pu=max(mix(pulse(a.w),pulse(b.w),e)*(1.-mid)*mix(1.,min(1.,uH[int(cs*sp)]*1.6),sp),s*smoothstep(.9,1.1,l0)),l=l0*lit*haze(d)+m*.35+s*.5*l0;
+    gl_Position=d<.06?vec4(2.,2.,2.,1.):vec4(w.x*uF/uA,w.y*uF,0.,d);
+    gl_PointSize=clamp((1.05+1.5*r.w*r.w+.9*min(l,1.6)+pu*4.4*(fract(b.w)>.9975||fract(a.w)>.9975?.25:1.))*uPx/max(d,.05)*${CAM},1.,mix(15.,22.,step(${CAM - .1},uC))*uPx);
     vec3 c=mix(mix(cLo,cHi,clamp(l*1.25,0.,1.)),cHot,clamp((l-1.05)*.8,0.,1.));
-    v=vec4(mix(c,cPu,clamp(pu*1.6+m*.85,0.,1.)),clamp(l*.8+pu,0.,1.));}`;
+    v=vec4(mix(c,cPu,clamp(pu*1.6+m*.85,0.,1.)),clamp(l*.8+pu,0.,1.)*uAl*mix(1.,proche(d),step(uC,${CAM - .05})));}`;
   const FP = 'precision mediump float;varying vec4 v;void main(){vec2 c=gl_PointCoord-.5;float d=dot(c,c)*4.;if(d>1.)discard;float a=(1.-d);a*=a*v.a;gl_FragColor=vec4(v.rgb*a,a);}';
   /* les connexions : celles de la sphère se détachent une à une, en s'écartant un peu ; celles des autres formes s'effacent ensemble */
-  const VL = HEAD + `attribute vec3 p,m;uniform float uS,uFd,uK;varying vec4 v;
-  void main(){float h=fract(sin(dot(floor(p*3.),vec3(12.9,78.2,37.7)))*43758.5),off=1.-uFd,k=mix(uFd,1.-smoothstep(h*.72,h*.72+.28,off*1.15),uS),z;vec3 n=normalize(p+1e-4),q=vec3(p.xy,p.z*uK)+n*uS*(org(p)*.075+.035*sin(uT*.8)+off*(.1+h*.5));
-    vec3 w=uR*q;float lit=shade(uR*n,uS);w=aimant(w*uZ+uO,z);
-    float d=uC-w.z,al=m.x*lit*haze(d);if(m.z>.5)al=m.x*(pow(max(0.,sin(uT*.55+m.y*6.283)),5.)*.75*lit+z*.9);
-    float pu=(m.z<.5&&m.y>.001)?puls(fract(m.y),-m.z):0.;
-    gl_Position=vec4(w.x*uF/uA,w.y*uF,0.,d);v=vec4(mix(cHi,cPu,clamp(pu*1.5+z*.85,0.,1.)),clamp(al*.55+pu*.75,0.,1.)*k);}`;
+  const VL = HEAD + `attribute vec3 p,m;uniform float uS,uFd,uK,uFi;varying vec4 v;
+  void main(){float c=floor(abs(m.z)*.1),h=fract(sin(dot(floor(p*3.),vec3(12.9,78.2,37.7)))*43758.5),off=1.-uFd,k=mix(uFd,1.-smoothstep(h*.72,h*.72+.28,off*1.15),uS),z;vec3 w=uS>.5?couche(p,c):uR*vec3(p.xy,p.z*uK),n=normalize(w+1e-4);float li=c>6.5?0.:uS;w+=n*li*((org(p)*.075+.035*sin(uT*.8))*(c<.5?1.:.35)+off*(.1+h*.5));
+    float lit=shade(n,li);w=w*uZ+uO;float s=signe(w)*uS;w=aimant(w,z);z*=mix(1.,.55,uS);
+    float d=uC-w.z,al=m.x*lit*haze(d)*mix(1.,uH[int(c*uS)],uS);if(m.z>.5)al=m.x*(pow(max(0.,sin(uT*.55+m.y*6.283)),5.)*.75*lit*uH[0]+z*.9+s*1.4);if(c>7.5)al=m.x*uFi;float tj=0.;if(c>8.5){tj=smoothstep(uTr+.002,uTr-.012,m.y);al=m.x*(.16+.84*tj)*haze(d);}
+    float pu=(m.z<.5&&m.y>.001)?puls(fract(m.y),mod(-m.z,10.))*(c>7.5?uFi:mix(1.,min(1.,uH[int(c*uS)]*1.6),uS)):0.;if(c>8.5)pu=tj*(.7+exp(-(uTr-m.y)*26.));
+    gl_Position=vec4(w.x*uF/uA,w.y*uF,0.,d);v=vec4(mix(cHi,cPu,clamp(pu*1.5+z*.85+s*.8,0.,1.)),clamp(al*.55+pu*.75,0.,1.)*k*uAl*mix(1.,proche(d),step(uC,${CAM - .05})));}`;
   const FL = 'precision mediump float;varying vec4 v;void main(){gl_FragColor=vec4(v.rgb*v.a,v.a);}';
 
-  const MAKE = [sphere, page, network, screens, pipeline, tree, board, sac, coast], forms = [];
+  const MAKE = [sphere, page, network, screens, pipeline, tree, board, sac, coast, eclats], forms = [];
   let gl, cv, prog, rb, count = N, dpr = 1, col, dead = 0, two = false, host = null;
   const palette = () => { const l = root.dataset.theme === 'lunar'; col = l ? { lo: [.58, .58, .62], hi: [.2, .2, .23], hot: [.035, .035, .045], pu: [.082, .29, .93], inv: 1, add: false } : { lo: [.34, .34, .37], hi: [.86, .86, .89], hot: [1, 1, 1], pu: [.2, .5, 1], inv: 0, add: true }; };
   const mk = (vs, fs) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i).name; u[a] = gl.getUniformLocation(p, a); } return { p, u, a: k => gl.getAttribLocation(p, k) }; };
@@ -256,36 +310,54 @@
   const poseSphere = () => {
     const d = dir(), hw = HH * asp, k = Math.min(1, hw / 2.86);
     if (tall) { /* téléphone : la sphère occupe exactement la place libre entre le haut de l'écran et le premier texte */
-      const n = $('.dispo') || nom, b = n ? n.getBoundingClientRect().top + scrollY - 14 : H * .5, a = Math.min(44, b * .1), R = Math.min((b - a) / 2, W * .47), Y = (H / 2 - (a + b) / 2) / (H / 2) * HH; return [0, .3, .3, 0, Y, R / (.329 * H)]; }
+      const n = nom, b = n ? n.getBoundingClientRect().top + scrollY - 14 : H * .5, a = Math.min(44, b * .1), R = Math.min((b - a) / 2, W * .47), Y = (H / 2 - (a + b) / 2) / (H / 2) * HH; return [0, .3, .3, 0, Y, R / (.329 * H)]; }
     return flat() ? [0, .3, .32, d * hw * .5, 0, 1.15] : [0, .3, .32, d * hw * .47, .02, 1.2 * k];
   };
-  const poseMap = () => { const r = map.getBoundingClientRect(), q = host.el.getBoundingClientRect(); return [0, 0, 0, (r.left + r.width / 2 - q.left - W / 2) / (H / 2) * HH, (H / 2 - (r.top + r.height / 2 - q.top)) / (H / 2) * HH, r.height / H * HH]; };
+  const poseMap = () => { const r = map.getBoundingClientRect(), q = host.el.getBoundingClientRect(); return [-.16, -.60, .03, (r.left + r.width / 2 - q.left - W / 2) / (H / 2) * HH, (H / 2 - (r.top + r.height / 2 - q.top)) / (H / 2) * HH, r.height / H * HH * 1.06]; };
   const poseXp = k => { const hw = HH * asp, z = w => Math.min(1, hw / w); return { [PAGE]: [-.42, .16, 0, 0, .02, Math.min(.98, hw / 1.95)], [NET]: [0, .12, 0, 0, .06, Math.min(.98, hw / 2.85)], [SCR]: [0, 0, 0, 0, 0, 1], [PIPE]: [-.12, .2, 0, 0, .1, Math.min(.98, hw / 2.75)], [TREE]: [.35, .14, 0, 0, .12, 1.02 * z(1.7)], [BOARD]: [-.5, -.95, .5, 0, .05, 1.16 * z(1.7)] }[k]; };
   const poseSac = z => [0, 0, 0, 0, 0, z];
 
   let home = [0, 0, 0, 0, 0, 1], s = 0, t = 0, spin = .6, mx = 0, my = 0, cx = -1e4, cy = -1e4, mf = 0, mw = 0, md = [1, 0], raf = 0, last = 0, seen = false, vel = 0, sy = scrollY, slow = 0, born = 0;
-  const lg = { on: false, k: 0, hold: 0 }, xp = { from: PAGE, to: PAGE, want: PAGE, k: 1, t: 0 }, end = { k: 0 };
+  const lg = { on: false, k: 0, hold: 0 }, oc = { on: false, k: 0, e: 0, dom: null }, tv = { v: 0, el: $('.tv') }, si = { x: 0, y: 0, r: 9, w: 0, t: 0 }, xp = { from: PAGE, to: PAGE, want: PAGE, k: 1, t: 0 }, end = { k: 0 };
+  /* ce que chaque couche montre : au repos, on devine l'intérieur ; un domaine choisi éclaire la sienne et ouvre celles qui la cachent.
+     Ordre : trame, fenêtres web, téléphones, services, données, modèles, liaisons, logo, filaments */
+  const REPOS = [1, .95, .95, .62, .60, .40, .22, .75, 0], DOMS = { front: [.45, [.75, 2, .40, .34, .25, .15, .12, .5, 0]], mob: [.45, [.75, .40, 2.2, .34, .25, .15, .12, .5, 0]], back: [1, [.70, .40, .40, 1.9, .45, .20, .35, .5, 0], { 3: 1.16 }], ops: [1, [.70, .45, .45, .9, .7, .20, 2.2, .5, 0]], db: [2, [.62, .32, .32, .40, 2, .22, .22, .16, 0], { 3: 1.12, 4: 1.75 }], ia: [2, [.62, .32, .32, .40, .30, 2.2, .16, .16, 0], { 3: 1.12, 4: .8, 5: 1.45 }] };
+  const eclat = Float32Array.from(REPOS), tours = new Float32Array(9), ampl = new Float32Array(9).fill(1);
+  const ouverte = h => { const z = h.slice(); if (tall) { z[5] *= .94; } else if (flat()) z[5] *= .9; else { z[4] += .30; z[5] *= .80; } return z; };
+  const cibles = () => { const d = oc.on && DOMS[oc.dom]; return d ? d[1] : REPOS; };
+  /* la traversée : de 0 (la sphère, à sa place) à 1 (la caméra est au centre). Seul le défilement la fait avancer */
+  const avance = () => { const e = tv.el; if (!e || !e.offsetHeight || !live()) return 0; const h = e.offsetHeight; return clamp((scrollY - H * .04) / (h + H * .16)); };
   const measure = () => {
     if (!host) return; const w = host.el.clientWidth, h = host.el.clientHeight; if (!w || !h) return; const moved = w !== W || Math.abs(h - H) > 1; W = w; H = h; asp = W / H; tall = host.id === 'ouv' && asp < .82; if (moved) fit();
-    if (host.id === 'ouv') { home = poseSphere(); if (btn) { const R = home[5] / HH * H / 2 * 1.03, r = [W / 2 + home[3] / HH * H / 2, H / 2 - home[4] / HH * H / 2]; btn.style.cssText = `left:${(r[0] - R).toFixed(1)}px;top:${(r[1] - R).toFixed(1)}px;width:${(R * 2).toFixed(1)}px;height:${(R * 2).toFixed(1)}px`; } }
+    if (host.id === 'ouv') { home = poseSphere(); if (btn) { const z = oc.on ? ouverte(home) : home, R = z[5] / HH * H / 2 * 1.03, r = [W / 2 + z[3] / HH * H / 2, H / 2 - z[4] / HH * H / 2]; dispatchEvent(new CustomEvent('sphere:place', { detail: { x: r[0], y: r[1], R, W, H, tall } })); btn.style.cssText = `left:${(r[0] - R).toFixed(1)}px;top:${(r[1] - R).toFixed(1)}px;width:${(R * 2).toFixed(1)}px;height:${(R * 2).toFixed(1)}px`; } }
     if (host.id === 'xp' && moved) drop(SCR);
   };
   /* à propos : la sphère se défait quand la carte entre à l'écran */
   const target = () => { if (!map || !map.offsetHeight) return 0; const r = map.getBoundingClientRect(); return smooth(clamp(((innerHeight - r.top) / Math.min(r.height, innerHeight) - .22) / .62)); };
   /* ce qu'on dessine maintenant : formes a et b, avancement q, pose */
   const view = () => {
-    let a = SPH, b = SPH, q = 0, P; const sway = Math.sin(t * .22);
+    let a = SPH, b = SPH, q = 0, P, C = CAM, B = CAM, ou = 0, fi = 0, al = 1; const sway = Math.sin(t * .22);
     if (host.id === 'ouv') {
-      const hm = home.slice(); if (tall) hm[4] += scrollY / (H / 2) * HH; let sp = ((spin % TAU) + TAU) % TAU; if (sp > Math.PI) sp -= TAU; hm[0] += sp;
-      if (lg.k > 0 && need(SAC)) { b = SAC; q = lg.k; const f = smooth(q), z = home.slice(); if (tall) z[4] = hm[4]; z[0] = sway * .16; z[1] = 0; z[2] = 0; z[5] *= tall ? .96 : 1.02; P = hm.map((v, i) => mix(v, z[i], f)); }
-      else { q = s; if (q > .001 && need(MAP)) { b = MAP; const m = poseMap(); P = hm.map((v, i) => mix(v, m[i], q)); } else { q = 0; P = hm; } }
-      const w = b === MAP ? 1 - q : 1; P[0] += px() * .22 * w; P[1] -= py() * .16 * w;
+      const hm = home.slice(), v = tv.v, f0 = film; if (tall) hm[4] += scrollY / (H / 2) * HH; let sp = ((spin % TAU) + TAU) % TAU; if (sp > Math.PI) sp -= TAU; hm[0] += sp;
+      if (f0) { /* l'introduction tient la caméra : des éclats au logo, puis du logo à la sphère */
+        const c = [f0.lacet || 0, f0.tangage || 0, 0, 0, 0, f0.z]; al = f0.al; if (f0.acte === 1 && need(ECL) && need(SAC)) return { a: ECL, b: SAC, q: f0.q, P: c, C, B, ou, fi, al };
+        if (need(SAC)) { q = f0.q; const f = smooth(clamp(1 - q)); P = c.map((x, i) => mix(x, hm[i], f)); return { a: SPH, b: SAC, q, P, C, B, ou, fi, al }; } }
+      const o = ouverte(hm), k = smooth(oc.k); ou = oc.e * (1 - clamp(lg.k * 2));
+      if (lg.k > 0 && need(SAC)) { b = SAC; q = lg.k; const f = smooth(q), z = home.slice(); if (tall) z[4] = hm[4]; z[0] = sway * .16; z[1] = 0; z[2] = 0; z[5] *= tall ? .96 : 1.02; P = hm.map((x, i) => mix(mix(x, o[i], k), mix(z[i], ouverte(z)[i], k), f)); }
+      else {
+        P = hm.map((x, i) => mix(x, o[i], k));
+        if (v > .001) { /* la sphère vient se placer devant nous, puis la caméra y entre */
+          const c = smooth(clamp(v / .42)), z = clamp((v - .10) / .90), e = z * z * (3 - 2 * z); P[3] *= 1 - c; P[4] = mix(P[4], 0, c); P[2] = mix(P[2], 0, c); P[1] = mix(P[1], .10, c); P[5] = mix(P[5], 1.32, c);
+          C = mix(CAM, .06, e); B = mix(CAM, 1.9, e); ou = Math.max(ou, 2 * smooth(clamp((v - .30) / .52))); fi = smooth(clamp((v - .34) / .34)); }
+        q = s; if (q > .001 && need(MAP)) { b = MAP; const m = poseMap(), f = smooth(clamp(q * 1.15)); P = P.map((x, i) => mix(x, m[i], f)); C = mix(C, CAM, f); B = mix(B, CAM, f); fi *= 1 - clamp(q * 1.5); } else q = 0; }
+      const w = (b === MAP ? 1 - q : 1) * (1 - .6 * clamp(v * 2)); P[0] += px() * .22 * w; P[1] -= py() * .16 * w;
     } else if (host.id === 'xp') {
       a = xp.from; b = xp.to; q = xp.k; need(a); need(b); const f = smooth(q); P = poseXp(a).map((v, i) => mix(v, poseXp(b)[i], f));
       const free3 = (a === SCR ? 1 - f : 1) * (b === SCR ? 1 - (1 - f) * 0 - f : 1), calm = b === PAGE || b === PIPE || b === NET ? .5 : 1; P[0] += sway * .24 * free3 * calm + px() * .2 * free3; P[1] -= py() * .14 * free3;
     } else { b = need(SAC) ? SAC : SPH; q = end.k; const f = smooth(q), z = Math.min(1, HH * asp / 1.15) * 1.32, sp = (1 - f) * 2.2; P = poseSac(z); P[0] = sp + sway * .3 + px() * .3; P[1] = (1 - f) * .3 - py() * .2; }
-    return { a, b, q, P };
+    return { a, b, q, P, C, B, ou, fi, al };
   };
+  let film = null;   /* réglé par intro.js, image par image ; null le reste du temps */
   const px = () => mw > .01 || mf > .01 ? clamp(cx / innerWidth * 2 - 1, -1, 1) : 0, py = () => mw > .01 || mf > .01 ? clamp(1 - cy / innerHeight * 2, -1, 1) : 0;
   const mat = ([y, x, z]) => { const cy = Math.cos(y), sy1 = Math.sin(y), cx = Math.cos(x), sx = Math.sin(x), cz = Math.cos(z), sz = Math.sin(z); /* Rz·Rx·Ry, rangée par colonnes */ const m = [[cy, 0, sy1], [sx * sy1, cx, -sx * cy], [-cx * sy1, sx, cx * cy]], r = [m[0].map((v, i) => cz * v - sz * m[1][i]), m[0].map((v, i) => sz * v + cz * m[1][i]), m[2]]; return [r[0][0], r[1][0], r[2][0], r[0][1], r[1][1], r[2][1], r[0][2], r[1][2], r[2][2]]; };
   /* l'interface se construit : structure, style et données arrivent séparés, s'assemblent, puis se rouvrent */
@@ -295,16 +367,17 @@
     if (two) draw2(v, M); else if (gl) {
       if (!need(a) || !need(b)) return;
       gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, col.add ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
-      const set = g => { const u = g.u; gl.useProgram(g.p); gl.uniform1f(u.uT, t); gl.uniform1f(u.uA, asp); gl.uniform1f(u.uZ, P[5]); gl.uniform1f(u.uF, F); gl.uniform1f(u.uC, CAM); gl.uniform1f(u.uIn, col.inv); gl.uniformMatrix3fv(u.uR, false, M); gl.uniform3f(u.uO, P[3], P[4], 0); gl.uniform3f(u.uM, mx, my, mf); gl.uniform2f(u.uMd, md[0], md[1]); if (u.cLo) gl.uniform3fv(u.cLo, col.lo); gl.uniform3fv(u.cHi, col.hi); if (u.cHot) gl.uniform3fv(u.cHot, col.hot); gl.uniform3fv(u.cPu, col.pu); return u; };
+      const set = g => { const u = g.u; gl.useProgram(g.p); gl.uniform1f(u.uT, t); gl.uniform1f(u.uA, asp); gl.uniform1f(u.uZ, P[5]); gl.uniform1f(u.uF, F); gl.uniform1f(u.uC, v.C); gl.uniform1f(u.uB, v.B); gl.uniform1f(u.uOu, v.ou); gl.uniform1f(u.uTr, A.trajet ? A.trajet() : 1); gl.uniform1f(u.uAl, v.al); gl.uniform1fv(u['uL[0]'], tours); gl.uniform1fv(u['uH[0]'], eclat); gl.uniform1fv(u['uG[0]'], ampl); gl.uniform4f(u.uSi, si.x, si.y, si.r, si.w); gl.uniform1f(u.uIn, col.inv); gl.uniformMatrix3fv(u.uR, false, M); gl.uniform3f(u.uO, P[3], P[4], 0); gl.uniform3f(u.uM, mx, my, mf); gl.uniform2f(u.uMd, md[0], md[1]); if (u.cLo) gl.uniform3fv(u.cLo, col.lo); gl.uniform3fv(u.cHi, col.hi); if (u.cHot) gl.uniform3fv(u.cHot, col.hot); gl.uniform3fv(u.cPu, col.pu); return u; };
       let u = set(prog.ln); const lp = prog.ln.a('p'), lm = prog.ln.a('m'); gl.enableVertexAttribArray(lp); gl.enableVertexAttribArray(lm);
-      const wires = (k, on, z) => { if (on <= .003 || !forms[k].l.length) return; gl.uniform1f(u.uS, +(k === SPH)); gl.uniform1f(u.uFd, on); gl.uniform1f(u.uK, z); gl.bindBuffer(gl.ARRAY_BUFFER, forms[k].bl); gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(lm, 3, gl.FLOAT, false, 24, 12); gl.drawArrays(gl.LINES, 0, forms[k].l.length / 6); };
+      const wires = (k, on, z) => { if (on <= .003 && !(k === SPH && v.fi > .01) || !forms[k].l.length) return; gl.uniform1f(u.uS, +(k === SPH)); gl.uniform1f(u.uFd, on); gl.uniform1f(u.uFi, v.fi); gl.uniform1f(u.uK, z); gl.bindBuffer(gl.ARRAY_BUFFER, forms[k].bl); gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(lm, 3, gl.FLOAT, false, 24, 12); gl.drawArrays(gl.LINES, 0, forms[k].l.length / 6); };
       if (a === b) wires(a, 1, da); else { wires(a, a === SPH ? 1 - q : clamp(1 - q * 2.6), da); wires(b, b === SPH ? q : clamp(1 - (1 - q) * 2.6), db); }
       gl.disableVertexAttribArray(lp); gl.disableVertexAttribArray(lm);
       u = set(prog.pt); gl.uniform1f(u.uQ, a === b ? 1 : q); gl.uniform1f(u.uPa, +(a === SPH)); gl.uniform1f(u.uPb, +(b === SPH)); gl.uniform1f(u.uDa, da); gl.uniform1f(u.uDb, db);
       gl.uniform1f(u.uPx, dpr * (host.id === 'pied' ? .62 : tall || W < 600 ? .82 : clamp(H / 900, .8, 1.35)));
       const at = { a: forms[a].bp, b: forms[b].bp, g: forms[SPH].bp, r: rb }; Object.entries(at).forEach(([k, bf]) => { const l = prog.pt.a(k); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 0, 0); }); gl.drawArrays(gl.POINTS, 0, host.id === 'pied' ? Math.min(count, 5200) : count); Object.keys(at).forEach(k => gl.disableVertexAttribArray(prog.pt.a(k)));
     }
-    if (host.id === 'ouv') host.el.style.setProperty('--o', tall && b === MAP ? (1 - 2.4 * q * (1 - q)).toFixed(2) : 1);
+    if (host.id === 'ouv' && map) { map.style.setProperty('--mq', b === MAP ? clamp((q - .55) / .4).toFixed(3) : 0); if (b === MAP && !two) villes(); }
+    if (host.id === 'ouv') host.el.style.setProperty('--o', (1 - (b === MAP ? 1.3 * q * (1 - q) : 0) - (tall ? .55 * smooth(clamp(tv.v / .16)) * (1 - smooth(clamp((tv.v - .42) / .22))) : 0) - (tall ? .78 : .70) * smooth(clamp((tv.v - (tall ? .78 : .92)) / (tall ? .22 : .08))) * (1 - smooth(clamp(q * 2)))).toFixed(2));
     if (host.id === 'xp') {
       const f = smooth(q), dv = (a === SCR ? 1 - f : 0) + (b === SCR ? f : 0); devs.style.setProperty('--v', clamp(a === b ? +(a === SCR) : dv).toFixed(3)); devs.classList.toggle('on', dv > .4 || a === b && a === SCR);
       const nodes = NODE[b] || [], on = a === b ? 1 : clamp((q - .7) / .3); host.el.style.setProperty('--n', on.toFixed(2));
@@ -312,6 +385,9 @@
         const [X, Y, Z] = [n[0][0], n[0][1], n[0][2] * db], w = [0, 1, 2].map(k => M[k] * X + M[k + 3] * Y + M[k + 6] * Z), d = CAM - w[2] * P[5], lw = (e.offsetWidth || 60) / 2 + 2, x = ((w[0] * P[5] + P[3]) * F / d / asp + 1) / 2 * W, y = (1 - (w[1] * P[5] + P[4]) * F / d) / 2 * H; e.style.transform = `translate(${clamp(x, lw, W - lw).toFixed(1)}px,${clamp(y, 10, H - 10).toFixed(1)}px)`; });
     }
   };
+  /* les deux villes sont de vrais boutons de la page : on les pose sur la carte inclinée */
+  const villes = () => { if (!vP) vP = $$('.ct-p', map).map(e => [e, ...['--x', '--y'].map(k => parseFloat(e.style.getPropertyValue(k)) / 100)]); const P = poseMap(), M = mat(P), r = map.getBoundingClientRect(), o = host.el.getBoundingClientRect(); vP.forEach(([e, x, y]) => { const p = QC(x * vb[0], y * vb[1]), w = [0, 1, 2].map(j => M[j] * p[0] + M[j + 3] * p[1] + M[j + 6] * p[2]), d = CAM - w[2] * P[5]; e.style.translate = `${(((w[0] * P[5] + P[3]) * F / d / asp + 1) / 2 * W + o.left - r.left - x * r.width).toFixed(1)}px ${((1 - (w[1] * P[5] + P[4]) * F / d) / 2 * H + o.top - r.top - y * r.height).toFixed(1)}px`; }); };
+  let vP = null;
   /* secours sans WebGL : la forme de l'endroit, dessinée une fois */
   const draw2 = ({ a, b, q, P }, M) => { const k = q > .5 ? b : a; if (!need(k)) return; const c = cv.getContext('2d'), sh = forms[k].p, css = v => `rgb(${v.map(x => Math.round(x * 255)).join(' ')}`; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); for (let i = 0; i < Math.min(N, 5200); i++) { const p = sh.subarray(i * 4, i * 4 + 4), w = [0, 1, 2].map(j => M[j] * p[0] + M[j + 3] * p[1] + M[j + 6] * p[2]), d = CAM - w[2] * P[5], l = clamp(Math.floor(p[3]) % 100 / 10 * (k ? 1 : .4 + .6 * clamp(w[1] * .6 + w[2] * .5 + .3))); c.fillStyle = `${css(l > .5 ? col.hi : col.lo)}/${(.25 + l * .7).toFixed(2)})`; const z = 1 + l; c.fillRect(((w[0] * P[5] + P[3]) * F / d / asp + 1) / 2 * W, (1 - (w[1] * P[5] + P[4]) * F / d) / 2 * H, z, z); } };
 
@@ -319,9 +395,14 @@
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
   const frame = n => {
     raf = 0; if (!seen || document.hidden || !cv || !host) return; const ms = n - last; last = n; const dt = Math.min(.05, ms / 1000);
-    if (!live() || two) { const vers = target(); s = Math.round(vers); if (vers > .04) lg.k = 0; t = 6; mf = 0; xp.from = xp.to = xp.want; xp.k = 1; end.k = 1; draw(); return; }
+    if (!live() || two) { const vers = target(); s = Math.round(vers); tv.v = 0; oc.k = +oc.on; oc.e = oc.on && DOMS[oc.dom] ? DOMS[oc.dom][0] : 0; cibles().forEach((x, i) => { eclat[i] = x; ampl[i] = (oc.on && (DOMS[oc.dom][2] || {})[i]) || 1; }); if (vers > .04) lg.k = 0; t = 6; mf = 0; xp.from = xp.to = xp.want; xp.k = 1; end.k = 1; draw(); return; }
     raf = requestAnimationFrame(frame); t += dt; born += dt; vel *= .93; spin += dt * (.13 + vel * 1.6);
-    if (host.id === 'ouv') { const to = target(); s += (to - s) * (1 - Math.exp(-dt * 7)); if (Math.abs(to - s) < .0005) s = to; if (to > .04) lg.on = false;
+    if (host.id === 'ouv') { const to = target(), va = avance(); s += (to - s) * (1 - Math.exp(-dt * 9)); if (Math.abs(to - s) < .0005) s = to; tv.v += (va - tv.v) * (1 - Math.exp(-dt * 13)); if (Math.abs(va - tv.v) < .0004) tv.v = va; if (to > .04 || va > .10) lg.on = false;
+      /* chaque couche tourne à son allure ; l'ouverture et la lumière des couches glissent vers le domaine choisi */
+      const li = 1 - .55 * oc.k; tours[3] -= dt * .21 * li; tours[6] = tours[3]; tours[4] += dt * .10 * li; tours[5] = tours[4]; if (oc.on && va > .10) fermer();
+      const k3 = 1 - Math.exp(-dt * 3.2), e = oc.on && DOMS[oc.dom] ? DOMS[oc.dom][0] : 0, h = cibles(); oc.k = clamp(oc.k + (oc.on ? dt : -dt) / .85); oc.e += (e - oc.e) * k3; const vv = clamp(tv.v * 2.2); for (let i = 0; i < 9; i++) eclat[i] += (mix(h[i], [.9, 1, 1, 1.5, 1.6, 1.2, 1.1, 1.7, 1][i], vv) - eclat[i]) * (vv > .01 ? 1 : k3), ampl[i] += (((oc.on && (DOMS[oc.dom][2] || {})[i]) || 1) - ampl[i]) * k3; const loin = va > .05; if (loin !== tv.loin) { tv.loin = loin; box.classList.toggle('part', loin); }
+      /* le signal : au survol, une onde part du pointeur et passe de nœud en nœud */
+      si.t += dt; if (si.w > 0) { si.r += dt * .95; si.w = Math.max(0, si.w - dt * .72); } if (mw > .5 && si.t > 1.5 && si.w <= .05 && !film && Math.hypot(mx - home[3], my - home[4]) < home[5] * .98) { si.x = mx; si.y = my; si.r = 0; si.w = 1; si.t = 0; }
       if (lg.on) { lg.k = Math.min(1, lg.k + dt / 1.9); if (lg.k >= 1 && (lg.hold += dt) > 2.6) lg.on = false; } else if (lg.k > 0) lg.k = Math.max(0, lg.k - dt / (to > .04 ? .5 : 1.9)); }
     else if (host.id === 'xp') { xp.t += dt; if (xp.k < 1) xp.k = Math.min(1, xp.k + dt / (xp.want !== xp.to ? .4 : 1.15)); else if (xp.want !== xp.to) { xp.from = xp.to; xp.to = xp.want; xp.k = 0; xp.t = 0; } else xp.from = xp.to; }
     else end.k = Math.min(1, end.k + dt / 2.8);
@@ -332,17 +413,15 @@
   };
   const kick = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const refresh = () => { measure(); palette(); kick(); };
-  const wake = h => { clearTimeout(dead); const first = !cv; if (h !== host) { host = h; W = H = 0; if (cv) h.el.prepend(cv); if (h.id === 'pied') end.k = 0; if (h.id === 'ouv') { s = target(); lg.k = 0; lg.on = false; } } if (first) { palette(); measure(); start(); } measure(); draw(); kick(); };
+  const fermer = () => { if (!oc.on) return; oc.on = false; oc.dom = null; measure(); dispatchEvent(new Event('sphere:fermee')); kick(); };
+  const wake = h => { clearTimeout(dead); const first = !cv; if (h !== host) { host = h; W = H = 0; if (cv) h.el.prepend(cv); if (h.id === 'pied') end.k = 0; if (h.id === 'ouv') { s = target(); tv.v = avance(); lg.k = 0; lg.on = false; } } if (first) { palette(); measure(); start(); } measure(); draw(); kick(); };
 
-  /* un clic sur la sphère : les fils se détachent, les particules écrivent le logo, puis tout se reforme */
-  let hint = $('.sph-h'); const connu = () => { try { return sessionStorage.getItem('sphere') === '1'; } catch (e) { return false; } };
-  if (hint && connu()) { hint.remove(); hint = null; }
+  /* le logo : les fils se détachent, les particules écrivent SAC, puis tout se reforme (bouton au centre de la sphère, commande « sac », clavier) */
   const signer = () => {
-    if (hint) { hint.classList.add('vu'); hint = null; try { sessionStorage.setItem('sphere', '1'); } catch (e) {} }
-    if (!cv || !host || host.id !== 'ouv' || !need(SAC)) return; if (live() && !two) { lg.on = !lg.on; lg.hold = 0; kick(); return; }
-    lg.k = 1; draw(); clearTimeout(lg.fin); lg.fin = setTimeout(() => { lg.k = 0; if (host && host.id === 'ouv') draw(); }, 2600);
+    if (!cv || !host || host.id !== 'ouv' || film || !need(SAC)) return false; if (live() && !two) { lg.on = !lg.on; lg.hold = 0; kick(); return true; }
+    lg.k = 1; draw(); clearTimeout(lg.fin); lg.fin = setTimeout(() => { lg.k = 0; if (host && host.id === 'ouv') draw(); }, 2600); return true;
   };
-  if (btn) btn.addEventListener('click', signer);
+  const ouvrir = d => { if (!DOMS[d]) return; const neuf = !oc.on; oc.on = true; oc.dom = d; lg.on = false; if (neuf) measure(); if (window.FOND && live()) { const z = ouverte(home), q = host && host.el.getBoundingClientRect(); if (q && neuf) FOND.onde(q.left + W / 2 + z[3] / HH * H / 2, q.top + H / 2 - z[4] / HH * H / 2, .30, 1700); } if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
   const hosts = [{ id: 'ouv', box, el: $('.vs') }, { id: 'xp', box: $('.sav-s'), el: $('.sav-s') }, { id: 'pied', box: $('.sig-p'), el: $('.sig-p') }].filter(h => h.el);
   const boot = () => {
@@ -356,10 +435,10 @@
     document.addEventListener('pointerleave', () => { mw = 0; });
     ['touchstart', 'touchmove'].forEach(n => addEventListener(n, e => { const p = e.touches[0]; cx = p.clientX; cy = p.clientY; mw = .8; }, { passive: true }));
     ['touchend', 'touchcancel'].forEach(n => addEventListener(n, () => { mw = 0; }, { passive: true }));
-    document.fonts?.ready.then(() => { drop(BOARD); if (cv) refresh(); }); lire().then(kick);
+    document.fonts?.ready.then(() => { drop(BOARD); if (cv) refresh(); }); kick();
   };
   /* le texte s'affiche d'abord ; la sculpture arrive juste après */
-  let on = false; const begin = () => { if (on) return; on = true; boot(); };
-  if (window.requestIdleCallback) requestIdleCallback(begin, { timeout: 500 }); else setTimeout(begin, 120);
-  window.SIGNAL = { show(i) { xp.want = ORDER[i]; if (host && host.id === 'xp') { if (!live() || two) { xp.from = xp.to = xp.want; draw(); } else kick(); } else { xp.from = xp.to = xp.want; xp.k = 1; xp.t = 0; } }, get s() { return s; }, get logo() { return lg.k; }, get forme() { return xp.to; }, get lieu() { return host && host.id; }, get n() { return count; }, get on() { return !!cv; }, get gl() { return !!gl; } };
+  let on = false; const begin = () => { if (on) return; on = true; lire().then(boot); };
+  if (root.classList.contains('fs')) begin(); else if (window.requestIdleCallback) requestIdleCallback(begin, { timeout: 500 }); else setTimeout(begin, 120);
+  window.SIGNAL = { signer, ouvrir, fermer, get ouvert() { return oc.on ? oc.dom : null; }, get v() { return tv.v; }, film(f) { film = f; if (!f) lg.k = 0; kick(); }, pret() { return !!(gl && host && host.id === 'ouv' && forms[SPH] && need(SAC) && need(ECL)); }, get lieuH() { return H; }, show(i) { xp.want = ORDER[i]; if (host && host.id === 'xp') { if (!live() || two) { xp.from = xp.to = xp.want; draw(); } else kick(); } else { xp.from = xp.to = xp.want; xp.k = 1; xp.t = 0; } }, get s() { return s; }, get logo() { return lg.k; }, get forme() { return xp.to; }, get lieu() { return host && host.id; }, get n() { return count; }, get on() { return !!cv; }, get gl() { return !!gl; } };
 })();

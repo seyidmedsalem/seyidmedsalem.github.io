@@ -157,7 +157,7 @@
       const links = x.p.map(id => { const p = K.projects.find(q => q.id === id); return `<a href="${p.url || `/projets/${p.slug}/`}">${esc(t('pjt.' + id))}</a>`; }).join('') || (x.lab ? `<a href="/laboratoires/data/">${esc(t('co.lab'))}</a>` : x.site ? '' : `<span>${esc(t('co.none'))}</span>`);
       D.innerHTML = `<b>${esc(x.n)}</b><p>${esc(L(x.d))}</p><div>${links}</div>`; if (!live()) { all.forEach(q => { if (q.el === S) q.still = false; }); kick(); }
     };
-    const choose = (i, focus) => { sel = i; if (small && all1[i].f !== fam) { fam = all1[i].f; names(); layout(); } show(); if (focus) B[i].focus({ preventScroll: true }); };
+    const choose = (i, focus) => { sel = i; if (window.FOND && S.clientWidth) { const b = B[i].getBoundingClientRect(), z = S.getBoundingClientRect(); if (z.width && b.width) FOND.vers('competences', ((b.left + b.width / 2 - z.left) / z.width - .5) * .30, ((b.top + b.height / 2 - z.top) / z.height - .5) * .34, ((i % 5) - 2) * .07); } if (small && all1[i].f !== fam) { fam = all1[i].f; names(); layout(); } show(); if (focus) B[i].focus({ preventScroll: true }); };
     S.addEventListener('click', e => { const b = e.target.closest('.tc'); if (b) choose(+b.dataset.i); }); S.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('.tc'); if (b && +b.dataset.i !== sel) choose(+b.dataset.i); });
     S.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const v = B.map((b, i) => b.hidden ? -1 : i).filter(i => i >= 0), k = v.indexOf(sel), s = rtl() && /Left|Right/.test(e.key) ? -d : d; choose(v[(k + s + v.length) % v.length], true); });
     FB.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; fam = +b.dataset.f; names(); layout(); choose(all1.findIndex(x => x.f === fam)); FB.querySelector(`[data-f="${fam}"]`).focus({ preventScroll: true }); });
@@ -229,6 +229,23 @@
       const N = sm ? 7 : 11, far = h * .1; for (let k = 0; k < N; k++) { const o = k - (N - 1) / 2, z = o * h * .055 * (1 - .4 * ease(clamp((p - .55) / .45))), main = !o; [[0, half], [1, 1 - half]].forEach(([s, e]) => { c.strokeStyle = col(main ? 'blu' : 'soft', main ? 1 : .5 - Math.abs(o) * .07); c.lineWidth = main ? 1.8 : 1; c.beginPath(); for (let i = 0; i <= 64; i++) { const q = wave(mix(s, e, i / 64), k, main ? far * .5 : z + far * .5); i ? c.lineTo(...q) : c.moveTo(...q); } c.stroke(); }); }
       if (half < .497) { glow(c, ...wave(half, (N - 1) / 2, far * .5), 2.6); glow(c, ...wave(1 - half, (N - 1) / 2, far * .5), 2.6); } else if (dt) for (let i = 0; i < 3; i++) glow(c, ...wave((tm * .13 + i / 3) % 1, (N - 1) / 2, far * .5), 2.4, .9);
       [a, b].forEach((q, i) => { dot(c, ...q, 5, i ? 'blu' : 'ink', 1); c.strokeStyle = col(i ? 'blu' : 'ink', .4); c.lineWidth = 1; [13, 22].forEach((R, j) => { c.beginPath(); c.arc(q[0], q[1], R + 2 * Math.sin(tm * 1.2 + j + i), 0, TAU); c.stroke(); }); });
+    }, { pose: 3 });
+  }
+
+  /* ---------- la fin : les lignes de la page se rejoignent et portent le logo ; une dernière impulsion bleue part du point de l'orbite ---------- */
+  const fin = $('.sc-fin');
+  if (fin) {
+    const cv = fin.querySelector('canvas'), sg = fin.querySelector('.sig-p'); let p = 0, dit = false, imp = -9;
+    scene(cv, (dt, tm) => {
+      const r = fin.getBoundingClientRect(), to = live() ? clamp((innerHeight - r.top) / (r.height * .94)) : 1; p = dt ? p + (to - p) * Math.min(1, dt * 5) : to; const [c, w, h] = fit(cv), q = sg.getBoundingClientRect(), cx0 = q.left - r.left + q.width / 2, cy0 = q.top - r.top + q.height / 2, R = q.width * .405, sm = w < 700, N = sm ? 18 : 34, k = ease(clamp(p * 1.16));
+      for (let i = 0; i < N; i++) {
+        const u = (i + .5) / N, x0 = w * (-.04 + 1.08 * u), a = Math.PI * (1 + u), x1 = cx0 + Math.cos(a) * R * .98, y1 = cy0 + Math.sin(a) * R * .46 - (u - .5) * R * .40, f = v => { const m = 1 - v, bx = mix(x0, cx0, .12), by = h * .30, dx = mix(x0, x1, .82), dy = mix(0, y1, .72); return [m * m * m * x0 + 3 * m * m * v * bx + 3 * m * v * v * dx + v * v * v * x1, 3 * m * m * v * by + 3 * m * v * v * dy + v * v * v * y1]; }, bleu = i % 5 === 2, e = clamp(k * 1.25 - Math.abs(u - .5) * .5);
+        if (e <= 0) continue; const g = c.createLinearGradient(0, 0, 0, y1); g.addColorStop(0, col(bleu ? 'blu' : 'soft', 0)); g.addColorStop(.35, col(bleu ? 'blu' : 'soft', bleu ? .55 : .26)); g.addColorStop(1, col(bleu ? 'blu' : 'soft', bleu ? .95 : .44)); c.strokeStyle = g; c.lineWidth = bleu ? 1.3 : 1; c.beginPath(); c.moveTo(...f(0)); for (let j = 1; j <= 40; j++) c.lineTo(...f(j / 40 * e)); c.stroke();
+        if (bleu && dt && e > .98) glow(c, ...f((tm * .22 + i * .137) % 1), 1.8, .7);
+      }
+      if (p > .97 && !dit) { dit = true; imp = tm; if (window.FOND) { FOND.onde(q.left + q.width * .92, q.top + q.height * .31, .36, 2100); } } if (p < .5) dit = false;
+      const o = tm - imp; if (o < 1.5 && dt) { const z = o / 1.5; c.strokeStyle = col('blu', .8 * (1 - z)); c.lineWidth = 1.5; c.beginPath(); c.arc(cx0 + q.width * .42, cy0 - q.height * .19, 5 + ease(z) * q.width * .9, 0, TAU); c.stroke(); }
+      fin.classList.toggle('la', p > .9);
     }, { pose: 3 });
   }
 })();

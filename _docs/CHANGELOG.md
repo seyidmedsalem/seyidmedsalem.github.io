@@ -1,5 +1,24 @@
 # Historique des versions
 
+## 7.0 « Inside Seyid » — 27 décembre 2026
+
+- Introduction « The First Signal » (`js/intro.js`, `js/logo3d.js`) : un point, une onde, le logo SAC en verre, puis la sphère et le nom. Environ 3 secondes à la première visite, version courte ensuite, bouton « Passer », absente si les animations sont réduites.
+- Ouverture : nom, « Développeur Full-Stack », une phrase, Master et stage PFE en petit. Pas de ligne de disponibilité en haut (retirée à la demande de Seyid).
+- La sphère a trois couches (interfaces, API et services, données) autour du logo (`js/signal.js`, `js/coeur.js`) : elle s'ouvre au toucher, à la souris et au clavier, puis se traverse au défilement.
+- À propos : carte en relief de Nouakchott à Rabat, qui suit le défilement. Parcours : une ligne qui s'allume.
+- Projets : grand aperçu, chaîne technique, « Voir sous le capot » pour E-commerce, Exam AI et Odeurs (`js/capot.js`). Compétences : carte du système (`js/systeme.js`).
+- Terminal : verre retravaillé et commandes `core`, `journey`, `behind-the-scenes`, `sac`, `commits`, `theme` (`js/commandes.js`).
+- Nouvelle section « Laissez votre empreinte. » (`js/commits.js`, `data/commits.json`, `_tools/commits.py`) : envoi par Formspree, relecture par Seyid, puis publication. Voir `GUIDE-visitor-commits.md`.
+- Contact : les lignes se rejoignent et portent le logo ; la confirmation n'apparaît qu'après la réponse du service.
+- Détails : boutons légèrement attirés, reflet du verre, copie de l'e-mail, mot secret `sac` (`js/details.js`). Styles dans `css/seyid.css`.
+
+## 6.3 — 27 décembre 2026, mise en ligne avec la 7.0
+
+- Accueil : la matière lumineuse bleue du terminal devient le fond de toute la page (`js/fond.js`, `css/fond.css`). Un seul moteur, une intensité par section, version claire, version fixe sans WebGL ou avec les animations réduites. Aucune position, taille ni texte modifiés.
+- Nouvelle page `/inside/`, « Inside My Code » : on lance une commande et l'on traverse l'application en 3D (E-commerce, Tournois, Exam AI, Ascenseur). Visite guidée, exploration libre, modes visiteur et développeur, 12 pannes à réparer, version 2D, français, anglais, arabe. Tout est simulé dans le navigateur.
+- Ouverture de l'accueil : ligne « Disponible pour un stage PFE en 2027 » retirée, à la demande de Seyid. Elle reste dans le terminal.
+- Accès : lien « Inside My Code » sous le laboratoire, commande `explore` du terminal, recherche rapide. L'accueil ne charge aucun fichier de cette expérience.
+
 ## 6.2 — 26 décembre 2026
 
 - Accueil plus court : 10 109 px au lieu de 14 268 en 1280×720, 13 913 au lieu de 17 121 en 390×844. Ordre : ouverture, à propos, projets, expertises, compétences, parcours, laboratoire, contact.

@@ -46,7 +46,7 @@
       const e = K.education[0];
       return { text: L(T(`Seyid Ahmedsalem Cheikh est développeur full-stack et IoT. Il prépare le ${L(e.t)} (${L(e.when)}) à la ${L(e.o)}.`,
         `Seyid Ahmedsalem Cheikh is a full-stack and IoT developer. He is studying for a ${L(e.t)} (${L(e.when)}) at the ${L(e.o)}.`,
-        `سيد أحمد سالم الشيخ مطوّر Full-Stack وإنترنت الأشياء. يتابع ${L(e.t)} (${L(e.when)}) في ${L(e.o)}.`)),
+        `سيد أحمد سالم الشيخ مطوّر Full-Stack. يتابع ${L(e.t)} (${L(e.when)}) في ${L(e.o)}.`)),
         links: [link('/parcours/', t('nav.journey')), link('/projets/', t('nav.projects'))] };
     },
     stage: () => {

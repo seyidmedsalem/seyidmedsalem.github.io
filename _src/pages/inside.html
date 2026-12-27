@@ -1,0 +1,35 @@
+<body data-page="inside">
+<script>(function(){var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},l=new URLSearchParams(location.search).get('lang'),d=document.documentElement;if(['fr','en','ar'].indexOf(l)<0)l=g('lang');if(['fr','en','ar'].indexOf(l)<0)l='fr';d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.classList.add('js')})()</script>
+<a class="saut" href="#main">Aller au contenu</a>
+<header class="it">
+  <a class="it-l" href="/" data-ta="quitter" aria-label="Retour au portfolio"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="/assets/brand/logo.svg?v=6#sac"/></svg></a>
+  <p class="it-n" dir="ltr">Inside My Code</p>
+  <div class="it-o">
+    <label class="ch"><span class="sr" data-t="projet">Projet</span><select id="projet"></select></label>
+    <label class="ch ch-l"><span class="sr" data-t="langue">Langue</span><select id="langue"><option value="fr">FR</option><option value="en">EN</option><option value="ar">AR</option></select></label>
+    <button type="button" class="ob" id="deux" aria-pressed="false"><span>Version 2D</span></button>
+    <a class="ob ob-x" href="/#lab"><span data-t="quitter">Retour au portfolio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <section class="ie" id="entree" aria-labelledby="eT"><div id="entreeT"><h1 id="eT">Derrière un clic.</h1><p class="ie-t" id="eV">Découvrez ce qui se passe entre votre écran et la base de données.</p><p class="ie-n" id="eN">Démonstration locale : aucune commande, aucun paiement, aucune donnée envoyée.</p></div></section>
+  <div class="plan" id="plan" role="group" dir="ltr" hidden></div>
+  <div class="noms" id="noms" dir="ltr"></div>
+  <div class="fa" id="facade"></div>
+  <aside class="ip" id="panneau" aria-labelledby="pT" hidden><div class="ip-c" id="corps"></div></aside>
+  <p class="avis" id="avis" role="status" hidden></p>
+  <p class="sr" id="dit" aria-live="polite"></p>
+  <noscript><p class="avis">Cette expérience a besoin de JavaScript. <a href="/projets/ecommerce-microservices/">Lire la fiche du projet E-commerce</a>.</p></noscript>
+</main>
+<nav class="ib" id="barre" aria-label="Inside My Code" hidden>
+  <div class="tics" id="tics" role="group" data-ta="etapes" aria-label="Étapes"></div>
+  <div class="ib-r">
+    <div class="ib-l" dir="ltr"><button type="button" class="ic" id="prec" data-ta="prec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 9.500 12 18 18zM6.500 6v12"/></svg></button><button type="button" class="ic pl" id="joue"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="j" d="M8 5.500 18.500 12 8 18.500z"/><path class="p" d="M8.500 6v12M15.500 6v12"/></svg></button><button type="button" class="ic" id="suiv" data-ta="suiv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 8.500 6L6 18zM17.500 6v12"/></svg></button><button type="button" class="ic" id="rejoue" data-ta="rejouer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.200-5.100M7 3.500V7.200h3.700"/></svg></button></div>
+    <div class="ib-m"><button type="button" class="ob" id="libre" aria-pressed="false"><span data-t="libre">Exploration libre</span></button><button type="button" class="ob" id="etsi" aria-pressed="false"><span data-t="etsi">Et si ça casse ?</span></button><span class="zo" dir="ltr"><button type="button" class="ic" id="zm" data-ta="zoomM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" class="ic" id="zp" data-ta="zoomP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span></div>
+    <div class="mo" id="modes" role="group" data-ta="mode" aria-label="Niveau de détail"><button type="button" data-m="vis" aria-pressed="true"><span data-t="visiteur">Visiteur</span></button><button type="button" data-m="dev" aria-pressed="false"><span data-t="dev">Développeur</span></button></div>
+  </div>
+</nav>
+{{scripts}}
+</body>
+</html>

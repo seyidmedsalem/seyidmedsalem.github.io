@@ -14,7 +14,7 @@
 
   add({
     'lang.title': 'Langues', 'gh.lead': 'Mes contributions publiques, mises à jour chaque jour.', 'gh.title': 'Activité GitHub', 'master.title': 'Modules du Master', 'master.lead': 'Deux semestres étudiés, le troisième en cours, puis le stage de fin d\'études.', 'sk.also': 'J\'utilise ou j\'étudie aussi', 'hero.ctaCVs': 'Mon CV', 'nav.explorer': 'Explorer', 'nav.settings': 'Réglages', 'nav.exitxp': 'Quitter l\'exploration', 'page.explorer': 'Explorer',
-    'hero.badge': 'Disponible pour un stage PFE en 2027', 'hero.job': 'Développeur Full-Stack & IoT',
+    'hero.badge': 'Disponible pour un stage PFE en 2027', 'hero.job': 'Développeur Full-Stack',
     'hero.intro': 'Étudiant en Master 2 à Rabat, je développe des applications web, des architectures distribuées et des objets connectés.',
     'hero.mail': 'E-mail',
     'home.projT': 'Mes projets', 'home.projS': 'Trois projets personnels, avec leur code sur GitHub.', 'home.discover': 'Cliquer pour voir', 'home.touch': 'Toucher pour voir', 'term.homeT': 'Terminal', 'term.homeS': 'Découvrez mon profil en ligne de commande : choisissez une commande ou écrivez-la.', 'term.full': 'Ouvrir le terminal complet', 'home.allP': 'Voir tous mes projets',
@@ -65,7 +65,7 @@
     'm.summary': 'Résumé', 'm.tech': 'Technologies', 'm.demoT': 'Démonstration', 'm.code4': 'Code source', 'm.sol4': 'Solution', 'm.openLab': 'Ouvrir la démonstration', 'm.more': 'Pour aller plus loin', 'm.noDemo': '', 'm.all': 'Tous mes projets'
   }, {
     'lang.title': 'Languages', 'gh.lead': 'My public contributions, updated every day.', 'gh.title': 'GitHub activity', 'master.title': 'Master\'s modules', 'master.lead': 'Two semesters completed, the third in progress, then the final-year internship.', 'sk.also': 'I also use or study', 'hero.ctaCVs': 'My CV', 'nav.explorer': 'Explore', 'nav.settings': 'Settings', 'nav.exitxp': 'Leave exploration', 'page.explorer': 'Explore',
-    'hero.badge': 'Available for a final-year internship in 2027', 'hero.job': 'Full-Stack & IoT Developer',
+    'hero.badge': 'Available for a final-year internship in 2027', 'hero.job': 'Full-Stack Developer',
     'hero.intro': 'Second-year Master\'s student in Rabat, I build web applications, distributed architectures and connected devices.',
     'hero.mail': 'Email',
     'home.projT': 'My projects', 'home.projS': 'Three personal projects, with their code on GitHub.', 'home.discover': 'Click to view', 'home.touch': 'Tap to view', 'term.homeT': 'Terminal', 'term.homeS': 'Explore my profile from the command line: pick a command or type it.', 'term.full': 'Open the full terminal', 'home.allP': 'See all my projects',
@@ -116,7 +116,7 @@
     'm.summary': 'Summary', 'm.tech': 'Technologies', 'm.demoT': 'Demo', 'm.code4': 'Source code', 'm.sol4': 'Solution', 'm.openLab': 'Open the demo', 'm.more': 'Going further', 'm.all': 'All my projects'
   }, {
     'lang.title': 'اللغات', 'gh.lead': 'مساهماتي العامة، تُحدَّث كل يوم.', 'gh.title': 'نشاط GitHub', 'master.title': 'وحدات الماستر', 'master.lead': 'فصلان دُرسا والثالث جارٍ، ثم تدريب نهاية الدراسة.', 'sk.also': 'أستخدم أو أدرس أيضًا', 'hero.ctaCVs': 'سيرتي', 'nav.explorer': 'استكشف', 'nav.settings': 'الإعدادات', 'nav.exitxp': 'مغادرة الاستكشاف', 'page.explorer': 'استكشف',
-    'hero.badge': 'متاح لتدريب نهاية الدراسة في 2027', 'hero.job': 'مطوّر Full-Stack وإنترنت الأشياء',
+    'hero.badge': 'متاح لتدريب نهاية الدراسة في 2027', 'hero.job': 'مطوّر Full-Stack',
     'hero.intro': 'طالب في السنة الثانية من الماستر بالرباط، أطوّر تطبيقات الويب والبنيات الموزّعة والأجهزة المتصلة.',
     'hero.mail': 'البريد',
     'home.projT': 'مشاريعي', 'home.projS': 'ثلاثة مشاريع شخصية، وشيفرتها على GitHub.', 'home.discover': 'انقر للعرض', 'home.touch': 'المس للعرض', 'term.homeT': 'الطرفية', 'term.homeS': 'اكتشف ملفي عبر سطر الأوامر: اختر أمرًا أو اكتبه.', 'term.full': 'فتح الطرفية الكاملة', 'home.allP': 'عرض كل مشاريعي',

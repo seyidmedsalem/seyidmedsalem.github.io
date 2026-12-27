@@ -44,7 +44,7 @@
       add('cmd', T('Changer de thème', 'Switch theme', 'تغيير المظهر'), THEMES.name === 'lunar' ? T('Passer au thème sombre', 'Go to the dark theme', 'الانتقال إلى المظهر الداكن') : T('Passer au thème clair', 'Go to the light theme', 'الانتقال إلى المظهر الفاتح'), () => THEMES.set(THEMES.name === 'lunar' ? 'deep' : 'lunar'), 'theme sombre clair dark light nuit jour مظهر');
       add('cmd', T('Ouvrir le terminal', 'Open the terminal', 'فتح الطرفية'), T('Explorer le portfolio en ligne de commande', 'Explore the portfolio from the command line', 'استكشاف الموقع عبر سطر الأوامر'), () => { const b = document.querySelector('[data-lab=term]'); if (b) b.click(); A.aller('terminal'); if (window.VERRE) setTimeout(VERRE.focus, 700); }, 'terminal zsh shell console commande طرفية');
       add('cmd', T('Me contacter', 'Contact me', 'تواصل معي'), 'E-mail, LinkedIn, GitHub', () => A.aller('contact'), 'contact message email stage pfe hire');
-      [['about', 'ab.t'], ['projets', 'hp.t'], ['expertises', 'xp.t'], ['competences', 'co.title'], ['parcours', 'ci.title'], ['lab', 'la.t'], ['contact', 'mc.contact']].forEach(([id, k]) => { const h = document.querySelector('#' + id + ' h2,#' + id + ' h1'); if (h) add('sect', h.textContent.trim(), '', () => A.aller(id), id); });
+      [['about', 'ab.t'], ['projets', 'hp.t'], ['expertises', 'xp.t'], ['competences', 'co.title'], ['parcours', 'ci.title'], ['lab', 'la.t'], ['commits', 'vc.t'], ['contact', 'mc.contact']].forEach(([id, k]) => { const h = document.querySelector('#' + id + ' h2,#' + id + ' h1'); if (h) add('sect', h.textContent.trim(), '', () => A.aller(id), id); });
     } else add('cmd', T('Réglages d\'affichage', 'Display settings', 'إعدادات العرض'), T('Langue, thème et son', 'Language, theme and sound', 'اللغة والمظهر والصوت'),
       () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres theme son');
     /* pages du menu */
@@ -52,6 +52,7 @@
       ['/competences/', 'nav.skills'], ['/etudes-techniques/', 'nav.stories'], ['/journal/', 'nav.journal'], ['/terminal/', 'nav.terminal'], ['/contact/', 'nav.contact']];
     if (document.querySelector('a[href="/documents/"]')) P.push(['/documents/', 'nav.docs']);
     P.forEach(([u, k]) => add('page', t(k), u, u));
+    add('page', 'Inside My Code', T('Entrer dans mes applications, en 3D', 'Step inside my applications, in 3D', 'الدخول إلى تطبيقاتي بالأبعاد الثلاثة'), '/inside/', 'inside explore 3d');
     /* projets */
     const home = A.page === 'home' && A.fiche, liste = home ? K.accueil.ordre.map(id => K.projects.find(p => p.id === id)) : K.projects || [];
     liste.forEach(p => add('proj', L(p.t), L(p.d), home ? () => { const f = () => A.fiche(p.id); if (window.VERRE) VERRE.sortir(f); else f(); } : '/projets/' + p.slug + '/', p.id + ' ' + (p.tags || []).join(' ') + ' ' + (p.stack || []).map(lx).join(' ')));

@@ -69,7 +69,7 @@
     if (!endpoint) { say('info', t('f.openMail'), true); reveal(); location.href = compose(); return; }
     if (navigator.onLine === false) { say('bad', t('f.offline'), true); reveal(); return; }
 
-    busy(true); ok.className = 'fstatus'; ok.textContent = '';
+    busy(true); ok.className = 'fstatus'; ok.textContent = ''; dispatchEvent(new CustomEvent('contact:envoi'));
     const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 15000);
     const data = { name: f.name.value.trim(), email: f.email.value.trim(), subject: f.subject.value, message: f.msg.value.trim() };
     try {
@@ -86,7 +86,7 @@
         if (r.status === 429) throw Object.assign(new Error('429'), { key: 'f.quota' });
         if (!r.ok || j.ok !== true && !j.next || j.ok === false || (j.errors && j.errors.length)) throw new Error((j.errors && j.errors.map(x => x.message).join(', ')) || r.status);
       }
-      say('good', t('f.ok')); F.reset(); try { sessionStorage.removeItem(DRAFT); } catch (_) {} count();
+      say('good', t('f.ok')); dispatchEvent(new CustomEvent('contact:ok')); F.reset(); try { sessionStorage.removeItem(DRAFT); } catch (_) {} count();
       for (let k = 0; k < 6; k++) setTimeout(() => A.addShoot(), k * 150); A.chime();
     } catch (err) {
       say('bad', t(err.key || (err.name === 'AbortError' ? 'f.timeout' : 'f.err')), true);

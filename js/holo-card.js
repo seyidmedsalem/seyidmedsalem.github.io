@@ -100,7 +100,7 @@
   const SITE = 'https://seyidmedsalem.github.io/', GH = 'https://github.com/seyidmedsalem', LI = 'https://www.linkedin.com/in/seyid-cheikh/';
   const S = {
     label: T('Carte de visite de Seyid Ahmedsalem Cheikh', 'Business card of Seyid Ahmedsalem Cheikh', 'بطاقة تعريف سيد أحمد سالم الشيخ'),
-    role: T('Développeur Full-Stack & IoT', 'Full-Stack & IoT Developer', 'مطوّر Full-Stack وإنترنت الأشياء'),
+    role: T('Développeur Full-Stack', 'Full-Stack Developer', 'مطوّر Full-Stack'),
     edu: T('Master 2 · Université Mohammed V de Rabat', 'Master 2 · Mohammed V University, Rabat', 'ماستر 2 · جامعة محمد الخامس بالرباط'),
     seek: T('En recherche d\'un stage PFE · 2027', 'Looking for a final-year internship · 2027', 'يبحث عن تدريب نهاية الدراسة · 2027'),
     city: T('Rabat, Maroc', 'Rabat, Morocco', 'الرباط، المغرب'),

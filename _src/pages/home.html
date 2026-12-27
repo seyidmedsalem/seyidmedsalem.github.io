@@ -2,16 +2,25 @@
 <div class="vs-w" aria-hidden="true"><div class="vs"></div></div>
 
 <section class="ouv" id="accueil" aria-labelledby="nom-h"><i id="top"></i>
+  <i class="fs-p" aria-hidden="true"></i><button type="button" class="fs-s" id="passer" data-i18n="fs.skip"></button>
+  <i class="fil-n" id="filN" aria-hidden="true"></i>
   <div class="ouv-t">
-    <p class="dispo"><i aria-hidden="true"></i><span data-i18n="hh.av"></span></p>
     <h1 id="nom-h" dir="ltr"><span class="nm">Seyid</span> <span class="nm">Ahmedsalem</span> <span class="nm">Cheikh</span></h1>
     <p class="job" data-i18n-html="hh.job"></p>
-    <p class="lead" data-i18n="hh.lead"></p>
+    <p class="dire" data-i18n-html="hh.tag"></p>
+    <p class="pfe" data-i18n="hh.pfe"></p>
     <p class="liens"><a href="https://github.com/seyidmedsalem" rel="me">GitHub <i aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/seyid-cheikh/" rel="me">LinkedIn <i aria-hidden="true"></i></a><a href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><span data-i18n="hero.ctaCVs"></span> <i aria-hidden="true"></i></a></p>
   </div>
-  <button type="button" class="sph" id="sph" data-i18n-aria="hh.sph" aria-label="Former le logo SAC avec les particules de la sphère"><span class="sph-h" aria-hidden="true" data-i18n="hh.hint"></span></button>
+  <button type="button" class="sph" id="sph" data-i18n-aria="hh.sph" aria-expanded="false" aria-controls="coeur" aria-label="Ouvrir la sphère et explorer les couches d'une application"><span class="sph-h" aria-hidden="true" data-i18n="hh.hint"></span></button>
+  <div class="coe" id="coeur" role="group" data-i18n-aria="ce.aria" aria-label="Les couches d'une application" inert>
+    <div class="coe-n" role="tablist" data-i18n-aria="ce.aria" aria-label="Les couches d'une application"><button type="button" role="tab" id="ce-front" data-d="front" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.front"></button><button type="button" role="tab" id="ce-back" data-d="back" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.back"></button><button type="button" role="tab" id="ce-mob" data-d="mob" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.mob"></button><button type="button" role="tab" id="ce-db" data-d="db" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.db"></button><button type="button" role="tab" id="ce-ops" data-d="ops" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.ops"></button><button type="button" role="tab" id="ce-ia" data-d="ia" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.ia"></button></div>
+    <div class="coe-p" id="coeP" role="tabpanel"><p class="coe-d"></p><p class="coe-k" dir="ltr"></p><p class="coe-l"></p></div>
+    <p class="coe-a"><button type="button" id="coeS"><span data-i18n="ce.sac"></span></button><button type="button" id="coeX"><span data-i18n="mx.close"></span></button></p>
+  </div>
   <a class="dec" href="#about"><span data-i18n="mx.dec"></span><i aria-hidden="true"></i></a>
 </section>
+
+<div class="tv" aria-hidden="true"><p style="--y:9%"><b data-i18n="tv.1"></b><span dir="ltr">React / TypeScript / SwiftUI</span></p><p class="dr" style="--y:35%"><b data-i18n="tv.2"></b><span dir="ltr">Spring Boot / FastAPI / Node.js</span></p><p style="--y:61%"><b data-i18n="tv.3"></b><span dir="ltr">PostgreSQL / MySQL / Firestore</span></p></div>
 
 <section class="ap" id="about" aria-labelledby="ap-h">
   <div class="ap-g">
@@ -47,7 +56,7 @@
         <div class="bq-s" role="group" data-i18n-aria="dc.sc" aria-label="Scénario"><button type="button" data-sc="in" aria-pressed="true" data-i18n="dc.in"></button><button type="button" data-sc="out" aria-pressed="false" data-i18n="dc.out"></button></div>
         <button type="button" class="btn bq-b" id="bqB"><span data-i18n="dc.go"></span></button>
       </div>
-      <p class="pj-l"><a class="tlink" href="{{slug:ecommerce}}" data-pj="ecommerce"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a></p></div>
+      <p class="pj-l"><button type="button" class="cap-b" data-capot="ecommerce" aria-expanded="false"><i aria-hidden="true"></i><span></span></button><a class="tlink" href="{{slug:ecommerce}}" data-pj="ecommerce"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a></p></div>
     <div class="pj-v"><div class="lens" data-lens="ecommerce">
       <div class="lens-r"><div class="iso"></div>
         <ol class="dc-e" aria-hidden="true"><li data-i18n="dc.s1"></li><li data-i18n="dc.s2"></li><li data-i18n="dc.s3"></li><li data-i18n="dc.s4"></li><li data-i18n="dc.s5"></li></ol>
@@ -59,10 +68,10 @@
       </div></div></div>
     <p class="pj-n" data-i18n="cp.mN"></p></div></article>
 
-  <article class="pj pj-e"><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.examai"></h4><p class="pj-d" data-i18n="cp.e1"></p><a class="tlink" href="{{slug:examai}}" data-pj="examai"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.eN"></p></div>
+  <article class="pj pj-e"><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.examai"></h4><p class="pj-d" data-i18n="cp.e1"></p><p class="pj-l"><button type="button" class="cap-b" data-capot="examai" aria-expanded="false"><i aria-hidden="true"></i><span></span></button><a class="tlink" href="{{slug:examai}}" data-pj="examai"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a></p><p class="pj-n" data-i18n="cp.eN"></p></div>
     <div class="pj-v" aria-hidden="true"><div class="sheet3"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><b data-i18n="cp.pdf"></b></div><div class="mob l"><img src="/assets/projets/exam-ai/qcm.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div><div class="mob r"><img src="/assets/projets/exam-ai/cartes.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div><div class="mob c"><img src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div></div></div></article>
 
-  <article class="pj pj-o"><canvas class="pj-c" aria-hidden="true"></canvas><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.odeurs"></h4><p class="pj-d" data-i18n="cp.o1"></p><a class="tlink" href="{{slug:odeurs}}" data-pj="odeurs"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.oN"></p></div>
+  <article class="pj pj-o"><canvas class="pj-c" aria-hidden="true"></canvas><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.odeurs"></h4><p class="pj-d" data-i18n="cp.o1"></p><p class="pj-l"><button type="button" class="cap-b" data-capot="odeurs" aria-expanded="false"><i aria-hidden="true"></i><span></span></button><a class="tlink" href="{{slug:odeurs}}" data-pj="odeurs"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a></p><p class="pj-n" data-i18n="cp.oN"></p></div>
     <div class="pj-v" aria-hidden="true"><div class="iph"><img src="/assets/projets/bibliotheque-odeurs/ios-widget.webp" width="721" height="470" alt="" loading="lazy" decoding="async"></div><div class="wat"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></div></div></div></article>
 
   <article class="pj pj-i"><div class="wrap pj-in"><div class="pj-v"><canvas class="pj-c" aria-hidden="true"></canvas><p class="hum" aria-hidden="true"><b>58</b><i>%</i><span data-i18n="cp.hum"></span><em></em></p></div><div class="pj-t"><h4 data-i18n="pjt.irrigation"></h4><p class="pj-d" data-i18n="cp.i1"></p><a class="tlink" href="{{slug:irrigation}}" data-pj="irrigation"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a><figure class="fw" dir="ltr"><pre><span data-l=busy><i>332</i>if (<b>pumpActive</b>) return;</span><span class="g">⋯</span><span data-l=test><i>340</i>if (currentSoilMoisture &gt; 0 &amp;&amp;</span><span data-l=test><i></i>    currentSoilMoisture &lt; <b>humidityThreshold</b>) {</span><span class="g">⋯</span><span data-l=start><i>344</i>  startPump(12000, <q>Seuil automatique atteint</q>);</span><span><i>345</i>}</span></pre><figcaption data-i18n="cp.src"></figcaption></figure><p class="pj-n" data-i18n="cp.iN"></p></div></div></article>
@@ -108,9 +117,9 @@
 
 <section class="band" id="competences"><i id="skills"></i>
   <div class="wrap">
-    <div class="co-h"><div><h2 data-i18n="co.title"></h2><p class="lead" data-i18n="co.lead"></p></div>
-    <div class="co-seg" role="group" data-i18n-aria="co.view"><button type="button" aria-pressed="true" data-co="map" data-i18n="co.map"></button><button type="button" aria-pressed="false" data-co="list" data-i18n="co.list"></button></div></div>
-    <div class="sky" id="sky-map"></div>
+    <div class="co-h"><div><h2 data-i18n="co.title"></h2><p class="lead" data-i18n="sy.lead"></p></div>
+    <div class="co-seg" role="group" data-i18n-aria="co.view"><button type="button" aria-pressed="true" data-co="map" data-i18n="sy.map"></button><button type="button" aria-pressed="false" data-co="list" data-i18n="co.list"></button></div></div>
+    <div class="sy" id="systeme"></div>
     <div class="sky-list" hidden>{{part:skills}}</div>
     <p class="more-link"><a class="tlink" href="/competences/"><span data-i18n="sk4.all"></span> <i aria-hidden="true">→</i></a></p>
   </div>
@@ -120,7 +129,7 @@
   <div class="wrap">
     <h2 data-i18n="ci.title"></h2>
     <p class="lead" data-i18n="ci.lead"></p>
-    <ol class="cir"><li><time data-i18n="tl.4y"></time><h3 data-i18n="tl.4t"></h3><p data-i18n="tl.4o"></p></li><li><time data-i18n="tl.3y"></time><h3 data-i18n="tl.3t"></h3><p data-i18n="tl.3o"></p><div data-x="2"></div></li><li><time data-i18n="tl.2y"></time><h3 data-i18n="tl.2t"></h3><p data-i18n="tl.2o"></p><div data-x="1"></div></li><li><time data-i18n="tl.1y"></time><h3 data-i18n="tl.1t"></h3><p data-i18n="tl.1o"></p><div data-x="m"></div></li><li><time data-i18n="tl.5y"></time><h3 data-i18n="tl.5t"></h3><p data-i18n="tl.5o"></p><div data-x="0"></div></li><li class="end"><time>2027</time><h3 data-i18n="ci.next"></h3><p data-i18n="ci.team"></p><a class="btn" href="#contact"><span data-i18n="ct.cta"></span> <i aria-hidden="true">→</i></a></li></ol>
+    <ol class="his" id="his"><li><div class="his-d"><time data-i18n="tl.4y"></time><p class="his-k" data-i18n="hi.edu"></p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.4t"></h3><p data-i18n="tl.4o"></p></div></li><li><div class="his-d"><time data-i18n="tl.3y"></time><p class="his-k" data-i18n="hi.st"></p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.3t"></h3><p data-i18n="tl.3o"></p><div data-x="2"></div></div></li><li><div class="his-d"><time data-i18n="tl.2y"></time><p class="his-k" data-i18n="hi.st"></p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.2t"></h3><p data-i18n="tl.2o"></p><div data-x="1"></div></div></li><li><div class="his-d"><time data-i18n="tl.1y"></time><p class="his-k" data-i18n="hi.edu"></p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.1t"></h3><p data-i18n="tl.1o"></p><div data-x="m"></div></div></li><li><div class="his-d"><time data-i18n="tl.5y"></time><p class="his-k" data-i18n="hi.st"></p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.5t"></h3><p data-i18n="tl.5o"></p><div data-x="0"></div></div></li><li class="end"><div class="his-d"><time>2027</time></div><i aria-hidden="true"></i><div><h3 data-i18n="ci.next"></h3><p data-i18n="ci.team"></p><a class="btn" href="#contact"><span data-i18n="ct.cta"></span> <i aria-hidden="true">→</i></a></div></li></ol>
     <p class="more-link"><a class="tlink" href="/parcours/"><span data-i18n="tl.all"></span> <i aria-hidden="true">→</i></a></p>
   </div>
 </section>
@@ -134,6 +143,29 @@
       <div class="lab-v" id="lab-v" role="tabpanel" aria-labelledby="lt-term">
         <div class="lab-s"><canvas aria-hidden="true" hidden></canvas><div class="lab-t" id="terminal">{{part:verre}}</div></div>
         <div class="lab-f"><p data-for="term"><span data-i18n="ex.termD"></span><a class="btn sm alt" href="/terminal/" data-vue="ex.term"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="arch" hidden><span data-i18n="lbs.arch"></span><a class="btn sm alt" href="/laboratoires/architecture/" data-vue="nav.lab"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="play" hidden><span data-i18n="lbs.play"></span><a class="btn sm alt" href="/laboratoires/playground/" data-vue="nav.play"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="data" hidden><span data-i18n="lbs.data"></span><a class="btn sm alt" href="/laboratoires/data/" data-vue="nav.data"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="ai" hidden><span data-i18n="ex.aiD"></span><button type="button" class="btn sm alt" data-ai><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></button></p><p data-for="gh" hidden><span data-i18n="ex.ghD"></span><a class="btn sm alt" href="/competences/#activite" data-vue="gh.title"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p><p data-for="jr" hidden><span data-i18n="ex.jrD"></span><a class="btn sm alt" href="/journal/" data-vue="nav.journal"><span data-i18n="la.open"></span> <i aria-hidden="true">→</i></a></p></div>
+      </div>
+    </div>
+    <p class="lab-i"><a href="/inside/" data-i18n-aria="in.aria"><span dir="ltr">Inside My Code</span> <i aria-hidden="true">↗</i></a></p>
+  </div>
+</section>
+
+<section class="band vc" id="commits" aria-labelledby="vc-h">
+  <div class="wrap">
+    <h2 id="vc-h" data-i18n="vc.t"></h2>
+    <p class="lead" data-i18n="vc.l"></p>
+    <div class="vc-g" data-verre>
+      <div class="vc-s" role="group" data-i18n-aria="vc.line"><svg aria-hidden="true"></svg><ol class="vc-o"></ol></div>
+      <div class="vc-r">
+        <div class="vc-d" aria-live="polite"></div>
+        <form id="cForm" class="vc-f" novalidate>
+          <div class="fld"><label for="cMsg" data-i18n="vc.msg"></label><textarea id="cMsg" name="message" rows="2" minlength="3" maxlength="140" required aria-describedby="cN cOk" dir="auto"></textarea><p class="vc-nb" id="cN" dir="ltr"></p></div>
+          <div class="fld"><label for="cNom" data-i18n="vc.nom"></label><input id="cNom" name="pseudonyme" maxlength="24" autocomplete="nickname" dir="auto"></div>
+          <fieldset class="vc-rs"><legend data-i18n="vc.reac"></legend></fieldset>
+          <div class="hp" aria-hidden="true"><label for="cHp">Ne pas remplir</label><input id="cHp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit" id="cBtn"><span data-i18n="vc.go"></span></button>
+          <div id="cOk" class="fstatus" role="status" aria-live="polite"></div>
+          <p class="small" data-i18n="vc.priv"></p>
+        </form>
       </div>
     </div>
   </div>

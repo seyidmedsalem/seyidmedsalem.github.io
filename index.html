@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* une transition de page interrompue n'est pas une erreur ; écrit ici car « pagereveal » peut arriver avant boot.js */['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var v=e.viewTransition;if(v)['ready','finished','updateCallbackDone'].forEach(function(k){v[k]&&v[k].catch(function(){})})})});addEventListener('unhandledrejection',function(e){if(e.reason&&/ViewTransition|Transition was (aborted|skipped)/.test(e.reason.message))e.preventDefault()})</script>
-<title>Seyid Ahmedsalem Cheikh | Développeur Full-Stack &amp; IoT</title>
+<title>Seyid Ahmedsalem Cheikh | Développeur Full-Stack</title>
 <meta name="description" content="Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l&#x27;Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.">
 <meta name="author" content="Seyid Ahmedsalem Cheikh">
 <meta name="robots" content="index, follow">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seyid Ahmedsalem Cheikh">
-<meta property="og:title" content="Seyid Ahmedsalem Cheikh | Développeur Full-Stack &amp; IoT">
+<meta property="og:title" content="Seyid Ahmedsalem Cheikh | Développeur Full-Stack">
 <meta property="og:description" content="Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l&#x27;Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.">
 <meta property="og:image" content="https://seyidmedsalem.github.io/assets/brand/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="ar_MA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Seyid Ahmedsalem Cheikh | Développeur Full-Stack &amp; IoT">
+<meta name="twitter:title" content="Seyid Ahmedsalem Cheikh | Développeur Full-Stack">
 <meta name="twitter:description" content="Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l&#x27;Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.">
 <meta name="twitter:image" content="https://seyidmedsalem.github.io/assets/brand/og.png">
 <meta name="theme-color" content="#050505">
@@ -40,14 +40,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" media="print" data-fonts>
 <script>(function(l){var f=function(){l.media="all"};l.sheet?f():l.addEventListener("load",f)})(document.querySelector("link[data-fonts]"))</script>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/css/home.css?v=20261226224336">
+<link rel="stylesheet" href="/css/home.css?v=20261227035115">
 
-<link rel="stylesheet" href="/css/print.css?v=20261226224336" media="print">
+<link rel="stylesheet" href="/css/print.css?v=20261227035115" media="print">
 </head>
 <body data-page="home" data-sec="home" data-title="meta.title">
-<script src="/js/boot.js?v=20261226224336"></script>
+<script src="/js/boot.js?v=20261227035115"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fond" aria-hidden="true"></canvas>
 <i class="fil" aria-hidden="true"></i>
 <div class="cmd">
   <a class="cmd-logo" href="#accueil" data-i18n-aria="mx.top" aria-label="Seyid Cheikh, retour au début"><i class="inv"></i></a>
@@ -64,7 +65,8 @@
       <li style="--i:4"><a href="#competences" data-at="competences"><small aria-hidden="true">05</small><span class="tx"><span data-i18n="nav.skills">Compétences</span></span></a></li>
       <li style="--i:5"><a href="#parcours" data-at="parcours"><small aria-hidden="true">06</small><span class="tx"><span data-i18n="nav.journey">Parcours</span></span></a></li>
       <li style="--i:6"><a href="#lab" data-at="lab"><small aria-hidden="true">07</small><span class="tx"><span data-i18n="mx.lab">Laboratoire</span></span></a></li>
-      <li style="--i:7"><a href="#contact" data-at="contact"><small aria-hidden="true">08</small><span class="tx"><span data-i18n="nav.contact">Contact</span></span></a></li>
+      <li style="--i:7"><a href="#commits" data-at="commits"><small aria-hidden="true">08</small><span class="tx"><span data-i18n="mx.com">Empreintes</span></span></a></li>
+      <li style="--i:8"><a href="#contact" data-at="contact"><small aria-hidden="true">09</small><span class="tx"><span data-i18n="nav.contact">Contact</span></span></a></li>
     </ol>
   </nav>
   <div class="mx-b">
@@ -80,16 +82,25 @@
 <div class="vs-w" aria-hidden="true"><div class="vs"></div></div>
 
 <section class="ouv" id="accueil" aria-labelledby="nom-h"><i id="top"></i>
+  <i class="fs-p" aria-hidden="true"></i><button type="button" class="fs-s" id="passer" data-i18n="fs.skip">Passer</button>
+  <i class="fil-n" id="filN" aria-hidden="true"></i>
   <div class="ouv-t">
-    <p class="dispo"><i aria-hidden="true"></i><span data-i18n="hh.av">Disponible pour un stage PFE en 2027</span></p>
     <h1 id="nom-h" dir="ltr"><span class="nm">Seyid</span> <span class="nm">Ahmedsalem</span> <span class="nm">Cheikh</span></h1>
     <p class="job" data-i18n-html="hh.job">Développeur <em>Full-Stack</em></p>
-    <p class="lead" data-i18n="hh.lead">Étudiant en Master 2 à Rabat, je développe des applications web et mobiles, des API et des architectures distribuées.</p>
+    <p class="dire" data-i18n-html="hh.tag">Je développe ce que vous voyez.<br>Et tout ce qui le fait fonctionner.</p>
+    <p class="pfe" data-i18n="hh.pfe">Master 2 à Rabat. Stage PFE en 2027.</p>
     <p class="liens"><a href="https://github.com/seyidmedsalem" rel="me">GitHub <i aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/seyid-cheikh/" rel="me">LinkedIn <i aria-hidden="true"></i></a><a href="/cv-seyid-cheikh.pdf" download="CV-Seyid-Ahmedsalem-Cheikh.pdf"><span data-i18n="hero.ctaCVs">Mon CV</span> <i aria-hidden="true"></i></a></p>
   </div>
-  <button type="button" class="sph" id="sph" data-i18n-aria="hh.sph" aria-label="Former le logo SAC avec les particules de la sphère"><span class="sph-h" aria-hidden="true" data-i18n="hh.hint">Touchez la sphère</span></button>
+  <button type="button" class="sph" id="sph" data-i18n-aria="hh.sph" aria-expanded="false" aria-controls="coeur" aria-label="Ouvrir la sphère et explorer les couches d'une application"><span class="sph-h" aria-hidden="true" data-i18n="hh.hint">Explorez ce qui se cache derrière.</span></button>
+  <div class="coe" id="coeur" role="group" data-i18n-aria="ce.aria" aria-label="Les couches d'une application" inert>
+    <div class="coe-n" role="tablist" data-i18n-aria="ce.aria" aria-label="Les couches d'une application"><button type="button" role="tab" id="ce-front" data-d="front" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.front">Frontend</button><button type="button" role="tab" id="ce-back" data-d="back" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.back">Backend</button><button type="button" role="tab" id="ce-mob" data-d="mob" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.mob">Mobile</button><button type="button" role="tab" id="ce-db" data-d="db" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.db">Bases de données</button><button type="button" role="tab" id="ce-ops" data-d="ops" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.ops">DevOps</button><button type="button" role="tab" id="ce-ia" data-d="ia" aria-controls="coeP" aria-selected="false" tabindex="-1" data-i18n="ce.ia">IA et data</button></div>
+    <div class="coe-p" id="coeP" role="tabpanel"><p class="coe-d"></p><p class="coe-k" dir="ltr"></p><p class="coe-l"></p></div>
+    <p class="coe-a"><button type="button" id="coeS"><span data-i18n="ce.sac">Former le logo SAC</span></button><button type="button" id="coeX"><span data-i18n="mx.close">Fermer</span></button></p>
+  </div>
   <a class="dec" href="#about"><span data-i18n="mx.dec">Découvrir</span><i aria-hidden="true"></i></a>
 </section>
+
+<div class="tv" aria-hidden="true"><p style="--y:9%"><b data-i18n="tv.1">Interfaces</b><span dir="ltr">React / TypeScript / SwiftUI</span></p><p class="dr" style="--y:35%"><b data-i18n="tv.2">API et services</b><span dir="ltr">Spring Boot / FastAPI / Node.js</span></p><p style="--y:61%"><b data-i18n="tv.3">Données</b><span dir="ltr">PostgreSQL / MySQL / Firestore</span></p></div>
 
 <section class="ap" id="about" aria-labelledby="ap-h">
   <div class="ap-g">
@@ -100,7 +111,7 @@
 </div>
     <div class="ap-in">
       <h2 id="ap-h" data-i18n="ab.t">Derrière le code.</h2>
-      <p class="ap-s" data-i18n="ab.s">Je développe ce que vous voyez. Et tout ce qui le fait fonctionner.</p>
+      <p class="ap-s" data-i18n="ab.s">Concevoir une application entière, de l'interface à l'infrastructure.</p>
       <p class="ap-t" data-i18n="ab.p1">Je m'appelle Seyid Ahmedsalem Cheikh. J'ai étudié à Nouakchott, puis j'ai rejoint Rabat pour mon Master.</p>
       <p class="ap-t" data-i18n="ab.p2">Je suis aujourd'hui en Master 2 à l'Université Mohammed V. J'ai fait trois stages en entreprise, et je cherche un stage PFE en 2027.</p>
       <dl class="faits" id="faits"></dl>
@@ -129,7 +140,7 @@
         <div class="bq-s" role="group" data-i18n-aria="dc.sc" aria-label="Scénario"><button type="button" data-sc="in" aria-pressed="true" data-i18n="dc.in">En stock</button><button type="button" data-sc="out" aria-pressed="false" data-i18n="dc.out">Rupture de stock</button></div>
         <button type="button" class="btn bq-b" id="bqB"><span data-i18n="dc.go">Simuler une commande</span></button>
       </div>
-      <p class="pj-l"><a class="tlink" href="/projets/ecommerce-microservices/" data-pj="ecommerce"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a></p></div>
+      <p class="pj-l"><button type="button" class="cap-b" data-capot="ecommerce" aria-expanded="false"><i aria-hidden="true"></i><span></span></button><a class="tlink" href="/projets/ecommerce-microservices/" data-pj="ecommerce"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a></p></div>
     <div class="pj-v"><div class="lens" data-lens="ecommerce">
       <div class="lens-r"><div class="iso"></div>
         <ol class="dc-e" aria-hidden="true"><li data-i18n="dc.s1">Frontend</li><li data-i18n="dc.s2">API</li><li data-i18n="dc.s3">Backend</li><li data-i18n="dc.s4">Base de données</li><li data-i18n="dc.s5">Réponse</li></ol>
@@ -141,10 +152,10 @@
       </div></div></div>
     <p class="pj-n" data-i18n="cp.mN">Boutique dessinée pour cette démonstration ; le projet réel est l'API derrière le bouton. Parcours et réponses repris du code, à vitesse ralentie. Aucune commande n'est envoyée.</p></div></article>
 
-  <article class="pj pj-e"><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.examai">Exam AI</h4><p class="pj-d" data-i18n="cp.e1">Un cours en PDF entre. Un résumé, un QCM et des cartes mémoire en sortent.</p><a class="tlink" href="/projets/exam-ai/" data-pj="examai"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.eN">Captures réelles du cours d'exemple intégré à l'application.</p></div>
+  <article class="pj pj-e"><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.examai">Exam AI</h4><p class="pj-d" data-i18n="cp.e1">Un cours en PDF entre. Un résumé, un QCM et des cartes mémoire en sortent.</p><p class="pj-l"><button type="button" class="cap-b" data-capot="examai" aria-expanded="false"><i aria-hidden="true"></i><span></span></button><a class="tlink" href="/projets/exam-ai/" data-pj="examai"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a></p><p class="pj-n" data-i18n="cp.eN">Captures réelles du cours d'exemple intégré à l'application.</p></div>
     <div class="pj-v" aria-hidden="true"><div class="sheet3"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><b data-i18n="cp.pdf">Cours en PDF</b></div><div class="mob l"><img src="/assets/projets/exam-ai/qcm.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div><div class="mob r"><img src="/assets/projets/exam-ai/cartes.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div><div class="mob c"><img src="/assets/projets/exam-ai/cours.webp" width="640" height="1399" alt="" loading="lazy" decoding="async"></div></div></div></article>
 
-  <article class="pj pj-o"><canvas class="pj-c" aria-hidden="true"></canvas><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.odeurs">Bibliothèque des odeurs</h4><p class="pj-d" data-i18n="cp.o1">Chaque odeur laisse une empreinte. Ce nez électronique apprend à la reconnaître, et sait dire « odeur inconnue ».</p><a class="tlink" href="/projets/bibliotheque-odeurs/" data-pj="odeurs"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a><p class="pj-n" data-i18n="cp.oN">Mesures simulées : le montage des capteurs n'est pas encore fait. Molécules et courbes : illustration.</p></div>
+  <article class="pj pj-o"><canvas class="pj-c" aria-hidden="true"></canvas><div class="wrap pj-in"><div class="pj-t"><h4 data-i18n="pjt.odeurs">Bibliothèque des odeurs</h4><p class="pj-d" data-i18n="cp.o1">Chaque odeur laisse une empreinte. Ce nez électronique apprend à la reconnaître, et sait dire « odeur inconnue ».</p><p class="pj-l"><button type="button" class="cap-b" data-capot="odeurs" aria-expanded="false"><i aria-hidden="true"></i><span></span></button><a class="tlink" href="/projets/bibliotheque-odeurs/" data-pj="odeurs"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a></p><p class="pj-n" data-i18n="cp.oN">Mesures simulées : le montage des capteurs n'est pas encore fait. Molécules et courbes : illustration.</p></div>
     <div class="pj-v" aria-hidden="true"><div class="iph"><img src="/assets/projets/bibliotheque-odeurs/ios-widget.webp" width="721" height="470" alt="" loading="lazy" decoding="async"></div><div class="wat"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></div></div></div></article>
 
   <article class="pj pj-i"><div class="wrap pj-in"><div class="pj-v"><canvas class="pj-c" aria-hidden="true"></canvas><p class="hum" aria-hidden="true"><b>58</b><i>%</i><span data-i18n="cp.hum">Humidité du sol</span><em></em></p></div><div class="pj-t"><h4 data-i18n="pjt.irrigation">Arrosage intelligent</h4><p class="pj-d" data-i18n="cp.i1">Le sol sèche, la carte le mesure, la pompe se déclenche. Même sans réseau, la plante est arrosée.</p><a class="tlink" href="/projets/arrosage-intelligent/" data-pj="irrigation"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a><figure class="fw" dir="ltr"><pre><span data-l=busy><i>332</i>if (<b>pumpActive</b>) return;</span><span class="g">⋯</span><span data-l=test><i>340</i>if (currentSoilMoisture &gt; 0 &amp;&amp;</span><span data-l=test><i></i>    currentSoilMoisture &lt; <b>humidityThreshold</b>) {</span><span class="g">⋯</span><span data-l=start><i>344</i>  startPump(12000, <q>Seuil automatique atteint</q>);</span><span><i>345</i>}</span></pre><figcaption data-i18n="cp.src">Extrait du code de la carte</figcaption></figure><p class="pj-n" data-i18n="cp.iN">Valeurs simulées. Seuil et sécurités repris du code.</p></div></div></article>
@@ -190,9 +201,9 @@
 
 <section class="band" id="competences"><i id="skills"></i>
   <div class="wrap">
-    <div class="co-h"><div><h2 data-i18n="co.title">Mes compétences.</h2><p class="lead" data-i18n="co.lead">Touchez une technologie : ses liens et ses projets apparaissent.</p></div>
-    <div class="co-seg" role="group" data-i18n-aria="co.view"><button type="button" aria-pressed="true" data-co="map" data-i18n="co.map">Constellation</button><button type="button" aria-pressed="false" data-co="list" data-i18n="co.list">Liste</button></div></div>
-    <div class="sky" id="sky-map"></div>
+    <div class="co-h"><div><h2 data-i18n="co.title">Mes compétences.</h2><p class="lead" data-i18n="sy.lead">Choisissez une technologie : ce qui travaille avec elle s'allume.</p></div>
+    <div class="co-seg" role="group" data-i18n-aria="co.view"><button type="button" aria-pressed="true" data-co="map" data-i18n="sy.map">Système</button><button type="button" aria-pressed="false" data-co="list" data-i18n="co.list">Liste</button></div></div>
+    <div class="sy" id="systeme"></div>
     <div class="sky-list" hidden><div class="skills"><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v5H4zM4 14h16v5H4zM7.500 7.500h.010M7.500 16.500h.010"/></svg></span><span data-i18n="co.f.back">Backend</span></h3><ul><li>Java</li><li>Spring Boot</li><li>Spring Cloud</li><li>Python</li><li>FastAPI</li><li>Node.js</li><li>Laravel</li><li>Django</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-7M12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7.500 15.500a6 6 0 0 1 0-9M16.500 6.500a6 6 0 0 1 0 9M4.700 18a10 10 0 0 1 0-14M19.300 4a10 10 0 0 1 0 14"/></svg></span><span data-i18n="co.f.iot">IoT</span></h3><ul><li>ESP32</li><li>MQTT</li><li>C++</li><li>WebSocket</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM10.500 18h3"/></svg></span><span data-i18n="co.f.mob">Mobile</span></h3><ul><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Flutter</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14 6 9M12 14l6-5M6 9 3.500 5M6 9l2.500-4M18 9l-2.500-4M18 9l2.500-4"/></svg></span><span data-i18n="co.f.ia">IA et données</span></h3><ul><li>scikit-learn</li><li>Gemini</li><li>Machine Learning</li><li>Data Mining</li><li>Business Intelligence</li><li class="nt" data-i18n="co.note">Machine Learning, Data Mining et BI : étudiés pendant mon Master.</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.700 3.600-3 8-3s8 1.300 8 3-3.600 3-8 3-8-1.300-8-3ZM4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></svg></span><span data-i18n="co.f.db">Bases de données</span></h3><ul><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Firestore</li><li>SwiftData</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8a5 5 0 1 0 0 8c2.500-1.600 7.500-6.400 10-8a5 5 0 1 1 0 8c-2.500-1.600-7.500-6.400-10-8Z"/></svg></span><span data-i18n="co.f.ops">DevOps</span></h3><ul><li>Docker</li><li>GitHub Actions</li><li>Maven</li><li>Cloudflare</li></ul></div><div class="skg"><h3><span class="emo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M6 7h.010M8.500 7h.010"/></svg></span><span data-i18n="co.f.front">Frontend</span></h3><ul><li>JavaScript</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>HTML</li><li>CSS</li></ul></div></div>
 </div>
     <p class="more-link"><a class="tlink" href="/competences/"><span data-i18n="sk4.all">Explorer mes compétences</span> <i aria-hidden="true">→</i></a></p>
@@ -203,7 +214,7 @@
   <div class="wrap">
     <h2 data-i18n="ci.title">Mon parcours.</h2>
     <p class="lead" data-i18n="ci.lead">Études et stages, de Nouakchott à Rabat.</p>
-    <ol class="cir"><li><time data-i18n="tl.4y">2022 – 2025</time><h3 data-i18n="tl.4t">Licence Informatique et Gestion</h3><p data-i18n="tl.4o">ISCAE, Nouakchott</p></li><li><time data-i18n="tl.3y">2023</time><h3 data-i18n="tl.3t">Stage chez NIC.mr</h3><p data-i18n="tl.3o">Développement d'une application de suivi des domaines .mr</p><div data-x="2"></div></li><li><time data-i18n="tl.2y">2024</time><h3 data-i18n="tl.2t">Stage chez Syskat</h3><p data-i18n="tl.2o">Développement d'une application de gestion de pharmacie</p><div data-x="1"></div></li><li><time data-i18n="tl.1y">2025 – 2027</time><h3 data-i18n="tl.1t">Master Ingénierie du Développement Logiciel et Décisionnel</h3><p data-i18n="tl.1o">Université Mohammed V de Rabat</p><div data-x="m"></div></li><li><time data-i18n="tl.5y">2026</time><h3 data-i18n="tl.5t">Stage chez NIC.mr</h3><p data-i18n="tl.5o">Réseaux et services Internet</p><div data-x="0"></div></li><li class="end"><time>2027</time><h3 data-i18n="ci.next">La prochaine étape.</h3><p data-i18n="ci.team">Et si c'était votre équipe ?</p><a class="btn" href="#contact"><span data-i18n="ct.cta">Me contacter</span> <i aria-hidden="true">→</i></a></li></ol>
+    <ol class="his" id="his"><li><div class="his-d"><time data-i18n="tl.4y">2022 – 2025</time><p class="his-k" data-i18n="hi.edu">études</p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.4t">Licence Informatique et Gestion</h3><p data-i18n="tl.4o">ISCAE, Nouakchott</p></div></li><li><div class="his-d"><time data-i18n="tl.3y">2023</time><p class="his-k" data-i18n="hi.st">stage</p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.3t">Stage chez NIC.mr</h3><p data-i18n="tl.3o">Développement d'une application de suivi des domaines .mr</p><div data-x="2"></div></div></li><li><div class="his-d"><time data-i18n="tl.2y">2024</time><p class="his-k" data-i18n="hi.st">stage</p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.2t">Stage chez Syskat</h3><p data-i18n="tl.2o">Développement d'une application de gestion de pharmacie</p><div data-x="1"></div></div></li><li><div class="his-d"><time data-i18n="tl.1y">2025 – 2027</time><p class="his-k" data-i18n="hi.edu">études</p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.1t">Master Ingénierie du Développement Logiciel et Décisionnel</h3><p data-i18n="tl.1o">Université Mohammed V de Rabat</p><div data-x="m"></div></div></li><li><div class="his-d"><time data-i18n="tl.5y">2026</time><p class="his-k" data-i18n="hi.st">stage</p></div><i aria-hidden="true"></i><div><h3 data-i18n="tl.5t">Stage chez NIC.mr</h3><p data-i18n="tl.5o">Réseaux et services Internet</p><div data-x="0"></div></div></li><li class="end"><div class="his-d"><time>2027</time></div><i aria-hidden="true"></i><div><h3 data-i18n="ci.next">La prochaine étape.</h3><p data-i18n="ci.team">Et si c'était votre équipe ?</p><a class="btn" href="#contact"><span data-i18n="ct.cta">Me contacter</span> <i aria-hidden="true">→</i></a></div></li></ol>
     <p class="more-link"><a class="tlink" href="/parcours/"><span data-i18n="tl.all">Découvrir mon parcours complet</span> <i aria-hidden="true">→</i></a></p>
   </div>
 </section>
@@ -233,6 +244,29 @@
 <p class="vr-s" role="status" id="vrS"></p>
 </div></div></div>
         <div class="lab-f"><p data-for="term"><span data-i18n="ex.termD">Le portfolio en ligne de commande.</span><a class="btn sm alt" href="/terminal/" data-vue="ex.term"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="arch" hidden><span data-i18n="lbs.arch">Suivez un message à travers une architecture IoT ou des microservices.</span><a class="btn sm alt" href="/laboratoires/architecture/" data-vue="nav.lab"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="play" hidden><span data-i18n="lbs.play">Lancez du code et observez ce qu'il fait, étape par étape.</span><a class="btn sm alt" href="/laboratoires/playground/" data-vue="nav.play"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="data" hidden><span data-i18n="lbs.data">Manipulez des algorithmes de machine learning et de BI.</span><a class="btn sm alt" href="/laboratoires/data/" data-vue="nav.data"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="ai" hidden><span data-i18n="ex.aiD">Posez une question sur mon profil. Rien n'est envoyé.</span><button type="button" class="btn sm alt" data-ai><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></button></p><p data-for="gh" hidden><span data-i18n="ex.ghD">Mes contributions sur douze mois.</span><a class="btn sm alt" href="/competences/#activite" data-vue="gh.title"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p><p data-for="jr" hidden><span data-i18n="ex.jrD">Notes et retours d'expérience.</span><a class="btn sm alt" href="/journal/" data-vue="nav.journal"><span data-i18n="la.open">Ouvrir</span> <i aria-hidden="true">→</i></a></p></div>
+      </div>
+    </div>
+    <p class="lab-i"><a href="/inside/" data-i18n-aria="in.aria"><span dir="ltr">Inside My Code</span> <i aria-hidden="true">↗</i></a></p>
+  </div>
+</section>
+
+<section class="band vc" id="commits" aria-labelledby="vc-h">
+  <div class="wrap">
+    <h2 id="vc-h" data-i18n="vc.t">Laissez votre empreinte.</h2>
+    <p class="lead" data-i18n="vc.l">Vous avez exploré mon univers. Vous pouvez maintenant en faire partie.</p>
+    <div class="vc-g" data-verre>
+      <div class="vc-s" role="group" data-i18n-aria="vc.line"><svg aria-hidden="true"></svg><ol class="vc-o"></ol></div>
+      <div class="vc-r">
+        <div class="vc-d" aria-live="polite"></div>
+        <form id="cForm" class="vc-f" novalidate>
+          <div class="fld"><label for="cMsg" data-i18n="vc.msg">Votre message</label><textarea id="cMsg" name="message" rows="2" minlength="3" maxlength="140" required aria-describedby="cN cOk" dir="auto"></textarea><p class="vc-nb" id="cN" dir="ltr"></p></div>
+          <div class="fld"><label for="cNom" data-i18n="vc.nom">Nom ou pseudonyme (facultatif)</label><input id="cNom" name="pseudonyme" maxlength="24" autocomplete="nickname" dir="auto"></div>
+          <fieldset class="vc-rs"><legend data-i18n="vc.reac">Votre réaction</legend></fieldset>
+          <div class="hp" aria-hidden="true"><label for="cHp">Ne pas remplir</label><input id="cHp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit" id="cBtn"><span data-i18n="vc.go">Commit</span></button>
+          <div id="cOk" class="fstatus" role="status" aria-live="polite"></div>
+          <p class="small" data-i18n="vc.priv">Votre message m'arrive par Formspree. Je le relis, puis je le publie ici avec le nom choisi, la date et la réaction. Aucune adresse e-mail n'est demandée.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -269,7 +303,7 @@
 </main>
 
 <footer class="foot">
-  <div class="sig-p" id="signature" aria-hidden="true"><svg class="cx-l" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="o" pathLength="1" d="M58.8 19.7A29 10.500 -22 1 1 5.200 44.300A29 10.500 -22 1 1 58.800 19.700"/><path class="a" pathLength="1" d="M21.500 23.600c-1.600-2.200-4.200-3-6.700-2.500-3 .600-4.800 3.400-3.500 5.900 1 1.900 3.600 2.700 5.800 3.400 2.600.900 4.700 2.900 3.900 5.800-.800 2.800-3.900 4.100-6.900 3.500-2.100-.400-3.800-1.500-5-3.100"/><path class="a" style="--i:1" pathLength="1" d="M25.400 43.600 32 20.400l6.600 23.200M28 35.600h8"/><path class="a" style="--i:2" pathLength="1" d="M55.600 25c-1.700-2.800-4.400-4.400-7.400-4.200-4.800.400-7.600 5-7.600 11.200s2.800 10.800 7.600 11.200c3 .200 5.700-1.400 7.400-4.200"/></g><circle class="s" cx="58.800" cy="19.700" r="1.900"/></svg></div>
+  <div class="sc-fin"><canvas aria-hidden="true"></canvas><div class="sig-p" id="signature" aria-hidden="true"><svg class="cx-l" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="o" pathLength="1" d="M58.8 19.7A29 10.500 -22 1 1 5.200 44.300A29 10.500 -22 1 1 58.800 19.700"/><path class="a" pathLength="1" d="M21.500 23.600c-1.600-2.200-4.200-3-6.700-2.500-3 .600-4.800 3.400-3.500 5.900 1 1.900 3.600 2.700 5.800 3.400 2.600.900 4.700 2.900 3.900 5.800-.800 2.800-3.900 4.100-6.900 3.500-2.100-.400-3.800-1.500-5-3.100"/><path class="a" style="--i:1" pathLength="1" d="M25.400 43.600 32 20.400l6.600 23.200M28 35.600h8"/><path class="a" style="--i:2" pathLength="1" d="M55.600 25c-1.700-2.800-4.400-4.400-7.400-4.200-4.800.400-7.600 5-7.600 11.200s2.800 10.800 7.600 11.200c3 .200 5.700-1.400 7.400-4.200"/></g><circle class="s" cx="58.800" cy="19.700" r="1.900"/></svg></div><p class="sc-sg">Seyid Ahmedsalem Cheikh</p></div>
 
   <div class="wrap foot-in">
     <p>© <span data-year>2026</span> Seyid Ahmedsalem Cheikh</p>
@@ -305,24 +339,33 @@
 <div id="zoom" hidden aria-hidden="true"><i></i></div>
 <noscript><style>#sky,#astro,.sky,.co-seg{display:none}.sky-list[hidden]{display:block!important}</style></noscript>
 
-<script src="/js/i18n.js?v=20261226224336" defer></script>
-<script src="/js/content-extra.js?v=20261226224336" defer></script>
-<script src="/js/content-v3.js?v=20261226224336" defer></script>
-<script src="/js/content-v4.js?v=20261226224336" defer></script>
-<script src="/js/content-v6.js?v=20261226224336" defer></script>
-<script src="/js/github-data.js?v=20261226224336" defer></script>
-<script src="/js/themes.js?v=20261226224336" defer></script>
-<script src="/js/core.js?v=20261226224336" defer></script>
-<script src="/js/features.js?v=20261226224336" defer></script>
-<script src="/js/search-boot.js?v=20261226224336" defer></script>
-<script src="/js/mobile.js?v=20261226224336" defer></script>
-<script src="/js/art.js?v=20261226224336" defer></script>
-<script src="/js/accueil.js?v=20261226224336" defer></script>
-<script src="/js/signal.js?v=20261226224336" defer></script>
-<script src="/js/volume.js?v=20261226224336" defer></script>
-<script src="/js/scenes.js?v=20261226224336" defer></script>
-<script src="/js/clic.js?v=20261226224336" defer></script>
-<script src="/js/verre.js?v=20261226224336" defer></script>
-<script src="/js/contact.js?v=20261226224336" defer></script>
+<script src="/js/i18n.js?v=20261227035115" defer></script>
+<script src="/js/content-extra.js?v=20261227035115" defer></script>
+<script src="/js/content-v3.js?v=20261227035115" defer></script>
+<script src="/js/content-v4.js?v=20261227035115" defer></script>
+<script src="/js/content-v6.js?v=20261227035115" defer></script>
+<script src="/js/github-data.js?v=20261227035115" defer></script>
+<script src="/js/themes.js?v=20261227035115" defer></script>
+<script src="/js/core.js?v=20261227035115" defer></script>
+<script src="/js/features.js?v=20261227035115" defer></script>
+<script src="/js/search-boot.js?v=20261227035115" defer></script>
+<script src="/js/mobile.js?v=20261227035115" defer></script>
+<script src="/js/art.js?v=20261227035115" defer></script>
+<script src="/js/fond.js?v=20261227035115" defer></script>
+<script src="/js/accueil.js?v=20261227035115" defer></script>
+<script src="/js/signal.js?v=20261227035115" defer></script>
+<script src="/js/coeur.js?v=20261227035115" defer></script>
+<script src="/js/logo3d.js?v=20261227035115" defer></script>
+<script src="/js/intro.js?v=20261227035115" defer></script>
+<script src="/js/volume.js?v=20261227035115" defer></script>
+<script src="/js/scenes.js?v=20261227035115" defer></script>
+<script src="/js/clic.js?v=20261227035115" defer></script>
+<script src="/js/capot.js?v=20261227035115" defer></script>
+<script src="/js/systeme.js?v=20261227035115" defer></script>
+<script src="/js/commandes.js?v=20261227035115" defer></script>
+<script src="/js/verre.js?v=20261227035115" defer></script>
+<script src="/js/commits.js?v=20261227035115" defer></script>
+<script src="/js/contact.js?v=20261227035115" defer></script>
+<script src="/js/details.js?v=20261227035115" defer></script>
 </body>
 </html>

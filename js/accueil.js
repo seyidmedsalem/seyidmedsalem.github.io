@@ -72,13 +72,16 @@
   const virg = () => A.lang === 'ar' ? '، ' : ', ', facts = $('#faits'), carte = $('#carte'), hbB = $('#hbB');
   if (facts) A.onLang(() => {
     const row = (k, v) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`;
-    facts.innerHTML = row('ab.st', [['NIC.mr', '3'], ['Syskat', '2'], ['NIC.mr', '5']].map(([n, k]) => `${n} (${t(`tl.${k}y`)})`).join(virg())) + row('lang.title', K.langs.map(x => `${L(x.n)} (${L(x.l).replace(/^./, c => /^B\d/.test(L(x.l)) ? c : c.toLowerCase())})`).join(virg()));
+    facts.innerHTML = row('ab.edu', t('ab.eduR')) + row('ab.st', [['NIC.mr', '3'], ['Syskat', '2'], ['NIC.mr', '5']].map(([n, k]) => `${n} (${t(`tl.${k}y`)})`).join(virg())) + row('lang.title', K.langs.map(x => `${L(x.n)} (${L(x.l).replace(/^./, c => /^B\d/.test(L(x.l)) ? c : c.toLowerCase())})`).join(virg()));
   });
   if (carte) {
-    const card = $('#ct-d'), pts = $$('.ct-p', carte); let at = 'rba';
+    const card = $('#ct-d'), pts = $$('.ct-p', carte); let at = 'nkc', reste = 0;
     const f = (y, a, b) => `<p class="an">${esc(y)}</p><p>${esc(a)}${b ? `<br>${esc(b)}` : ''}</p>`, ed = K.education;
     const show = () => { pts.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === at)); card.innerHTML = `<div><b>${esc(t('mp.' + at))}</b>${at === 'rba' ? f(L(ed[0].when), L(ed[0].t), L(ed[0].o)) : f(L(ed[1].when), L(ed[1].t), 'ISCAE') + f(`${t('tl.3y')}${virg()}${t('tl.2y')}`, `${t('tl.3t')}${virg()}${t('tl.2t').replace(/^./, c => A.lang === 'ar' ? c : c.toLowerCase())}`)}</div>`; };
-    const pick = e => { const b = e.target.closest('.ct-p'); if (!b || b.dataset.v === at) return; at = b.dataset.v; show(); };
+    const pick = e => { const b = e.target.closest('.ct-p'); if (!b) return; reste = pas; if (b.dataset.v === at) return; at = b.dataset.v; show(); };
+    /* le trajet avance avec le défilement, dans les deux sens : le signal part de Nouakchott, arrive à Rabat, et la fiche le suit. Un choix du visiteur reste jusqu'à la prochaine étape */
+    let pas = 0; const part = () => { const r = carte.getBoundingClientRect(), y = r.top + r.height * .5; return Math.min(1, Math.max(0, (innerHeight * .82 - y) / (innerHeight * .29))); };
+    A.trajet = () => motion() ? part() : 1; const suivre = () => { const n = A.trajet() > .985 ? 2 : 1; if (n === pas) return; const monte = pas === 1 && n === 2; pas = n; if (reste !== n) { at = n === 2 ? 'rba' : 'nkc'; show(); } if (monte && window.FOND) { const r = pts[1].getBoundingClientRect(); FOND.onde(r.left + r.width / 2, r.top + r.height / 2, .22, 1300, 420); } }; A.onScroll(suivre); suivre();
     ['click', 'focusin'].forEach(k => carte.addEventListener(k, pick)); carte.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') pick(e); }); A.onLang(show);
     new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { carte.classList.add('vu'); o.disconnect(); } }, { threshold: .3 }).observe(carte);
   }
@@ -101,8 +104,10 @@
     let cur = '';
     const show = c => {
       const k = c && c.getAttribute('href'), v = c && c.querySelector('.shot,.art'); if (!v || k === cur || !view.offsetWidth) return; cur = k;
-      [...list.children].forEach(x => x.classList.toggle('sel', x === c));
-      const n = v.cloneNode(true); [n, ...n.querySelectorAll('.wait')].forEach(e => e.classList.remove('wait')); n.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); [...view.children].forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 320); }); view.append(n); cadre(view);
+      [...list.children].forEach(x => x.classList.toggle('sel', x === c)); const n0 = [...list.children].indexOf(c), nb = Math.max(1, list.children.length - 1);
+      if (window.FOND) FOND.vers('projets', (n0 % 2 ? .05 : -.05), (n0 / nb - .5) * .42, [.16, -.10, .05, -.18][n0 % 4]);   /* la lumière suit le choix */
+      const n = v.cloneNode(true); [n, ...n.querySelectorAll('.wait')].forEach(e => e.classList.remove('wait')); n.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); [...view.children].forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 320); }); 
+      const p = K.projects.find(x => k === '/projets/' + x.slug + '/'), ch = p && K.accueil.chaines[p.id] || [], z = document.createElement('div'); z.className = 'pv'; z.append(n); if (ch.length) z.insertAdjacentHTML('beforeend', `<ol class="pv-c" dir="ltr">${ch.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('')}</ol>`); z.style.setProperty('--nb', ch.length); view.append(z); cadre(view);
     };
     ['pointerover', 'focusin'].forEach(e => list.addEventListener(e, x => show(x.target.closest('.pcard'))));
     const fresh = () => { cadre(list); [...list.children].forEach((c, i) => c.style.setProperty('--k', i)); cur = ''; show(list.children[0]); };
@@ -111,10 +116,11 @@
 
   /* ---------- commandes flottantes : quand un texte passe dessous, il s'efface juste autour de l'icône ---------- */
   const cmds = $$('.cmd>*'); let tick = 0;
-  const own = e => [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()), solid = e => { const c = getComputedStyle(e).backgroundColor; return /^rgb\(/.test(c) ? c : ''; };
+  /* seulement si une ligne de texte passe vraiment sous l'icône : la boîte d'un titre fait toute la largeur, pas ses mots */
+  const plage = document.createRange(), own = (e, r) => [...e.childNodes].some(n => { if (n.nodeType !== 3 || !n.data.trim()) return false; plage.selectNodeContents(n); return [...plage.getClientRects()].some(q => q.right > r.left - 14 && q.left < r.right + 14 && q.bottom > r.top - 8 && q.top < r.bottom + 8); }), solid = e => { const c = getComputedStyle(e).backgroundColor; return /^rgb\(/.test(c) ? c : ''; };
   const under = () => { tick = 0; if (document.hidden) return; cmds.forEach(c => {
     const r = c.getBoundingClientRect(), y = r.top + r.height / 2; let on = false, bg = '';
-    for (const x of [r.left + 6, r.left + r.width / 2, r.right - 6]) for (const dy of [-16, 0, 16]) if (!on) { const st = document.elementsFromPoint(x, y + dy).filter(e => !e.closest('.cmd,.mx,.fil')); on = st.some(own); if (on) { const b = st.find(solid); bg = b && b !== body && b !== root ? solid(b) : ''; } }
+    for (const x of [r.left + 6, r.left + r.width / 2, r.right - 6]) for (const dy of [-16, 0, 16]) if (!on) { const st = document.elementsFromPoint(x, y + dy).filter(e => !e.closest('.cmd,.mx,.fil')); on = st.some(e => own(e, r)); if (on) { const b = st.find(solid); bg = b && b !== body && b !== root ? solid(b) : ''; } }
     if (on) c.style.setProperty('--fond', bg || 'var(--bg)'); c.classList.toggle('sur', on && !root.classList.contains('mx-on')); }); };
   const ask = () => { if (!tick) tick = setTimeout(under, 60); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask();
@@ -122,11 +128,21 @@
   /* ---------- panneau d'un projet : même recadrage ---------- */
   new MutationObserver(() => { const m = $('#pjv[open] .pjx-m'); if (m && !m.classList.contains('g')) { m.querySelectorAll('.wait').forEach(e => e.classList.remove('wait')); cadre(m); } }).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
 
+  /* ---------- parcours : la ligne s'allume au défilement, chaque étape s'active quand la lumière l'atteint ---------- */
+  const his = $('#his');
+  if (his) {
+    const li = [...his.children]; let ys = [], h = 1;
+    const lire = () => { const r = his.getBoundingClientRect(); ys = li.map(e => e.querySelector(':scope>i').getBoundingClientRect().top - r.top + 5); h = r.height; his.style.setProperty('--fin', ys[ys.length - 1].toFixed(0) + 'px'); peindre(); };
+    const peindre = () => { const y = motion() ? innerHeight * .68 - his.getBoundingClientRect().top : 1e6, fin = ys[ys.length - 1]; his.style.setProperty('--li', Math.min(1, Math.max(0, y / fin)).toFixed(4)); li.forEach((e, i) => e.classList.toggle('on', y >= ys[i] - 1)); };
+    A.onScroll(peindre); new ResizeObserver(lire).observe(his); A.onLang(() => setTimeout(lire, 30)); if (document.fonts) document.fonts.ready.then(lire); lire();
+  }
+
   /* ---------- expertises : un domaine ouvert à la fois ; la sculpture (signal.js) suit le choix ---------- */
   const xl = $('.sav-l'), xs = $$('.xi', xl);
   function choisir(k) {
     const i = Math.max(0, xs.findIndex(x => x.dataset.k === k));
     xs.forEach((x, n) => { const on = n === i; x.classList.toggle('on', on); x.querySelector('button').setAttribute('aria-expanded', on); x.querySelector('.xi-b').inert = !on; });
+    if (window.FOND) FOND.vers('expertises', [-.05, .05, .02, -.07, .06, 0][i], (i / 5 - .5) * .34, [-.10, .14, -.18, .08, .20, -.06][i]);
     const dire = n => { if (window.SIGNAL) SIGNAL.show(i); else if (n) setTimeout(dire, 150, n - 1); }; dire(20);
   }
   if (xl) {
@@ -138,7 +154,7 @@
   }
 
   /* ---------- parcours : le détail des stages et des modules, replié ---------- */
-  const more = $$('.cir [data-x]');
+  const more = $$(':is(.cir,.his) [data-x]');
   if (more.length) A.onLang(() => more.forEach(d => {
     const k = d.dataset.x, open1 = d.querySelector('details')?.open, pts = k === 'm' ? null : L(K.experiences[+k].pts);
     const inner = k === 'm' ? K.sems.map(s => `<h4>${esc(s.n)} <small>${esc(L(s.lab))}</small></h4><ul>${s.mods.map(m => `<li>${esc(L(m[2]))}</li>`).join('')}</ul>`).join('') : `<ul>${pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;

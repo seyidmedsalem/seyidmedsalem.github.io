@@ -23,7 +23,7 @@
     'voy.credit': 'Continents : Natural Earth (domaine public), texture générée pour ce site.', 'voy.prev': '← Étape précédente', 'voy.next': 'Étape suivante →', 'voy.replay': 'Rejouer mon voyage',
     'voy.noGL': 'La 3D n\'est pas disponible sur cet appareil : voici les étapes sur une carte simplifiée.', 'voy.step': 'Étape {n} sur {m}',
     'techov.title': 'Aperçu technique', 'techov.back': 'Back-end', 'techov.front': 'Front-end', 'techov.iot': 'IoT', 'techov.ops': 'DevOps', 'techov.mobile': 'Mobile',
-    'rh.title': 'Développeur Full-Stack & IoT', 'rh.pitch': 'Étudiant en Master 2 à Rabat, je conçois des applications connectées, des architectures microservices et des solutions logicielles de bout en bout.', 'rh.avail': 'En recherche de stage PFE 2027',
+    'rh.title': 'Développeur Full-Stack', 'rh.pitch': 'Étudiant en Master 2 à Rabat, je conçois des applications connectées, des architectures microservices et des solutions logicielles de bout en bout.', 'rh.avail': 'En recherche de stage PFE 2027',
     'rh.cv': 'Télécharger mon CV', 'rh.projects': 'Découvrir mes projets', 'rh.contact': 'Me contacter'
   }, {
     'nav.home': 'Home', 'nav.lab': 'Architecture Lab', 'nav.play': 'Code Playground', 'nav.voyage': 'Journey & experience', 'nav.more': 'More',
@@ -43,7 +43,7 @@
     'voy.credit': 'Continents: Natural Earth (public domain), texture generated for this site.', 'voy.prev': '← Previous step', 'voy.next': 'Next step →', 'voy.replay': 'Replay my journey',
     'voy.noGL': '3D is not available on this device: here are the steps on a simplified map.', 'voy.step': 'Step {n} of {m}',
     'techov.title': 'Tech overview', 'techov.back': 'Back end', 'techov.front': 'Front end', 'techov.iot': 'IoT', 'techov.ops': 'DevOps', 'techov.mobile': 'Mobile',
-    'rh.title': 'Full-Stack & IoT Developer', 'rh.pitch': 'Master\'s student (2nd year) in Rabat, I build connected applications, microservice architectures and end-to-end software.', 'rh.avail': 'Looking for a final-year internship (PFE) in 2027',
+    'rh.title': 'Full-Stack Developer', 'rh.pitch': 'Master\'s student (2nd year) in Rabat, I build connected applications, microservice architectures and end-to-end software.', 'rh.avail': 'Looking for a final-year internship (PFE) in 2027',
     'rh.cv': 'Download my CV', 'rh.projects': 'See my projects', 'rh.contact': 'Contact me'
   }, {
     'nav.home': 'الرئيسية', 'nav.lab': 'مختبر البنيات', 'nav.play': 'ساحة الأكواد', 'nav.voyage': 'الرحلة والخبرات', 'nav.more': 'المزيد',
@@ -63,7 +63,7 @@
     'voy.credit': 'القارات: Natural Earth (ملك عام)، والنسيج مولَّد لهذا الموقع.', 'voy.prev': 'المرحلة السابقة', 'voy.next': 'المرحلة التالية', 'voy.replay': 'إعادة رحلتي',
     'voy.noGL': 'العرض ثلاثي الأبعاد غير متاح على هذا الجهاز: هذه المراحل على خريطة مبسطة.', 'voy.step': 'المرحلة {n} من {m}',
     'techov.title': 'لمحة تقنية', 'techov.back': 'الواجهة الخلفية', 'techov.front': 'الواجهة الأمامية', 'techov.iot': 'إنترنت الأشياء', 'techov.ops': 'DevOps', 'techov.mobile': 'الهاتف',
-    'rh.title': 'مطوّر Full-Stack وإنترنت الأشياء', 'rh.pitch': 'طالب في السنة الثانية ماستر بالرباط، أصمّم تطبيقات متصلة وبنيات خدمات مصغّرة وحلولًا برمجية متكاملة.', 'rh.avail': 'أبحث عن تدريب نهاية الدراسة (PFE) سنة 2027',
+    'rh.title': 'مطوّر Full-Stack', 'rh.pitch': 'طالب في السنة الثانية ماستر بالرباط، أصمّم تطبيقات متصلة وبنيات خدمات مصغّرة وحلولًا برمجية متكاملة.', 'rh.avail': 'أبحث عن تدريب نهاية الدراسة (PFE) سنة 2027',
     'rh.cv': 'تحميل سيرتي الذاتية', 'rh.projects': 'اكتشاف مشاريعي', 'rh.contact': 'تواصل معي'
   });
 
