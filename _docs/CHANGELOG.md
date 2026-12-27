@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 9.0.1 — 27 décembre 2026
+
+- Accueil : bouton « Inside My Code » retiré, ainsi que ses entrées dans le terminal et la recherche. La page `/inside/` existe toujours.
+
 ## 9.0 — 27 décembre 2026 — « Le développeur »
 
 - Ouverture : des pixels sortent du sable, écrivent SEYID avec le regard de Seyid dans les lettres, puis recomposent son visage, qui reste affiché. Un toucher passe de l'un à l'autre.

@@ -74,7 +74,7 @@ if($('#out')){
   
   const h_=k=>HELP[A.lang][k]??HELP.fr[k];
   const C={
-   aide:()=>`<span class="g">${h_('title')}</span>\n`+['whoami','apropos','projets','explore','voyage','experiences','competences','master','langues','contact','cv','langue','date','effacer'].map(k=>`  <span class="c">${k.padEnd(14)}</span>${esc(h_(k))}`).join('\n'),
+   aide:()=>`<span class="g">${h_('title')}</span>\n`+['whoami','apropos','projets','voyage','experiences','competences','master','langues','contact','cv','langue','date','effacer'].map(k=>`  <span class="c">${k.padEnd(14)}</span>${esc(h_(k))}`).join('\n'),
    whoami:()=>`<span class="g">Seyid Ahmedsalem Cheikh</span>\n${esc(t('hero.pitch'))}\n${esc(t('rec.locV'))} · ${esc(t('hero.badge'))}`,
    apropos:()=>K.education.map(x=>`<span class="c">${esc(L(x.when))}</span>  ${esc(L(x.t))}\n  ${esc(L(x.o))}`).join('\n')+`\n${esc(t('rec.expV'))}`,
    projets:()=>`${esc(t('dz.gitP'))}\n<a href="https://github.com/seyidmedsalem" target="_blank" rel="noopener">github.com/seyidmedsalem</a>`,
@@ -88,11 +88,9 @@ if($('#out')){
    date:()=>new Date().toLocaleString(locale(),{dateStyle:'full',timeStyle:'short'}),
    sudo:()=>`<span class="r">${esc(h_('sudo'))}</span>`,
    effacer:()=>{out.innerHTML='';return null}};
-  Object.assign(C,{voyage:()=>{setTimeout(()=>A.aller('parcours'),250);return h_('voyage')},explore:()=>{setTimeout(()=>{if(!A.ouvrirLieu||!A.ouvrirLieu('/inside/'))go('/inside/')},250);return h_('explore')}});
-  HELP.fr.explore='entrer dans mes applications, en 3D';
-  HELP.en.explore='step inside my applications, in 3D';
+  Object.assign(C,{voyage:()=>{setTimeout(()=>A.aller('parcours'),250);return h_('voyage')}});
   
-  const alias={help:'aide',clear:'effacer',cls:'effacer',projects:'projets',skills:'competences','compétences':'competences',about:'apropos',ls:'aide',open:'projets',fiche:'projets',explorer:'explore',inside:'explore',lang:'langue',language:'langue',experience:'experiences','expériences':'experiences',languages:'langues','thé':'the',tea:'the'};
+  const alias={help:'aide',clear:'effacer',cls:'effacer',projects:'projets',skills:'competences','compétences':'competences',about:'apropos',ls:'aide',open:'projets',fiche:'projets',lang:'langue',language:'langue',experience:'experiences','expériences':'experiences',languages:'langues','thé':'the',tea:'the'};
   let ligne=raw=>`<span class="ps" dir="ltr">seyid@portfolio ~ % ${esc(raw)}</span>`;
   function run(line){const raw=line.trim();if(!raw)return;print(ligne(raw));hist.push(raw);hi=hist.length;
     let [c,...a]=raw.toLowerCase().split(/\s+/);c=alias[c]||c;const f=C[c];

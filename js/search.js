@@ -41,7 +41,6 @@
     /* les deux autres pages du site */
     add('page', t('dz.tout'), '', '/complet/', 'complet version detaillee detailed');
     add('page', T('Mes projets, sur GitHub', 'My projects, on GitHub'), 'github.com/seyidmedsalem', 'https://github.com/seyidmedsalem', 'projets projects github code depot repo java spring react mobile');
-    add('page', 'Inside My Code', T('Entrer dans mes applications, en 3D', 'Step inside my applications, in 3D'), '/inside/', 'inside explore 3d');
     return out;
   }
 

@@ -78,53 +78,11 @@
     montreDomaine();
   };
   montreDomaine.change=()=>false;montreDomaine();
-  /* « Inside My Code » s'ouvre dans le décor, sans quitter la page. */
-  const LIEUX=[];{
-  const lieu=(k,go,bloc,cle,montre)=>{
-    const l={k,on:false,go:$(go),bloc:$(bloc),montre},sec=l.go.closest('.dz');
-    /* téléphone couché : la scène change de hauteur, on reste dessus (après l'ajustement du navigateur) */
-    l.centrer=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(Math.abs(sec.offsetHeight-l.h)<5)return;l.h=sec.offsetHeight;remesurer();const r=sec.getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)/2,behavior:'instant'});}));
-    l.ouvrir=v=>{if(v===l.on)return;l.on=v;l.h=sec.offsetHeight;l.bloc.hidden=!v;sec.classList.toggle('ouvert',v);l.go.setAttribute('aria-expanded',String(v));
-      const s=l.go.querySelector('span')||l.go;if(v){s.dataset.i18n='dz.skBack';s.textContent=A.t('dz.skBack');}else if(cle){s.dataset.i18n=cle;s.textContent=A.t(cle);}else{delete s.dataset.i18n;s.textContent='Inside My Code';}
-      montre();l.centrer();
-      window.DESERT?.vit();};
-    l.go.onclick=()=>l.ouvrir(!l.on);LIEUX.push(l);return l;};
-  const boutons=(hote,n,agir)=>{hote.replaceChildren(...Array.from({length:n},(_,i)=>{const b=document.createElement('button');b.type='button';b.className='dz-act';b.onclick=()=>agir(i);return b;}));return[...hote.children];};
-  const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e;};
-
-  /* 3. Inside My Code : les étapes d'une vraie demande flottent dans la nuit, le code réel dessous. Chargé en avance, à l'approche de la scène. */
-  let ici=0,pas=0,charge=null;const icT=$('#icB .dz-tools'),icV=$('#icB .ic-v'),icF=$('#icB .ic-f'),icP=$('#icP'),icS=$('#icS');let icB=[];
-  const ver=(document.currentScript?.src.match(/\?v=\d+/)||[''])[0];
-  const recus=new Set(),chercher=()=>charge??=Promise.all(['ecommerce','projets','extraits'].filter(f=>!recus.has(f)).map(f=>new Promise((ok,ko)=>{const s=document.createElement('script');s.async=false;s.src='/js/inside/'+f+'.js'+ver;s.onload=()=>{if(f!=='projets'||window.INSIDE)recus.add(f);ok();};s.onerror=()=>{charge=null;ko(new Error(f));};document.head.append(s);})));   /* téléchargés ensemble, exécutés dans l'ordre ; après une coupure, seul le fichier manquant est redemandé */
-  if(!navigator.connection?.saveData){const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();chercher().catch(()=>{});}},{rootMargin:'200% 0px'});io.observe($('#lab'));}
-  const projet=()=>INSIDE.projets[INSIDE.ordre[ici]];
-  const code=lieu('term','#icGo','#icB','',async()=>{
-    icP.hidden=icS.hidden=!code.on||!window.INSIDE_CODE;if(!code.on){lancePierres('term',[]);return;}
-    try{await chercher();}catch(e){location.href='/inside/';return;}   /* fichiers introuvables : la page complète prend le relais */
-    if(!code.on)return;
-    icP.hidden=icS.hidden=false;if(!icB.length)icB=boutons(icT,INSIDE.ordre.length,i=>{ici=i;pas=0;code.montre();});
-    icB.forEach((b,i)=>{b.textContent=A.L(INSIDE.projets[INSIDE.ordre[i]].nom);b.setAttribute('aria-pressed',String(i===ici));});
-    const p=projet();code.dire();lancePierres('term',p.etapes.map((e,i)=>({n:A.L(p.noeuds[e.n].nom),go:()=>{pas=i;code.dire();}})));marquePierre('term',pas);code.centrer();
-  });
-  code.dire=()=>{
-    const p=projet(),e=p.etapes[pas],n=p.etapes.length,c=e.code&&window.INSIDE_CODE[e.code],val={...p.etat0};
-    const txt=A.L(e.v).replace(/\{a\}/g,val.stock).replace(/\{b\}/g,val.stock-1);
-    icV.children[0].textContent=(pas+1)+' / '+n;icV.children[1].textContent=A.L(e.t);icV.children[2].textContent=txt;
-    const l=c?c.code:[...(e.http?[[].concat(e.http).filter(x=>typeof x==='string').join(' ')]:[]),...(e.ligne?[].concat(e.ligne).filter(x=>typeof x==='string'):[]),...(e.json&&typeof e.json==='object'?JSON.stringify(e.json,null,2).split('\n'):[])];
-    icF.hidden=!l.length;const cap=icF.firstElementChild,co=icF.querySelector('code');
-    if(c){const a=el('a',c.f);a.href=c.url;a.rel='noopener';a.target='_blank';cap.replaceChildren(a);}else cap.replaceChildren('HTTP');cap.hidden=!c&&!e.http;
-    co.replaceChildren(...l.map((x,i)=>{const s=el('span',x||' ');s.style.setProperty('--i',i);if(c)s.dataset.n=c.n+i;if(/^\s*(\/\/|#|\/?\*)/.test(x))s.className='rem';return s;}));co.parentElement.scrollTop=co.parentElement.scrollLeft=0;
-    icP.disabled=!pas;const s=icS.querySelector('span');s.dataset.i18n=pas===n-1?'dz.fin':'dz.suiv';s.textContent=A.t(s.dataset.i18n);
-    marquePierre('term',pas);window.DESERT?.vit();
-  };
-  icP.onclick=()=>{if(pas){pas--;code.dire();}};icS.onclick=()=>{pas=(pas+1)%projet().etapes.length;code.dire();};
-  /* les autres chemins de l'accueil (terminal, recherche, ancres) mènent au même endroit */
-  const vers={'/inside/':code};
-  A.ouvrirLieu=u=>{if(u==='/complet/#parcours')return A.aller?.('parcours'),true;const l=vers[u];if(!l)return false;l.ouvrir(true);const s=l.go.closest('.dz'),r=s.getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)/2,behavior:calme()?'auto':'smooth'});return true;};
+  /* les liens vers le parcours de l'ancienne page mènent à la scène du parcours */
+  A.ouvrirLieu=u=>u==='/complet/#parcours'?(A.aller?.('parcours'),true):false;
   document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&A.ouvrirLieu(a.getAttribute('href')))e.preventDefault();});
-  }
-  let tourne;addEventListener('resize',()=>{clearTimeout(tourne);tourne=setTimeout(()=>{if(montreDomaine.change()){if(!skB.hidden)montreDomaine();LIEUX.forEach(l=>l.on&&l.montre());}},260);},{passive:true});
-  A.onLang && A.onLang(()=>{montreDomaine();LIEUX.forEach(l=>l.on&&l.montre());});
+  let tourne;addEventListener('resize',()=>{clearTimeout(tourne);tourne=setTimeout(()=>{if(montreDomaine.change()){if(!skB.hidden)montreDomaine();}},260);},{passive:true});
+  A.onLang && A.onLang(()=>{montreDomaine();});
   const post=$('#postcard');
   $('#memory').onclick=()=>post.showModal();
   post.addEventListener('click',e=>{if(e.target===post||e.target.closest('button'))post.close();});
