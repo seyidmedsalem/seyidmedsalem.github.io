@@ -153,7 +153,7 @@ if($('#out')){
    date:()=>new Date().toLocaleString(locale(),{dateStyle:'full',timeStyle:'short'}),
    sudo:()=>`<span class="r">${esc(h_('sudo'))}</span>`,
    effacer:()=>{out.innerHTML='';return null}};
-  Object.assign(C,{voyage:()=>{setTimeout(()=>A.aller('parcours'),250);return h_('voyage')},explore:()=>{setTimeout(()=>go('/inside/'),250);return h_('explore')}});
+  Object.assign(C,{voyage:()=>{setTimeout(()=>A.aller('parcours'),250);return h_('voyage')},explore:()=>{setTimeout(()=>{if(!A.ouvrirLieu||!A.ouvrirLieu('/inside/'))go('/inside/')},250);return h_('explore')}});
   HELP.fr.explore='entrer dans mes applications, en 3D';
   HELP.en.explore='step inside my applications, in 3D';
   HELP.ar.explore='الدخول إلى تطبيقاتي بالأبعاد الثلاثة';

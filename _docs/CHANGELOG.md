@@ -1,5 +1,16 @@
 # Historique des versions
 
+## 8.3 — 27 décembre 2026 — « La traversée » vivante
+
+- Entrée : un tourbillon de sable construit SEYID en grandes lettres 3D, puis les lettres tombent et marquent le sable.
+- « Écrivez dans le sable » : chaque lettre tapée sort du sable, bascule et s'imprime. Le mot « Commit » n'apparaît plus. Sur iPhone, le message reste visible au-dessus du clavier.
+- Compétences : elles sortent du minaret en pierres gravées ; changer de domaine les fait tomber et en lance d'autres.
+- « Mes projets », « Mon parcours » et « Inside My Code » s'ouvrent sur place, dans le désert, au lieu d'envoyer vers l'ancienne version. « Voir les traces publiées » grave la trace dans le sable.
+- Une scène full-stack remplace le match de tournois.
+- Dessin dans le sable : tracé par la carte graphique, courbes lissées. Dans Safari, un doigt dessine sans faire défiler la page.
+- Fluidité : chaque image coûte moins cher à dessiner sur presque toutes les scènes ; la caméra ne recule plus au défilement.
+- Corrigé : un bouton touché sur téléphone ne reste plus bleu.
+
 ## 8.2.1 — 27 décembre 2026
 
 - Corrigé : une fiche projet ouverte par son adresse (ou par une ancienne adresse `/projets/…`) se rouvrait quand on la fermait.

@@ -54,6 +54,8 @@ html[dir=rtl] :is(.btn,.pjx-n) i[aria-hidden]{scale:-1 1}
   :is(.chip,.sky-d a):hover{border-color:var(--ink);background:none;color:var(--ink)}.chip[aria-pressed=true]:hover{border-color:var(--cyan);background:rgb(var(--r-cyan)/.16)}
   :root:root body :is(.btn,.tlink):hover i[aria-hidden]{transform:translateX(4px)}
 }
+/* écran tactile : le survol reste collé après un toucher ; le bouton bleu garde sa couleur, son texte reste lisible */
+@media(hover:none){.btn:not(.alt,.gold,.ghost):hover,[data-theme=lunar] .btn:not(.alt,.gold,.ghost):hover{background:var(--cta);transform:none;box-shadow:none}}
 body:not(.calm) :is(.btn,.chip):active{transform:scale(.985)}
 
 /* ---------- liens : un filet gris, que le bleu parcourt au survol ---------- */

@@ -116,6 +116,7 @@
     if (!it) return;
     close();
     if (typeof it.act === 'function') { it.act(); return; }
+    if (A.ouvrirLieu && A.ouvrirLieu(it.act)) return;
     const u = new URL(it.act, location.origin);
     if (u.pathname === location.pathname && u.hash) { location.hash = u.hash; return; }
     location.href = it.act;

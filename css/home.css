@@ -2440,6 +2440,7 @@ html[dir=rtl] :is(.btn,.pjx-n) i[aria-hidden]{scale:-1 1}
 :is(.chip,.sky-d a):hover{border-color:var(--ink);background:none;color:var(--ink)}.chip[aria-pressed=true]:hover{border-color:var(--cyan);background:rgb(var(--r-cyan)/.16)}
 :root:root body :is(.btn,.tlink):hover i[aria-hidden]{transform:translateX(4px)}
 }
+@media(hover:none){.btn:not(.alt,.gold,.ghost):hover,[data-theme=lunar] .btn:not(.alt,.gold,.ghost):hover{background:var(--cta);transform:none;box-shadow:none}}
 body:not(.calm) :is(.btn,.chip):active{transform:scale(.985)}
 :is(.tlink,.liens a,.xi-p a,.faits :is(a,.linkbtn>span),.foot-l a){text-decoration:none;color:var(--ink);background:linear-gradient(var(--cyan) 0 0) 0 100%/0 1.5px no-repeat,linear-gradient(rgb(var(--r-ink)/.24) 0 0) 0 100%/100% 1px no-repeat;transition:background-size .28s var(--ease),color var(--t)}
 html[dir=rtl] :is(.tlink,.liens a,.xi-p a,.faits :is(a,.linkbtn>span),.foot-l a){background-position:100% 100%,100% 100%}

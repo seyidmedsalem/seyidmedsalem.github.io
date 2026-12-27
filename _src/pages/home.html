@@ -38,30 +38,33 @@
   <p class="dz-n"><span data-i18n="dz.p3N"></span> <output id="sample"></output></p>
 </div><img class="dz-i" src="/assets/projets/bibliotheque-odeurs/ios-accueil.webp" width="800" height="1739" alt="" loading="lazy" decoding="async"></div></section>
 
-<section class="dz" data-k="match" aria-labelledby="p4-h"><div class="dz-c"><div class="dz-t">
-  <h2 id="p4-h" data-i18n="dz.p4"></h2><p data-i18n="dz.p4P"></p>
-  <div class="dz-tools" dir="ltr"><button type="button" class="dz-act" id="homeGoal">Rabat +</button><output id="score">0 – 0</output><button type="button" class="dz-act" id="awayGoal">Nouakchott +</button></div>
-  <div id="standings" hidden><span data-i18n="dz.rank"></span><ol dir="ltr"></ol></div>
-  <p class="dz-b"><button type="button" class="dz-act" id="resetGoal" data-i18n="dz.reset"></button><a class="tlink" href="{{slug:tournois}}" data-pj="tournois"><span data-i18n="cp.more"></span> <i aria-hidden="true">→</i></a></p>
-</div><div id="goalLight" aria-hidden="true" data-i18n="dz.goal"></div></div></section>
+<section class="dz" data-k="pile" aria-labelledby="p4-h"><div class="dz-c"><div class="dz-t">
+  <span class="dz-place" lang="en">Full-Stack</span><h2 id="p4-h" data-i18n="dz.p4"></h2><p data-i18n="dz.p4P"></p>
+  <p class="dz-b"><button type="button" class="btn" id="star"><span data-i18n="dz.star"></span></button><button type="button" class="dz-act" id="starReset" hidden data-i18n="dz.reset"></button></p>
+  <p class="dz-n dz-log"><output id="starLog"></output></p>
+  <p class="dz-n" data-i18n="dz.p4N"></p>
+</div></div></section>
 
 <section class="dz dz-g dz-l" id="tous" data-k="large" aria-labelledby="p5-h"><div class="dz-c"><div class="dz-t">
   <h2 id="p5-h" data-i18n="dz.tous"></h2>
-  <ul class="dz-p"><li><a href="{{slug:depenses}}" data-pj="depenses" data-i18n="pjn.depenses"></a></li><li><a href="{{slug:irrigation}}" data-pj="irrigation" data-i18n="pjn.irrigation"></a></li><li><a href="{{slug:ascenseur}}" data-pj="ascenseur" data-i18n="pjn.ascenseur"></a></li><li><a href="{{slug:dari}}" data-pj="dari" data-i18n="pjn.dari"></a></li><li><a href="{{slug:pharmacie}}" data-pj="pharmacie" data-i18n="pjn.pharmacie"></a></li><li><a href="{{slug:nicmr}}" data-pj="nicmr" data-i18n="pjn.nicmr"></a></li></ul>
-  <p class="dz-b"><a class="tlink" href="/complet/#projets"><span data-i18n="sg.proj"></span> <i aria-hidden="true">→</i></a></p>
+  <ul class="dz-p"><li><a href="{{slug:depenses}}" data-pj="depenses" data-i18n="pjn.depenses"></a></li><li><a href="{{slug:tournois}}" data-pj="tournois" data-i18n="pjn.tournois"></a></li><li><a href="{{slug:irrigation}}" data-pj="irrigation" data-i18n="pjn.irrigation"></a></li><li><a href="{{slug:ascenseur}}" data-pj="ascenseur" data-i18n="pjn.ascenseur"></a></li><li><a href="{{slug:dari}}" data-pj="dari" data-i18n="pjn.dari"></a></li><li><a href="{{slug:pharmacie}}" data-pj="pharmacie" data-i18n="pjn.pharmacie"></a></li><li><a href="{{slug:nicmr}}" data-pj="nicmr" data-i18n="pjn.nicmr"></a></li></ul>
+  <div id="pjB" class="dz-ou" hidden><div class="dz-tools" role="group" data-i18n-aria="pf.label"></div><p class="dz-li" aria-live="polite"></p></div>
+  <p class="dz-b"><button type="button" class="dz-act" id="pjGo" aria-expanded="false" aria-controls="pjB" data-i18n="sg.proj"></button></p>
 </div></div></section>
 </div>
 
 <section class="dz dz-g" id="competences" data-k="savoir" aria-labelledby="co-h"><div class="dz-c"><div class="dz-t">
   <span class="dz-place" data-i18n="dz.stone"></span><h2 id="co-h" data-i18n="dz.co"></h2>
-  <p class="dz-o" dir="ltr">React, TypeScript&nbsp;<i>/</i> Java, Spring Boot&nbsp;<i>/</i> PostgreSQL&nbsp;<i>/</i> Docker&nbsp;<i>/</i> SwiftUI, Kotlin</p>
-  <p class="dz-b"><a class="tlink" href="/complet/#competences"><span data-i18n="sk4.all"></span> <i aria-hidden="true">→</i></a></p>
+  <p class="dz-o" id="skL" dir="ltr">React, TypeScript&nbsp;<i>/</i> Java, Spring Boot&nbsp;<i>/</i> PostgreSQL&nbsp;<i>/</i> Docker&nbsp;<i>/</i> SwiftUI, Kotlin</p>
+  <div id="skB" hidden><div class="dz-tools" role="group" data-i18n-aria="nav.skills"></div><div class="dz-sk" aria-live="polite"></div></div>
+  <p class="dz-b"><button type="button" class="dz-act" id="skGo" aria-expanded="false" aria-controls="skB" data-i18n="sk4.all"></button></p>
 </div></div></section>
 
 <section class="dz" id="parcours" data-k="route" aria-labelledby="ci-h"><div class="dz-c"><div class="dz-t">
   <h2 id="ci-h" data-i18n="dz.ci"></h2>
   <dl class="dz-r"><div><dt data-i18n="tl.4y"></dt><dd data-i18n="dz.r1"></dd></div><div><dt>2023, 2024, 2026</dt><dd data-i18n="dz.r2"></dd></div><div><dt data-i18n="tl.1y"></dt><dd data-i18n="dz.r3"></dd></div></dl>
-  <p class="dz-b"><a class="tlink" href="/complet/#parcours"><span data-i18n="tl.all"></span> <i aria-hidden="true">→</i></a></p>
+  <div id="pcB" class="dz-ou" hidden><div class="dz-tools" role="group" data-i18n-aria="tl.title"></div><div class="dz-et" aria-live="polite"></div></div>
+  <p class="dz-b"><button type="button" class="dz-act" id="pcGo" aria-expanded="false" aria-controls="pcB" data-i18n="tl.all"></button></p>
 </div>
   <div class="dz-road" aria-hidden="true" dir="ltr">
     <svg viewBox="0 0 360 420" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -78,7 +81,9 @@
 <section class="dz dz-m" id="lab" data-k="term" aria-labelledby="la-h"><div class="dz-c">
   <div class="dz-t"><h2 id="la-h" data-i18n="dz.night"></h2></div>
   <div class="lab-s"><canvas aria-hidden="true" hidden></canvas><div class="lab-t" id="terminal">{{part:verre}}</div></div>
-  <p class="dz-b"><a class="tlink" href="/inside/"><span dir="ltr">Inside My Code</span> <i aria-hidden="true">→</i></a></p>
+  <div id="icB" class="dz-ou" hidden><div class="dz-tools" role="group" data-i18n-aria="nav.projects"></div>
+    <div class="ic-v" aria-live="polite"><p class="ic-n" dir="ltr"></p><h3></h3><p class="ic-t"></p></div><figure class="ic-f" dir="ltr" hidden><figcaption></figcaption><pre tabindex="0"><code></code></pre></figure></div>
+  <p class="dz-b"><button type="button" class="dz-act" id="icP" data-i18n="dz.prec" hidden></button><button type="button" class="btn" id="icS" hidden><span data-i18n="dz.suiv"></span></button><button type="button" class="dz-act" id="icGo" aria-expanded="false" aria-controls="icB"><span dir="ltr">Inside My Code</span></button></p>
 </div></section>
 
 <section class="dz dz-w" id="commits" data-k="trace" aria-labelledby="vc-h"><div class="dz-c"><div class="vc-g">
@@ -91,7 +96,7 @@
     <fieldset class="vc-rs" hidden></fieldset><p class="vc-nb" id="cN" dir="ltr" hidden></p>
     <div class="hp" aria-hidden="true"><label for="cHp">Ne pas remplir</label><input id="cHp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
     <div id="cOk" class="fstatus" role="status" aria-live="polite"></div>
-    <p class="dz-n"><span data-i18n="dz.priv"></span> <a href="/complet/#commits" data-i18n="dz.traces"></a></p>
+    <p class="dz-n"><span data-i18n="dz.priv"></span> <button type="button" class="dz-lien" id="trB" data-i18n="dz.traces"></button> <output id="trO"></output></p>
   </form>
 </div></div></section>
 

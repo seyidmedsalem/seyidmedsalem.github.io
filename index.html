@@ -40,12 +40,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" media="print" data-fonts>
 <script>(function(l){var f=function(){l.media="all"};l.sheet?f():l.addEventListener("load",f)})(document.querySelector("link[data-fonts]"))</script>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/css/traversee.css?v=20261227162706">
+<link rel="stylesheet" href="/css/traversee.css?v=20261227183244">
 
-<link rel="stylesheet" href="/css/print.css?v=20261227162706" media="print">
+<link rel="stylesheet" href="/css/print.css?v=20261227183244" media="print">
 </head>
 <body data-desert data-page="home" data-sec="home" data-title="meta.title">
-<script src="/js/boot.js?v=20261227162706"></script>
+<script src="/js/boot.js?v=20261227183244"></script>
 <a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="desert" aria-hidden="true"></canvas>
@@ -117,30 +117,33 @@
   <p class="dz-n"><span data-i18n="dz.p3N">Mesure simulée</span> <output id="sample"></output></p>
 </div><img class="dz-i" src="/assets/projets/bibliotheque-odeurs/ios-accueil.webp" width="800" height="1739" alt="" loading="lazy" decoding="async"></div></section>
 
-<section class="dz" data-k="match" aria-labelledby="p4-h"><div class="dz-c"><div class="dz-t">
-  <h2 id="p4-h" data-i18n="dz.p4">À vous de marquer.</h2><p data-i18n="dz.p4P">Tournois en microservices · Match simulé</p>
-  <div class="dz-tools" dir="ltr"><button type="button" class="dz-act" id="homeGoal">Rabat +</button><output id="score">0 – 0</output><button type="button" class="dz-act" id="awayGoal">Nouakchott +</button></div>
-  <div id="standings" hidden><span data-i18n="dz.rank">Classement en direct</span><ol dir="ltr"></ol></div>
-  <p class="dz-b"><button type="button" class="dz-act" id="resetGoal" data-i18n="dz.reset">Rejouer</button><a class="tlink" href="#projet/tournois-sportifs" data-pj="tournois"><span data-i18n="cp.more">Voir le projet</span> <i aria-hidden="true">→</i></a></p>
-</div><div id="goalLight" aria-hidden="true" data-i18n="dz.goal">But !</div></div></section>
+<section class="dz" data-k="pile" aria-labelledby="p4-h"><div class="dz-c"><div class="dz-t">
+  <span class="dz-place" lang="en">Full-Stack</span><h2 id="p4-h" data-i18n="dz.p4">Allumez une étoile.</h2><p data-i18n="dz.p4P">React, Spring Boot, PostgreSQL : je relie toutes les couches.</p>
+  <p class="dz-b"><button type="button" class="btn" id="star"><span data-i18n="dz.star">Allumer une étoile</span></button><button type="button" class="dz-act" id="starReset" hidden data-i18n="dz.reset">Recommencer</button></p>
+  <p class="dz-n dz-log"><output id="starLog"></output></p>
+  <p class="dz-n" data-i18n="dz.p4N">Démonstration : vos étoiles restent dans ce navigateur.</p>
+</div></div></section>
 
 <section class="dz dz-g dz-l" id="tous" data-k="large" aria-labelledby="p5-h"><div class="dz-c"><div class="dz-t">
   <h2 id="p5-h" data-i18n="dz.tous">Et plus loin, dans les dunes.</h2>
-  <ul class="dz-p"><li><a href="#projet/mes-depenses" data-pj="depenses" data-i18n="pjn.depenses">Mes Dépenses</a></li><li><a href="#projet/arrosage-intelligent" data-pj="irrigation" data-i18n="pjn.irrigation">Arrosage</a></li><li><a href="#projet/ascenseur-intelligent" data-pj="ascenseur" data-i18n="pjn.ascenseur">Ascenseur</a></li><li><a href="#projet/dari" data-pj="dari" data-i18n="pjn.dari">Dari</a></li><li><a href="#projet/gestion-pharmacie-syskat" data-pj="pharmacie" data-i18n="pjn.pharmacie">Pharmacie</a></li><li><a href="#projet/nic-mr" data-pj="nicmr" data-i18n="pjn.nicmr">Domaines .mr</a></li></ul>
-  <p class="dz-b"><a class="tlink" href="/complet/#projets"><span data-i18n="sg.proj">Mes projets</span> <i aria-hidden="true">→</i></a></p>
+  <ul class="dz-p"><li><a href="#projet/mes-depenses" data-pj="depenses" data-i18n="pjn.depenses">Mes Dépenses</a></li><li><a href="#projet/tournois-sportifs" data-pj="tournois" data-i18n="pjn.tournois">Tournois</a></li><li><a href="#projet/arrosage-intelligent" data-pj="irrigation" data-i18n="pjn.irrigation">Arrosage</a></li><li><a href="#projet/ascenseur-intelligent" data-pj="ascenseur" data-i18n="pjn.ascenseur">Ascenseur</a></li><li><a href="#projet/dari" data-pj="dari" data-i18n="pjn.dari">Dari</a></li><li><a href="#projet/gestion-pharmacie-syskat" data-pj="pharmacie" data-i18n="pjn.pharmacie">Pharmacie</a></li><li><a href="#projet/nic-mr" data-pj="nicmr" data-i18n="pjn.nicmr">Domaines .mr</a></li></ul>
+  <div id="pjB" class="dz-ou" hidden><div class="dz-tools" role="group" data-i18n-aria="pf.label"></div><p class="dz-li" aria-live="polite"></p></div>
+  <p class="dz-b"><button type="button" class="dz-act" id="pjGo" aria-expanded="false" aria-controls="pjB" data-i18n="sg.proj">Mes projets</button></p>
 </div></div></section>
 </div>
 
 <section class="dz dz-g" id="competences" data-k="savoir" aria-labelledby="co-h"><div class="dz-c"><div class="dz-t">
   <span class="dz-place" data-i18n="dz.stone">Pierres de Chinguetti</span><h2 id="co-h" data-i18n="dz.co">De l’interface à l’infrastructure.</h2>
-  <p class="dz-o" dir="ltr">React, TypeScript&nbsp;<i>/</i> Java, Spring Boot&nbsp;<i>/</i> PostgreSQL&nbsp;<i>/</i> Docker&nbsp;<i>/</i> SwiftUI, Kotlin</p>
-  <p class="dz-b"><a class="tlink" href="/complet/#competences"><span data-i18n="sk4.all">Explorer mes compétences</span> <i aria-hidden="true">→</i></a></p>
+  <p class="dz-o" id="skL" dir="ltr">React, TypeScript&nbsp;<i>/</i> Java, Spring Boot&nbsp;<i>/</i> PostgreSQL&nbsp;<i>/</i> Docker&nbsp;<i>/</i> SwiftUI, Kotlin</p>
+  <div id="skB" hidden><div class="dz-tools" role="group" data-i18n-aria="nav.skills"></div><div class="dz-sk" aria-live="polite"></div></div>
+  <p class="dz-b"><button type="button" class="dz-act" id="skGo" aria-expanded="false" aria-controls="skB" data-i18n="sk4.all">Explorer mes compétences</button></p>
 </div></div></section>
 
 <section class="dz" id="parcours" data-k="route" aria-labelledby="ci-h"><div class="dz-c"><div class="dz-t">
   <h2 id="ci-h" data-i18n="dz.ci">De Nouakchott à Rabat.</h2>
   <dl class="dz-r"><div><dt data-i18n="tl.4y">2022 – 2025</dt><dd data-i18n="dz.r1">Licence à l'ISCAE</dd></div><div><dt>2023, 2024, 2026</dt><dd data-i18n="dz.r2">Stages chez NIC.mr et Syskat</dd></div><div><dt data-i18n="tl.1y">2025 – 2027</dt><dd data-i18n="dz.r3">Master à l'Université Mohammed V</dd></div></dl>
-  <p class="dz-b"><a class="tlink" href="/complet/#parcours"><span data-i18n="tl.all">Découvrir mon parcours complet</span> <i aria-hidden="true">→</i></a></p>
+  <div id="pcB" class="dz-ou" hidden><div class="dz-tools" role="group" data-i18n-aria="tl.title"></div><div class="dz-et" aria-live="polite"></div></div>
+  <p class="dz-b"><button type="button" class="dz-act" id="pcGo" aria-expanded="false" aria-controls="pcB" data-i18n="tl.all">Découvrir mon parcours complet</button></p>
 </div>
   <div class="dz-road" aria-hidden="true" dir="ltr">
     <svg viewBox="0 0 360 420" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -173,7 +176,9 @@
 <div class="vr-c" id="chips" role="group" dir="ltr" data-i18n-aria="vr.quick" aria-label="Commandes rapides"></div>
 <p class="vr-s" role="status" id="vrS"></p>
 </div></div></div>
-  <p class="dz-b"><a class="tlink" href="/inside/"><span dir="ltr">Inside My Code</span> <i aria-hidden="true">→</i></a></p>
+  <div id="icB" class="dz-ou" hidden><div class="dz-tools" role="group" data-i18n-aria="nav.projects"></div>
+    <div class="ic-v" aria-live="polite"><p class="ic-n" dir="ltr"></p><h3></h3><p class="ic-t"></p></div><figure class="ic-f" dir="ltr" hidden><figcaption></figcaption><pre tabindex="0"><code></code></pre></figure></div>
+  <p class="dz-b"><button type="button" class="dz-act" id="icP" data-i18n="dz.prec" hidden>Précédent</button><button type="button" class="btn" id="icS" hidden><span data-i18n="dz.suiv">Suivant</span></button><button type="button" class="dz-act" id="icGo" aria-expanded="false" aria-controls="icB"><span dir="ltr">Inside My Code</span></button></p>
 </div></section>
 
 <section class="dz dz-w" id="commits" data-k="trace" aria-labelledby="vc-h"><div class="dz-c"><div class="vc-g">
@@ -186,7 +191,7 @@
     <fieldset class="vc-rs" hidden></fieldset><p class="vc-nb" id="cN" dir="ltr" hidden></p>
     <div class="hp" aria-hidden="true"><label for="cHp">Ne pas remplir</label><input id="cHp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
     <div id="cOk" class="fstatus" role="status" aria-live="polite"></div>
-    <p class="dz-n"><span data-i18n="dz.priv">Formspree me le transmet. Je le relis avant de le publier.</span> <a href="/complet/#commits" data-i18n="dz.traces">Voir les traces publiées</a></p>
+    <p class="dz-n"><span data-i18n="dz.priv">Formspree me le transmet. Je le relis avant de le publier.</span> <button type="button" class="dz-lien" id="trB" data-i18n="dz.traces">Voir les traces publiées</button> <output id="trO"></output></p>
   </form>
 </div></div></section>
 
@@ -275,25 +280,25 @@
 <div id="zoom" hidden aria-hidden="true"><i></i></div>
 <noscript><style>#sky,#astro,.sky,.co-seg{display:none}.sky-list[hidden]{display:block!important}</style></noscript>
 
-<script src="/js/i18n.js?v=20261227162706" defer></script>
-<script src="/js/content-extra.js?v=20261227162706" defer></script>
-<script src="/js/content-v3.js?v=20261227162706" defer></script>
-<script src="/js/content-v4.js?v=20261227162706" defer></script>
-<script src="/js/content-v6.js?v=20261227162706" defer></script>
+<script src="/js/i18n.js?v=20261227183244" defer></script>
+<script src="/js/content-extra.js?v=20261227183244" defer></script>
+<script src="/js/content-v3.js?v=20261227183244" defer></script>
+<script src="/js/content-v4.js?v=20261227183244" defer></script>
+<script src="/js/content-v6.js?v=20261227183244" defer></script>
 
-<script src="/js/themes.js?v=20261227162706" defer></script>
-<script src="/js/core.js?v=20261227162706" defer></script>
-<script src="/js/features.js?v=20261227162706" defer></script>
-<script src="/js/search-boot.js?v=20261227162706" defer></script>
-<script src="/js/mobile.js?v=20261227162706" defer></script>
-<script src="/js/art.js?v=20261227162706" defer></script>
-<script src="/js/volume.js?v=20261227162706" defer></script>
-<script src="/js/accueil.js?v=20261227162706" defer></script>
-<script src="/js/commandes.js?v=20261227162706" defer></script>
-<script src="/js/verre.js?v=20261227162706" defer></script>
-<script src="/js/commits.js?v=20261227162706" defer></script>
-<script src="/js/contact.js?v=20261227162706" defer></script>
-<script src="/js/details.js?v=20261227162706" defer></script>
-<script src="/js/desert.js?v=20261227162706" defer></script>
+<script src="/js/themes.js?v=20261227183244" defer></script>
+<script src="/js/core.js?v=20261227183244" defer></script>
+<script src="/js/features.js?v=20261227183244" defer></script>
+<script src="/js/search-boot.js?v=20261227183244" defer></script>
+<script src="/js/mobile.js?v=20261227183244" defer></script>
+<script src="/js/art.js?v=20261227183244" defer></script>
+<script src="/js/volume.js?v=20261227183244" defer></script>
+<script src="/js/accueil.js?v=20261227183244" defer></script>
+<script src="/js/commandes.js?v=20261227183244" defer></script>
+<script src="/js/verre.js?v=20261227183244" defer></script>
+<script src="/js/commits.js?v=20261227183244" defer></script>
+<script src="/js/contact.js?v=20261227183244" defer></script>
+<script src="/js/details.js?v=20261227183244" defer></script>
+<script src="/js/desert.js?v=20261227183244" defer></script>
 </body>
 </html>
