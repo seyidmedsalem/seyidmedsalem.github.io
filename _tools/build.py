@@ -134,6 +134,9 @@ SHELL_HOME = SHELL_HOME.replace('/assets/brand/favicon.svg', '/assets/brand/favi
 SHELL_HOME = SHELL_HOME.replace('<canvas id="sky" aria-hidden="true"></canvas>\n', '<canvas id="sky" aria-hidden="true"></canvas>\n<canvas id="fond" aria-hidden="true"></canvas>\n')
 SHELL_HOME = SHELL_HOME.replace('<script src="/js/relief.js?v={{v}}" defer></script>\n', '').replace(read('_src/partials/frise.html'), read('_src/partials/signature.html'))
 assert SHELL_HOME.count('<main') == 1 and SHELL_HOME.count('id="fond"') == 1 and '<footer' in SHELL_HOME and 'tabbar' not in SHELL_HOME and SHELL_HOME.count('Geist+Mono') == 2 and '/css/home.css' in SHELL_HOME and SHELL_HOME.count('favicon-accueil') == 2 and 'id="signature"' in SHELL_HOME and 'IoT' not in SHELL_HOME
+# « La traversée » (/) : le désert (js/desert.js) remplace la lumière liquide, avec un menu plus court ; l'accueil détaillé reste entier dans /complet/
+SHELL_DES = SHELL_HOME.replace('<canvas id="fond"', '<canvas id="desert"').replace('/css/home.css', '/css/traversee.css').replace(read('_src/partials/signature.html'), '').replace(read('_src/partials/menu-accueil.html'), read('_src/partials/menu-desert.html')).replace('<body data-page', '<body data-desert data-page')
+assert SHELL_DES.count('id="desert"') == 1 and SHELL_DES.count('/complet/') == 1 and 'id="fond"' not in SHELL_DES and 'signature' not in SHELL_DES and SHELL_DES.count('<body data-desert') == 1
 PERSON = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/", "inLanguage": ["fr", "en", "ar"],
   "mainEntity": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "jobTitle": "Développeur Full-Stack",
     "description": "Étudiant en Master 2 Ingénierie du Développement Logiciel et Décisionnel à l'Université Mohammed V de Rabat, en recherche d'un stage de fin d'études (PFE) en 2027.",
@@ -169,10 +172,12 @@ def sheet(name, parts):
 sheet('site', BASE + ('relief', 'terminal'))
 # l'accueil a sa propre identité (noir, blanc, bleu) : sans relief, avec css/accueil.css. Pour l'étendre à tout le site : la même liste pour les deux.
 sheet('home', BASE + ('accueil', 'fond', 'verre', 'seyid'))
+sheet('traversee', BASE + ('accueil', 'verre', 'seyid', 'desert'))
 
 PAGES = [
   # chemin, fragment, page, section (menu), clé du titre, description, scripts avant le noyau, scripts après
-  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", S('github-data.js'), S('fond.js', 'accueil.js', 'signal.js', 'coeur.js', 'logo3d.js', 'intro.js', 'volume.js', 'scenes.js', 'clic.js', 'capot.js', 'systeme.js', 'commandes.js', 'verre.js', 'commits.js', 'contact.js', 'details.js')),
+  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", '', S('volume.js', 'accueil.js', 'commandes.js', 'verre.js', 'commits.js', 'contact.js', 'details.js', 'desert.js')),
+  ('/complet/', 'complet', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", S('github-data.js'), S('fond.js', 'accueil.js', 'signal.js', 'coeur.js', 'logo3d.js', 'intro.js', 'volume.js', 'scenes.js', 'clic.js', 'capot.js', 'systeme.js', 'commandes.js', 'verre.js', 'commits.js', 'contact.js', 'details.js')),
   ('/explorer/', 'explorer', 'explorer', 'explorer', 'page.explorer', "Explorer le portfolio de Seyid Ahmedsalem Cheikh : laboratoires, terminal, assistant, études techniques et journal.", '', S('home.js', 'explorer.js')),
   ('/projets/', 'projects', 'projects', 'projects', 'page.projects', "Les projets de Seyid Ahmedsalem Cheikh : objets connectés, applications iPhone et Android, microservices Spring Boot, Java, et applications développées en stage.", '', ''),
   ('/laboratoires/', 'labs', 'labs', 'labs', 'page.labs', "Trois laboratoires interactifs : Architecture Lab (IoT et microservices simulés), Code Playground et Data Lab (machine learning et BI).", '', S('home.js')),
@@ -196,7 +201,7 @@ def render(path, content, page, sec, tkey, desc, pre, post, *, title=None, robot
     rep = {'title': html.escape(title), 'desc': html.escape(desc), 'robots': robots, 'canonical': canonical, 'ogtype': ogtype,
            'jsonld': f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 'v': V, 'page': page, 'sec': sec, 'titlekey': tkey,
            'content': prefill(content), 'prescripts': pre, 'scripts': post, 'css': css, 'year': str(datetime.date.today().year)}
-    out = re.sub(r'\{\{(\w+)\}\}', lambda m: rep[m.group(1)], SHELL_HOME if page == 'home' else SHELL_INSIDE if page == 'inside' else SHELL)
+    out = re.sub(r'\{\{(\w+)\}\}', lambda m: rep[m.group(1)], SHELL_DES if path == '/' else SHELL_HOME if page == 'home' else SHELL_INSIDE if page == 'inside' else SHELL)
     rel = path.strip('/') + '/index.html' if path != '/' else 'index.html'
     if path.endswith('.html'): rel = path.strip('/')
     write(rel, prefill(out))
@@ -230,7 +235,9 @@ for path, frag, page, sec, tkey, desc, pre, post in PAGES:
     src = read(f'_src/pages/{frag}.html')
     for k, v in FORM_TXT.items(): src = src.replace(k, v)
     body = expand(src).replace('id="labcards"></div>', f'id="labcards">{LABCARDS}</div>').replace('novalidate data-endpoint=""', 'novalidate ' + FORM_ATTR)
-    built.append(render(path, body, page, sec, tkey, desc, pre, post)); sitemap.append(path)
+    det = path == '/complet/'   # l'accueil détaillé : accessible, mais c'est « / » que les moteurs doivent montrer
+    built.append(render(path, body, page, sec, tkey, desc, pre, post, robots='noindex, follow' if det else 'index, follow'))
+    if not det: sitemap.append(path)
 assert all('id="labcards"></div>' not in read(f'_src/pages/{f}.html').replace('id="labcards"></div>', 'X') for _, f, *_ in PAGES)
 
 # fiches projets : une page par projet

@@ -3,6 +3,21 @@
   const I = window.I18N, put = o => Object.entries(o).forEach(([k, [f, e, a]]) => { I.fr[k] = f; I.en[k] = e; I.ar[k] = a; });
   put({
     'sg.sign': ['Je connecte le monde physique aux expériences numériques.', 'I connect the physical world to digital experiences.', 'أربط العالم المادي بالتجارب الرقمية.'],
+    /* « La traversée », l'accueil court */
+    'dz.fil': ['Suivez le fil', 'Follow the line', 'اتبع الخيط'], 'dz.tout': ['Version détaillée', 'Detailed version', 'النسخة المفصّلة'],
+    'dz.ab': ['Je viens de Nouakchott, là où le désert touche l\'océan.', 'I come from Nouakchott, where the desert meets the ocean.', 'أنا من نواكشوط، حيث تلتقي الصحراء بالمحيط.'],
+    'dz.abP': ['J\'y ai étudié l\'informatique. Je continue à Rabat.', 'I studied computer science there. I am carrying on in Rabat.', 'درستُ المعلوماتية هناك، وأواصل في الرباط.'],
+    'dz.p1': ['Un clic réveille six services.', 'One click wakes six services.', 'نقرة واحدة توقظ ست خدمات.'], 'dz.p1P': ['E-commerce, en microservices Spring Boot.', 'E-commerce, in Spring Boot microservices.', 'متجر إلكتروني بخدمات Spring Boot المصغّرة.'],
+    'dz.p2': ['Un cours entre. Un\u00a0examen en\u00a0sort.', 'A course goes in. An\u00a0exam comes\u00a0out.', 'يدخل درس فيخرج امتحان.'], 'dz.p2P': ['Exam AI, sur iPhone.', 'Exam AI, on iPhone.', 'Exam AI على iPhone.'],
+    'dz.p3': ['J\'apprends aux machines à sentir.', 'I teach machines to smell.', 'أعلّم الآلات حاسة الشم.'], 'dz.p3P': ['Bibliothèque des odeurs, sur iPhone et Apple Watch.', 'Smell library, on iPhone and Apple Watch.', 'مكتبة الروائح على iPhone وApple Watch.'], 'dz.p3N': ['Mesures simulées.', 'Simulated readings.', 'قياسات محاكاة.'],
+    'dz.p4': ['La plante a soif. La carte le sait.', 'The plant is thirsty. The board knows.', 'النبتة عطشى، واللوحة تعلم ذلك.'], 'dz.p4P': ['Arrosage automatique, avec un ESP32.', 'Automatic watering, with an ESP32.', 'ري آلي باستخدام ESP32.'],
+    'dz.tous': ['Et plus loin, dans les dunes.', 'And further on, in the dunes.', 'وأبعد من ذلك، بين الكثبان.'],
+    'dz.co': ['Du capteur jusqu\'à l\'écran.', 'From the sensor to the screen.', 'من المستشعر إلى الشاشة.'],
+    'dz.ci': ['De Nouakchott à Rabat.', 'From Nouakchott to Rabat.', 'من نواكشوط إلى الرباط.'], 'dz.r1': ['Licence à l\'ISCAE', 'Bachelor\'s at ISCAE', 'إجازة في ISCAE'], 'dz.r2': ['Stages chez NIC.mr et Syskat', 'Internships at NIC.mr and Syskat', 'تدريبات في NIC.mr وSyskat'], 'dz.r3': ['Master à l\'Université Mohammed V', 'Master\'s at Mohammed V University', 'ماستر في جامعة محمد الخامس'],
+    'dz.la': ['Tapez, je réponds.', 'Type, I answer.', 'اكتب وأنا أجيب.'],
+    'dz.vc': ['Écrivez dans le sable.', 'Write in the sand.', 'اكتب على الرمل.'], 'dz.ph': ['Votre message', 'Your message', 'رسالتك'], 'dz.nom': ['Votre nom', 'Your name', 'اسمك'], 'dz.go': ['Laisser la trace', 'Leave it here', 'اترك الأثر'], 'tr.ex': ['Bonjour', 'Hello', 'مرحبا'],
+    'dz.priv': ['Formspree me le transmet. Je le relis avant de le publier.', 'Formspree sends it to me. I read it before publishing it.', 'تصلني عبر Formspree، وأقرؤها قبل نشرها.'], 'dz.traces': ['Voir les traces publiées', 'See published messages', 'عرض الآثار المنشورة'],
+    'dz.ecr': ['M\'écrire', 'Write to me', 'راسلني'], 'dz.sv': ['Simulation : {s}', 'Simulation: {s}', 'محاكاة: {s}'], 'dz.sok': ['Commande simulée confirmée.', 'Simulated order confirmed.', 'تأكد الطلب المُحاكى.'],
     'sg.proj': ['Mes projets', 'My projects', 'مشاريعي'],
     /* accueil en une page */
     'mx.exp': ['Expertises', 'Expertise', 'الخبرات'],

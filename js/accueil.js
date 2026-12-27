@@ -36,7 +36,7 @@
 
   /* ---------- ancres : défilement doux, adresse à jour, lecteur d'écran et clavier placés au bon endroit ---------- */
   const goTo = (id, push = true, calme = false) => {
-    let el = document.getElementById(id); if (!el) return false;
+    let el = document.getElementById(id); if (!el) { if (body.hasAttribute('data-desert')) location.href = '/complet/#' + id; return false; }
     let bas = 0;
     if (/^exp-/.test(id)) {
       /* on montre le début de la rubrique, ou plus bas s'il le faut pour que le domaine choisi soit entier à l'écran (téléphone) */

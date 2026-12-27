@@ -1,5 +1,22 @@
 # Historique des versions
 
+## 8.0 — 27 décembre 2026 — « La traversée »
+
+- L'accueil (`/`) devient un seul voyage au-dessus du désert, de Nouakchott à Rabat : 12 scènes, une phrase par scène. 262 mots au lieu de 1 138.
+- Le nom est gravé dans le sable ; un fil bleu et des pas mènent d'un projet à l'autre ; les projets sont plantés dans les dunes ; Rabat est à l'horizon, à la fin. WebGL direct, sans bibliothèque (`js/desert.js`).
+- « Écrivez dans le sable » : le message du visiteur s'y grave pendant qu'il l'écrit. Même envoi qu'avant (Formspree, relu avant publication), sans réaction.
+- « Simuler une commande » allume les six services dans l'ordre du vrai code.
+- L'ancien accueil est gardé entier dans `/complet/` (« Version détaillée » dans le menu), hors des moteurs de recherche.
+- Le formulaire de contact s'ouvre dans une fenêtre (« M'écrire »).
+- Clair et sombre, français, anglais et arabe, animations réduites, et une version sans WebGL.
+- Ordinateur lent : la netteté baisse seule, puis la page passe en images fixes si cela ne suffit pas. Écran bridé (économie d'énergie) : la netteté est gardée.
+
+## 7.0.1 — 27 décembre 2026
+
+- Accueil, Bibliothèque des odeurs : l'iPhone est entier. La capture recadrée est remplacée par une vraie capture plein écran de l'application (simulateur, mesures simulées), avec la Dynamic Island en direct (`ios-accueil.webp`).
+- `js/volume.js` : l'île noire du modèle n'est plus dessinée par-dessus une capture qui montre la vraie (option `ile`).
+- Sur téléphone, la montre ne touche plus le bord de l'écran.
+
 ## 7.0 « Inside Seyid » — 27 décembre 2026
 
 - Introduction « The First Signal » (`js/intro.js`, `js/logo3d.js`) : un point, une onde, le logo SAC en verre, puis la sphère et le nom. Environ 3 secondes à la première visite, version courte ensuite, bouton « Passer », absente si les animations sont réduites.

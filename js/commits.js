@@ -32,12 +32,12 @@
   ol.addEventListener('keydown', e => { const b = e.target.closest('button'), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!b || !d) return; e.preventDefault(); const l = $$('button', ol), n = l[Math.max(0, Math.min(l.length - 1, +b.dataset.n + (document.documentElement.dir === 'rtl' ? -d : d)))]; n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', inline: 'center', behavior: A.motion() ? 'smooth' : 'auto' }); montrer(tous()[+n.dataset.n], true); });
 
   /* ---------- le formulaire ---------- */
-  $('.vc-rs', F).insertAdjacentHTML('beforeend', REAC.map((r, i) => `<label><input type="radio" name="reaction" value="${r}"${i ? '' : ' checked'}><span>${glyphe(r)}<b data-r="${r}"></b></span></label>`).join(''));
+  if (!F.hasAttribute('data-simple')) $('.vc-rs', F).insertAdjacentHTML('beforeend', REAC.map((r, i) => `<label><input type="radio" name="reaction" value="${r}"${i ? '' : ' checked'}><span>${glyphe(r)}<b data-r="${r}"></b></span></label>`).join(''));
   const dire = (c, k, v) => { ok.className = 'fstatus ' + c; ok.dataset.k = k; ok.innerHTML = `<p>${esc(t(k, v))}</p>`; }, compte = () => { $('#cN').textContent = `${f.msg.value.length} / ${f.msg.maxLength}`; };
   f.msg.addEventListener('input', () => { compte(); if (ok.classList.contains('bad')) { ok.className = 'fstatus'; ok.textContent = ''; } f.msg.removeAttribute('aria-invalid'); });
   /* le message devient un signal : il quitte le champ, rejoint la ligne, et son nœud s'allume */
   const transmettre = fini => {
-    if (!A.motion()) return fini(); if (box.scrollWidth > box.clientWidth) box.scrollLeft = document.documentElement.dir === 'rtl' ? -box.scrollWidth : box.scrollWidth;
+    if (!A.motion() || !box.clientWidth) return fini(); if (box.scrollWidth > box.clientWidth) box.scrollLeft = document.documentElement.dir === 'rtl' ? -box.scrollWidth : box.scrollWidth;
     const g = $('.vc-g', S), G = g.getBoundingClientRect(), B = box.getBoundingClientRect(), a = f.msg.getBoundingClientRect(), p0 = [a.left - G.left + a.width / 2, a.top - G.top + a.height / 2], p2 = [B.left - G.left + box.tete.x - box.scrollLeft, B.top - G.top + box.tete.y], p1 = [p0[0], p2[1] + (p0[1] - p2[1]) * .1], s = document.createElement('i'); s.className = 'vc-x'; g.append(s); f.msg.classList.add('part');
     const at = u => [0, 1].map(k => (1 - u) ** 2 * p0[k] + 2 * u * (1 - u) * p1[k] + u * u * p2[k]), t0 = performance.now(), pas = n => { const u = Math.min(1, (n - t0) / 980), e = u * u * (3 - 2 * u), q = at(e), z = at(Math.max(0, e - .05)), r = Math.atan2(q[1] - z[1], q[0] - z[0]); s.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) rotate(${r.toFixed(3)}rad) scaleX(${(1 + 5 * Math.sin(u * Math.PI)).toFixed(2)})`; if (u < 1) return requestAnimationFrame(pas); s.remove(); f.msg.classList.remove('part'); fini(); }; requestAnimationFrame(pas);
   };

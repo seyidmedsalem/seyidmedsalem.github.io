@@ -53,7 +53,7 @@
      De vraies molécules (squelettes) dérivent vers le capteur, s'y défont, et chacune fait réagir les quatre voies à sa manière : c'est l'empreinte. */
   const po = $('.pj-o');
   if (po) {
-    const cv = $('.pj-c', po) || po.querySelector('canvas');
+    const cv = $('.pj-c', po) || po.querySelector('canvas'), vue = $('.pj-v', po);
     const MOL = [
       { k: 'cp.vin', a: [['C', -1.3, .35, 0], ['C', 0, -.35, .1], ['O', 1.25, .4, 0], ['H', -2.1, -.3, .3], ['H', -1.4, 1.1, -.6], ['H', .05, -1, .8], ['H', .05, -1, -.7], ['H', 2, -.1, .1]], b: [[0, 1], [1, 2], [0, 3], [0, 4], [1, 5], [1, 6], [2, 7]], f: [.95, .35, .6, .2] },
       { k: 'cp.banane', a: [['C', -3.2, .4, 0], ['C', -2.1, -.3, .2], ['O', -2.1, -1.5, .3], ['O', -1, .4, 0], ['C', .15, -.25, -.2], ['C', 1.25, .45, .1], ['C', 2.35, -.3, 0], ['C', 3.5, .35, .3], ['C', 2.35, -1.5, -.4]], b: [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 6], [6, 7], [6, 8]], f: [.4, .9, .3, .55] },
@@ -67,12 +67,12 @@
       P.slice().sort((a, b) => a[2] - b[2]).forEach(([X, Y, Z, e]) => { const q = s * RAD[e] * (1 + Z * .06), g = c.createRadialGradient(X - q * .35, Y - q * .45, q * .05, X, Y, q), d = clamp(.75 + Z * .12, .4, 1); g.addColorStop(0, pale() ? `rgb(244 244 245/${al})` : col('hot', al)); g.addColorStop(.45, pale() ? `rgb(${e === 'O' ? '82 82 91' : e === 'H' ? '212 212 216' : '125 125 135'}/${al})` : col(e === 'H' || e === 'O' ? 'soft' : 'gold', al * d)); g.addColorStop(1, `rgb(${pale() ? (e === 'O' ? '24 24 27' : e === 'H' ? '161 161 170' : '63 63 70') : e === 'O' ? '24 24 27' : e === 'S' ? '82 82 91' : e === 'H' ? '44 44 48' : '39 39 42'}/${al})`); c.fillStyle = g; c.beginPath(); c.arc(X, Y, q, 0, TAU); c.fill(); });
     };
     scene(cv, (dt, tm) => {
-      const [c, w, h] = fit(cv), sm = w < 861, dir = rtl() ? -1 : 1, X = u => dir > 0 ? u * w : (1 - u) * w, base = sm ? h * .56 : h * .5, sen = sm ? .52 : .6, S = sm ? 15 : clamp(w / 62, 18, 27);
+      const [c, w, h] = fit(cv), sm = w < 861, dir = rtl() ? -1 : 1, X = u => dir > 0 ? u * w : (1 - u) * w, base = sm ? (vue.offsetTop || h * .56 + 75) - 75 : h * .5, sen = sm ? .52 : .6, S = sm ? 15 : clamp(w / 62, 18, 27);
       if (!dt && !flow.length) { flow = [{ m: MOL[2], u: .2, y: 0, r: 1 }, { m: MOL[1], u: .44, y: .3, r: 2 }]; hist.forEach((a, i) => { for (let j = 0; j < 220; j++) a.push(.12 + .5 * MOL[2].f[i] * Math.exp(-Math.pow((j - 120) / 34, 2)) + .04 * Math.sin(j * .3 + i)); }); }
       next -= dt; if (dt && next <= 0) { flow.push({ m: MOL[k++ % 4], u: -.12, y: Math.sin(k * 2.1) * .5, r: k }); next = sm ? 4.6 : 3.4; }
       flow.forEach(f => { f.u += dt * (sm ? .1 : .085); f.r += dt * .55; const q = clamp((f.u - sen + .06) / .07), y = base + f.y * (sm ? 46 : h * .13) + Math.sin(f.r * 1.2) * 8; if (q > 0 && !f.hit) { f.hit = 1; for (let i = 0; i < 46; i++) bits.push({ u: f.u + (Math.random() - .3) * .05, y: y + (Math.random() - .5) * S * 3, v: .1 + Math.random() * .16, l: 1, w: Math.random() * 6 }); f.push = 1; } if (f.hit && f.push > 0) { f.push -= dt * .55; f.m.f.forEach((v, i) => { lv[i] += (v - lv[i]) * dt * 3.2; }); } if (q < 1) { mol(c, f.m, X(f.u), y, S, f.r, (1 - q) * clamp((f.u + .1) / .12)); c.fillStyle = col('soft', (1 - q) * clamp(f.u / .1) * .95); c.font = font(sm ? 12 : 14); c.textAlign = 'center'; c.fillText(t(f.m.k), X(f.u), y + S * 3.1 + 10); } });
       flow = flow.filter(f => f.u < sen + .1 || f.push > 0);
-      for (let i = bits.length; i--;) { const b = bits[i]; b.u += dt * b.v; b.l -= dt * .5; b.y += Math.sin(tm * 2 + b.w) * .4 + ((sm ? h * .62 : base) - b.y) * dt * .6; if (b.l <= 0) { bits.splice(i, 1); continue; } dot(c, X(b.u), b.y, 1.5, 'pul', b.l * .9); }
+      for (let i = bits.length; i--;) { const b = bits[i]; b.u += dt * b.v; b.l -= dt * .5; b.y += Math.sin(tm * 2 + b.w) * .4 + ((sm ? base + 44 : base) - b.y) * dt * .6; if (b.l <= 0) { bits.splice(i, 1); continue; } dot(c, X(b.u), b.y, 1.5, 'pul', b.l * .9); }
       /* quatre voies de mesure, qui défilent comme sur un oscilloscope */
       lv.forEach((v, i) => { lv[i] += (.1 - v) * dt * .7; hist[i].push(v + .018 * Math.sin(tm * 7 + i * 2) + .012 * Math.sin(tm * 17 + i)); while (hist[i].length > 220) hist[i].shift(); });
       const y0 = sm ? h - 26 : h - 54, H1 = sm ? 74 : 150, x0 = sm ? 0 : 0, x1 = sm ? 1 : .985;
@@ -123,9 +123,9 @@
 
   /* 01, les deux écrans : le téléphone pivote avec le défilement, la montre passe devant */
   const pv = $('.pj-o .pj-v');
-  if (pv) vol(pv, [{ el: $('.iph', pv), paint: (x, w, h, img) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3f3f46'); g.addColorStop(.42, '#71717a'); g.addColorStop(1, '#18181b'); x.fillStyle = g; x.fillRect(0, 0, w, h); const ih = h * (470 / 721) / VOL.H, c = document.createElement('canvas'); c.width = w; c.height = Math.ceil(ih); const y = c.getContext('2d'); y.drawImage(img, 0, 0, w, ih); y.globalCompositeOperation = 'destination-in'; const m = y.createLinearGradient(0, 0, 0, ih); m.addColorStop(.86, '#000'); m.addColorStop(1, 'transparent'); y.fillStyle = m; y.fillRect(0, 0, w, ih); x.drawImage(c, 0, 0); } }, { el: $('.wat', pv), kind: 'watch', paint: cover(.83) }], (it, q, a, b) => {
+  if (pv) vol(pv, [{ el: $('.iph', pv), ile: true }, { el: $('.wat', pv), kind: 'watch', paint: cover(.83) }], (it, q, a, b) => {
     const wt = it.kind === 'watch', d = rtl() ? -1 : 1, k = live() ? clamp((q.box.top + q.box.height / 2 - innerHeight / 2) / innerHeight, -.9, .9) : 0, n = performance.now() / 1000, w = wt ? q.w : q.w - 14;
-    const sm = innerWidth <= 860; return { x: q.x - (wt ? d * q.w * (sm ? -.06 : .1) : 0), y: wt ? q.y - q.w * (sm ? .62 : .5) : q.box.height / 2 - (q.r.top - q.box.top) - w * VOL.H / 2 - 8, w, z: wt ? 120 : 0, rx: (wt ? .1 : -.02) + b * .1 + k * .25, ry: d * (wt ? .5 : -.46) + a * .2 + k * (wt ? -.9 : 1.1) * d + (live() ? Math.sin(n * .55 + (wt ? 2 : 0)) * .05 : 0) + (it.turn || 0), rz: wt ? d * -.08 : 0 };
+    const sm = innerWidth <= 860; return { x: q.x - (wt ? d * q.w * (sm ? -.06 : .1) : 0), y: wt ? q.y - q.w * (sm ? .62 : .5) : q.y, w, z: wt ? 120 : 0, rx: (wt ? .1 : -.02) + b * .1 + k * .25, ry: d * (wt ? .5 : -.46) + a * .2 + k * (wt ? -.9 : 1.1) * d + (live() ? Math.sin(n * .55 + (wt ? 2 : 0)) * .05 : 0) + (it.turn || 0), rz: wt ? d * -.08 : 0 };
   });
 
   /* ---------- 03 · Exam AI : le défilement transforme le cours en écrans ---------- */

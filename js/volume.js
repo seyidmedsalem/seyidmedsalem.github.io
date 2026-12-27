@@ -21,12 +21,14 @@
     const g = maker(), b = .036, t = .118, w = 1 + 2 * b, h = H + 2 * b, o = rr(w, h, .182), e = .017;
     g.wall(o, bevel(t, e), 0); g.face(o, e, t / 2, 1, 1); g.face(o, e, -t / 2, -1, 3);
     g.face(rr(1, H, .15), 0, t / 2 + .002, 1, 2, (x, y) => [x + .5, .5 - y / H]);
-    g.face(rr(.275, .08, .04), 0, t / 2 + .004, 1, 1, undefined, move(0, H / 2 - .077, 0), undefined);
     [[-1, H * .30, .085], [-1, H * .205, .15], [-1, H * .115, .15], [1, H * .19, .25]].forEach(([s, y, l]) => { const m = side(s, w / 2, y), q = rr(.046, l, .022, 5); g.wall(q, [[.004, .013, .5, .86], [0, .009, 1, 0], [0, -.004, 1, 0]], 0, m); g.face(q, .004, .013, 1, 0, undefined, m); });
     /* dos : plateau et trois objectifs */
     const pl = back(.0, h / 2 - .29, -t / 2), po = rr(w - .1, .45, .15); g.wall(po, [[.02, .038, 0, 1], [.006, .032, .7, .7], [0, .018, 1, 0], [0, -.01, 1, 0]], 3, pl); g.face(po, .02, .038, 1, 3, undefined, pl);
     [[.3, .1], [.3, -.1], [.12, 0]].forEach(([x, y]) => { const m = back(x, h / 2 - .29 + y, -t / 2 - .038), c = rr(.186, .186, .093, 9); g.wall(c, [[.012, .034, 0, 1], [.003, .03, .7, .7], [0, .022, 1, 0], [0, -.005, 1, 0]], 0, m); g.face(c, .012, .031, 1, 4, (a, d) => [a / .081, d / .081], m); });
-    return new Float32Array(g.V);
+    /* l'île se dessine en dernier : une capture qui montre la vraie Dynamic Island en direct s'en passe */
+    const n = g.V.length / 9;
+    g.face(rr(.275, .08, .04), 0, t / 2 + .004, 1, 1, undefined, move(0, H / 2 - .077, 0), undefined);
+    const f = new Float32Array(g.V); f.nu = n; return f;
   };
   const watch = () => {
     const g = maker(), b = .06, t = .3, a = .83, h = 1 / a, w = 1 + 2 * b, bh = h + 2 * b, o = rr(w, bh, .34, 14), e = .1;
@@ -64,7 +66,7 @@
   const stage = (host, items, o = {}) => {
     let cv, gl, P, Q, buf, tex, sig = '';
     const build = (v, f) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([k, s]) => { const h = gl.createShader(k); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}, a = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) { const n = gl.getActiveAttrib(p, i).name; a[n] = gl.getAttribLocation(p, n); } return { p, u, a }; };
-    const vbo = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return { b, n: d.length }; };
+    const vbo = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return { b, n: d.length / 9, nu: d.nu }; };
     const load = (it, i) => { const go = () => { if (!gl) return; const big = it.el.clientWidth * Math.min(devicePixelRatio, 2) > 400, w = big ? 1024 : 512, h = it.kind === 'watch' ? w : w * 2, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; it.paint ? it.paint(x, w, h, it.img) : x.drawImage(it.img, 0, 0, w, h); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); sig = ''; o.ready && o.ready(); };
       gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([12, 12, 13])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       if (it.img.complete && it.img.naturalWidth) go(); else { it.img.loading = 'eager'; it.img.addEventListener('load', go, { once: true }); } };
@@ -83,7 +85,7 @@
         common(Q); gl.uniform3f(Q.u.T, a.x + a.w * .03, a.y - a.w * .1, (a.z || 0) - a.w * .16); gl.uniform2f(Q.u.Z, 1.25, wt ? 1.4 : H / 2 + .7); gl.uniform2f(Q.u.Y, .53, wt ? .66 : H / 2 + .03); gl.uniform1f(Q.u.K, pale ? .34 : .62);
         gl.depthMask(false); gl.bindBuffer(gl.ARRAY_BUFFER, buf.q.b); gl.enableVertexAttribArray(Q.a.p); gl.vertexAttribPointer(Q.a.p, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true);
         common(P); gl.uniform3f(P.u.T, a.x, a.y, a.z || 0); gl.uniform2f(P.u.l, lx, ly); gl.uniform1f(P.u.K, 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[a.i]); gl.uniform1i(P.u.t, 0);
-        const g = buf[a.it.kind]; gl.bindBuffer(gl.ARRAY_BUFFER, g.b); [['p', 3, 0], ['q', 3, 12], ['a', 2, 24], ['b', 1, 32]].forEach(([k, n, f]) => { gl.enableVertexAttribArray(P.a[k]); gl.vertexAttribPointer(P.a[k], n, gl.FLOAT, false, 36, f); }); gl.drawArrays(gl.TRIANGLES, 0, g.n / 9);
+        const g = buf[a.it.kind]; gl.bindBuffer(gl.ARRAY_BUFFER, g.b); [['p', 3, 0], ['q', 3, 12], ['a', 2, 24], ['b', 1, 32]].forEach(([k, n, f]) => { gl.enableVertexAttribArray(P.a[k]); gl.vertexAttribPointer(P.a[k], n, gl.FLOAT, false, 36, f); }); gl.drawArrays(gl.TRIANGLES, 0, a.it.ile ? g.nu : g.n);
       });
     };
     return { open, close, draw, reset: () => { sig = ''; }, get on() { return !!gl; } };
@@ -101,5 +103,5 @@
     s.step = dt => { if (s.held || !dt) return s.d; s.v += ((s.goal - s.d) * 22 - s.v * 6.2) * dt; s.d += s.v * dt; if (Math.abs(s.goal - s.d) < .0008 && Math.abs(s.v) < .002) { s.d = s.goal = 0; s.v = 0; } return s.d; };
     return s;
   };
-  window.VOL = { ok, stage, turn, H };
+  window.VOL = { ok, stage, turn, H, FS, mesh, geo: { maker, rr, bevel } };   /* desert.js plante les mêmes appareils dans le sable */
 })();
