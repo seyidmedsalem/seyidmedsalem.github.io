@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 8.2.1 — 27 décembre 2026
+
+- Corrigé : une fiche projet ouverte par son adresse (ou par une ancienne adresse `/projets/…`) se rouvrait quand on la fermait.
+
 ## 8.2 — 27 décembre 2026 — Un site plus simple
 
 - Anciennes pages retirées : Projets et ses 10 fiches, Parcours, Compétences, Contact, Documents, Explorer, Terminal, Journal, Études techniques et les laboratoires. Restent l'accueil, la version détaillée (`/complet/`) et `/inside/`.

@@ -39,7 +39,7 @@ const caseURL=p=>`#projet/${p.slug}`;
 if(A.page==='home'){
   let dlg=null;
   const show=p=>{
-    if(!dlg){dlg=document.createElement('dialog');dlg.id='pjv';dlg.className='sheet';dlg.setAttribute('aria-labelledby','pjvT');body.append(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});dlg.addEventListener('close',()=>{if(location.hash.startsWith('#projet/'))history.replaceState(null,'',location.pathname+location.search+'#projets')})}
+    if(!dlg){dlg=document.createElement('dialog');dlg.id='pjv';dlg.className='sheet';dlg.setAttribute('aria-labelledby','pjvT');body.append(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()})}
     full(p)};
   /* accueil : le panneau reprend l'essentiel de la fiche (contribution, résultats, captures), pour tout voir sans quitter la page */
   const X='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>';
@@ -57,7 +57,9 @@ if(A.page==='home'){
       box.querySelectorAll('img').forEach(im=>{const f=()=>im.classList.toggle('p',im.naturalHeight>im.naturalWidth);im.complete?f():im.addEventListener('load',f)})}).catch(()=>{});
   }
   A.fiche=id=>{const p=K.projects.find(x=>x.id===id);if(p)show(p)};   /* terminal, recherche, assistant */
-  const parAdresse=()=>{const m=/^#projet\/([\w-]+)$/.exec(location.hash),p=m&&K.projects.find(x=>x.slug===m[1]);if(!p)return;$('#projets')?.scrollIntoView({behavior:'instant'});show(p)};
+  const parAdresse=()=>{const m=/^#projet\/([\w-]+)$/.exec(location.hash),p=m&&K.projects.find(x=>x.slug===m[1]);if(!p)return;
+    /* l'adresse redevient celle des projets avant l'ouverture : fermer la fiche fait un retour en arrière (mobile.js), qui la rouvrirait sinon */
+    history.replaceState(history.state,'',location.pathname+location.search+'#projets');$('#projets')?.scrollIntoView({behavior:'instant'});show(p)};
   addEventListener('hashchange',parAdresse);if(document.readyState==='complete')parAdresse();else addEventListener('load',parAdresse);
   $$('.pcard').forEach(c=>c.setAttribute('aria-haspopup','dialog'));
   document.addEventListener('click',e=>{const c=e.target.closest('.pcard,a[data-pj]'),p=c&&K.projects.find(x=>c.getAttribute('href')===caseURL(x));
