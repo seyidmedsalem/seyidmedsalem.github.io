@@ -16,7 +16,6 @@ html:not([lang=ar]) h2{line-height:1.06}
 .vs-lab span{position:absolute;left:0;top:0;font:500 var(--fs-sm)/1 var(--sys);color:var(--ink);white-space:nowrap}
 .vs-lab span::after{content:"";position:absolute;left:0;top:0}
 .vs-lab span{translate:-50% -50%}
-html[lang=ar] .vs-lab span{font-family:"Noto Sans Arabic",var(--sys)}
 .voyage>:not(.vs-w){position:relative;z-index:1}
 
 /* ---------- ouverture : le nom à gauche, la sculpture à droite ---------- */
@@ -110,7 +109,6 @@ body.calm .act{height:auto}body.calm .act-in{position:relative}body.calm .vs can
 :is(#skills,#parcours,#labo) h2+.lead{margin-top:var(--s-4)}
 .pj{position:relative;margin-top:var(--sec)}
 .pj-t h3{margin:0;font-family:var(--disp);font-stretch:125%;font-size:clamp(1.75rem,1.1rem + 2.1vw,3.125rem);font-weight:500;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
-html[lang=ar] .pj-t h3{font-family:"Noto Sans Arabic",var(--sys);letter-spacing:0;line-height:1.3}
 .pj-t .pj-d{margin:var(--s-4) 0 0;max-width:25em;color:var(--soft);font-size:var(--f-h3);line-height:1.5}
 .pj-t .pj-k{margin:var(--s-4) 0 0;color:var(--ink);font-size:var(--fs-sm)}
 .pj-t .tlink{display:inline-flex;align-items:center;min-height:var(--h-md);margin-top:var(--s-3)}
@@ -229,7 +227,6 @@ html[lang=ar] .pj-t h3{font-family:"Noto Sans Arabic",var(--sys);letter-spacing:
 .cir h3{margin:var(--s-2) 0 0;font-size:var(--fs-xl);font-weight:600;line-height:1.35}.cir p{margin:var(--s-1) 0 0;color:var(--soft)}
 .cir .end{min-height:0;padding-bottom:0}
 .cir .end time{font-size:clamp(3rem,1.6rem + 4.6vw,6rem);line-height:1}.cir .end h3{font-family:var(--disp);font-stretch:125%;font-weight:500;font-size:clamp(1.5rem,1rem + 1.4vw,2.125rem);letter-spacing:-.03em}.cir .end p{font-size:var(--f-h3)}.cir .end .btn{margin-top:var(--s-5)}
-html[lang=ar] :is(.cir .end h3,.sky-d b){font-family:"Noto Sans Arabic",var(--sys);letter-spacing:0}
 
 /* =====================================================================
    Laboratoire : un pupitre, un écran
@@ -237,7 +234,6 @@ html[lang=ar] :is(.cir .end h3,.sky-d b){font-family:"Noto Sans Arabic",var(--sy
 .lab{display:grid;grid-template-columns:260px minmax(0,1fr);gap:var(--s-6);margin-top:var(--s-7)}
 .lab-l{display:flex;flex-direction:column;justify-content:space-between}
 .lab-l button{position:relative;flex:1;display:flex;align-items:center;min-height:56px;padding:0 0 0 var(--s-5);border:0;border-top:1px solid var(--line);background:none;color:var(--soft);font:500 var(--fs-lg)/1.25 var(--sys);text-align:start;cursor:pointer;transition:color var(--t)}
-html[lang=ar] .lab-l button{padding:0 var(--s-5) 0 0;font-family:"Noto Sans Arabic",var(--sys)}
 .lab-l button:last-child{border-bottom:1px solid var(--line)}
 .lab-l button::before{content:"";position:absolute;inset-inline-start:2px;width:7px;height:7px;border-radius:50%;background:rgb(var(--r-ink)/.2);transition:background var(--t),box-shadow var(--t)}
 .lab-l [aria-selected=true]{color:var(--ink)}.lab-l [aria-selected=true]::before{background:var(--cyan);box-shadow:0 0 0 5px rgb(var(--r-cyan)/.16)}
@@ -296,7 +292,7 @@ html[lang=ar] .lab-l button{padding:0 var(--s-5) 0 0;font-family:"Noto Sans Arab
   .cir li,.cir li:nth-of-type(even),.cir li:nth-of-type(odd){width:auto;min-height:0;margin:0;padding:0 0 var(--s-7);padding-inline-start:60px;text-align:start}.cir .end{padding-bottom:0!important}
   .cir time{line-height:1.2}
   .lab{display:block;margin-top:var(--s-5)}.lab-l{flex-direction:row;justify-content:flex-start;gap:var(--s-5);margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.lab-l::-webkit-scrollbar,.lab-t #chips::-webkit-scrollbar{display:none}
-  .lab-l button,html[lang=ar] .lab-l button{flex:none;min-height:var(--h-md);padding:0;padding-inline-start:18px;border:0!important;font-size:var(--fs-md);scroll-snap-align:center}
+  .lab-l button{flex:none;min-height:var(--h-md);padding:0;padding-inline-start:18px;border:0!important;font-size:var(--fs-md);scroll-snap-align:center}
   .lab-v{margin-top:var(--s-4);border-radius:24px;padding:7px}.lab-s{height:min(112vw,440px);border-radius:18px}.lab-f p{align-items:flex-start;flex-direction:column;gap:var(--s-3);padding:var(--s-3)}
   .cx>canvas{-webkit-mask-image:linear-gradient(#000 12%,rgb(0 0 0/.12) 24% 80%,#000 92%);mask-image:linear-gradient(#000 12%,rgb(0 0 0/.12) 24% 80%,#000 92%)}
   .cx-in{padding-block:var(--s-9)}.cx-l{width:104px;height:104px}

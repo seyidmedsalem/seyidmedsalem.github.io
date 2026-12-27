@@ -1,47 +1,47 @@
 /* Palette de recherche et de commandes (Cmd/Ctrl + K, « / », bouton loupe).
-   Tout est local : l'index est construit à partir du contenu déjà chargé (commandes, parties de la page, projets) ; aucune requête n'est envoyée. */
+   Tout est local : l'index est construit à partir du contenu déjà chargé (commandes, parties de la page) ; aucune requête n'est envoyée. */
 (function () {
   const A = window.APP, K = window.CONTENT;
   const { t, L, esc } = A;
-  const T = (fr, en, ar) => ({ fr, en, ar });
+  const T = (fr, en) => ({ fr, en });
   const S = {
-    ph: T('Rechercher une page, un projet, une commande…', 'Search a page, project, command…', 'ابحث عن صفحة أو مشروع أو أمر…'),
-    label: T('Recherche dans le portfolio', 'Search the portfolio', 'البحث في الموقع'),
-    none: T('Aucun résultat. Essayez « MQTT », « Spring », « CV » ou « contact ».', 'No results. Try "MQTT", "Spring", "CV" or "contact".', 'لا نتائج. جرّب «MQTT» أو «Spring» أو «CV» أو «تواصل».'),
-    hint: T('↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer', '↑ ↓ to choose · Enter to open · Esc to close', '↑ ↓ للاختيار · Enter للفتح · Esc للإغلاق'),
-    count: T('{n} résultat(s)', '{n} result(s)', '{n} نتيجة'),
-    close: T('Fermer la recherche', 'Close search', 'إغلاق البحث'),
+    ph: T('Rechercher une page, une commande…', 'Search a page, a command…'),
+    label: T('Recherche dans le portfolio', 'Search the portfolio'),
+    none: T('Aucun résultat. Essayez « GitHub », « parcours », « CV » ou « contact ».', 'No results. Try "GitHub", "journey", "CV" or "contact".'),
+    hint: T('↑ ↓ pour choisir · Entrée pour ouvrir · Échap pour fermer', '↑ ↓ to choose · Enter to open · Esc to close'),
+    count: T('{n} résultat(s)', '{n} result(s)'),
+    close: T('Fermer la recherche', 'Close search'),
     g: {
-      cmd: T('Commandes', 'Commands', 'أوامر'), sect: T('Sur cette page', 'On this page', 'في هذه الصفحة'), page: T('Pages', 'Pages', 'الصفحات'), proj: T('Projets', 'Projects', 'المشاريع')
+      cmd: T('Commandes', 'Commands'), sect: T('Sur cette page', 'On this page'), page: T('Pages', 'Pages')
     }
   };
   const lx = v => typeof v === 'string' ? v : L(v);
   /* normalisation : minuscules, sans accents latins ni voyelles courtes arabes, alif unifié */
-  const norm = s => String(s || '').replace(/\u00a0/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const norm = s => String(s || '').replace(/\u00a0/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
   function items() {
     const out = [];
     const add = (g, title, sub, act, extra) => out.push({ g, title, sub: sub || '', act, key: norm([title, sub, extra || ''].join(' ')) });
     /* commandes */
-    ['fr', 'en', 'ar'].filter(l => l !== A.lang).forEach(l => add('cmd', { fr: 'Français', en: 'English', ar: 'العربية' }[l], T('Changer la langue', 'Change language', 'تغيير اللغة'), () => A.applyLang(l), 'langue language lang ' + l + ' ' + { fr: 'francais french فرنسية', en: 'anglais english انجليزية', ar: 'arabe arabic عربية' }[l]));
-    add('cmd', T('Télécharger le CV (PDF)', 'Download the CV (PDF)', 'تنزيل السيرة الذاتية (PDF)'), '', A.cv(), 'cv resume pdf curriculum');
-    add('cmd', T('Copier l\'adresse e-mail', 'Copy the email address', 'نسخ البريد الإلكتروني'), '', () => navigator.clipboard && navigator.clipboard.writeText(A.mailAddr()), 'mail email courriel');
-    add('cmd', T('Ouvrir l\'assistant SEYID AI', 'Open the SEYID AI assistant', 'فتح المساعد SEYID AI'), T('Questions sur le profil, sans envoi de données', 'Questions about the profile, no data sent', 'أسئلة عن الملف الشخصي دون إرسال بيانات'),
+    ['fr', 'en'].filter(l => l !== A.lang).forEach(l => add('cmd', { fr: 'Français', en: 'English' }[l], T('Changer la langue', 'Change language'), () => A.applyLang(l), 'langue language lang ' + l + ' ' + { fr: 'francais french', en: 'anglais english' }[l]));
+    add('cmd', T('Télécharger le CV (PDF)', 'Download the CV (PDF)'), '', A.cv(), 'cv resume pdf curriculum');
+    add('cmd', T('Copier l\'adresse e-mail', 'Copy the email address'), '', () => navigator.clipboard && navigator.clipboard.writeText(A.mailAddr()), 'mail email courriel');
+    add('cmd', T('Ouvrir l\'assistant SEYID AI', 'Open the SEYID AI assistant'), T('Questions sur le profil, sans envoi de données', 'Questions about the profile, no data sent'),
       () => A.load('/js/assistant.js').then(() => window.SeyidAI && SeyidAI.open()), 'assistant ai chat question aide help');
     if (A.page === 'home') {
       /* accueil : tout se passe dans la page */
-      add('cmd', T('Changer de thème', 'Switch theme', 'تغيير المظهر'), THEMES.name === 'lunar' ? T('Passer au thème sombre', 'Go to the dark theme', 'الانتقال إلى المظهر الداكن') : T('Passer au thème clair', 'Go to the light theme', 'الانتقال إلى المظهر الفاتح'), () => THEMES.set(THEMES.name === 'lunar' ? 'deep' : 'lunar'), 'theme sombre clair dark light nuit jour مظهر');
-      add('cmd', T('Ouvrir le terminal', 'Open the terminal', 'فتح الطرفية'), T('Explorer le portfolio en ligne de commande', 'Explore the portfolio from the command line', 'استكشاف الموقع عبر سطر الأوامر'), () => { const b = document.querySelector('[data-lab=term]'); if (b) b.click(); A.aller('terminal'); if (window.VERRE) setTimeout(VERRE.focus, 700); }, 'terminal zsh shell console commande طرفية');
-      add('cmd', T('Me contacter', 'Contact me', 'تواصل معي'), 'E-mail, LinkedIn, GitHub', () => A.aller('contact'), 'contact message email stage pfe hire');
-      [['about', 'ab.t'], ['projets', 'hp.t'], ['expertises', 'xp.t'], ['competences', 'co.title'], ['parcours', 'ci.title'], ['lab', 'la.t'], ['commits', 'vc.t'], ['contact', 'mc.contact']].forEach(([id, k]) => { const h = document.querySelector('#' + id + ' h2,#' + id + ' h1'); if (h) add('sect', h.textContent.trim(), '', () => A.aller(id), id); });
-    } else add('cmd', T('Réglages d\'affichage', 'Display settings', 'إعدادات العرض'), T('Langue, thème et son', 'Language, theme and sound', 'اللغة والمظهر والصوت'),
+      add('cmd', T('Changer de thème', 'Switch theme'), THEMES.name === 'lunar' ? T('Passer au thème sombre', 'Go to the dark theme') : T('Passer au thème clair', 'Go to the light theme'), () => THEMES.set(THEMES.name === 'lunar' ? 'deep' : 'lunar'));
+      add('cmd', T('Ouvrir le terminal', 'Open the terminal'), T('Explorer le portfolio en ligne de commande', 'Explore the portfolio from the command line'), () => { const b = document.querySelector('[data-lab=term]'); if (b) b.click(); A.aller('terminal'); if (window.VERRE) setTimeout(VERRE.focus, 700); });
+      if (window.POSTES) add('sect', T('Projets', 'Projects'), T('Huit démonstrations', 'Eight demos'), () => A.aller('projets'), 'apps portfolio');
+      (window.POSTES ? POSTES.liste : []).forEach(p => add('cmd', p.t, T('Ouvrir le projet · ' + p.s, 'Open the project · ' + p.s), () => { A.aller('projets'); POSTES.montre(p.id); }, 'projet project application app ' + p.id + ' ' + p.s));
+      add('cmd', T('Me contacter', 'Contact me'), 'E-mail, LinkedIn, GitHub', () => A.aller('contact'), 'contact message email stage pfe hire');
+      [['about', 'ab.t'], ['expertises', 'xp.t'], ['competences', 'co.title'], ['parcours', 'ci.title'], ['lab', 'la.t'], ['commits', 'vc.t'], ['contact', 'mc.contact']].forEach(([id, k]) => { const h = document.querySelector('#' + id + ' h2,#' + id + ' h1'); if (h) add('sect', h.textContent.trim(), '', () => A.aller(id), id); });
+    } else add('cmd', T('Réglages d\'affichage', 'Display settings'), T('Langue, thème et son', 'Language, theme and sound'),
       () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres theme son');
     /* les deux autres pages du site */
     add('page', t('dz.tout'), '', '/complet/', 'complet version detaillee detailed');
-    add('page', 'Inside My Code', T('Entrer dans mes applications, en 3D', 'Step inside my applications, in 3D', 'الدخول إلى تطبيقاتي بالأبعاد الثلاثة'), '/inside/', 'inside explore 3d');
-    /* projets */
-    const home = A.page === 'home' && A.fiche, liste = home ? K.accueil.ordre.map(id => K.projects.find(p => p.id === id)) : K.projects || [];
-    liste.forEach(p => add('proj', L(p.t), L(p.d), home ? () => { const f = () => A.fiche(p.id); if (window.VERRE) VERRE.sortir(f); else f(); } : '/#projet/' + p.slug, p.id + ' ' + (p.tags || []).join(' ') + ' ' + (p.stack || []).map(lx).join(' ')));
+    add('page', T('Mes projets, sur GitHub', 'My projects, on GitHub'), 'github.com/seyidmedsalem', 'https://github.com/seyidmedsalem', 'projets projects github code depot repo java spring react mobile');
+    add('page', 'Inside My Code', T('Entrer dans mes applications, en 3D', 'Step inside my applications, in 3D'), '/inside/', 'inside explore 3d');
     return out;
   }
 
@@ -54,11 +54,11 @@
       if (norm(lx(it.title)).includes(w)) sc += 3;
     }
     /* accueil : ce qui se passe dans la page d'abord */
-    return A.page === 'home' && /^(cmd|sect|proj)$/.test(it.g) ? sc + 3 : sc;
+    return A.page === 'home' && /^(cmd|sect)$/.test(it.g) ? sc + 3 : sc;
   }
 
   let dlg, input, list, info, all = [], shown = [], cur = 0, lastFocus;
-  const ORDER = ['cmd', 'sect', 'proj', 'page'];
+  const ORDER = ['cmd', 'sect', 'page'];
 
   function build() {
     dlg = document.createElement('dialog');
@@ -91,7 +91,7 @@
   function render() {
     const q = norm(input.value).trim(), words = q.split(/\s+/).filter(Boolean);
     let res;
-    if (!words.length) res = all.filter(i => i.g === 'cmd' || i.g === (A.page === 'home' ? 'sect' : 'page') || (A.page === 'home' && i.g === 'proj'));
+    if (!words.length) res = all.filter(i => i.g === 'cmd' || i.g === (A.page === 'home' ? 'sect' : 'page') || i.g === 'page');
     else res = all.map(i => [i, score(i, words)]).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1] || ORDER.indexOf(a[0].g) - ORDER.indexOf(b[0].g)).map(x => x[0]).slice(0, 30);
     /* regroupe par catégorie en gardant l'ordre de pertinence des groupes */
     const groups = []; res.forEach(i => { if (!groups.includes(i.g)) groups.push(i.g); });

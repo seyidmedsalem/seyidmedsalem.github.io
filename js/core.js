@@ -24,7 +24,7 @@ const nb=s=>Array.isArray(s)?s.map(nb):LANG==='fr'&&typeof s==='string'?s.replac
 const t=(k,v)=>{const key=k;let s=(I[LANG]&&I[LANG][key])??I.fr[key]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return nb(s)};
 const L=o=>o==null?'':typeof o==='string'?o:nb(o[LANG]??o.fr);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const locale=()=>LANG==='ar'?'ar-MA':LANG==='en'?'en-GB':'fr-FR';
+const locale=()=>LANG==='en'?'en-GB':'fr-FR';
 const motion=()=>!body.classList.contains('calm');
 const mailHref=()=>(($('a[data-mail]')||{}).href||'').split('?')[0];
 const mailAddr=()=>mailHref().replace(/^mailto:/,'');
@@ -162,7 +162,7 @@ if(fine&&cur){addEventListener('pointermove',e=>{if(!isXp())return;ux=e.clientX;
 
 /* ---------- titres qui se décodent ---------- */
 {const glyph='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/*#+=';
- const decode=h=>{const txt=h.textContent;h.dataset.t=txt;if(!motion()||!isXp()||PAGE!=='explorer'||LANG==='ar')return;const t0=performance.now(),dur=800;
+ const decode=h=>{const txt=h.textContent;h.dataset.t=txt;if(!motion()||!isXp()||PAGE!=='explorer')return;const t0=performance.now(),dur=800;
    const f=n=>{if(h.dataset.t!==txt)return;const p=Math.min(1,(n-t0)/dur);h.textContent=[...txt].map((ch,i)=>ch===' '||i/txt.length<p?ch:glyph[Math.random()*glyph.length|0]).join('');if(p<1)requestAnimationFrame(f);else h.textContent=txt};requestAnimationFrame(f)};
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);decode(e.target)}}),{threshold:.6});
  addEventListener('DOMContentLoaded',()=>$$('main section > .wrap > h2').forEach(h=>io.observe(h)))}
@@ -210,7 +210,7 @@ function applyTexts(){
   $$('[data-i18n-title]').forEach(el=>el.setAttribute('title',t(el.dataset.i18nTitle)));
   const tk=body.dataset.title||'',pj=tk.startsWith('proj:')&&(window.CONTENT.projects||[]).find(p=>p.slug===tk.slice(5));
   if(tk!=='raw')document.title=pj?L(pj.t)+' | Seyid Ahmedsalem Cheikh':tk?t(tk)+(PAGE==='home'?'':' | Seyid Ahmedsalem Cheikh'):t('meta.title')}
-function applyLang(l,silent){if(!I[l])l='fr';LANG=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';if(!silent)store.set('lang',l);
+function applyLang(l,silent){if(!I[l])l='fr';LANG=l;root.lang=l;root.dir='ltr';if(!silent)store.set('lang',l);
   applyTexts();$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   burger.setAttribute('aria-label',t(nav.classList.contains('open')?'nav.close':'nav.menu'));
   langCbs.forEach(f=>{try{f(l)}catch(e){console.error(e)}});cvLinks();if(window.APP)syncAstro();syncSettings();if(!motion())drawStatics();requestAnimationFrame(fitNav)}
@@ -222,7 +222,7 @@ function updateMotion(){const calm=sysReduce.matches,was=body.classList.contains
   if(calm){target=speed=0;drawStatics()}else startTicker();if(was!==calm)dispatchEvent(new Event('motionchange'))}
 sysReduce.addEventListener?.('change',updateMotion);
 /* astronaute : masqué par défaut. Il apparaît en exploration (ordinateur et téléphone), ou si le visiteur l'active dans les réglages. */
-const astroNow=()=>{return'hidden';const v=store.get('astro');return['left','right','hidden'].includes(v)?v:isXp()?(LANG==='ar'&&matchMedia('(max-width:860px)').matches?'left':'right'):'hidden'};
+const astroNow=()=>{return'hidden';const v=store.get('astro');return['left','right','hidden'].includes(v)?v:isXp()?'right':'hidden'};
 function syncAstro(){const v=astroNow();body.classList.toggle('astro-off',v==='hidden');body.classList.toggle('astro-left',v==='left');
   if(v!=='hidden'&&window.APP)load('/js/astro.js').catch(()=>{});dispatchEvent(new Event('astrochange'))}
 const setAstro=v=>{store.set('astro',v);syncAstro();syncSettings()};
@@ -262,11 +262,11 @@ addEventListener('pageshow',e=>{if(e.persisted){target=0;const z=$('#zoom');if(z
 
 /* ---------- démarrage (après les scripts de page, qui s'enregistrent avant) ---------- */
 addEventListener('DOMContentLoaded',()=>{
-  const ql=qs.get('lang'),okl=['fr','en','ar'].includes(ql);
+  const ql=qs.get('lang'),okl=['fr','en'].includes(ql);
   updateMotion();
   applyLang(okl?ql:(store.get('lang')||'fr'),!okl);
   $$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
   /* ancre dans l'URL : on s'y place une fois le contenu rendu */
   if(/^#[\w-]+$/.test(location.hash)){const el=document.getElementById(location.hash.slice(1));if(el){if(el.tagName==='DETAILS')el.open=true;const go=()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-(nav.isConnected?(nav.offsetHeight||64)+8:0),behavior:'instant'});requestAnimationFrame(go);addEventListener('load',()=>setTimeout(go,60),{once:true})}}
-  startTicker();body.classList.add('ready')});
+  startTicker();body.classList.add('ready');console.info('// '+window.APP.t('nt.console')+'\n// github.com/seyidmedsalem')});
 }

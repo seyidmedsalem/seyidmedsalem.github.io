@@ -1,5 +1,23 @@
 # Historique des versions
 
+## 9.0 — 27 décembre 2026 — « Le développeur »
+
+- Ouverture : des pixels sortent du sable, écrivent SEYID avec le regard de Seyid dans les lettres, puis recomposent son visage, qui reste affiché. Un toucher passe de l'un à l'autre.
+- Full-Stack : un Mac et un iPhone posés sur un serveur et une base de données. On y ouvre les projets et on s'en sert ; chaque action traverse le serveur jusqu'à la base.
+  - Vraies applications, avec leurs vrais écrans : Exam AI, Mes Dépenses, Entretien et Nez (mesures simulées, c'est écrit). Leur code n'est pas lié, sauf celui de Nez, public.
+  - Boutique, tournois, arrosage et ascenseur : refaits d'après les dépôts publics, et jouables.
+- Exam AI : un QCM de démonstration de cinq questions, avec corrections et score. Sur téléphone, les projets s'ouvrent dans l'iPhone et restent ouverts quand on tourne l'écran. « Projets » est dans le menu et la recherche.
+- Débogage : une chasse aux bugs dans les dunes.
+- Notes : un mur de verre ; chaque lettre tapée pousse du sable.
+- Parcours : deux branches, Nouakchott et Rabat, comme dans git.
+- Menu : un aperçu vivant de chaque scène. Une phrase par scène, sans commentaire en plus.
+- Le site est en français et en anglais ; l'arabe est retiré.
+- Les anciennes adresses de projets ouvrent le projet dans le Mac ; la recherche aussi.
+- Corrigé : dans Safari, la page demandait sans cesse si les animations étaient réduites, et devenait plus lourde avec le temps.
+- Corrigé : sans 3D, sur téléphone, l'appareil ne recouvre plus le texte.
+- Corrigé : grands téléphones tenus à l'horizontale.
+- « Inside My Code » s'ouvre tout de suite : ses trois fichiers se chargent ensemble, à l'approche de la scène. Après une coupure de réseau, un projet n'apparaît plus deux fois.
+
 ## 8.3 — 27 décembre 2026 — « La traversée » vivante
 
 - Entrée : un tourbillon de sable construit SEYID en grandes lettres 3D, puis les lettres tombent et marquent le sable.

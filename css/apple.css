@@ -7,7 +7,6 @@
 button,input,textarea,select{font-family:inherit}
 html:not([lang=ar]) :is(h1,h2,h3){font-family:var(--sys);font-weight:600;letter-spacing:-.022em;line-height:1.08}
 html:not([lang=ar]) h3{letter-spacing:-.012em;line-height:1.2}
-html[lang=ar] :is(h1,h2){font-weight:600}
 body{line-height:1.5}
 h2{text-wrap:balance}
 
@@ -65,7 +64,6 @@ dialog.sheet{border-color:transparent;border-radius:var(--rd-xl)}
 @media(max-width:620px){#projets .pcard .art,#labcards .pcard .art{border:0}}
 @media(min-width:861px){.hero{gap:0;padding-top:clamp(36px,6vh,72px)}.hero-side{margin-top:calc(-1*var(--s-3))}}
 #chips button{border-radius:var(--pill);border-color:transparent;background:rgb(var(--r-ink)/.1)}
-html[lang=ar] :is(.hero h1,#nav .brand){font-family:var(--sys);font-weight:600;letter-spacing:-.02em;line-height:1.08}
 
 /* ---------- accueil sobre : vraies captures à la place de la planète ; la planète reste en mode exploration ---------- */
 body:not(.xp) :is(#pw,.hero::before),body.xp .phones{display:none!important}
@@ -93,7 +91,6 @@ body[data-page=home]:not(.rec) #skills .skills,body[data-page=home]:not(.rec) #p
 
 /* ---------- mouvements façon Apple, liés au défilement. Sans prise en charge ou avec « animations réduites » : page fixe, rien n'est caché ---------- */
 .state{max-width:18em;margin:0 auto;text-align:center;font-weight:600;font-size:clamp(1.875rem,1.2rem + 3.2vw,3.75rem);line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
-html[lang=ar] .state{letter-spacing:0;line-height:1.4}
 
 @media(prefers-reduced-motion:no-preference){
   @supports(animation-timeline:view()){
@@ -106,7 +103,6 @@ html[lang=ar] .state{letter-spacing:0;line-height:1.4}
     body[data-page=home]:not(.calm) .phones .p1{animation-name:ap-l}body[data-page=home]:not(.calm) .phones .p3{animation-name:ap-r}
     /* phrase : les mots s'allument pendant la lecture */
     body[data-page=home]:not(.calm) .state span{color:transparent;background:linear-gradient(100deg,var(--ink) 0 45%,rgb(var(--r-ink)/.2) 55%) 100% 0/220% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ap-read linear both;animation-timeline:view();animation-range:entry 40% cover 58%}
-    html[dir=rtl] body[data-page=home]:not(.calm) .state span{background-image:linear-gradient(-100deg,var(--ink) 0 45%,rgb(var(--r-ink)/.2) 55%);animation-name:ap-read-r}
   }
   body:not(.calm) .wave{transform-origin:70% 80%;animation:ap-wave 2.4s ease-in-out 1s 2}
   body:not(.calm) dialog.sheet[open]{animation:ap-pop .45s cubic-bezier(.2,1.2,.3,1)}
@@ -161,7 +157,6 @@ html[lang=ar] .state{letter-spacing:0;line-height:1.4}
 .ln-nav{display:flex;justify-content:flex-end;gap:var(--s-3);margin-top:var(--s-4)}.ln-nav[hidden]{display:none}
 .ln-b{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(var(--r-ink)/.12);color:var(--ink);cursor:pointer;transition:background var(--t),opacity var(--t)}
 .ln-b svg{width:20px;height:20px}.ln-b:hover{background:rgb(var(--r-ink)/.2)}.ln-b:disabled{opacity:.35;cursor:default}
-html[dir=rtl] .ln-b svg{transform:scaleX(-1)}
 /* aperçu ouvert depuis une carte */
 .pjv .shot{height:300px;border-radius:var(--rd-l);margin-bottom:var(--s-4)}.pjv .shot>.ph{width:200px;margin-top:var(--s-6)}.pjv .shot>.scr{width:92%;inset-inline-start:4%;top:28px}.pjv .shot>.wt{width:120px}.pjv .shot.line .art{width:105%;margin:0}
 
@@ -178,7 +173,7 @@ html[dir=rtl] .ln-b svg{transform:scaleX(-1)}
 .cl-fig .wt{flex:none;width:150px;margin-inline-start:calc(-1*var(--s-9));margin-bottom:calc(-1*var(--s-7));position:relative}
 @media(min-width:861px){
   .cl{width:38%}
-  .cl-fig{position:absolute;top:0;bottom:0;right:clamp(20px,4vw,56px);width:50%;align-items:center}html[dir=rtl] .cl-fig{right:auto;left:clamp(20px,4vw,56px)}
+  .cl-fig{position:absolute;top:0;bottom:0;right:clamp(20px,4vw,56px);width:50%;align-items:center}
   .cl-fig .ph.sm{margin-top:150px}.cl-fig .wt{margin-top:300px;margin-bottom:0}
 }
 @media(max-width:860px){

@@ -3,7 +3,7 @@
 (() => {
   const A = window.APP, K = window.CONTENT; if (!A) return;
   const { $, $$, t, L, esc } = A, root = document.documentElement, TAU = Math.PI * 2;
-  const live = () => A.motion() && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const peu = matchMedia('(prefers-reduced-motion:reduce)'), live = () => A.motion() && !peu.matches;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, ease = x => x * x * (3 - 2 * x);
   const rtl = () => document.dir === 'rtl', pale = () => root.dataset.theme === 'lunar';
 /* deux palettes : l'accueil est noir, blanc, bleu ; /competences/ garde celle du reste du site.
@@ -12,7 +12,7 @@
     ? { l: { gold: '82 82 91', soft: '113 113 122', hot: '9 9 11', ink: '9 9 11', leaf: '63 63 70', bg: '255 255 255', blu: '37 99 235', pul: '29 78 216' }, d: { gold: '161 161 170', soft: '122 122 131', hot: '250 250 250', ink: '250 250 250', leaf: '196 196 204', bg: '5 5 5', blu: '59 130 246', pul: '147 197 253' } }
     : { l: { gold: '122 84 28', soft: '110 100 86', hot: '70 40 6', ink: '29 29 31', leaf: '74 104 74', bg: '255 255 255', blu: '122 84 28', pul: '70 40 6' }, d: { gold: '232 208 160', soft: '133 133 133', hot: '255 244 218', ink: '245 245 247', leaf: '150 178 142', bg: '5 5 5', blu: '232 208 160', pul: '255 244 218' } };
   let C; const ink = () => { C = PAL[pale() ? 'l' : 'd']; }; ink();
-  const col = (k, a = 1) => `rgb(${C[k]}/${a})`, font = (s, w = 500) => `${w} ${s}px ${document.documentElement.lang === 'ar' ? '"Noto Sans Arabic",' : ''}${HOME ? 'Geist,' : ''}-apple-system,BlinkMacSystemFont,Inter,sans-serif`;
+  const col = (k, a = 1) => `rgb(${C[k]}/${a})`, font = (s, w = 500) => `${w} ${s}px ${''}${HOME ? 'Geist,' : ''}-apple-system,BlinkMacSystemFont,Inter,sans-serif`;
 
   /* ---------- boucle commune ---------- */
   const all = new Set(); let raf = 0, last = 0;
@@ -154,8 +154,7 @@
     };
     const show = () => {
       const x = all1[sel], near = kin(sel); B.forEach((b, i) => { b.setAttribute('aria-pressed', i === sel); b.classList.toggle('kin', near.includes(i)); b.tabIndex = i === sel ? 0 : -1; }); HB.forEach((h, i) => h.classList.toggle('on', i === x.f)); grow = 0;
-      const links = x.p.map(id => { const p = K.projects.find(q => q.id === id); return `<a href="${p.url || `#projet/${p.slug}`}" data-pj="${id}">${esc(t('pjt.' + id))}</a>`; }).join('') || (x.lab || x.site ? '' : `<span>${esc(t('co.none'))}</span>`);
-      D.innerHTML = `<b>${esc(x.n)}</b><p>${esc(L(x.d))}</p><div>${links}</div>`; if (!live()) { all.forEach(q => { if (q.el === S) q.still = false; }); kick(); }
+      D.innerHTML = `<b>${esc(x.n)}</b><p>${esc(L(x.d))}</p>`; if (!live()) { all.forEach(q => { if (q.el === S) q.still = false; }); kick(); }
     };
     const choose = (i, focus) => { sel = i; if (window.FOND && S.clientWidth) { const b = B[i].getBoundingClientRect(), z = S.getBoundingClientRect(); if (z.width && b.width) FOND.vers('competences', ((b.left + b.width / 2 - z.left) / z.width - .5) * .30, ((b.top + b.height / 2 - z.top) / z.height - .5) * .34, ((i % 5) - 2) * .07); } if (small && all1[i].f !== fam) { fam = all1[i].f; names(); layout(); } show(); if (focus) B[i].focus({ preventScroll: true }); };
     S.addEventListener('click', e => { const b = e.target.closest('.tc'); if (b) choose(+b.dataset.i); }); S.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('.tc'); if (b && +b.dataset.i !== sel) choose(+b.dataset.i); });

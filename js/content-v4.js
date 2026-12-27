@@ -2,15 +2,15 @@
    Les illustrations n'utilisent que les variables du thème : un seul accent, le reste en gris. */
 (function () {
   const I = window.I18N, K = window.CONTENT;
-  const add = (fr, en, ar) => { Object.assign(I.fr, fr); Object.assign(I.en, en); Object.assign(I.ar, ar); };
+  const add = (fr, en) => { Object.assign(I.fr, fr); Object.assign(I.en, en);  };
 
   /* titres complets des deux projets en microservices */
-  const T = (id, fr, en, ar) => { const p = K.projects.find(x => x.id === id); if (p) p.t = { fr, en, ar }; };
-  T('tournois', 'Tournois sportifs en microservices', 'Sports tournaments in microservices', 'بطولات رياضية بالخدمات المصغّرة');
-  T('ecommerce', 'E-commerce en microservices', 'E-commerce in microservices', 'تجارة إلكترونية بالخدمات المصغّرة');
+  const T = (id, fr, en) => { const p = K.projects.find(x => x.id === id); if (p) p.t = { fr, en }; };
+  T('tournois', 'Tournois sportifs en microservices', 'Sports tournaments in microservices');
+  T('ecommerce', 'E-commerce en microservices', 'E-commerce in microservices');
   /* trois technologies principales, dans l'ordre affiché */
   const MAIN = { irrigation: ['ESP32', 'MQTT', 'React'], odeurs: ['FastAPI', 'Random Forest', 'SwiftUI'], examai: ['SwiftUI', 'Kotlin', 'Cloudflare'], depenses: ['SwiftUI', 'SwiftData', 'Swift Charts'], tournois: ['Spring Boot', 'Spring Cloud', 'Docker'], ecommerce: ['Spring Boot', 'OpenFeign', 'Docker'], ascenseur: ['Java', 'Threads', 'Swing'], dari: ['Laravel', 'Flutter', 'Dart'], pharmacie: ['Java', 'Spring Boot', 'MySQL'], nicmr: ['Web', 'Dashboard'] };
-  K.projects.forEach(p => { p.main = MAIN[p.id] || p.tags.slice(0, 3); ['fr', 'en', 'ar'].forEach(l => { I[l]['pjt.' + p.id] = p.t[l]; I[l]['pjd.' + p.id] = p.d[l]; }); });
+  K.projects.forEach(p => { p.main = MAIN[p.id] || p.tags.slice(0, 3); ['fr', 'en'].forEach(l => { I[l]['pjt.' + p.id] = p.t[l]; I[l]['pjd.' + p.id] = p.d[l]; }); });
 
   add({
     'lang.title': 'Langues', 'gh.lead': 'Mes contributions publiques, mises à jour chaque jour.', 'gh.title': 'Activité GitHub', 'master.title': 'Modules du Master', 'master.lead': 'Deux semestres étudiés, le troisième en cours, puis le stage de fin d\'études.', 'sk.also': 'J\'utilise ou j\'étudie aussi', 'hero.ctaCVs': 'Mon CV', 'nav.explorer': 'Explorer', 'nav.settings': 'Réglages', 'nav.exitxp': 'Quitter l\'exploration', 'page.explorer': 'Explorer',
@@ -114,57 +114,6 @@
     'prof.title': 'Personalise my visit', 'prof.lead': 'Pick a profile to see the pages that matter to you.',
     'ctl.pro': 'Classic', 'set.persoB': 'Choose a visit profile', 'set.perso': 'Personalisation', 'set.modeNote': 'Exploration adds the animated sky and space effects.', 'set.astroShow': 'Show the astronaut',
     'm.summary': 'Summary', 'm.tech': 'Technologies', 'm.demoT': 'Demo', 'm.code4': 'Source code', 'm.sol4': 'Solution', 'm.openLab': 'Open the demo', 'm.more': 'Going further', 'm.all': 'All my projects'
-  }, {
-    'lang.title': 'اللغات', 'gh.lead': 'مساهماتي العامة، تُحدَّث كل يوم.', 'gh.title': 'نشاط GitHub', 'master.title': 'وحدات الماستر', 'master.lead': 'فصلان دُرسا والثالث جارٍ، ثم تدريب نهاية الدراسة.', 'sk.also': 'أستخدم أو أدرس أيضًا', 'hero.ctaCVs': 'سيرتي', 'nav.explorer': 'استكشف', 'nav.settings': 'الإعدادات', 'nav.exitxp': 'مغادرة الاستكشاف', 'page.explorer': 'استكشف',
-    'hero.badge': 'متاح لتدريب نهاية الدراسة في 2027', 'hero.job': 'مطوّر Full-Stack',
-    'hero.intro': 'طالب في السنة الثانية من الماستر بالرباط، أطوّر تطبيقات الويب والبنيات الموزّعة والأجهزة المتصلة.',
-    'hero.mail': 'البريد',
-    'home.projT': 'مشاريعي', 'home.projS': 'ثلاثة مشاريع شخصية، وشيفرتها على GitHub.', 'home.discover': 'انقر للعرض', 'home.touch': 'المس للعرض', 'term.homeT': 'الطرفية', 'term.homeS': 'اكتشف ملفي عبر سطر الأوامر: اختر أمرًا أو اكتبه.', 'term.full': 'فتح الطرفية الكاملة', 'home.allP': 'عرض كل مشاريعي',
-    'pjs.irrigation': 'نظام إنترنت أشياء يراقب رطوبة التربة ويؤتمت الري عن بُعد.',
-    'pjs.odeurs': 'أنف إلكتروني يتعرّف على الروائح، على iPhone وWatch والويب.',
-    'set.dark': 'داكن', 'set.light': 'فاتح', 'home.state': 'من المستشعر إلى iPhone. أصمّم أجهزة متصلة وخدمات ويب وتطبيقات جوال.',
-    'proj.lineT': 'كل مشاريعي في لمحة.', 'proj.closeT': 'ألقِ نظرة أقرب.', 'proj.prev': 'السابق', 'proj.next': 'التالي', 'proj.quick': 'وصول سريع إلى المشاريع',
-    'pjn.irrigation': 'الري', 'pjn.odeurs': 'الروائح', 'pjn.examai': 'Exam AI', 'pjn.depenses': 'Mes Dépenses', 'pjn.tournois': 'البطولات', 'pjn.ecommerce': 'المتجر', 'pjn.ascenseur': 'المصعد', 'pjn.dari': 'Dari', 'pjn.pharmacie': 'الصيدلية', 'pjn.nicmr': 'نطاقات ‎.mr',
-    'home.more': 'اعرف المزيد',
-    'pjs.examai': 'يحوّل الدرس إلى ملخّص واختبار وبطاقات ذاكرة وامتحان تجريبي.',
-    'pjs.depenses': 'متابعة المصاريف والميزانيات على iPhone مع إحصاءات.',
-    'pjs.tournois': 'جدول تلقائي ونتائج وترتيب في خدمات مستقلة خلف بوابة واحدة.',
-    'pjs.ecommerce': 'متجر بخدمات مستقلة: حجز المخزون وتتبّع الطلب حتى التسليم.',
-    'pjs.ascenseur': 'عدة مقصورات، خيط لكل منها، وخوارزمية تقلّل الانتظار.',
-    'pjs.dari': 'تطبيق مخصّص للسكن والشراء.', 'proj.acad': 'مشروع نهاية الدراسة',
-    'pjs.pharmacie': 'تطبيق لتسيير المخزون والمبيعات والموردين، أُنجز مع الفريق في Syskat.',
-    'pjs.nicmr': 'تطبيق ويب لتتبّع حالة أسماء النطاقات، أُنجز في NIC.mr.',
-    'tl.title': 'مساري', 'tl.all': 'اكتشف مساري الكامل',
-    'tl.1y': '2025 – 2027', 'tl.1t': 'ماستر هندسة تطوير البرمجيات والأنظمة القرارية', 'tl.1o': 'جامعة محمد الخامس بالرباط',
-    'tl.5y': '2026', 'tl.5t': 'تدريب في NIC.mr', 'tl.5o': 'الشبكات وخدمات الإنترنت',
-    'tl.2y': '2024', 'tl.2t': 'تدريب في Syskat', 'tl.2o': 'تطوير تطبيق لتسيير صيدلية',
-    'tl.3y': '2023', 'tl.3t': 'تدريب في NIC.mr', 'tl.3o': 'تطوير تطبيق لتتبّع نطاقات ‎.mr',
-    'tl.4y': '2022 – 2025', 'tl.4t': 'إجازة في المعلوماتية والتسيير', 'tl.4o': 'ISCAE، نواكشوط',
-    'sk4.title': 'المهارات', 'sk4.back': 'الواجهة الخلفية', 'sk4.front': 'الواجهة الأمامية', 'sk4.iot': 'إنترنت الأشياء والبنية التحتية', 'sk4.data': 'البيانات ودعم القرار', 'sk4.dataNote': 'درستُها في الماستر', 'sk4.mobile': 'الهاتف', 'sk4.all': 'استكشف مهاراتي',
-    'ct.title': 'لنعمل معًا', 'ct.text': 'أبحث عن تدريب نهاية الدراسة في 2027. هل تودّ مناقشة فرصة أو مشروع؟ راسلني.', 'ct.cta': 'تواصل معي',
-    'contact.title': 'لنعمل معًا', 'contact.lead': 'أبحث عن تدريب نهاية الدراسة في 2027. راسلني وسأردّ عبر البريد الإلكتروني.',
-    'foot.up': 'العودة إلى الأعلى',
-    'proj.title': 'مشاريعي', 'proj.lead': 'مشاريع شخصية وتطبيقات أُنجزت خلال التدريب.',
-    'labs.lead': 'ثلاثة عروض تفاعلية تعمل داخل متصفحك.', 'labs.go': 'افتح',
-    'lbs.arch': 'تتبّع رسالة عبر بنية إنترنت الأشياء أو الخدمات المصغّرة.', 'lbs.play': 'شغّل الشيفرة وشاهد ما تفعله خطوة بخطوة.', 'lbs.data': 'جرّب خوارزميات التعلّم الآلي وذكاء الأعمال.',
-    'lab.lead': 'تتبّع رسالة من المستشعر إلى لوحة التحكم، أو من خدمة إلى أخرى.', 'pg.lead': 'اختر عرضًا وشغّله واقرأ شيفرته.', 'dl.lead': 'خوارزميات علم البيانات للتجربة، مع شيفرة Python.', 'dl.leadShort': 'خوارزميات علم البيانات للتجربة.',
-    'lt.sim': 'المحاكاة', 'lt.par': 'الإعدادات', 'lt.exp': 'الشرح', 'lt.code': 'الشيفرة', 'lt.log': 'الرسائل', 'lt.res': 'النتائج', 'lt.label': 'أقسام المختبر',
-    'voy.title': 'مساري', 'voy.lead': 'من نواكشوط إلى الرباط: دراستي وتدريباتي الثلاثة.', 'jn.tl': 'الدراسة والتدريب', 'jn.more': 'التفاصيل',
-    'jn.earthT': 'رحلتي على الأرض', 'jn.earthL': 'المسار نفسه، خطوة بخطوة، على خريطة.', 'jn.earthB': 'استكشف رحلتي بالأبعاد الثلاثة', 'jn.load': 'جارٍ التحميل…',
-    'jn.docs': 'السيرة الذاتية والوثائق', 'jn.master': 'عرض وحدات الماستر',
-    'sk.title': 'المهارات', 'sk.lead': 'ما أستخدمه في مشاريعي وما أدرسه في الماستر.', 'sk.viewT': 'عرض تفاعلي', 'sk.viewL': 'مجالاتي على شكل نظام شمسي.', 'gh.moreT': 'عروض مفصّلة للنشاط',
-    'ex.title': 'استكشف', 'ex.lead': 'عروض وموارد وتجارب اختيارية.', 'ex.search': 'ابحث في الموقع',
-    'ex.g1': 'المختبرات', 'ex.g2': 'اكتشف', 'ex.g3': 'الموارد',
-    'ex.uni': 'كوني ثلاثي الأبعاد', 'ex.uniD': 'قُد مركبة بين صفحات الموقع.', 'ex.cine': 'عرض في 30 ثانية', 'ex.cineD': 'مساري في ستة مشاهد.',
-    'ex.term': 'الطرفية التفاعلية', 'ex.termD': 'الموقع عبر سطر الأوامر.', 'ex.sk': 'عرض المهارات', 'ex.skD': 'مجالاتي على شكل نظام شمسي.', 'ex.ai': 'المساعد SEYID AI', 'ex.aiD': 'اطرح سؤالًا عن ملفي. لا يُرسَل أي شيء.',
-    'ex.st': 'دراسات تقنية', 'ex.stD': 'قرارات مستخرجة من شيفرة مشاريعي.', 'ex.gh': 'نشاط GitHub', 'ex.ghD': 'مساهماتي خلال اثني عشر شهرًا.', 'ex.jr': 'المدوّنة التقنية', 'ex.jrD': 'ملاحظات ودروس مستفادة.', 'ex.doc': 'الوثائق', 'ex.docD': 'السيرة الذاتية والوثائق العامة.',
-    'xp.title': 'وضع الاستكشاف', 'xp.off': 'سماء متحركة ورائد فضاء ولعبة ومؤثرات فضائية.', 'xp.on': 'وضع الاستكشاف مفعّل في كل الموقع.',
-    'pjv.feats': 'أهم النقاط', 'pjv.full': 'عرض الصفحة الكاملة',
-    'fx.btn': 'مؤثرات فضائية', 'fx.spin': 'تدوير الكوكب', 'fx.shoot': 'شهب', 'fx.ai': 'التحدث مع رائد الفضاء', 'fx.astro': 'تمسّك جيدًا!', 'fx.tip': 'الكوكب: سحب، نقر مزدوج، ضغط مطوّل. السماء: نقرة أو لمسة.',
-    'xp.start': 'تفعيل الاستكشاف', 'xp.stop': 'الانتقال إلى الوضع الكلاسيكي', 'xp.tools': 'المؤثرات', 'xp.launch': 'العدّ التنازلي', 'xp.card': 'بطاقتي المهنية', 'xp.game': 'لعبة الصاروخ', 'xp.pres': 'جولة تلقائية',
-    'prof.title': 'خصّص زيارتي', 'prof.lead': 'اختر ملفًا لعرض الصفحات التي تهمّك.',
-    'ctl.pro': 'كلاسيكي', 'set.persoB': 'اختيار ملف زيارة', 'set.perso': 'التخصيص', 'set.modeNote': 'يضيف الاستكشاف السماء المتحركة والمؤثرات الفضائية.', 'set.astroShow': 'إظهار رائد الفضاء',
-    'm.summary': 'ملخّص', 'm.tech': 'التقنيات', 'm.demoT': 'العرض التفاعلي', 'm.code4': 'الشيفرة المصدرية', 'm.sol4': 'الحل', 'm.openLab': 'افتح العرض', 'm.more': 'للمزيد', 'm.all': 'كل مشاريعي'
   });
 
   /* ---------- illustrations au trait (320 × 180) ---------- */
@@ -189,10 +138,4 @@
     data: `<g ${o}><path d="M92 38v104h136"/><g fill="var(--art)" stroke="none">${[[116, 118], [130, 108], [146, 114], [160, 92], [178, 86], [190, 66], [208, 62]].map(([x, y], i) => `<circle class="pt" style="--i:${i}" cx="${x}" cy="${y}" r="3.5"/>`).join('')}</g></g><g ${a}><path d="M104 128 220 52"/>${fl('M104 128 220 52')}</g>`
   };
   K.art = {}; Object.keys(art).forEach(k => { K.art[k] = `<svg class="art" viewBox="0 0 320 180"  aria-hidden="true" focusable="false">${orbit}${art[k].replace(/<(path|rect|circle) /g, '<$1 pathLength="1" ')}</svg>`; });
-  /* grandes cartes de projet : couleur, puis vraie capture quand elle existe, sinon l'illustration au trait (jamais de fausse capture) */
-  const ph = (f, c) => `<img class="ph${c || ''}" src="/assets/projets/${f}.webp" width="640" height="1399" alt="" loading="lazy" decoding="async">`, scr = (f, w, h) => `<img class="scr" src="/assets/projets/${f}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`;
-  const watch = '<span class="wt"><img src="/assets/projets/bibliotheque-odeurs/watch.webp" width="862" height="496" alt="" loading="lazy" decoding="async"></span>';
-  const SHOT = { odeurs: scr('bibliotheque-odeurs/web-resultats', 800, 537) + watch, examai: ph('exam-ai/cours'), depenses: ph('mes-depenses/statistiques'), ascenseur: scr('ascenseur-intelligent/interface', 925, 622) };
-  /* couleurs : css/system.css (.shot), les mêmes pour tous les projets */
-  K.shot = {}; K.projects.forEach(({ id: k }) => { const m = SHOT[k]; if (m || K.art[k]) K.shot[k] = `<span class="shot${m ? '' : ' line'}" aria-hidden="true">${m || K.art[k]}</span>`; });
 })();

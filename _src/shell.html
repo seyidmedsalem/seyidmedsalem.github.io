@@ -11,7 +11,6 @@
 <link rel="canonical" href="{{canonical}}">
 <link rel="alternate" hreflang="fr" href="{{canonical}}">
 <link rel="alternate" hreflang="en" href="{{canonical}}?lang=en">
-<link rel="alternate" hreflang="ar" href="{{canonical}}?lang=ar">
 <link rel="alternate" hreflang="x-default" href="{{canonical}}">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -37,9 +36,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- polices de secours (Windows, Android, arabe) : chargées sans bloquer l'affichage -->
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" media="print" data-fonts>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" data-fonts>
 <script>(function(l){var f=function(){l.media="all"};l.sheet?f():l.addEventListener("load",f)})(document.querySelector("link[data-fonts]"))</script>
-<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/css/site.css?v={{v}}">
 {{css}}
 <link rel="stylesheet" href="/css/print.css?v={{v}}" media="print">
@@ -65,7 +64,7 @@
 <dialog id="settings" class="sheet" aria-labelledby="setTitle">
   <div class="sheet-head"><h2 id="setTitle" data-i18n="set.title">Réglages</h2><button type="button" class="ibtn" data-close data-i18n-aria="m.close" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <form method="dialog" class="sets">
-    <fieldset><legend data-i18n="ctl.lang">Langue</legend><div class="seg"><label><input type="radio" name="s-lang" value="fr"><span>Français</span></label><label><input type="radio" name="s-lang" value="en"><span>English</span></label><label><input type="radio" name="s-lang" value="ar"><span>العربية</span></label></div></fieldset>
+    <fieldset><legend data-i18n="ctl.lang">Langue</legend><div class="seg"><label><input type="radio" name="s-lang" value="fr"><span>Français</span></label><label><input type="radio" name="s-lang" value="en"><span>English</span></label></div></fieldset>
     <fieldset><legend data-i18n="set.theme">Thème</legend><div class="themes">
       <label class="th-auto"><input type="radio" name="s-theme" value="auto"><span class="th"><span class="th-prev" aria-hidden="true"><b data-theme="lunar"></b><b data-theme="deep"></b></span><span class="th-name"><span><span data-i18n="set.thAuto">Automatique</span><small data-i18n="set.thAutoD">Suit le mode clair ou sombre de votre appareil.</small></span><i></i></span></span></label>
       <label><input type="radio" name="s-theme" value="deep"><span class="th"><span class="th-prev" data-theme="deep"></span><span class="th-name"><span data-i18n="set.dark">Sombre</span><i></i></span></span></label>

@@ -1,6 +1,6 @@
 /* Le cœur de l'accueil : la sphère s'ouvre et montre les couches d'une application.
-   Le dessin est dans signal.js ; ici, le choix d'un domaine (souris, doigt, clavier), ses technologies et ses projets.
-   Les technologies et les projets viennent des mêmes données que la section Compétences (content-v6.js) : rien n'est ajouté. */
+   Le dessin est dans signal.js ; ici, le choix d'un domaine (souris, doigt, clavier), ses technologies.
+   Les technologies viennent des mêmes données que la section Compétences (content-v6.js) : rien n'est ajouté. */
 (() => {
   const A = window.APP, K = window.CONTENT, box = document.getElementById('coeur'), btn = document.getElementById('sph'); if (!A || !box || !btn) return;
   const { t, L, esc } = A, $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)], root = document.documentElement, ouv = $('#accueil'), tabs = $$('[role=tab]', box), hint = $('.sph-h'), FAM = { front: 'front', back: 'back', mob: 'mob', db: 'db', ops: 'ops', ia: 'ia' }, TXT = { front: 'xs.frontend', back: 'xs.backend', mob: 'xs.mobile', ops: 'xs.devops', ia: 'xs.ia', db: 'ce.dbD' };
@@ -8,9 +8,8 @@
   const connu = () => { try { return sessionStorage.getItem('sphere') === '1'; } catch (e) { return false; } }; if (connu()) hint.classList.add('vu');
 
   const ecrire = () => {
-    const f = K.sky.find(x => x.id === FAM[dom]), ids = K.accueil.ordre.filter(id => f.t.some(x => x.p.includes(id)));
+    const f = K.sky.find(x => x.id === FAM[dom]);
     $('.coe-d', box).textContent = t(TXT[dom]); $('.coe-k', box).textContent = f.t.map(x => x.n).join(' / ');
-    $('.coe-l', box).innerHTML = ids.slice(0, 4).map(id => { const p = K.projects.find(x => x.id === id); return p ? `<a href="#projet/${esc(p.slug)}" data-pj="${esc(id)}">${esc(t('pjn.' + id) !== 'pjn.' + id ? t('pjn.' + id) : L(p.t))}</a>` : ''; }).join('');
     tabs.forEach(b => { const y = b.dataset.d === dom; b.setAttribute('aria-selected', y); b.tabIndex = y ? 0 : -1; }); $('#coeP').setAttribute('aria-labelledby', 'ce-' + dom);
   };
   const choisir = (d, foc) => { dom = d; ecrire(); const p = $('#coeP'); p.classList.remove('va'); void p.offsetWidth; p.classList.add('va'); if (window.SIGNAL) SIGNAL.ouvrir(d); const b = tabs.find(x => x.dataset.d === d); if (foc) b.focus({ preventScroll: true }); b.scrollIntoView && box.classList.contains('feuille') && b.scrollIntoView({ inline: 'center', block: 'nearest' }); };
@@ -26,7 +25,7 @@
     if (d < .24) { SIGNAL.signer(); return; } const c = d > .74 ? ['front', 'mob'] : d > .46 ? ['back', 'ops'] : ['db', 'ia']; choisir(c[dom === c[0] ? 1 : 0], true);
   });
   box.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) { choisir(b.dataset.d, true); return; } if (e.target.closest('#coeS')) { SIGNAL.signer(); return; } if (e.target.closest('#coeX')) ranger(true); });
-  box.addEventListener('keydown', e => { const b = e.target.closest('[role=tab]'); if (!b) return; const s = document.dir === 'rtl' ? -1 : 1, i = tabs.indexOf(b), n = { ArrowRight: i + s, ArrowLeft: i - s, Home: 0, End: tabs.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); choisir(tabs[(n + tabs.length) % tabs.length].dataset.d, true); });
+  box.addEventListener('keydown', e => { const b = e.target.closest('[role=tab]'); if (!b) return; const s = 1, i = tabs.indexOf(b), n = { ArrowRight: i + s, ArrowLeft: i - s, Home: 0, End: tabs.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); choisir(tabs[(n + tabs.length) % tabs.length].dataset.d, true); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && on && !document.querySelector('dialog[open]') && !root.classList.contains('mx-on')) { e.preventDefault(); ranger(box.contains(document.activeElement)); } });
   A.onLang(ecrire); A.coeur = d => { ouvrir(d); };
 

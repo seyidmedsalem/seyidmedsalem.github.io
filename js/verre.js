@@ -6,32 +6,28 @@
 (() => {
   const A = window.APP, K = window.CONTENT, V = document.getElementById('verre'); if (!A || !V || !A.term) return;
   const F = window.FOND, { t, L, esc } = A, $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)], E = A.term, root = document.documentElement, W = $('.vr-w', V), cv = $('.vr-f', V), icone = $('.vr-i', V), rouvre = $('.vr-r', V), puces = $('#chips'), barre = $('.vr-h', V), dit = $('#vrS'), hote = V.closest('.lab-s');
-  const live = () => !!F && A.motion() && !matchMedia('(prefers-reduced-motion:reduce)').matches, clamp = (x, a, b) => Math.min(Math.max(a, b), Math.max(a, x));
-  const petit = () => innerWidth <= 860 || !matchMedia('(pointer:fine)').matches;
+  const peu = matchMedia('(prefers-reduced-motion:reduce)'), fin = matchMedia('(pointer:fine)'), live = () => !!F && A.motion() && !peu.matches, clamp = (x, a, b) => Math.min(Math.max(a, b), Math.max(a, x));
+  const petit = () => innerWidth <= 860 || !fin.matches;
 
   /* ================= commandes ================= */
   const lien = (u, s, ext = 1) => `<a href="${esc(u)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(s)}</a>`, AIDE = {
-    fr: { whoami: 'qui suis-je', about: 'mon parcours en bref', projects: 'mes projets', skills: 'mes domaines techniques', experience: 'mes stages', education: 'mes études', github: 'mon code public', contact: 'me joindre', cv: 'ouvrir mon CV', interests: 'ce que j\'aime', clear: 'vider l\'écran', fiche: 'ouvrir un projet (ex. fiche ecommerce)' },
-    en: { whoami: 'who I am', about: 'my background in short', projects: 'my projects', skills: 'my technical areas', experience: 'my internships', education: 'my studies', github: 'my public code', contact: 'reach me', cv: 'open my CV', interests: 'what I like', clear: 'clear the screen', fiche: 'open a project (e.g. fiche ecommerce)' },
-    ar: { whoami: 'من أنا', about: 'مساري باختصار', projects: 'مشاريعي', skills: 'مجالاتي التقنية', experience: 'تدريباتي', education: 'دراستي', github: 'الكود المفتوح', contact: 'التواصل معي', cv: 'فتح سيرتي الذاتية', interests: 'ما أحبه', clear: 'مسح الشاشة', fiche: 'فتح مشروع (مثال: fiche ecommerce)' }
+    fr: { whoami: 'qui suis-je', about: 'mon parcours en bref', projects: 'où sont mes projets', skills: 'mes domaines techniques', experience: 'mes stages', education: 'mes études', github: 'mon code public', contact: 'me joindre', cv: 'ouvrir mon CV', interests: 'ce que j\'aime', clear: 'vider l\'écran' },
+    en: { whoami: 'who I am', about: 'my background in short', projects: 'where my projects are', skills: 'my technical areas', experience: 'my internships', education: 'my studies', github: 'my public code', contact: 'reach me', cv: 'open my CV', interests: 'what I like', clear: 'clear the screen' }
   };
-  const { C, HELP, alias } = E, fiches = () => K.accueil.ordre.map(id => K.projects.find(p => p.id === id));
+  const { C, HELP, alias } = E;
   C.aide = () => { const l = (o, ks) => ks.map(k => `  <span class="c">${k.padEnd(k.length > 13 ? k.length + 2 : 14)}</span>${esc(o[k] ?? HELP.fr[k])}`).join('\n'); return `<span class="g">${esc(HELP[A.lang].title)}</span>\n${l(AIDE[A.lang], Object.keys(AIDE[A.lang]))}\n${l(HELP[A.lang], ['explore', 'voyage', 'master', 'langues', 'langue', 'date'])}\n<span class="q">${esc(t('vr.hint'))}</span>`; };
   C.whoami = () => `<span class="g">Seyid Ahmedsalem Cheikh</span>\n${esc(t('vr.w2'))}, ${esc(t('vr.w3'))}\n${esc(t('vr.who'))}\n${esc(t('hh.av'))}`;
-  C.projets = () => fiches().map((p, i) => `<span class="q">${String(i + 1).padStart(2, '0')}</span>  <span class="g">${esc(L(p.t))}</span>  <span class="n">fiche ${p.id}</span>\n    ${esc(p.main.join(', '))}${p.repo && !p.priv ? `\n    ${lien('https://github.com/seyidmedsalem/' + p.repo, 'github.com/seyidmedsalem/' + p.repo)}` : ''}`).join('\n');
-  C.fiche = a => { const p = K.projects.find(x => a && (x.id.startsWith(a) || (x.repo && x.repo.startsWith(a)) || L(x.t).toLowerCase().includes(a))); if (!p) return `<span class="r">${esc(HELP[A.lang].notfound)}</span> ${fiches().map(x => x.id).join(', ')}`; setTimeout(() => sinon(() => A.fiche(p.id)), 260); return `${esc(HELP[A.lang].open)} <span class="g">${esc(L(p.t))}</span>`; };
+  C.projets = () => `${esc(t('dz.gitP'))}\n${lien('https://github.com/seyidmedsalem', 'github.com/seyidmedsalem')}`;
   C.education = () => K.education.map(x => `<span class="c">${esc(L(x.when))}</span>\n  <span class="g">${esc(L(x.t))}</span>\n  ${esc(L(x.o))}`).join('\n');
-  C.github = () => { const n = K.projects.filter(p => p.repo && !p.priv); return `${lien('https://github.com/seyidmedsalem', 'github.com/seyidmedsalem')}\n${n.map(p => `  ${lien('https://github.com/seyidmedsalem/' + p.repo, p.repo)}`).join('\n')}`; };
-  C.interests = () => K.hobbies[A.lang].join(A.lang === 'ar' ? '، ' : ', ');
+  C.github = C.projets;
+  C.interests = () => K.hobbies[A.lang].join(', ');
   C.contact = () => `E-mail    ${lien(A.mailHref(), A.mailAddr(), 0)}\nGitHub    ${lien('https://github.com/seyidmedsalem', 'github.com/seyidmedsalem')}\nLinkedIn  ${lien('https://www.linkedin.com/in/seyid-cheikh/', 'linkedin.com/in/seyid-cheikh')}\n${lien('#contact', t('vr.go'), 0)}`;
   C.competences = () => K.skills.map(s => `<span class="c">${esc(L(s.n))}</span>\n  ${esc(L(s.d))}`).join('\n');
   C.experiences = () => K.experiences.map(x => `<span class="g">${esc(x.org)}</span>  <span class="q">${esc(L(x.when))}</span>\n  ${esc(L(x.role))}\n${L(x.pts).map(p => `  <span class="q">·</span> ${esc(p)}`).join('\n')}`).join('\n\n');
   /* commandes originales (commandes.js) ; elles se rangent dans l'aide juste après « contact » */
-  const X = window.CMDS; if (X) { Object.assign(C, X.CMD); ['fr', 'en', 'ar'].forEach((l, n) => { const o = {}; Object.entries(AIDE[l]).forEach(([k, v]) => { o[k] = v; if (k === 'interests') Object.entries(X.AIDE).forEach(([a, b]) => { o[a] = b[n]; }); }); AIDE[l] = o; }); }
+  const X = window.CMDS; if (X) { Object.assign(C, X.CMD); ['fr', 'en'].forEach((l, n) => { const o = {}; Object.entries(AIDE[l]).forEach(([k, v]) => { o[k] = v; if (k === 'interests') Object.entries(X.AIDE).forEach(([a, b]) => { o[a] = b[n]; }); }); AIDE[l] = o; }); }
   const non = C.sudo; C.sudo = a => /^hire\s+seyid\b/.test(a || '') ? `<span class="g">${esc(t('vr.hire'))}</span>\n${lien('#contact', t('vr.go'), 0)}` : non(a);
   Object.assign(alias, { apropos: 'apropos', studies: 'education', etudes: 'education', 'études': 'education', interets: 'interests', 'intérêts': 'interests', hobbies: 'interests', history: 'historique', project: 'projets', projet: 'projets', skill: 'competences' });
-  /* en arabe, les réponses rédigées s'écrivent de droite à gauche, même quand elles commencent par un mot latin */
-  ['whoami', 'apropos', 'projets', 'competences', 'experiences', 'education', 'master', 'langues', 'interests', 'sudo'].forEach(k => { const f = C[k]; C[k] = a => { const r = f(a); return r != null && A.lang === 'ar' ? '\u200f' + r : r; }; });
   C.historique = () => E.hist.map((h, i) => `<span class="q">${String(i + 1).padStart(3)}</span>  ${esc(h)}`).join('\n');
   /* la ligne tapée : utilisateur, commande, arguments, chacun sa couleur */
   E.prompt = raw => { const [c, ...a] = raw.split(/\s+/); return `<span class="ps" dir="ltr"><span class="u">seyid@portfolio</span> <span class="d">~ %</span> <span class="k">${esc(c)}</span>${a.length ? ` <span class="n">${esc(a.join(' '))}</span>` : ''}</span>`; };
@@ -47,9 +43,9 @@
   E.cmd.addEventListener('keydown', e => {
     if ((e.ctrlKey && !e.altKey && !e.metaKey) && e.key.toLowerCase() === 'l') { e.preventDefault(); e.stopImmediatePropagation(); E.out.innerHTML = ''; return; }
     if (e.key !== 'Tab' || e.shiftKey || !E.cmd.value.trim()) return;
-    const v = E.cmd.value.toLowerCase(), m0 = /^(\S+)\s+(\S*)$/.exec(v), src = m0 ? (['fiche', 'open'].includes(m0[1]) ? K.accueil.ordre : ['langue', 'lang'].includes(m0[1]) ? ['fr', 'en', 'ar'] : m0[1] === 'theme' ? ['light', 'dark'] : []) : NOMS(), deb = m0 ? m0[2] : v, m = src.filter(k => k.startsWith(deb)); e.stopImmediatePropagation();
+    const v = E.cmd.value.toLowerCase(), m0 = /^(\S+)\s+(\S*)$/.exec(v), src = m0 ? (['langue', 'lang'].includes(m0[1]) ? ['fr', 'en'] : m0[1] === 'theme' ? ['light', 'dark'] : []) : NOMS(), deb = m0 ? m0[2] : v, m = src.filter(k => k.startsWith(deb)); e.stopImmediatePropagation();
     if (!m.length) return; e.preventDefault(); let c = m[0]; m.forEach(k => { while (!k.startsWith(c)) c = c.slice(0, -1); });
-    const plus = m.length === 1 ? (!m0 && ['fiche', 'open', 'langue', 'lang', 'theme'].includes(c) ? ' ' : '') : ''; if (c.length > deb.length || plus) E.cmd.value = (m0 ? m0[1] + ' ' : '') + c + plus; else if (m.length > 1) E.print(`<span class="q" dir="ltr">${m.map(esc).join('   ')}</span>`);
+    const plus = m.length === 1 ? (!m0 && ['langue', 'lang', 'theme'].includes(c) ? ' ' : '') : ''; if (c.length > deb.length || plus) E.cmd.value = (m0 ? m0[1] + ' ' : '') + c + plus; else if (m.length > 1) E.print(`<span class="q" dir="ltr">${m.map(esc).join('   ')}</span>`);
     E.caret();
   }, true);
   /* commandes rapides : la commande s'écrit, puis s'exécute */

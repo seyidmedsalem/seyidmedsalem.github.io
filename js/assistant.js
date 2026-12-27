@@ -5,142 +5,123 @@
 (function () {
   const A = window.APP, K = window.CONTENT;
   const { t, L, esc } = A;
-  const T = (fr, en, ar) => ({ fr, en, ar });
-  const norm = s => String(s || '').replace(/\u00a0/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[’']/g, ' ');
+  const T = (fr, en) => ({ fr, en });
+  const norm = s => String(s || '').replace(/\u00a0/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
   const list = (arr, lang) => {
     if (arr.length < 2) return arr.join('');
-    const and = { fr: ' et ', en: ' and ', ar: ' و' }[lang];
-    return arr.slice(0, -1).join(lang === 'ar' ? '، ' : ', ') + and + arr[arr.length - 1];
+    const and = { fr: ' et ', en: ' and ' }[lang];
+    return arr.slice(0, -1).join(', ') + and + arr[arr.length - 1];
   };
 
   const UI = {
     title: T('SEYID AI', 'SEYID AI', 'SEYID AI'),
-    sub: T('Assistant local : vos questions ne quittent pas votre navigateur.', 'Local assistant: your questions never leave your browser.', 'مساعد محلي: أسئلتك لا تغادر متصفحك.'),
-    ph: T('Posez une question sur le profil…', 'Ask a question about the profile…', 'اطرح سؤالاً عن الملف الشخصي…'),
-    send: T('Envoyer', 'Send', 'إرسال'),
-    close: T('Fermer l\'assistant', 'Close the assistant', 'إغلاق المساعد'),
-    clear: T('Effacer', 'Clear', 'مسح'),
-    log: T('Conversation avec SEYID AI', 'Conversation with SEYID AI', 'المحادثة مع SEYID AI'),
-    you: T('Vous', 'You', 'أنت'),
-    sugg: T('Suggestions', 'Suggestions', 'اقتراحات')
+    sub: T('Assistant local : vos questions ne quittent pas votre navigateur.', 'Local assistant: your questions never leave your browser.'),
+    ph: T('Posez une question sur le profil…', 'Ask a question about the profile…'),
+    send: T('Envoyer', 'Send'),
+    close: T('Fermer l\'assistant', 'Close the assistant'),
+    clear: T('Effacer', 'Clear'),
+    log: T('Conversation avec SEYID AI', 'Conversation with SEYID AI'),
+    you: T('Vous', 'You'),
+    sugg: T('Suggestions', 'Suggestions')
   };
   const CHIPS = [
-    ['stage', T('Quand cherche-t-il un stage ?', 'When is he looking for an internship?', 'متى يبحث عن تدريب؟')],
-    ['skills', T('Quelles compétences ?', 'Which skills?', 'ما هي مهاراته؟')],
-    ['projects', T('Ses projets', 'His projects', 'مشاريعه')],
-    ['edu', T('Sa formation', 'His education', 'تكوينه')],
-    ['contact', T('Comment le contacter ?', 'How to contact him?', 'كيف أتواصل معه؟')],
-    ['privacy', T('Mes données sont-elles envoyées ?', 'Is my data sent anywhere?', 'هل تُرسل بياناتي؟')]
+    ['stage', T('Quand cherche-t-il un stage ?', 'When is he looking for an internship?')],
+    ['skills', T('Quelles compétences ?', 'Which skills?')],
+    ['projects', T('Ses projets', 'His projects')],
+    ['edu', T('Sa formation', 'His education')],
+    ['contact', T('Comment le contacter ?', 'How to contact him?')],
+    ['privacy', T('Mes données sont-elles envoyées ?', 'Is my data sent anywhere?')]
   ];
 
   /* ---------- réponses : uniquement des faits présents dans CONTENT ---------- */
   const lg = () => A.lang;
   const colon = () => lg() === 'fr' ? ' : ' : ': ';
-  const P = id => (K.projects || []).find(p => p.id === id);
   const link = (url, label) => ({ url, label });
   const R = {
     hello: () => ({ text: L(T('Bonjour ! Je réponds aux questions sur le parcours, les projets et les compétences de Seyid. Que voulez-vous savoir ?',
-      'Hello! I answer questions about Seyid\'s background, projects and skills. What would you like to know?',
-      'مرحباً! أجيب عن الأسئلة حول مسار سيد ومشاريعه ومهاراته. ماذا تريد أن تعرف؟')) }),
+      'Hello! I answer questions about Seyid\'s background, projects and skills. What would you like to know?')) }),
     who: () => {
       const e = K.education[0];
       return { text: L(T(`Seyid Ahmedsalem Cheikh est développeur full-stack et IoT. Il prépare le ${L(e.t)} (${L(e.when)}) à la ${L(e.o)}.`,
-        `Seyid Ahmedsalem Cheikh is a full-stack and IoT developer. He is studying for a ${L(e.t)} (${L(e.when)}) at the ${L(e.o)}.`,
-        `سيد أحمد سالم الشيخ مطوّر Full-Stack. يتابع ${L(e.t)} (${L(e.when)}) في ${L(e.o)}.`)),
-        links: [link('#parcours', t('nav.journey')), link('#projets', t('nav.projects'))] };
+        `Seyid Ahmedsalem Cheikh is a full-stack and IoT developer. He is studying for a ${L(e.t)} (${L(e.when)}) at the ${L(e.o)}.`)),
+        links: [link('#parcours', t('nav.journey')), link('https://github.com/seyidmedsalem', 'GitHub')] };
     },
     stage: () => {
       const e = K.education[0];
       return { text: L(T(`Il recherche un stage de fin d'études (PFE) en 2027, dans le cadre de son ${L(e.t)} (${L(e.when)}). Le plus simple est de lui écrire avec le formulaire de contact.`,
-        `He is looking for a final-year internship (PFE) in 2027, as part of his ${L(e.t)} (${L(e.when)}). The easiest way is to write to him through the contact form.`,
-        `يبحث عن تدريب نهاية الدراسة (PFE) سنة 2027 في إطار ${L(e.t)} (${L(e.when)}). أسهل طريقة هي مراسلته عبر استمارة التواصل.`)),
+        `He is looking for a final-year internship (PFE) in 2027, as part of his ${L(e.t)} (${L(e.when)}). The easiest way is to write to him through the contact form.`)),
         links: [link('#contact', t('nav.contact')), link(A.cv(), t('nav.cv'))] };
     },
-    skills: () => ({ text: L(T('Ses domaines techniques : ', 'His technical areas: ', 'مجالاته التقنية: ')) + (K.skills || []).map(s => `${L(s.n)} (${L(s.d)})`).join(lg() === 'ar' ? '؛ ' : ' ; ') + '.',
+    skills: () => ({ text: L(T('Ses domaines techniques : ', 'His technical areas: ')) + (K.skills || []).map(s => `${L(s.n)} (${L(s.d)})`).join(' ; ') + '.',
       links: [link('#competences', t('nav.skills'))] }),
-    projects: () => ({ text: L(T(`${K.projects.length} projets sont présentés : ${list(K.projects.map(p => L(p.t)), 'fr')}. Lequel vous intéresse ?`,
-      `${K.projects.length} projects are presented: ${list(K.projects.map(p => L(p.t)), 'en')}. Which one interests you?`,
-      `يعرض الموقع ${K.projects.length} مشاريع: ${list(K.projects.map(p => L(p.t)), 'ar')}. أيّها يهمّك؟`)),
-      links: [link('#projets', t('nav.projects'))] }),
-    edu: () => ({ text: K.education.map(e => `${L(e.t)}${colon()}${L(e.o)} (${L(e.when)})`).join(lg() === 'ar' ? '. ' : '. ') + '.',
+    projects: () => ({ text: t('dz.gitP'), links: [...(document.querySelector('.postes') ? [link('#projets', L(T('Ouvrir mes projets', 'Open my projects')))] : []), link('https://github.com/seyidmedsalem', 'GitHub')] }),
+    edu: () => ({ text: K.education.map(e => `${L(e.t)}${colon()}${L(e.o)} (${L(e.when)})`).join('. ') + '.',
       links: [link('#parcours', t('nav.edu'))] }),
-    exp: () => ({ text: L(T('Trois stages : ', 'Three internships: ', 'ثلاثة تدريبات: ')) + K.experiences.map(x => `${x.org}, ${L(x.role)} (${L(x.when)})`).join(lg() === 'ar' ? '؛ ' : ' ; ') + '.',
+    exp: () => ({ text: L(T('Trois stages : ', 'Three internships: ')) + K.experiences.map(x => `${x.org}, ${L(x.role)} (${L(x.when)})`).join(' ; ') + '.',
       links: [link('#parcours', t('nav.journey'))] }),
-    langs: () => ({ text: L(T('Langues : ', 'Languages: ', 'اللغات: ')) + K.langs.map(x => `${L(x.n)} (${L(x.l)})`).join(lg() === 'ar' ? '، ' : ', ') + '.' }),
+    langs: () => ({ text: L(T('Langues : ', 'Languages: ')) + K.langs.map(x => `${L(x.n)} (${L(x.l)})`).join(', ') + '.' }),
     contact: () => ({ text: L(T(`Par e-mail (${A.mailAddr()}), par le formulaire de contact, ou sur LinkedIn et GitHub.`,
-      `By email (${A.mailAddr()}), through the contact form, or on LinkedIn and GitHub.`,
-      `عبر البريد الإلكتروني (${A.mailAddr()})، أو استمارة التواصل، أو على LinkedIn وGitHub.`)),
+      `By email (${A.mailAddr()}), through the contact form, or on LinkedIn and GitHub.`)),
       links: [link('#contact', t('nav.contact')), link('https://www.linkedin.com/in/seyid-cheikh/', 'LinkedIn'), link('https://github.com/seyidmedsalem', 'GitHub')] }),
     phone: () => ({ text: L(T('Aucun numéro de téléphone n\'est publié sur ce site. Le mieux est d\'écrire par e-mail ou via le formulaire de contact.',
-      'No phone number is published on this site. The best way is to write by email or through the contact form.',
-      'لا يُنشر أي رقم هاتف في هذا الموقع. الأفضل هو المراسلة عبر البريد الإلكتروني أو استمارة التواصل.')),
+      'No phone number is published on this site. The best way is to write by email or through the contact form.')),
       links: [link('#contact', t('nav.contact'))] }),
-    cv: () => ({ text: L(T('Le CV est disponible en PDF (en français et en anglais, sans numéro de téléphone).', 'The CV is available as a PDF (in English and French, without phone number).', 'السيرة الذاتية متاحة بصيغة PDF (بالفرنسية والإنجليزية، دون رقم هاتف).')),
+    cv: () => ({ text: L(T('Le CV est disponible en PDF (en français et en anglais, sans numéro de téléphone).', 'The CV is available as a PDF (in English and French, without phone number).')),
       links: [link(A.cv(), t('nav.cv'))] }),
     location: () => ({ text: L(T('Il est originaire de Mauritanie (licence à Nouakchott) et étudie actuellement à Rabat, au Maroc.',
-      'He is from Mauritania (bachelor\'s in Nouakchott) and currently studies in Rabat, Morocco.',
-      'هو من موريتانيا (الإجازة في نواكشوط) ويدرس حالياً في الرباط بالمغرب.')),
+      'He is from Mauritania (bachelor\'s in Nouakchott) and currently studies in Rabat, Morocco.')),
       links: [link('#parcours', t('nav.journey'))] }),
-    hobbies: () => ({ text: L(T('Centres d\'intérêt : ', 'Interests: ', 'الاهتمامات: ')) + (K.hobbies[lg()] || []).join(lg() === 'ar' ? '، ' : ', ') + '.' }),
+    hobbies: () => ({ text: L(T('Centres d\'intérêt : ', 'Interests: ')) + (K.hobbies[lg()] || []).join(', ') + '.' }),
     privacy: () => ({ text: L(T('Rien n\'est envoyé : je fonctionne entièrement dans votre navigateur, sans service d\'IA externe. La conversation n\'est pas enregistrée et disparaît quand vous quittez la page.',
-      'Nothing is sent: I run entirely in your browser, with no external AI service. The conversation is not saved and disappears when you leave the page.',
-      'لا يُرسل أي شيء: أعمل بالكامل داخل متصفحك دون أي خدمة ذكاء اصطناعي خارجية. لا تُحفظ المحادثة وتختفي عند مغادرة الصفحة.')) }),
-    thanks: () => ({ text: L(T('Avec plaisir ! Autre chose ?', 'You\'re welcome! Anything else?', 'بكل سرور! هل من شيء آخر؟')) }),
-    project: id => {
-      const p = P(id);
-      return { text: `${L(p.t)}${colon()}${L(p.d)}` + (p.tags && p.tags.length ? ' (' + p.tags.join(', ') + ')' : ''),
-        links: [link('#projet/' + p.slug, L(p.t))].concat(p.repo ? [link('https://github.com/seyidmedsalem/' + p.repo, t('m.codeBtn'))] : []) };
-    },
+      'Nothing is sent: I run entirely in your browser, with no external AI service. The conversation is not saved and disappears when you leave the page.')) }),
+    thanks: () => ({ text: L(T('Avec plaisir ! Autre chose ?', 'You\'re welcome! Anything else?')) }),
     unknown: () => ({ text: L(T('Je ne réponds qu\'aux questions sur le profil de Seyid : stage, compétences, projets, formation, langues, contact. Essayez une suggestion ci-dessous, ou la recherche (Ctrl K).',
-      'I only answer questions about Seyid\'s profile: internship, skills, projects, education, languages, contact. Try a suggestion below, or search (Ctrl K).',
-      'أجيب فقط عن الأسئلة المتعلقة بملف سيد: التدريب والمهارات والمشاريع والتكوين واللغات والتواصل. جرّب أحد الاقتراحات أدناه أو البحث (Ctrl K).')) })
+      'I only answer questions about Seyid\'s profile: internship, skills, projects, education, languages, contact. Try a suggestion below, or search (Ctrl K).')) })
   };
 
   /* ---------- reconnaissance de l'intention par mots-clés (normalisés) ---------- */
   const KW = {
-    hello: ['bonjour', 'salut', 'hello', 'hi', 'hey', 'salam', 'bonsoir', 'مرحبا', 'السلام', 'اهلا'],
-    who: ['qui es', 'qui est', 'presente', 'profil', 'about him', 'who is', 'who are', 'yourself', 'من هو', 'من انت', 'عرف', 'نبذه'],
-    stage: ['stage', 'pfe', 'intern', 'disponib', 'available', 'embauche', 'recrut', 'hire', 'opportunit', 'تدريب', 'متاح', 'توظيف', 'تربص'],
-    skills: ['competenc', 'skill', 'technolog', 'stack', 'maitris', 'outil', 'tools', 'framework', 'java', 'spring', 'react', 'python', 'django', 'laravel', 'docker', 'مهار', 'تقني', 'ادوات'],
-    projects: ['projet', 'project', 'realisation', 'portfolio', 'demo', 'simulat', 'travaux', 'application', 'mobile', 'iphone', 'android', 'swift', 'مشروع', 'تطبيق', 'مشاريع', 'انجاز'],
-    edu: ['formation', 'master', 'licence', 'etude', 'etudi', 'stud', 'bachelor', 'university', 'cursus', 'universit', 'diplom', 'education', 'degree', 'school', 'ecole', 'iscae', 'faculte', 'ماستر', 'دراس', 'جامع', 'تكوين', 'شهاد', 'اجازه'],
-    exp: ['quels stages', 'ses stages', 'stages a', 'internships', 'past internships', 'which internships', 'تدريبات', 'التدريبات', 'experience', 'entreprise', 'syskat', 'nic', 'work', 'job', 'company', 'خبر', 'شرك', 'عمل'],
-    langs: ['langues', 'langue parl', 'parle', 'speak', 'languages', 'anglais', 'english', 'francais', 'لغات', 'لغه', 'يتكلم', 'يتحدث'],
-    contact: ['contact', 'mail', 'joindre', 'ecrire', 'reach', 'linkedin', 'github', 'تواصل', 'بريد', 'راسل', 'اتصل'],
-    phone: ['telephone', 'numero', 'phone', 'whatsapp', 'appeler', 'call', 'هاتف', 'رقم', 'واتساب'],
-    cv: ['cv', 'resume', 'curriculum', 'سيره'],
-    location: ['ou habite', 'ou est', 'ville', 'pays', 'where', 'based', 'location', 'rabat', 'nouakchott', 'maroc', 'mauritan', 'اين', 'مدين', 'بلد', 'الرباط', 'نواكشوط'],
-    hobbies: ['loisir', 'hobb', 'passion', 'interet', 'interest', 'هواي', 'اهتمام'],
-    privacy: ['donnee', 'privacy', 'envoy', 'enregistr', 'chatgpt', 'openai', 'api', 'data', 'sent', 'stored', 'saved', 'stock', 'confidential', 'خصوصي', 'بيانات', 'ترسل'],
-    thanks: ['merci', 'thank', 'thx', 'شكرا', 'شكر']
+    hello: ['bonjour', 'salut', 'hello', 'hi', 'hey', 'salam', 'bonsoir'],
+    who: ['qui es', 'qui est', 'presente', 'profil', 'about him', 'who is', 'who are', 'yourself'],
+    stage: ['stage', 'pfe', 'intern', 'disponib', 'available', 'embauche', 'recrut', 'hire', 'opportunit'],
+    skills: ['competenc', 'skill', 'technolog', 'stack', 'maitris', 'outil', 'tools', 'framework', 'java', 'spring', 'react', 'python', 'django', 'laravel', 'docker'],
+    projects: ['projet', 'project', 'realisation', 'portfolio', 'demo', 'simulat', 'travaux', 'application', 'mobile', 'iphone', 'android', 'swift'],
+    edu: ['formation', 'master', 'licence', 'etude', 'etudi', 'stud', 'bachelor', 'university', 'cursus', 'universit', 'diplom', 'education', 'degree', 'school', 'ecole', 'iscae', 'faculte'],
+    exp: ['quels stages', 'ses stages', 'stages a', 'internships', 'past internships', 'which internships', 'experience', 'entreprise', 'syskat', 'nic', 'work', 'job', 'company'],
+    langs: ['langues', 'langue parl', 'parle', 'speak', 'languages', 'anglais', 'english', 'francais'],
+    contact: ['contact', 'mail', 'joindre', 'ecrire', 'reach', 'linkedin', 'github'],
+    phone: ['telephone', 'numero', 'phone', 'whatsapp', 'appeler', 'call'],
+    cv: ['cv', 'resume', 'curriculum'],
+    location: ['ou habite', 'ou est', 'ville', 'pays', 'where', 'based', 'location', 'rabat', 'nouakchott', 'maroc', 'mauritan'],
+    hobbies: ['loisir', 'hobb', 'passion', 'interet', 'interest'],
+    privacy: ['donnee', 'privacy', 'envoy', 'enregistr', 'chatgpt', 'openai', 'api', 'data', 'sent', 'stored', 'saved', 'stock', 'confidential'],
+    thanks: ['merci', 'thank', 'thx']
   };
   const PROJ = {
-    irrigation: ['arrosage', 'irrigation', 'esp32', 'mqtt', 'iot', 'ري', 'سقي'],
-    odeurs: ['odeur', 'nez', 'olfact', 'smell', 'odor', 'odour', 'nose', 'رائح', 'روائح'],
+    irrigation: ['arrosage', 'irrigation', 'esp32', 'mqtt', 'iot'],
+    odeurs: ['odeur', 'nez', 'olfact', 'smell', 'odor', 'odour', 'nose'],
     examai: ['exam ai', 'examai', 'qcm', 'flashcard', 'quiz', 'revision'],
-    depenses: ['depense', 'budget', 'expense', 'مصاريف', 'نفقات'],
-    tournois: ['tournoi', 'tournament', 'sport', 'eureka', 'feign', 'بطول'],
-    ecommerce: ['ecommerce', 'e-commerce', 'commerce', 'commande', 'order', 'shop', 'تجار'],
-    ascenseur: ['ascenseur', 'elevator', 'lift', 'thread', 'semaphore', 'concurren', 'مصعد'],
-    dari: ['dari', 'logement', 'housing', 'flutter', 'سكن'],
-    pharmacie: ['pharmacie', 'pharmacy', 'صيدلي'],
-    nicmr: ['nic.mr', 'domaine', 'domain', '.mr', 'نطاق']
+    depenses: ['depense', 'budget', 'expense'],
+    tournois: ['tournoi', 'tournament', 'sport', 'eureka', 'feign'],
+    ecommerce: ['ecommerce', 'e-commerce', 'commerce', 'commande', 'order', 'shop'],
+    ascenseur: ['ascenseur', 'elevator', 'lift', 'thread', 'semaphore', 'concurren'],
+    dari: ['dari', 'logement', 'housing', 'flutter'],
+    pharmacie: ['pharmacie', 'pharmacy'],
+    nicmr: ['nic.mr', 'domaine', 'domain', '.mr']
   };
   function answer(q) {
     const n = ' ' + norm(q) + ' ';
-    /* mots latins : début de mot (« where » ne doit pas trouver « anywhere ») ; mots de 3 lettres ou moins : mot entier ;
-       mots arabes : sous-chaîne, à cause des préfixes collés (ال، و، ب…) */
+    /* mots latins : début de mot (« where » ne doit pas trouver « anywhere ») ; mots de 3 lettres ou moins : mot entier */
     const hit = w => {
       const x = norm(w), re = x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      if (/[\u0600-\u06ff]/.test(x)) return n.includes(x);
       return new RegExp('[^a-z0-9]' + re + (x.length <= 3 ? '(?![a-z0-9])' : '')).test(n);
     };
-    /* un projet précis est cité : réponse sur ce projet, sauf si la question porte clairement sur autre chose */
+    /* un projet précis est cité : le lien GitHub, sauf si la question porte clairement sur autre chose */
     let best = null, bs = 0;
     for (const k in KW) { const s = KW[k].filter(hit).length; if (s > bs) { bs = s; best = k; } }
     let proj = null;
-    for (const id in PROJ) if (P(id) && PROJ[id].some(hit)) { proj = id; break; }
-    if (proj && (!best || ['projects', 'skills', 'exp', 'langs'].includes(best))) return R.project(proj);
+    for (const id in PROJ) if (PROJ[id].some(hit)) { proj = id; break; }
+    if (proj && (!best || ['projects', 'skills', 'exp', 'langs'].includes(best))) return R.projects();
     return best ? R[best]() : R.unknown();
   }
 
@@ -154,8 +135,8 @@
     if (links && links.length) {
       const d = document.createElement('div'); d.className = 'ai-links';
       links.forEach(l => { const a = document.createElement('a'); a.href = l.url; a.textContent = l.label + (l.url.startsWith('http') ? ' ↗' : ' →'); if (l.url.endsWith('.pdf')) a.setAttribute('download', '');
-        /* une partie de la page, ou la fiche d'un projet : l'assistant se ferme d'abord */
-        if (l.url[0] === '#') a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); dlg.close(); const p = K.projects.find(x => l.url === '#projet/' + x.slug); setTimeout(() => p ? A.fiche(p.id) : A.aller(l.url.slice(1)), 60); }); d.appendChild(a); });
+        /* une partie de la page : l'assistant se ferme d'abord */
+        if (l.url[0] === '#') a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); dlg.close(); setTimeout(() => A.aller(l.url.slice(1)), 60); }); d.appendChild(a); });
       li.appendChild(d);
     }
     log.appendChild(li);

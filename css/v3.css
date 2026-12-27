@@ -24,7 +24,6 @@ a{color:var(--cyan)}
 #nav .menu{min-width:0}
 #nav .links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0;flex:none}
 #nav .links>li>a,#nav .dd>button{display:inline-flex;align-items:center;gap:var(--s-2);min-height:40px;padding:0 var(--s-3);border-radius:var(--pill);border:0;background:none;color:var(--ink);font:500 var(--fs-sm) var(--sys);text-decoration:none;white-space:nowrap;cursor:pointer}
-html[lang=ar] #nav .links>li>a,html[lang=ar] #nav .dd>button{font-family:"Noto Sans Arabic",sans-serif}
 #nav .links>li>a:hover,#nav .dd>button:hover{background:rgb(var(--r-cyan)/.1)}
 #nav .links>li>a[aria-current=page],#nav .dd>button.on{color:var(--cyan);box-shadow:inset 0 -2px 0 var(--cyan)}
 #nav .links>li>a.hl{border:1px solid var(--coral)}
@@ -94,7 +93,6 @@ nav.crumbs,.crumbs{position:static;min-height:0;padding:0;background:none;border
 /* profils de visite */
 .profiles{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-4) 0}
 .profiles button{display:inline-flex;align-items:center;gap:var(--s-2);min-height:46px;padding:0 var(--s-4);border-radius:var(--pill);border:1px solid var(--line);background:rgb(var(--r-panel)/.7);color:var(--ink);font:600 var(--fs-sm) var(--sys);cursor:pointer}
-html[lang=ar] .profiles button{font-family:"Noto Sans Arabic",sans-serif}
 .profiles button svg{width:18px;height:18px;color:var(--gold)}
 .profiles button[aria-checked=true]{background:var(--cyan);color:var(--on);border-color:var(--cyan)}
 .profiles button[aria-checked=true] svg{color:var(--on)}
@@ -435,12 +433,10 @@ body[data-page=universe] main{min-height:100dvh}
 .bi-bars{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
 .bi-bars button{position:relative;width:100%;display:flex;justify-content:space-between;gap:var(--s-2);padding:var(--s-2) var(--s-3);border-radius:var(--rd-s);border:1px solid transparent;background:rgb(var(--r-ink)/.04);color:var(--ink);font:var(--fs-sm) var(--sys);cursor:pointer;overflow:hidden;text-align:start}
 .bi-bars button::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);opacity:.22;border-radius:var(--rd-s)}
-html[dir=rtl] .bi-bars button::before{inset:0 0 0 auto}
 .bi-bars button span,.bi-bars button b{position:relative}
 .bi-bars button b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .bi-bars button[disabled]{cursor:default}
 .bi-bars button[aria-pressed=true]{border-color:var(--gold)}
-html[dir=rtl] .gal-arrow{transform:scaleX(-1)}
 .lightbox{border:0;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0}
 .lightbox::backdrop{background:rgb(var(--r-bg)/.92)}
 .lightbox p{color:var(--soft);text-align:center}
@@ -493,7 +489,6 @@ html[dir=rtl] .gal-arrow{transform:scaleX(-1)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* assistant SEYID AI */
 .ai-panel{border:0;padding:0;background:transparent;color:var(--ink);width:min(420px,calc(100vw - 20px));max-width:none;max-height:none;margin:auto var(--s-4) var(--s-4) auto;inset-inline-end:0}
-html[dir=rtl] .ai-panel{margin:auto auto var(--s-4) var(--s-4)}
 .ai-panel::backdrop{background:rgb(var(--r-bg)/.45)}
 .ai-box{display:flex;flex-direction:column;height:min(600px,calc(100dvh - 32px));border:1px solid var(--line);border-radius:var(--rd-xl);background:rgb(var(--r-panel)/.97);box-shadow:0 30px 80px rgb(var(--r-shade)/.55);overflow:hidden}
 .ai-head{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-3) var(--s-3) var(--s-4);border-bottom:1px solid var(--line);background:linear-gradient(120deg,rgb(var(--r-blue)/.18),rgb(var(--r-violet)/.12))}
@@ -517,13 +512,11 @@ html[dir=rtl] .ai-panel{margin:auto auto var(--s-4) var(--s-4)}
 .ai-form input{flex:1;min-width:0;min-height:46px;padding:0 var(--s-4);border-radius:var(--rd-m);border:1px solid var(--line);background:rgb(var(--r-bg)/.6);color:var(--ink);font:var(--fs-md) var(--sys)}
 .ai-send{flex:none;width:46px;height:46px;border-radius:var(--rd-m);border:0;background:var(--blue);color:var(--ink);cursor:pointer}
 .ai-send svg{width:20px;height:20px}
-html[dir=rtl] .ai-send svg{transform:scaleX(-1)}
-@media(max-width:600px){.ai-panel,html[dir=rtl] .ai-panel{margin:auto auto 0;width:100vw}.ai-box{height:min(86dvh,640px);border-radius:var(--rd-xl) var(--rd-xl) 0 0}}
+@media(max-width:600px){.ai-panel{margin:auto auto 0;width:100vw}.ai-box{height:min(86dvh,640px);border-radius:var(--rd-xl) var(--rd-xl) 0 0}}
 /* carte holographique */
 .holo{--mx:30%;--my:20%;--rx:0deg;--ry:0deg;width:min(100%,380px);perspective:1200px}
 .holo-in{display:grid;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry))}
 .holo.is-flipped .holo-in{transform:rotateX(var(--rx)) rotateY(calc(180deg + var(--ry)))}
-html[dir=rtl] .holo.is-flipped .holo-in{transform:rotateX(var(--rx)) rotateY(calc(-180deg + var(--ry)))}
 .holo-face{grid-area:1/1;position:relative;display:flex;flex-direction:column;gap:var(--s-2);min-height:340px;padding:var(--s-5);border-radius:var(--rd-xl);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:linear-gradient(135deg,rgb(var(--r-blue)/.28),rgb(var(--r-violet)/.22) 45%,rgb(var(--r-cyan)/.18)),var(--deep);border:1px solid rgb(var(--r-cyan)/.4);box-shadow:0 24px 60px rgb(var(--r-shade)/.45),inset 0 0 0 1px rgba(255,255,255,.04)}
 .holo-back{transform:rotateY(180deg);align-items:center;text-align:center}
@@ -645,7 +638,6 @@ main{min-height:100dvh}
 @media(min-width:861px){.hero-side{align-self:start;margin-top:clamp(0px,4vh,48px)}}
 /* titres passés de h3 à h2 pour respecter l'ordre des niveaux (même apparence qu'avant) */
 .mc h2{font-size:var(--fs-md);margin:0 0 var(--s-3);color:var(--cyan);font-family:var(--sys);letter-spacing:.02em;text-shadow:none;line-height:1.05}
-html[lang=ar] .mc h2{font-family:"Noto Sans Arabic",sans-serif}
 .techov h2{font-size:var(--fs-xl);color:var(--cyan);text-shadow:none;line-height:1.05}
 .voy-card h2{font-size:var(--fs-xl);margin:var(--s-2) 0;text-shadow:none;line-height:1.05}
 .ide-ex .ide-h{font:600 var(--fs-xs) var(--mono);color:var(--dim);letter-spacing:.08em;margin:var(--s-2) var(--s-2) var(--s-2);text-transform:uppercase}
@@ -663,8 +655,6 @@ html[lang=ar] .mc h2{font-family:"Noto Sans Arabic",sans-serif}
 
 /* ---------- bouton de la présentation « 30 secondes » (accueil) ---------- */
 .cine-btn{display:inline-flex;align-items:center;gap:var(--s-3);min-height:52px;margin-top:var(--s-4);padding:var(--s-1) var(--s-5) var(--s-1) var(--s-2);border-radius:var(--pill);border:1px solid rgb(var(--r-cyan)/.55);background:rgb(var(--r-panel2)/.6);color:var(--ink);font:700 var(--fs-md) var(--sys);text-align:start;cursor:pointer;transition:border-color var(--t),box-shadow var(--t)}
-html[dir=rtl] .cine-btn{padding:var(--s-1) var(--s-2) var(--s-1) var(--s-5)}
-html[lang=ar] .cine-btn{font-family:"Noto Sans Arabic",Inter,sans-serif}
 .cine-btn:hover{border-color:var(--cyan);box-shadow:0 8px 28px -10px rgb(var(--r-cyan)/.8)}
 .cine-btn .ci{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--cyan),var(--violet));color:var(--on)}
 .cine-btn .ci svg{width:22px;height:22px}

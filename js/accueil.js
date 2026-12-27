@@ -20,9 +20,18 @@
     if (on === open) return; open = on;
     root.classList.toggle('mx-on', on); body.classList.toggle('menu-open', on);   /* mobile.js suit « menu-open » : le geste retour ferme le menu */
     menu.inert = !on; rest.forEach(e => { e.inert = on; }); btn.setAttribute('aria-expanded', on); menuLabel();
+    if (on && vivant) requestAnimationFrame(() => viser(null)); else if (vivant && window.DESERT && DESERT.voyage) DESERT.voyage();
     if (on) { back = true; (links.find(a => a.classList.contains('on')) || links[0]).focus({ preventScroll: true }); } else if (back) btn.focus({ preventScroll: true });
   };
   A.setMenu = setMenu; A.onLang(menuLabel);
+  /* accueil : chaque mot est coupé en trois lames ; le fil de lumière suit le mot visé, et le décor derrière le menu part voir sa scène */
+  const liste = $('#links'), vivant = body.hasAttribute('data-desert'); let vise = 0;
+  const viser = a => { if (!vivant) return; const q = a || links.find(x => x.classList.contains('on')) || links[0]; liste.style.setProperty('--yl', q.offsetTop + q.offsetHeight / 2 + 'px'); links.forEach(x => x.classList.toggle('vise', x === q)); clearTimeout(vise); vise = setTimeout(() => window.DESERT && DESERT.apercu && open && DESERT.apercu(a ? a.dataset.at : null), a ? 130 : 0); };
+  if (vivant) {
+    A.onLang(() => links.forEach(a => { const s = a.querySelector('.tx'); s.dataset.t = s.textContent; }));
+    links.forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') viser(a); }); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) viser(a); }); });
+    liste.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') viser(null); });
+  }
   btn.addEventListener('click', () => setMenu(!open));
   addEventListener('keydown', e => {
     if (!open || document.querySelector('dialog[open]')) return;
@@ -51,7 +60,7 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.closest('dialog')) return;
     const id = a.getAttribute('href').slice(1); if (!document.getElementById(id)) return; e.preventDefault();
-    if (open) { back = false; setMenu(false); setTimeout(() => goTo(id), 140); } else goTo(id);   /* le menu commence à s'effacer, puis la page part */
+    if (open) { back = false; setMenu(false); if (vivant && window.DESERT && !root.classList.contains('nogl')) goTo(id, true, true); else setTimeout(() => goTo(id), 140); } else goTo(id);   /* le menu commence à s'effacer, puis la page part */
   });
 
   /* arrivée par une adresse avec ancre : la page finit de se composer après le premier placement, on se recale tant que le visiteur n'a rien touché */
@@ -69,7 +78,7 @@
   if (!CSS.supports('animation-timeline:scroll()')) { const f = $('.fil'), p = () => { f.style.setProperty('--av', scrollY / Math.max(1, root.scrollHeight - innerHeight)); }; A.onScroll(p); p(); }
 
   /* ---------- à propos : deux faits, la carte, et ce que je fais quand je ne code pas ---------- */
-  const virg = () => A.lang === 'ar' ? '، ' : ', ', facts = $('#faits'), carte = $('#carte'), hbB = $('#hbB');
+  const virg = () => ', ', facts = $('#faits'), carte = $('#carte'), hbB = $('#hbB');
   if (facts) A.onLang(() => {
     const row = (k, v) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`;
     facts.innerHTML = row('ab.edu', t('ab.eduR')) + row('ab.st', [['NIC.mr', '3'], ['Syskat', '2'], ['NIC.mr', '5']].map(([n, k]) => `${n} (${t(`tl.${k}y`)})`).join(virg())) + row('lang.title', K.langs.map(x => `${L(x.n)} (${L(x.l).replace(/^./, c => /^B\d/.test(L(x.l)) ? c : c.toLowerCase())})`).join(virg()));
@@ -77,7 +86,7 @@
   if (carte) {
     const card = $('#ct-d'), pts = $$('.ct-p', carte); let at = 'nkc', reste = 0;
     const f = (y, a, b) => `<p class="an">${esc(y)}</p><p>${esc(a)}${b ? `<br>${esc(b)}` : ''}</p>`, ed = K.education;
-    const show = () => { pts.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === at)); card.innerHTML = `<div><b>${esc(t('mp.' + at))}</b>${at === 'rba' ? f(L(ed[0].when), L(ed[0].t), L(ed[0].o)) : f(L(ed[1].when), L(ed[1].t), 'ISCAE') + f(`${t('tl.3y')}${virg()}${t('tl.2y')}`, `${t('tl.3t')}${virg()}${t('tl.2t').replace(/^./, c => A.lang === 'ar' ? c : c.toLowerCase())}`)}</div>`; };
+    const show = () => { pts.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === at)); card.innerHTML = `<div><b>${esc(t('mp.' + at))}</b>${at === 'rba' ? f(L(ed[0].when), L(ed[0].t), L(ed[0].o)) : f(L(ed[1].when), L(ed[1].t), 'ISCAE') + f(`${t('tl.3y')}${virg()}${t('tl.2y')}`, `${t('tl.3t')}${virg()}${t('tl.2t').replace(/^./, c => c.toLowerCase())}`)}</div>`; };
     const pick = e => { const b = e.target.closest('.ct-p'); if (!b) return; reste = pas; if (b.dataset.v === at) return; at = b.dataset.v; show(); };
     /* le trajet avance avec le défilement, dans les deux sens : le signal part de Nouakchott, arrive à Rabat, et la fiche le suit. Un choix du visiteur reste jusqu'à la prochaine étape */
     let pas = 0; const part = () => { const r = carte.getBoundingClientRect(), y = r.top + r.height * .5; return Math.min(1, Math.max(0, (innerHeight * .82 - y) / (innerHeight * .29))); };
@@ -93,27 +102,6 @@
     box.addEventListener('click', e => { const b = e.target.closest('.hb-i'); if (b) play(b); }); box.addEventListener('pointerover', e => { const b = e.target.closest('.hb-i'); if (b && e.pointerType === 'mouse' && !b.contains(e.relatedTarget)) play(b); });
   }
 
-  /* ---------- projets : à côté de l'index, le visuel du projet survolé (grands écrans) ; les lignes arrivent l'une après l'autre au changement de filtre ---------- */
-  const list = $('#projs'), view = $('.pi-v');
-  /* les dessins au trait sont recadrés sur leur motif : il remplit la place au lieu de flotter au milieu */
-  const cadre = box => box.querySelectorAll('.shot.line .art,:scope>.art').forEach(a => {
-    if (a.dataset.c || !a.getBoundingClientRect().width) return; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    [...a.children].slice(1).forEach(g => { const b = g.getBBox && g.getBBox(); if (!b || !(b.width || b.height)) return; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
-    if (x1 > x0) { a.setAttribute('viewBox', [x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6].map(v => v.toFixed(1)).join(' ')); a.dataset.c = 1; } });
-  if (list && view) {
-    let cur = '';
-    const show = c => {
-      const k = c && c.getAttribute('href'), v = c && c.querySelector('.shot,.art'); if (!v || k === cur || !view.offsetWidth) return; cur = k;
-      [...list.children].forEach(x => x.classList.toggle('sel', x === c)); const n0 = [...list.children].indexOf(c), nb = Math.max(1, list.children.length - 1);
-      if (window.FOND) FOND.vers('projets', (n0 % 2 ? .05 : -.05), (n0 / nb - .5) * .42, [.16, -.10, .05, -.18][n0 % 4]);   /* la lumière suit le choix */
-      const n = v.cloneNode(true); [n, ...n.querySelectorAll('.wait')].forEach(e => e.classList.remove('wait')); n.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); [...view.children].forEach(o => { o.classList.add('out'); setTimeout(() => o.remove(), 320); }); 
-      const p = K.projects.find(x => k === '#projet/' + x.slug), ch = p && K.accueil.chaines[p.id] || [], z = document.createElement('div'); z.className = 'pv'; z.append(n); if (ch.length) z.insertAdjacentHTML('beforeend', `<ol class="pv-c" dir="ltr">${ch.map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('')}</ol>`); z.style.setProperty('--nb', ch.length); view.append(z); cadre(view);
-    };
-    ['pointerover', 'focusin'].forEach(e => list.addEventListener(e, x => show(x.target.closest('.pcard'))));
-    const fresh = () => { cadre(list); [...list.children].forEach((c, i) => c.style.setProperty('--k', i)); cur = ''; show(list.children[0]); };
-    let first = true; new MutationObserver(() => { fresh(); if (first) { first = false; return; } list.classList.remove('go2'); void list.offsetWidth; list.classList.add('go2'); }).observe(list, { childList: true }); addEventListener('resize', () => { if (!cur) fresh(); }); addEventListener('load', fresh);
-  }
-
   /* ---------- commandes flottantes : quand un texte passe dessous, il s'efface juste autour de l'icône ---------- */
   const cmds = $$('.cmd>*'); let tick = 0;
   /* seulement si une ligne de texte passe vraiment sous l'icône : la boîte d'un titre fait toute la largeur, pas ses mots */
@@ -124,9 +112,6 @@
     if (on) c.style.setProperty('--fond', bg || 'var(--bg)'); c.classList.toggle('sur', on && !root.classList.contains('mx-on')); }); };
   const ask = () => { if (!tick) tick = setTimeout(under, 60); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask();
-
-  /* ---------- panneau d'un projet : même recadrage ---------- */
-  new MutationObserver(() => { const m = $('#pjv[open] .pjx-m'); if (m && !m.classList.contains('g')) { m.querySelectorAll('.wait').forEach(e => e.classList.remove('wait')); cadre(m); } }).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
 
   /* ---------- parcours : la ligne s'allume au défilement, chaque étape s'active quand la lumière l'atteint ---------- */
   const his = $('#his');

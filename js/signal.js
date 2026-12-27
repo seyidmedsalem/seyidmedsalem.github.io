@@ -12,9 +12,9 @@
    Animations réduites : une image fixe par endroit. Sans WebGL : la même forme, dessinée une fois en 2D. */
 (() => {
   const A = window.APP, box = document.querySelector('.voyage'); if (!A || !box) return;
-  const { $, $$, t: tr } = A, root = document.documentElement, map = $('#carte'), devs = $('.devs'), labels = $$('.sav-s .vs-lab span'), nom = $('#nom-h'), btn = $('#sph');
-  const SPH = 0, PAGE = 1, NET = 2, SCR = 3, PIPE = 4, TREE = 5, BOARD = 6, SAC = 7, MAP = 8, ECL = 9, ORDER = [PAGE, NET, SCR, PIPE, TREE, BOARD];
-  const live = () => A.motion() && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const { $, $$, t: tr } = A, root = document.documentElement, map = $('#carte'), devs = document.createElement('div'), labels = $$('.sav-s .vs-lab span'), nom = $('#nom-h'), btn = $('#sph');
+  const SPH = 0, PAGE = 1, NET = 2, SCR = 3, PIPE = 4, TREE = 5, BOARD = 6, SAC = 7, MAP = 8, ECL = 9, ORDER = [PAGE, NET, NET, PIPE, TREE, BOARD];
+  const peu = matchMedia('(prefers-reduced-motion:reduce)'), live = () => A.motion() && !peu.matches;
   const CAM = 5.2, F = 1 / Math.tan(19 * Math.PI / 180), HH = CAM / F, TAU = Math.PI * 2;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => x * x * (3 - 2 * x), mix = (a, b, k) => a + (b - a) * k;
   const N = A.quality === 'high' ? 15000 : A.quality === 'eco' || A.coarse ? 5200 : 10500, few = A.coarse || innerWidth < 700;
@@ -306,7 +306,7 @@
   const fit = () => { if (!cv) return; dpr = Math.min(devicePixelRatio || 1, A.quality === 'high' ? 2.5 : A.coarse ? 1.75 : 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
 
   /* ---------- où se tient la forme : lacet, tangage, roulis, x, y, échelle ---------- */
-  const flat = () => !tall && innerHeight <= 520 && innerWidth > innerHeight, dir = () => document.dir === 'rtl' ? -1 : 1;
+  const flat = () => !tall && innerHeight <= 520 && innerWidth > innerHeight, dir = () => 1;
   const poseSphere = () => {
     const d = dir(), hw = HH * asp, k = Math.min(1, hw / 2.86);
     if (tall) { /* téléphone : la sphère occupe exactement la place libre entre le haut de l'écran et le premier texte */

@@ -5,7 +5,7 @@
 (() => {
   const A = window.APP, root = document.documentElement;
   if (!A) return;
-  const go = () => A.motion() && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const peu = matchMedia('(prefers-reduced-motion:reduce)'), go = () => A.motion() && !peu.matches;
 
   /* ---------- 1. dunes ---------- */
   const box = A.$('.dunes');
@@ -39,7 +39,7 @@
     const camel = new Path2D('M-14-16C-14-20-10-21.5-6-21.5C-4-27.5 1.500-28.500 3.500-21.500C7-21.200 9.500-19.500 11.500-18.500C14.500-17.500 15.600-21 16.300-25C16.900-28.600 18.600-30.300 21.300-30.200L25.600-29.200C26.800-28.700 26.600-27 25.200-26.900L21.200-26.200C20.600-20 19-14 13-12.500C6-10.700-6-10.700-11-12C-13-12.700-14-14-14-16Z');
     const robe = new Path2D('M-1.800-17C-4-15.500-5.200-6-5.600-1.200L5-1.200C4.800-7 3.600-15.500 1.800-17Z');
     const caravan = (d, ink) => {
-      const dir = document.dir === 'rtl' ? 1 : -1, k = W < 700 ? .62 : .86, span = W + 340, p = ((t * 9 + W * .42) % span) - 170;
+      const dir = -1, k = W < 700 ? .62 : .86, span = W + 340, p = ((t * 9 + W * .42) % span) - 170;
       [0, 44, 88, 130].forEach((off, i) => {
         const x = dir < 0 ? W - p + off * k : p - off * k; if (x < -50 || x > W + 50) return;
         const y = Y(x, d), a = Math.atan2(Y(x + 7, d) - Y(x - 7, d), 14) * .7, s = Math.sin(t * 2.6 + i * 1.3);
@@ -79,7 +79,7 @@
       raf = requestAnimationFrame(frame); if (n - last < 30) return;
       const dt = Math.min(.06, (n - last) / 1000); last = n; t += dt;
       mx += (tx - mx) * .12; force += (want - force) * .06; gust *= .95;
-      grains.forEach(g => { g.x += dt * .035 * g.v * (1 + gust * 3) * (document.dir === 'rtl' ? 1 : -1); if (g.x < 0) g.x = 1; if (g.x > 1) g.x = 0; });
+      grains.forEach(g => { g.x += dt * .035 * g.v * (1 + gust * 3) * (-1); if (g.x < 0) g.x = 1; if (g.x > 1) g.x = 0; });
       draw();
     };
     const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };

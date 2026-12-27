@@ -72,7 +72,6 @@ body .lab-v:has(.lab-t:not([hidden])) .lab-f p{padding-inline:0}
 .vr #cmd,.vr #cmd:is(:focus,:focus-visible){display:block;box-sizing:border-box;width:100%;min-height:0;padding:0;border:0;border-radius:0;outline:0;background:none;box-shadow:none;color:var(--vt);font:500 14px/1.62 var(--mono);letter-spacing:-.015em;caret-color:transparent}
 .vr .cw::after{content:"";position:absolute;left:calc(var(--cx,0)*(1ch - .015em));top:.22em;width:2px;height:1.2em;border-radius:1px;background:var(--cyan);opacity:.5;pointer-events:none}.vr .cw:focus-within::after{opacity:1;box-shadow:0 0 10px rgb(59 130 246/.75)}
 @media(prefers-reduced-motion:no-preference){body:not(.calm) .vr .cw:focus-within::after{animation:vr-cur 1.15s ease-in-out infinite}}@keyframes vr-cur{0%,45%{opacity:1}60%,85%{opacity:.12}100%{opacity:1}}
-html[lang=ar] .vr #out>div{font-family:var(--mono),"Noto Sans Arabic";letter-spacing:0;line-height:1.75}
 
 /* ---------- commandes rapides : un verre plus fin ---------- */
 .lab-t .vr-c{position:absolute;z-index:3;inset:auto 0 0;display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;margin:0;padding:10px 18px 20px;overflow-x:auto;scrollbar-width:none;direction:ltr}.vr-c::-webkit-scrollbar{display:none}
@@ -86,7 +85,7 @@ body:not(.calm) .vr-c button:active{transform:scale(.95)}
 .vr-i{position:absolute;z-index:4;left:0;top:0;display:grid;place-items:center;width:64px;height:64px;margin:0;padding:0;border:0;border-radius:18px;background:none;color:var(--vt);cursor:pointer;animation:vr-ic .35s var(--ease)}
 .vr-i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.6,.4,1)}@media(hover:hover){.vr-i:hover svg{transform:translateX(2px)}}
 .vr-r{position:absolute;z-index:4;left:50%;top:calc(50% - 30px);translate:-50% -50%;display:inline-flex;align-items:center;gap:10px;min-height:46px;margin:0;padding:0 18px 0 15px;border:0;border-radius:14px;background:rgb(200 220 255/.10);color:var(--vt);font:500 15px/1 var(--sys);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 0 0 .5px rgb(255 255 255/.18);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);animation:vr-ic .45s .12s var(--ease) backwards}
-[data-theme=lunar] .vr-r{background:rgb(255 255 255/.66);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(96 116 152/.30)}html[lang=ar] .vr-r{font-family:"Noto Sans Arabic",var(--sys)}
+[data-theme=lunar] .vr-r{background:rgb(255 255 255/.66);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(96 116 152/.30)}
 .vr-r svg{width:18px;height:18px;fill:none;stroke:var(--vl);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 @keyframes vr-ic{from{opacity:0;scale:.9}}
 .vr-s{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

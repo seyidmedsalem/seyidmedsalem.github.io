@@ -1,5 +1,5 @@
 /* La carte du système : chaque technologie est un composant, rangé dans son domaine. En choisir une allume ses liaisons avec les technologies employées dans les mêmes projets.
-   Les technologies, les projets et les descriptions viennent de content-v6.js (CONTENT.sky), comme la liste. Les liaisons longent les plaques, à angle droit : elles ne passent jamais sur un texte. */
+   Les technologies et les descriptions viennent de content-v6.js (CONTENT.sky), comme la liste. Les liaisons longent les plaques, à angle droit : elles ne passent jamais sur un texte. */
 (() => {
   const A = window.APP, K = window.CONTENT, box = document.getElementById('systeme'); if (!A || !box || !K.sky) return;
   const { t, L, esc } = A, $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)], F = K.accueil.ciel.map(id => K.sky.find(f => f.id === id)), RANG = [['front', 'mob'], ['back', 'iot'], ['db', 'ia'], ['ops']], T = F.flatMap((f, i) => f.t.map(x => ({ ...x, f: i }))), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -44,13 +44,11 @@
   const lancer = () => { if (!raf) raf = requestAnimationFrame(peindre); };
 
   /* ---------- le choix ---------- */
-  const nomP = id => esc(t('pjt.' + id));
   const montrer = anime => {
     petit = innerWidth < 861; const x = T[sel], k = kin(sel); if (petit) { M.innerHTML = T.map((y, i) => y.f === x.f ? bt(i) : '').join(''); } else M.textContent = '';
     B().forEach(b => { const i = +b.dataset.i; b.setAttribute('aria-pressed', i === sel); b.classList.toggle('kin', k.includes(i)); b.tabIndex = i === sel ? 0 : -1; });
     PL.forEach(p => { const f = +p.dataset.f; p.classList.toggle('on', f === x.f); p.classList.toggle('lie', k.some(j => T[j].f === f)); p.firstChild.tabIndex = petit ? 0 : -1; if (petit) p.firstChild.setAttribute('aria-pressed', f === x.f); else p.firstChild.removeAttribute('aria-pressed'); });
-    const lien = x.p.map(id => { const p = K.projects.find(q => q.id === id); return `<li><a href="#projet/${p.slug}" data-pj="${id}">${nomP(id)}</a></li>`; }).join('') || (x.lab || x.site ? '' : `<li>${esc(t('co.none'))}</li>`);
-    D.innerHTML = `<div class="${anime ? 'va' : ''}"><p class="sy-k">${esc(t('co.f.' + F[x.f].id))}</p><b dir="ltr">${esc(x.n)}</b><p class="sy-x">${esc(L(x.d))}</p>${lien ? `<p class="sy-n">${esc(t('sy.in'))}</p><ul class="sy-j">${lien}</ul>` : ''}${k.length ? `<p class="sy-n">${esc(t('sy.with'))}</p><p class="sy-w" dir="ltr">${k.slice(0, 9).map(j => `<button type="button" data-w="${j}">${esc(T[j].n)}</button>`).join('')}</p>` : ''}</div>`;
+    D.innerHTML = `<div class="${anime ? 'va' : ''}"><p class="sy-k">${esc(t('co.f.' + F[x.f].id))}</p><b dir="ltr">${esc(x.n)}</b><p class="sy-x">${esc(L(x.d))}</p>${k.length ? `<p class="sy-n">${esc(t('sy.with'))}</p><p class="sy-w" dir="ltr">${k.slice(0, 9).map(j => `<button type="button" data-w="${j}">${esc(T[j].n)}</button>`).join('')}</p>` : ''}</div>`;
     mesurer(); t0 = performance.now(); fini = false; lancer();
   };
   const choisir = (i, focus) => { if (i === sel && !focus) return; sel = i; montrer(true); if (focus) { const b = box.querySelector(`.sy-t[data-i="${i}"]`); [...box.querySelectorAll(`.sy-t[data-i="${i}"]`)].filter(e => e.offsetWidth).forEach(e => e.focus({ preventScroll: true })); void b; } if (window.FOND && W && liens.a) FOND.vers('competences', (liens.a.x / W - .5) * .30, (liens.a.y / H - .5) * .34, ((i % 5) - 2) * .07); };

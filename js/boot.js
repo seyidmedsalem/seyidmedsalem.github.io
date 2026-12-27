@@ -4,8 +4,8 @@
 /* ancres de l'ancien site : elles mènent à la partie correspondante (#projet/<nom> ouvre la fiche, voir features.js) */
 var an={'#playground':'#lab','#labos':'#lab','#voyage':'#parcours','#experiences':'#parcours','#formation':'#parcours','#activite':'#competences','#apropos':'#about','#methode':'#projets','#profil':'#about'}[location.hash];
 if(an&&B.dataset.page==='home')history.replaceState(null,'',location.pathname+location.search+an);
-if(['fr','en','ar'].indexOf(l)<0)l=g('lang');if(['fr','en','ar'].indexOf(l)<0)l='fr';
-d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
+if(['fr','en'].indexOf(l)<0)l=g('lang');if(['fr','en'].indexOf(l)<0)l='fr';
+d.lang=l;d.dir='ltr';
 /* thème : adresse (?theme=), puis choix enregistré, puis Deep Space. « auto » (réglage choisi) suit l'appareil. */
 var T={deep:'#050505',lunar:'#ffffff'},th=q.get('theme');if(T[th])d.dataset.themeUrl=th;else th=g('theme');if(!T[th])th=th==='auto'&&matchMedia('(prefers-color-scheme: light)').matches?'lunar':'deep';
 d.dataset.theme=th;var tm=document.querySelector('meta[name="theme-color"]');if(tm)tm.content=T[th];

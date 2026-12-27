@@ -1,86 +1,73 @@
 /* « La traversée » : l'accueil est un seul voyage au-dessus du désert, de Nouakchott à Rabat. WebGL direct, aucune bibliothèque.
-   Le nom est gravé dans le sable, un fil bleu et des pas mènent d'un projet à l'autre, et les projets sont plantés dans les dunes.
+   Un fil bleu et des pas mènent d'une scène à l'autre. Les projets se découvrent dans les appareils de la scène Full-Stack.
    Le défilement place la caméra, dans les deux sens ; il n'est jamais retenu. Chaque section de la page porte data-k : le nom d'une étape ci-dessous.
-   Animations réduites : une vue fixe par étape. Sans WebGL : la page reste lisible, avec les captures à plat (.nogl). */
+   Animations réduites : une vue fixe par étape. Sans WebGL : la page reste lisible (.nogl). */
 (() => {
   const A = window.APP, cv = document.getElementById('desert'); if (!A || !cv) return;
   const root = document.documentElement, secs = [...document.querySelectorAll('[data-k]')], TAU = Math.PI * 2;
   let dur = false;   /* machine trop lente : une image fixe par étape, comme quand les animations sont réduites */
-  const calme = () => dur || !A.motion() || matchMedia('(prefers-reduced-motion:reduce)').matches, jour = () => root.dataset.theme === 'lunar';
+  /* une seule demande au navigateur : Safari garde chaque appel à matchMedia en mémoire et les réévalue tous à chaque image */
+  const peu = matchMedia('(prefers-reduced-motion:reduce)'), calme = () => dur || !A.motion() || peu.matches, jour = () => root.dataset.theme === 'lunar';
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, lisse = x => x * x * (3 - 2 * x), coarse = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
-  const $ = q => document.querySelector(q), plat = () => { root.classList.add('nogl'); };
+  const $ = q => document.querySelector(q), plat = () => {
+    root.classList.add('nogl'); route.regle();
+    const p = window.POSTES;
+    if (p) {
+      if (p.mac.grand || p.tel.grand) p.grandir(null);
+      for (const appareil of [p.mac, p.tel]) {
+        appareil.el.style.transform = ''; appareil.el.style.visibility = '';
+        p.taille(appareil);
+      }
+      $('.postes').style.opacity = '';
+    }
+  };
+  /* « Mon parcours » : son historique de développeur, en deux branches. Le défilement avance d'un arrêt à l'autre ;
+     sans animation, sans 3D ou sur un téléphone couché, la liste est écrite en entier. */
+  const route = (() => {
+    const s = $('#parcours'), g = s.querySelector('.rt-g'), L = [...s.querySelectorAll('.rt>li')], B = [...g.querySelectorAll('button')], X = B.map(b => parseFloat(b.style.left)), n = L.length;
+    const r = { s, n, i: -1, x: -1, pas: false, apres() {},
+      regle() { const v = A.motion() && !peu.matches && !root.classList.contains('nogl') && innerHeight >= 560; if (v === r.pas) return; r.pas = v; s.classList.toggle('pas', v); r.apres(); },
+      dire(i) { if (i === r.i) return; r.i = i; L.forEach((l, j) => { l.classList.toggle('on', j === i); const d = l.querySelector('details'); if (d && j !== i) d.open = false; }); B.forEach((b, j) => { b.classList.toggle('fait', j <= i); j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }); },
+      avance(m) { const k = Math.min(n - 2, Math.floor(m)), x = Math.round(mix(X[k], X[k + 1], m - k) * 10) / 10; if (x !== r.x) { r.x = x; g.style.setProperty('--x', x + '%'); } },
+      aller(i, doux = true) { const q = s.getBoundingClientRect(); scrollTo({ top: q.top + scrollY + (i + .5) / n * (q.height - innerHeight), behavior: doux ? 'smooth' : 'instant' }); } };
+    B.forEach((b, i) => { b.onclick = () => r.aller(i); });
+    /* au clavier, un élément d'un autre arrêt qui reçoit le focus fait avancer jusqu'à lui */
+    L.forEach((l, i) => l.addEventListener('focusin', () => { if (r.pas && i !== r.i) r.aller(i, false); }));
+    const details = () => s.querySelectorAll('details').forEach(d => { const k = d.dataset.d, C = window.CONTENT; d.querySelector('ul').replaceChildren(...(k === 'm' ? C.sems.flatMap(x => x.mods.map(m => A.L(m[2]))) : A.L(C.experiences[k].pts)).map(t => { const e = document.createElement('li'); e.textContent = t; return e; })); });
+    details(); A.onLang && A.onLang(details); r.dire(0); r.avance(0); addEventListener('resize', () => r.regle(), { passive: true }); setTimeout(() => r.regle()); r.regle(); return r;
+  })();
   A.coeur = A.coeur || (() => { location.href = '/complet/'; });   /* la sphère vit dans la version détaillée */
   if (!calme()) { const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vu'); io.unobserve(x.target); } }), { threshold: .12 }); document.querySelectorAll('.dz-t').forEach(e => { e.classList.add('at'); io.observe(e); }); }
   /* le formulaire de contact, dans une fenêtre */
   const dlg = $('#ecrire'); let deOu = null;
   if (dlg) { document.addEventListener('click', e => { const b = e.target.closest('[data-ecrire]'); if (b) { deOu = b; dlg.showModal(); } if (e.target === dlg || (dlg.contains(e.target) && e.target.closest('[data-close]'))) dlg.close(); }); dlg.addEventListener('close', () => { if (deOu && deOu.isConnected) deOu.focus({ preventScroll: true }); }); }
-  /* « Un clic réveille six services » : le trajet du vrai code (passerelle, annuaire, commandes, clients, produits, et retour), ralenti */
-  const go = $('#dzGo'), etat = $('#dzS'), NOMS = ['Gateway', 'Eureka', 'Config', 'Orders', 'Customers', 'Products'], RANG = [0, 1, 0, 3, 4, 3, 5, 3, 0];   /* le vrai trajet : la passerelle demande l'adresse à Eureka, puis Orders appelle Customers et Products */
-  let blocs = [], enCours = 0, packet = null;
-  const allume = (i, v) => { if (blocs[i]) blocs[i].on = v; };
-  if (go) go.addEventListener('click', async () => {
-    const moi = ++enCours, pause = ms => new Promise(f => setTimeout(f, calme() ? ms * .5 : ms)); blocs.forEach((b, i) => allume(i, .16));
-    for (const [step,i] of RANG.entries()) { if (moi !== enCours) return;
-      packet=step?{from:RANG[step-1],to:i,at:performance.now()}:null; allume(i, 1); etat.textContent = A.t('dz.sv', { s: NOMS[i] }); if (window.DESERT) DESERT.vit(); await pause(720); if (moi !== enCours) return; allume(i, .30); }
-    blocs.forEach((b, i) => allume(i, .75)); etat.textContent = A.t('dz.sok'); packet=null; window.DESERT?.vit(); await pause(2600); if (moi === enCours) {blocs.forEach((b, i) => allume(i, 0)); window.DESERT?.vit();}
-  });
-  A.onLang && A.onLang(() => { enCours++; blocs.forEach((b, i) => allume(i, 0)); if (etat) etat.textContent = ''; });
-  const champ = $('#cMsg'), signe = $('#cNom'); [champ, signe].forEach(e => e && e.addEventListener('input', () => { if (window.DESERT) DESERT.graver(champ.value, signe ? signe.value : ''); }));
-  /* « Allumez une étoile » : une petite application en trois couches, qui fonctionne pour de vrai dans le navigateur.
-     L'interface envoie une requête, l'API y répond, la base garde les lignes (stockage local, rien ne part ailleurs). */
-  const PTS=[[.24,.20],[.05,.5],[.24,.80],[.41,.95],[.59,.05],[.76,.20],[.95,.5],[.76,.80]], TRAITS=[[0,1],[1,2],[3,4],[5,6],[6,7]], DEPART=3;
-  const base=(()=>{
-    let garde=DEPART;const lignes=n=>PTS.slice(0,n).map(([x,y],i)=>({id:i+1,x,y}));
-    return {
-      lire(){try{const v=JSON.parse(localStorage.getItem('etoiles'));if(Array.isArray(v))garde=clamp(v.length,DEPART,PTS.length);}catch(e){}return lignes(garde);},
-      ecrire(n){garde=n;try{localStorage.setItem('etoiles',JSON.stringify(lignes(n)));}catch(e){}}
-    };
+  /* La fin du voyage : Seyid, en quelques lignes de code. Rien d'autre que ce qui est déjà dit sur le site. */
+  const MOI = () => ({ fr: [['nom', '"Seyid"'], ['métier', '"Full-Stack"'], ['départ', '"Nouakchott"'], ['arrivée', '"Rabat"'], ['stage', '2027'], ['avec', '"vous"']], en: [['name', '"Seyid"'], ['job', '"Full-Stack"'], ['from', '"Nouakchott"'], ['to', '"Rabat"'], ['internship', '2027'], ['with', '"you"']] })[root.lang.slice(0, 2)] || [];
+  const pre = $('.dz-code'), ditMoi = () => { if (pre) pre.textContent = '{\n' + MOI().map(([a, b]) => '  ' + a + ': ' + b).join(',\n') + '\n}'; }; ditMoi(); A.onLang && A.onLang(ditMoi);
+  /* « Même dans le désert, il y a des bugs » : la chasse. Corriger le premier en fait sortir d'autres, comme dans la vraie vie. Cinq en tout.
+     Chaque bug est un vrai bouton : il se corrige aussi au clavier, et sans 3D. */
+  const chasse = (() => {
+    const boite = $('.bugs'), bouton = $('#bugGo'), etat = $('#bugS'), NOMS = ['NullPointerException', '404', 'CORS', 'undefined', 'bg.pv'], SORTIE = [[0], [1, 2], [3, 4]];
+    const c = { l: [], n: 0, vise: null, corrige(o) {
+      if (!o || o.fin) return; const clavier = document.activeElement === o.el; o.fin = performance.now(); o.el.remove(); c.n++; (SORTIE[c.n] || []).forEach(sort); setTimeout(() => { c.l = c.l.filter(x => x !== o); }, calme() ? 0 : 1300);
+      dire(); const reste = c.l.find(x => !x.fin); if (clavier) (reste ? reste.el : bouton).focus({ preventScroll: true }); if (window.DESERT) { DESERT.vague?.(o); DESERT.vit(); } } };
+    const nom = i => NOMS[i].includes('.') ? A.t(NOMS[i]) : NOMS[i];
+    const sort = i => { const el = document.createElement('button'), o = { i, el, at: null, fin: 0 }; el.type = 'button'; el.className = 'bug'; el.append(document.createElement('span')); el.onclick = () => c.corrige(o); el.onpointerenter = el.onfocus = () => { c.vise = o; window.DESERT?.vit(); }; el.onpointerleave = el.onblur = () => { if (c.vise === o) c.vise = null; }; boite.append(el); c.l.push(o); nommer(); };
+    const nommer = () => c.l.forEach(o => { o.el.firstChild.textContent = nom(o.i); o.el.setAttribute('aria-label', A.t('bg.fix', { n: nom(o.i) })); });
+    const dire = () => { etat.textContent = A.t('bg.' + c.n); bouton.firstElementChild.dataset.i18n = c.n < 5 ? 'bg.go' : 'bg.re'; bouton.firstElementChild.textContent = A.t(c.n < 5 ? 'bg.go' : 'bg.re'); };
+    bouton.onclick = () => { if (c.n > 4) { c.n = 0; SORTIE[0].forEach(sort); dire(); window.DESERT?.vit(); } else c.corrige(c.l.find(o => !o.fin)); };
+    SORTIE[0].forEach(sort); dire(); A.onLang && A.onLang(() => { nommer(); dire(); }); return c;
   })();
-  const api=methode=>{
-    const lignes=base.lire();
-    if(methode==='GET')return {code:200,mot:'200 OK',corps:lignes};
-    if(methode==='DELETE'){base.ecrire(DEPART);return {code:204,mot:'204 No Content'};}
-    if(lignes.length>=PTS.length)return {code:409,mot:'409 Conflict'};
-    base.ecrire(lignes.length+1);return {code:201,mot:'201 Created',corps:base.lire().at(-1)};
-  };
-  const ciel={lignes:api('GET').corps.length,vues:0,vols:[],journal:[['GET /etoiles','200 OK']]};ciel.vues=ciel.lignes;
-  const bStar=$('#star'),bReset=$('#starReset'),logS=$('#starLog');
-  let dalles=[],peindre=()=>{},prevu=ciel.lignes;
-  const lueur=i=>{const o=dalles[i];if(!o)return;o.on=1;clearTimeout(o.fin);o.fin=setTimeout(()=>{o.on=0;window.DESERT?.vit();},300);window.DESERT?.vit();};
-  const majStar=()=>{
-    const plein=prevu>=PTS.length,actif=document.activeElement;
-    bStar.hidden=plein;bReset.hidden=ciel.vues<=DEPART||ciel.vols.length>0;
-    if(plein&&actif===bStar&&!bReset.hidden)bReset.focus({preventScroll:true});
-    if(!plein&&actif===bReset)bStar.focus({preventScroll:true});
-  };
-  const dire=()=>{logS.textContent=ciel.vues>=PTS.length?A.t('dz.full'):ciel.vues>DEPART?A.t('dz.starN',{n:ciel.vues}):'';};
-  async function allumer(){
-    if(prevu>=PTS.length)return;
-    const vol={n:prevu++,at:performance.now()};ciel.vols.push(vol);majStar();
-    const pause=ms=>new Promise(f=>setTimeout(f,calme()?ms*.4:ms));
-    const ligne=['POST /etoiles','…'];
-    lueur(0);logS.textContent=ligne[0];await pause(400);
-    ciel.journal.push(ligne);peindre();lueur(1);await pause(400);
-    const r=api('POST');ciel.lignes=base.lire().length;peindre();lueur(2);if(r.corps)logS.textContent=A.t('dz.row',{n:r.corps.id});await pause(400);
-    ligne[1]=r.mot;peindre();lueur(1);await pause(400);
-    lueur(0);await pause(900);
-    ciel.vues=Math.max(ciel.vues,vol.n+1);ciel.vols.splice(ciel.vols.indexOf(vol),1);
-    peindre();if(!ciel.vols.length)dire();majStar();window.DESERT?.vit();
-  }
-  bStar.onclick=allumer;
-  bReset.onclick=()=>{const r=api('DELETE');ciel.journal.push(['DELETE /etoiles',r.mot]);ciel.lignes=ciel.vues=prevu=DEPART;dire();lueur(2);majStar();peindre();};
-  majStar();dire();
-
-  /* « Explorer mes compétences » : les domaines s'ouvrent ici, et le minaret s'éclaire à la hauteur choisie.
-     Les technologies et les projets viennent de CONTENT.sky, comme dans la version détaillée. */
+  const champ = $('#cMsg'), signe = $('#cNom'); [champ, signe].forEach(e => e && ['input', 'focus', 'blur'].forEach(k => e.addEventListener(k, () => { if (window.DESERT) DESERT.graver(champ.value, signe ? signe.value : ''); })));
+  /* « Explorer mes compétences » : les domaines s'ouvrent ici, et la tour s'éclaire à la hauteur choisie.
+     Les technologies viennent de CONTENT.sky, comme dans la version détaillée. */
   const skB=$('#skB'),skGo=$('#skGo'),skL=$('#skL'),SKY=['front','back','mob','ops','db','ia','iot'].map(id=>window.CONTENT.sky.find(f=>f.id===id));
   let domaine=0,lancePierres=()=>false,marquePierre=()=>{},remesurer=()=>{};
   const phare={but:-1,y:3,f:0};
   const montreDomaine=()=>{
-    const f=SKY[domaine],proj=[...new Set(f.t.flatMap(x=>x.p||[]))],[p1,p2]=[document.createElement('p'),document.createElement('p')];
+    const f=SKY[domaine],p1=document.createElement('p');
     p1.dir='ltr';p1.textContent=f.t.map(x=>x.n).join(' · ');
-    proj.forEach(id=>{const q=window.CONTENT.projects.find(x=>x.id===id);if(!q)return;const a=document.createElement('a');a.href='#projet/'+q.slug;a.dataset.pj=id;a.textContent=A.t('pjn.'+id);p2.append(a);});
-    skB.querySelector('.dz-sk').replaceChildren(p1,p2);skB.classList.add('pierres');skB.classList.toggle('pierres',lancePierres('savoir',skB.hidden?[]:f.t.map(x=>({n:x.n}))));
+    skB.querySelector('.dz-sk').replaceChildren(p1);skB.classList.add('pierres');skB.classList.toggle('pierres',lancePierres('savoir',skB.hidden?[]:f.t.map(x=>({n:x.n}))));
     [...skB.querySelectorAll('.dz-act')].forEach((b,i)=>{b.textContent=A.t('co.f.'+SKY[i].id);b.setAttribute('aria-pressed',String(i===domaine));});
     phare.but=skB.hidden?-1:domaine;window.DESERT?.vit();
   };
@@ -91,8 +78,7 @@
     montreDomaine();
   };
   montreDomaine.change=()=>false;montreDomaine();
-  /* « Mes projets », « Mon parcours » et « Inside My Code » s'ouvrent dans le décor, sans quitter la page.
-     Les textes, les captures et le code sont ceux de la version détaillée. */
+  /* « Inside My Code » s'ouvre dans le décor, sans quitter la page. */
   const LIEUX=[];{
   const lieu=(k,go,bloc,cle,montre)=>{
     const l={k,on:false,go:$(go),bloc:$(bloc),montre},sec=l.go.closest('.dz');
@@ -106,31 +92,11 @@
   const boutons=(hote,n,agir)=>{hote.replaceChildren(...Array.from({length:n},(_,i)=>{const b=document.createElement('button');b.type='button';b.className='dz-act';b.onclick=()=>agir(i);return b;}));return[...hote.children];};
   const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e;};
 
-  /* 1. les projets, par domaine : des stèles avec leurs captures, à toucher */
-  const FAM=[['full','pf.full'],['back','pf.back'],['mobile','pf.mob2'],['iot','sk4.iot'],['java','pf.java2'],['pro','pf.pro2']],KA=window.CONTENT.accueil;let fam=0;
-  const pjL=$('#pjB .dz-li'),pjT=boutons($('#pjB .dz-tools'),FAM.length,i=>{fam=i;projets.montre();});
-  const projets=lieu('large','#pjGo','#pjB','sg.proj',()=>{
-    const ids=KA.ordre.filter(id=>KA.cats[id].includes(FAM[fam][0]));
-    pjT.forEach((b,i)=>{b.textContent=i===3?'IoT':A.t(FAM[i][1]);b.setAttribute('aria-pressed',String(i===fam));});
-    pjL.replaceChildren(...ids.map((id,i)=>{const p=window.CONTENT.projects.find(x=>x.id===id),a=el('a',A.t('pjn.'+id));a.href='#projet/'+p.slug;a.dataset.pj=id;a.onfocus=a.onpointerenter=()=>marquePierre('large',i);a.onblur=a.onpointerleave=()=>marquePierre('large',-1);return a;}));
-    lancePierres('large',projets.on?ids.map((id,i)=>({n:A.t('pjn.'+id),id,go:()=>pjL.children[i]?.click()})):[]);
-  });
-
-  /* 2. le parcours : une borne par étape, et la caméra marche jusqu'à elle */
-  const PAS=[['tl.4y','ISCAE','tl.4t','tl.4o'],['tl.3y','NIC.mr','tl.3t','tl.3o',2],['tl.2y','Syskat','tl.2t','tl.2o',1],['tl.1y','Rabat','tl.1t','tl.1o','m'],['tl.5y','NIC.mr','tl.5t','tl.5o',0],[0,'PFE','ci.next','ci.team']];let etape=0;
-  const an=i=>PAS[i][0]?A.t(PAS[i][0]):'2027',pcE=$('#pcB .dz-et'),pcT=boutons($('#pcB .dz-tools'),PAS.length,i=>{etape=i;parcours.dire();});
-  const parcours=lieu('route','#pcGo','#pcB','tl.all',()=>{parcours.dire();lancePierres('route',parcours.on?PAS.map((p,i)=>({n:an(i),sous:p[1],go:()=>{etape=i;parcours.dire();}})):[]);marquePierre('route',etape);});
-  parcours.dire=()=>{
-    const [,,t,o,x]=PAS[etape],K=window.CONTENT,L=A.L,l=[el('h3',A.t(t)),el('p',A.t(o))];
-    if(x!==undefined){const d=el('details'),u=el('ul');d.ontoggle=()=>marquePierre('route',etape,d.open);d.append(el('summary',A.t(x==='m'?'ab.mods':'jn.more')));(x==='m'?K.sems.flatMap(s=>s.mods.map(m=>L(m[2]))):L(K.experiences[x].pts)).forEach(q=>u.append(el('li',q)));if(x==='m')u.className='large';d.append(u);l.push(d);}
-    if(etape===5){const a=el('a',A.t('ct.cta'),'btn');a.href='#contact';l.push(a);}
-    pcE.replaceChildren(...l);pcT.forEach((b,i)=>{b.textContent=an(i);b.setAttribute('aria-pressed',String(i===etape));});marquePierre('route',etape);window.DESERT?.vit();
-  };
-
-  /* 3. Inside My Code : les étapes d'une vraie demande flottent dans la nuit, le code réel dessous. Chargé au premier clic. */
+  /* 3. Inside My Code : les étapes d'une vraie demande flottent dans la nuit, le code réel dessous. Chargé en avance, à l'approche de la scène. */
   let ici=0,pas=0,charge=null;const icT=$('#icB .dz-tools'),icV=$('#icB .ic-v'),icF=$('#icB .ic-f'),icP=$('#icP'),icS=$('#icS');let icB=[];
   const ver=(document.currentScript?.src.match(/\?v=\d+/)||[''])[0];
-  const chercher=()=>charge??=['ecommerce','projets','extraits'].reduce((p,f)=>p.then(()=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src='/js/inside/'+f+'.js'+ver;s.onload=ok;s.onerror=()=>{charge=null;ko(new Error(f));};document.head.append(s);})),Promise.resolve());
+  const recus=new Set(),chercher=()=>charge??=Promise.all(['ecommerce','projets','extraits'].filter(f=>!recus.has(f)).map(f=>new Promise((ok,ko)=>{const s=document.createElement('script');s.async=false;s.src='/js/inside/'+f+'.js'+ver;s.onload=()=>{if(f!=='projets'||window.INSIDE)recus.add(f);ok();};s.onerror=()=>{charge=null;ko(new Error(f));};document.head.append(s);})));   /* téléchargés ensemble, exécutés dans l'ordre ; après une coupure, seul le fichier manquant est redemandé */
+  if(!navigator.connection?.saveData){const io=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){io.disconnect();chercher().catch(()=>{});}},{rootMargin:'200% 0px'});io.observe($('#lab'));}
   const projet=()=>INSIDE.projets[INSIDE.ordre[ici]];
   const code=lieu('term','#icGo','#icB','',async()=>{
     icP.hidden=icS.hidden=!code.on||!window.INSIDE_CODE;if(!code.on){lancePierres('term',[]);return;}
@@ -152,32 +118,13 @@
     marquePierre('term',pas);window.DESERT?.vit();
   };
   icP.onclick=()=>{if(pas){pas--;code.dire();}};icS.onclick=()=>{pas=(pas+1)%projet().etapes.length;code.dire();};
-  /* les traces publiées : relues par Seyid, gravées l'une après l'autre dans le sable */
-  let traces=null,tr=-1;const trB=$('#trB'),trO=$('#trO');
-  if(trB)trB.onclick=async()=>{
-    try{traces??=(await(await fetch('/data/commits.json')).json()).commits.slice().reverse();}catch(e){traces=null;trO.textContent=A.t('vc.err');return;}
-    if(!traces.length)return;tr=(tr+1)%traces.length;const c=traces[tr];{const m=document.createElement('bdi'),n=document.createElement('bdi');m.textContent='« '+c.message+' »';n.textContent=c.nom;trO.replaceChildren(m,' ',n,traces.length>1?' ('+(tr+1)+'/'+traces.length+')':'');}
-    if(!$('#cMsg').value.trim())window.DESERT?.graver?.(c.message,c.nom);
-  };
   /* les autres chemins de l'accueil (terminal, recherche, ancres) mènent au même endroit */
-  const vers={'/inside/':code,'/complet/#projets':projets,'/complet/#parcours':parcours};
-  A.ouvrirLieu=u=>{const l=vers[u];if(!l)return false;l.ouvrir(true);const s=l.go.closest('.dz'),r=s.getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)/2,behavior:calme()?'auto':'smooth'});return true;};
+  const vers={'/inside/':code};
+  A.ouvrirLieu=u=>{if(u==='/complet/#parcours')return A.aller?.('parcours'),true;const l=vers[u];if(!l)return false;l.ouvrir(true);const s=l.go.closest('.dz'),r=s.getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)/2,behavior:calme()?'auto':'smooth'});return true;};
   document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&A.ouvrirLieu(a.getAttribute('href')))e.preventDefault();});
   }
-  const quiz=$('#quiz'),startQuiz=$('#tryQuiz'),answers=[...quiz.querySelectorAll('button')];
-  let quizDisplay=()=>{},choice=-1;
-  function updateQuiz(){
-    startQuiz.dataset.i18n=quiz.hidden?'dz.quiz':'dz.return';
-    startQuiz.setAttribute('aria-expanded',String(!quiz.hidden));
-    startQuiz.textContent=A.t(startQuiz.dataset.i18n);
-    $('#answer').textContent=choice<0?'':A.t(choice===1?'dz.yes':'dz.no');
-    answers.forEach((el,i)=>el.setAttribute('aria-pressed',String(choice===i)));
-    quizDisplay();
-  }
-  startQuiz.onclick=()=>{quiz.hidden=!quiz.hidden;choice=-1;updateQuiz();};
-  answers.forEach((el,i)=>el.onclick=()=>{choice=i;updateQuiz();});
   let tourne;addEventListener('resize',()=>{clearTimeout(tourne);tourne=setTimeout(()=>{if(montreDomaine.change()){if(!skB.hidden)montreDomaine();LIEUX.forEach(l=>l.on&&l.montre());}},260);},{passive:true});
-  A.onLang && A.onLang(()=>{updateQuiz();montreDomaine();LIEUX.forEach(l=>l.on&&l.montre());if(!ciel.vols.length)dire();peindre();});
+  A.onLang && A.onLang(()=>{montreDomaine();LIEUX.forEach(l=>l.on&&l.montre());});
   const post=$('#postcard');
   $('#memory').onclick=()=>post.showModal();
   post.addEventListener('click',e=>{if(e.target===post||e.target.closest('button'))post.close();});
@@ -192,11 +139,6 @@
     const u = (x * .8 + z * .42) / 52 + S(z * .021 + 1.3) * .3 + S(z * .053 + x * .017) * .12, a = .55 + .45 * S(Math.floor(u) * 2.7 + z * .017 + .5), v = (x * .35 - z * .94) / 21 + .35 * S(x * .06 + 1) + .2 * S(z * .08);
     const c = x - cote(z); let h = 7.5 * a * dn(u, .72) + 1.5 * (.5 + .5 * S(Math.floor(v) * 1.9 + x * .05)) * dn(v, .68); h *= mix(.2, 1, ss(3, 28, Math.abs(x - chemin(z)))); const land=h*ss(4,44,c)+clamp(c*.06,-2,1.6);
     if(z < -798)return mix(land,-1,ss(798,815,-z));
-    if(z < -110 && z > -375){
-      const dz=z+244-86*Math.round((z+244)/86);
-      const lake=Math.hypot((x-chemin(z))*.053,dz*.043)+.06*S(x*.8+z*.4);
-      return mix(-1,land,ss(.68,1.18,lake));
-    }
     return land;
   };
   const REL = `
@@ -206,17 +148,11 @@
   float sol(vec2 p){float x=p.x,z=p.y,u=(x*.8+z*.42)/52.+sin(z*.021+1.3)*.3+sin(z*.053+x*.017)*.12,a=.55+.45*sin(floor(u)*2.7+z*.017+.5),v=(x*.35-z*.94)/21.+.35*sin(x*.06+1.)+.2*sin(z*.08),c=x-cote(z);
     float h=7.5*a*dn(u,.72)+1.5*(.5+.5*sin(floor(v)*1.9+x*.05))*dn(v,.68);h*=mix(.2,1.,smoothstep(3.,28.,abs(x-chemin(z))));float land=h*smoothstep(4.,44.,c)+clamp(c*.06,-2.,1.6);
     if(z< -798.)return mix(land,-1.,smoothstep(798.,815.,-z));
-    if(z< -110.&&z> -375.){
-      float dz=mod(z+244.+43.,86.)-43.;
-      float lake=length(vec2((x-chemin(z))*.053,dz*.043))+.06*sin(x*.8+z*.4);
-      return mix(-1.,land,smoothstep(.68,1.18,lake));
-    }
     return land;}`;
   /* Le relief en p, plus ses deux pentes prises de part et d'autre (±e). Les sinus sont partagés, leurs variations viennent
      des cosinus : même image que cinq appels à sol(), pour moins de la moitié du travail. */
   const REL3 = `
   float dune(float a,float b,float u,float v,float r,float c){return (7.5*a*dn(u,.72)+b*dn(v,.68))*mix(.2,1.,smoothstep(3.,28.,abs(r)))*smoothstep(4.,44.,c)+clamp(c*.06,-2.,1.6);}
-  float lac(float land,float r,float z,float o){float dz=mod(z+287.,86.)-43.;return mix(-1.,land,smoothstep(.68,1.18,length(vec2(r*.053,dz*.043))+.06*sin(o)));}
   float piste;   /* distance signée au chemin */
   vec3 sol3(vec2 p,float e){float x=p.x,z=p.y;
     vec2 k=vec2(z*.021+1.3,z*.053+x*.017),sk=sin(k),ck=cos(k),q=vec2(x*.06+1.,z*.08),sq=sin(q),cq=cos(q);
@@ -228,7 +164,6 @@
     float bx=.0375*cos(ib)*e,az=.00765*cos(ia)*e,h=dune(a,b,u,v,r,c);
     vec4 k4=vec4(dune(a,b+bx,u+du.x,v+dv.x,r+e,c+e),dune(a,b-bx,u-du.x,v-dv.x,r-e,c-e),dune(a+az,b,u+du.y,v+dv.y,rz,cz),dune(a-az,b,u-du.y,v-dv.y,2.*r-rz,2.*c-cz));
     if(z< -798.){vec3 m=smoothstep(vec3(798.),vec3(815.),vec3(-z,-z-e,-z+e));h=mix(h,-1.,m.x);k4=mix(k4,vec4(-1.),m.xxyz);}
-    else if(z< -110.&&z> -375.){float o=x*.8+z*.4;h=lac(h,r,z,o);k4=vec4(lac(k4.x,r+e,z,o+.8*e),lac(k4.y,r-e,z,o-.8*e),lac(k4.z,rz,z+e,o+.4*e),lac(k4.w,2.*r-rz,z-e,o-.4*e));}
     return h+vec3(0.,k4.x-k4.y,k4.z-k4.w)*.5;}`;
   const LUM = [-.60, .27, -.75], NO = 8;   /* la lune : basse, devant, du côté de l'océan */
   const COM = `precision highp float;uniform float T,J,city;uniform vec3 C;
@@ -247,7 +182,7 @@
     if(bay>.001){
       float dawn=exp(-abs(y-.036)*9.);
       n+=bay*vec3(.036,.14,.44)*dawn*(.38+.85*city);
-      vec2 orb=vec2(angle-.040,y-.209);
+      vec2 orb=vec2(angle+.118,y-.262);
       float moon=length(orb);
       n+=bay*(vec3(.24,.47,1.)*(.37*exp(-moon*11.)+.3*exp(-moon*47.))+vec3(.81,.9,1.)*(1.-smoothstep(.021,.022,moon)));
     }
@@ -258,7 +193,7 @@
     if(night+bay>.001){float angle=atan(d.x,-d.z);
       float arc=y-.16-.11*sin(4.*angle+.26*T)-.04*sin(9.*angle-.16*T);
       n+=night*vec3(.055,.22,.95)*(.69*exp(-abs(arc)*18.)+.5*exp(-abs(arc-.045)*76.)+.3*exp(-abs(arc+.03)*112.));
-      float moon=length(vec2(angle-.040,-.209));
+      float moon=length(vec2(angle+.118,-.262));
       n+=bay*(vec3(.036,.14,.44)*.723*(.38+.85*city)+vec3(.24,.47,1.)*(.37*exp(-moon*11.)+.3*exp(-moon*47.)));}
     return mix(n,vec3(.93,.955,1.)+vec3(.10)*pow(m,10.),J);}`;
 
@@ -266,21 +201,18 @@
   const prog = (v, f) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([k, s]) => { const h = gl.createShader(k); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     const u = {}, a = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[n] = gl.getUniformLocation(p, n); } for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) { const n = gl.getActiveAttrib(p, i).name; a[n] = gl.getAttribLocation(p, n); } return { p, u, a }; };
   const SV = `${COM}${REL}attribute vec2 g;uniform mat4 VP;uniform float Y,Ev;varying vec3 w;varying float om0;void main(){float az=Y+g.x*Ev;vec2 p=C.xz+vec2(sin(az),-cos(az))*g.y;float h=sol(p);w=vec3(p.x,max(h,0.),p.y);float o=1.,t=.9;for(int i=0;i<9;i++){vec3 q=vec3(p.x,h+.25,p.y)+L*t;o=min(o,1.+(q.y-sol(q.xz))*3.2/t);t*=1.55;}om0=smoothstep(.0,1.,o);gl_Position=VP*vec4(w,1.);}`;
-  const SF = `${COM}${REL}${REL3}varying vec3 w;varying float om0;uniform sampler2D water,tx,noiseMap;uniform float start,vent;uniform vec4 plume,pointe;uniform vec3 screen;uniform vec4 N;uniform float NK,F,P,om1;uniform vec3 O;uniform vec4 ob[${NO}],oc[${NO}],lu[4];
-  /* Une pointe de lumière écrit : la texture garde, en vert, l'instant où chaque trait est tracé (0 = déjà écrit).
-     plume : instant de la pointe, chaleur du trait, douceur du bord, refroidissement. vent : le message s'envole. */
-  float braise;
+  const SF = `${COM}${REL}${REL3}varying vec3 w;varying float om0;uniform sampler2D water,tx,noiseMap;uniform float start;uniform vec4 pointe;uniform vec3 screen;uniform vec4 N;uniform float NK,F,P,lq;uniform vec3 O;uniform vec4 ob[${NO}],oc[${NO}],lu[4];
+  /* ce qui creuse le sable, vu de dessus : en rouge la profondeur, en bleu l'ombre des lettres debout */
+  float plein;
   float txt(vec2 p){
-    vec2 q=(p-N.xy)/N.zw+.5;braise=0.;
+    vec2 q=(p-N.xy)/N.zw+.5;plein=0.;
     /* la valeur s'éteint avant le bord du cadre : la carte graphique s'y trompe de niveau, et des pointillés apparaissaient */
     if(abs(q.x-.5)>.499||abs(q.y-.5)>.499)return 0.;
     vec2 bo=1.-smoothstep(vec2(.478),vec2(.498),abs(q-.5));vec2 m=texture2D(tx,q).rg;float v=max(m.r-.03,0.)*1.03*bo.x*bo.y;
     if(v<=0.)return 0.;
-    if(vent>0.)v*=1.-smoothstep(-.03,.06,vent*1.4-.12-q.x+.09*(ha(floor(p*23.))-.5)+.03*sin(q.y*17.));
-    if(plume.y>0.){float g=(ha(floor(p*29.))-.5)*plume.z,a=plume.x-m.g;v*=smoothstep(-.5*plume.z,plume.z,a+g);braise=smoothstep(.0,.3,v)*step(.3,m.g)*exp(-max(a,0.)*plume.w)*plume.y;}
-    return v*NK;
+    plein=v;return v*NK;
   }
-  float passage(vec2 p){return smoothstep(.20,.37,abs(p.y-N.y)/N.w);}
+  float passage(vec2 p){return 1.-NK*(1.-smoothstep(.20,.37,abs(p.y-N.y)/N.w));}
   float pas(vec2 p){
     float i=floor(p.y/1.74),side=mod(i,2.)*2.-1.;
     float dx=p.x-chemin(p.y)-2.22-.3*sin(p.y*.23);
@@ -320,23 +252,10 @@
       }
       float ripple=.5+.5*sin(26.*p.y+1.6*sin(p.x*1.8)+T*1.8);
       c+=vec3(.045,.15,.31)*pow(ripple,6.)*(.24+.18*n1+.16*n2)*f;
-      if(p.y< -110. && p.y> -375.){
-        float dist=abs(p.x-chemin(p.y)-.4*sin(p.y*.43+T*.32)+n2*.044);
-        c+=vec3(.11,.35,1.)*(exp(-dist*8.)+.3*exp(-dist*.8));
-      }
-      if(p.y> -375.&&p.y< -110.){
-        for(int i=0;i<${NO};i++){
-          vec4 o=ob[i];if(o.w<.1)continue;
-          vec2 r=(p-o.xy)/o.z;r.y*=2.55;
-          float radius=length(r);
-          float ring=pow(.5+.5*cos(radius*21.-T*2.+.22*n2),7.);
-          c+=vec3(.11,.38,.9)*(.20+.35*ring)*exp(-abs(radius-1.)*1.85);
-        }
-      }
       float ec=smoothstep(-.50,.02,hc),m=sin(hc*22.+T*1.1+sin(p.y*.22)*1.6);c+=mix(vec3(.42,.52,.72),vec3(.55),J)*ec*smoothstep(.35,1.,m)*(.7+.3*n2);
     }else{
       float near=1.-smoothstep(8.,46.,d),nn=1.-smoothstep(60.,130.,d);
-      float a=haut(p,hc,nn),feu=braise;vec3 n=vec3(a-haut(p+vec2(e,0.),rel.y,nn),e,a-haut(p+vec2(0.,e),rel.z,nn))*2.;
+      float a=haut(p,hc,nn),eau=plein;vec3 n=vec3(a-haut(p+vec2(e,0.),rel.y,nn),e,a-haut(p+vec2(0.,e),rel.z,nn))*2.;
       // Différentes échelles de sable, dans les coordonnées du monde.
       vec2 uv=p*mat2(.87,-.49,.49,.87);
       vec3 cloud=texture2D(noiseMap,uv/84.).rgb-.5;
@@ -349,18 +268,21 @@
       n.xz+=(grain.rb*.39+fleck.rb*.21+cloud.rb*.09)*e*(1.-smoothstep(10.,52.,d));n=normalize(n);
       float df=max(dot(n,L),0.),om=om0;
       if(ob[0].w>0.)for(int i=0;i<${NO};i++){vec4 o=ob[i],k=oc[i];if(o.w<=0.)break;vec2 v=o.xy-p,m=vec2(-k.y,k.x);float D=dot(L.xz,m),t=dot(v,m)/D;if(t<=0.)continue;vec2 h=p+L.xz*t;float x=abs(dot(h-o.xy,k.xy)),y=w.y+L.y*t-k.z,s=.05+t*.035;om*=1.-(1.-smoothstep(o.z-s,o.z+s,x))*(1.-smoothstep(o.w-s,o.w+s,y))*.93;}
+      if(NK>.01){vec2 q=(p-N.xy)/N.zw+.5;if(abs(q.x-.5)<.499&&abs(q.y-.5)<.499)om*=1.-.88*NK*texture2D(tx,q).b;}
       float rim=pow(1.-max(dot(n,E),0.),3.);
       float lu2=pow(df,1.12)*om;vec3 nuit=vec3(.0075,.0125,.031)*(.55+1.1*n.y)+mix(vec3(.74,.90,1.35),vec3(1.30,1.36,1.46),lu2)*lu2*1.02+vec3(.05,.10,.26)*rim*.6;nuit=nuit/(1.+nuit*.32);
       vec3 clair=mix(vec3(.60,.665,.80),vec3(.985,.988,1.),clamp(pow(df,.62)*1.25,0.,1.)*mix(.35,1.,om));c=mix(nuit,clair,J);
       c*=1.+near*(grain.g*.21+fleck.b*.12+cloud.g*.14);
       float et=step(.9972,ha(floor(p*34.)))*(1.-smoothstep(4.,30.,d));c+=et*df*om*mix(vec3(.8,.9,1.2),vec3(.2),J)*(.5+.5*sin(T*2.+g*40.));
       if(lu[0].w>0.)for(int i=0;i<4;i++){vec4 l=lu[i];if(l.w<=0.)break;vec2 v=l.xy-p;float r2=dot(v,v);c+=vec3(.42,.55,1.)*l.w*(.55+.45*g2)/(1.+r2/(l.z*l.z)*3.2)*max(n.y,0.)*mix(1.,.10,J);}
-      if(om1>0.){float a=p.y-om1;c*=1.-.62*exp(-max(a,-a*2.)*.75)*(1.-smoothstep(.40,.47,abs(p.x-N.x)/N.z))*smoothstep(.10,.30,start)*(1.-smoothstep(.5,.62,start));}   /* l'ombre au pied des lettres dressées */
-      /* le trait encore chaud, et la pointe qui éclaire les bords du sable */
-      if(feu>.004)c=mix(c+feu*(.55+.45*g2)*mix(vec3(.05,.21,.92),vec3(.62,.84,1.25),feu*feu*feu),mix(vec3(.10,.34,.95),vec3(.45,.66,1.),feu*feu),J*min(1.,feu*1.4));
+      /* le sillon : une lumière bleue, liquide, qui déborde un peu sur le sable */
+      if(lq>.01){vec2 q=(p-N.xy)/N.zw+.5;if(abs(q.x-.5)<.499&&abs(q.y-.5)<.499){vec2 m=texture2D(tx,q,4.5).rg;
+        float o1=sin(p.x*3.1+T*1.5+2.*sin(p.y*2.3-T*.9))*.5+.5,o2=pow(.5+.5*sin(p.x*5.3-T*1.1+3.*sin(p.y*3.7+T*.7)),5.),s=smoothstep(.42,.66,eau),rive=smoothstep(.30,.50,eau)*(1.-smoothstep(.58,.80,eau));
+        vec3 l=mix(vec3(.03,.16,.80)+vec3(.05,.22,.62)*o1+vec3(.40,.62,.95)*o2*.55,vec3(.05,.27,.92)+vec3(.12,.25,.08)*o1+vec3(.40,.38,.05)*o2,J);
+        c=mix(c,l+mix(vec3(.55,.78,1.25),vec3(.30,.40,.10),J)*rive*.75,max(s,rive*.8)*lq);c+=mix(vec3(.05,.21,.85),vec3(-.16,-.10,.02),J)*m.r*(1.-s)*lq*(.75+.25*o1);}}
       if(pointe.z>0.){vec2 v=pointe.xy-p;float r2=dot(v,v),k=max(dot(n,normalize(vec3(v.x,.85,v.y))),0.);
         c+=pointe.z*(vec3(.16,.42,1.15)*k*k*1.5/(1.+r2*.42)*(1.-.62*J)+vec3(.75,.92,1.2)*exp(-r2*26.)*(1.-J));
-        if(pointe.w>0.)c=mix(c,mix(vec3(.62,.84,1.25),vec3(.08,.32,.95),J),pointe.z*exp(-pow(v.x*9.,2.))*(1.-smoothstep(pointe.w*.8,pointe.w,abs(v.y))));}
+}
       /* le fil bleu : il part du nom, une fois écrit */
       float route=smoothstep(-675.,-644.,p.y)*(1.-smoothstep(-600.,-583.,p.y));
       if(abs(piste)<10.){float thread=piste-(.28*sin(p.y*.32+T*.25)+.18*sin(p.y*.64-T*.12))*(1.-route);
@@ -379,21 +301,10 @@
   const GV = `${COM}${REL}attribute vec4 g;uniform mat4 VP;uniform float X,B;uniform vec4 Q,Z;varying float al,te;void main(){vec3 w;float gros=1.+g.z;te=0.;
     if(B<.5){vec2 b=vec2(74.,74.),s=g.xy*b+vec2(-6.2,3.1)*(T*(.55+g.z*.8)+X);vec2 p=C.xz+mod(s-C.xz,b)-b*.5;p.y-=26.;float h=sol(p);float k=fract(g.w+T*.12);w=vec3(p.x,max(h,0.)+.05+g.z*g.z*2.6*sin(k*3.14159),p.y);al=step(.03,h)*sin(k*3.14159)*(.16+.5*g.z*g.z);}
     else if(B<1.5){float k=fract(g.w+T*(.25+.3*g.x)),a=g.y*6.2832;vec2 o=vec2(cos(a),sin(a))*Q.z*(.25+.95*g.x);w=vec3(Q.x+o.x,0.,Q.y+o.y);w.y=sol(w.xz)+Q.w*(1.-k*k)*g.z;w.xz+=vec2(-1.6,.8)*k*g.x;al=Z.x*(1.-k)*.9;}
-    else if(B<2.5){ /* l'entrée : un tourbillon apporte le sable, grain par grain, jusqu'à sa place dans les lettres dressées ; à la chute, il jaillit.
-        g = place dans le nom, ordre d'arrivée, hasard ; Z = temps, taille, pied des lettres, inclinaison */
-      float r1=fract(g.w*7.13+g.x*3.),r2=fract(g.w*13.7+g.y*5.),k=clamp((Z.x-.01-g.z*.20-r1*.05)/.20,0.,1.);k=k*k*(3.-2.*k);
-      float s=(Z.z-g.y)*Q.w,o=max(Z.x-.62,0.)*2.7,a=g.w*6.2832+(1.-k)*(5.+3.*r1)+T*.25*(1.-k);
-      vec3 but=vec3(Q.x+(g.x-.5)*Q.z,s*sin(Z.w)+.05,Q.y+(Z.z-.5)*Q.w-s*cos(Z.w));
-      vec2 v=vec2(cos(g.w*41.),sin(g.w*41.))*(.4+2.6*r1);but.xz+=v*o;but.y+=o*(1.6+5.2*r2)-o*o*6.;
-      float loin=(1.-k)*(7.+17.*r1);w=vec3(mix(Q.x,but.x,k)+cos(a)*loin,mix(.3+15.*r2*r2*(.35+.65*r1),but.y,k),mix(Q.y,but.z,k)+sin(a)*loin*.62);
-      w.y+=max(sol(w.xz),0.);al=smoothstep(0.,.035,Z.x-g.z*.10)*mix(.95,.20,k*(1.-step(.0001,o)))*(o>0.?1.-smoothstep(.12,.95,o):1.);te=mix(.8,.3,k)+step(.0001,o)*.35;gros=.85+r2*1.1;}
     else if(B<3.5){ /* le message s'envole : g = place dans le texte, deux hasards */
       float a=max(0.,Z.x*1.4-.12-g.x)*Z.z*(.75+.5*g.z);vec2 p=Q.xy+(g.xy-.5)*Q.zw;float h=sol(p);
       p+=vec2(sin(a*2.6+g.w*6.28)*a*.55+a*1.1,-a*a*3.2-a*.6*g.w);w=vec3(p.x,h+.08+a*a*(1.1+1.5*g.z)+sin(a*3.+g.w*9.)*.22*a,p.y);
       al=step(.001,a)*(1.-smoothstep(1.1,2.5,a))*.95;te=smoothstep(.1,1.2,a);gros=.8+g.w*.9;}
-    else if(B<4.5){ /* la requête : un filet de sable lumineux d'une couche à l'autre */
-      float a=Z.z-g.x,r=.05+.34*g.z*g.z*smoothstep(0.,.5,abs(a));w=vec3(Q.x+cos(g.y*6.2832)*r,mix(Q.z,Q.w,g.x)+(g.w-.5)*.16,Q.y+sin(g.y*6.2832)*r);
-      al=Z.x*step(0.,a)*exp(-a*5.5);te=1.;gros=.7+g.w*.9;}
     else if(B<5.5){w=Q.xyz;al=Z.x;te=2.;} /* une étoile */
     else{w=vec3(Q.x+(g.x-.5)*Q.z,Q.y-(g.y-.5)*Q.w,Z.w);al=Z.x*step(g.z,Z.z);te=1.;} /* les traits de la constellation */
     gl_Position=VP*vec4(w,1.);gl_PointSize=B>4.5?(B>5.5?Z.y:Z.y*Q.w):min(Z.y*gros*26./gl_Position.w,Z.y*4.);}`;
@@ -401,20 +312,84 @@
   /* appareils et blocs : même maillage et même lumière que js/volume.js */
   const OV = `attribute vec3 p,q;attribute vec2 a;attribute float b;varying vec3 n,e;varying vec2 u;varying float m;varying float hy;uniform mat4 VP;uniform mat3 R,W;uniform vec3 T,C;uniform float S,flip;void main(){vec3 w=R*(p*S)+T;n=W*(R*q);e=W*(C-w);u=a;m=b;hy=w.y;w.y*=flip;gl_Position=VP*vec4(w,1.);}`;
   const OF = VOL.FS.replace('varying float m;', 'varying float m;varying float hy;uniform float G,Hs,Jr;').replace('gl_FragColor=vec4(c*K,K);', 'if(m>1.5&&m<2.5)c=texture2D(t,u).rgb*mix(.90,1.,Jr)*Hs+c*.10;c+=vec3(.12,.34,1.)*G*(m<.5?.95:m>2.5?.22:.10);gl_FragColor=vec4(c,1.);');
-  /* SEYID debout dans le désert : des tranches du même texte, du dos vers la face. g = place, rang de la tranche (0 au dos, 1 en face).
-     Q = cadre du nom ; Z = avancée de la construction, pied des lettres, inclinaison (debout, puis couché), épaisseur.
-     R = morceau de l'image à dresser (tout le nom, ou une seule lettre) ; E = enfoncement dans le sable, chaleur. */
-  const LV = `${COM}${REL}attribute vec3 g;uniform mat4 VP;uniform vec4 Q,Z,R;uniform vec2 E;varying vec3 u;void main(){u=vec3(R.xy+g.xy*R.zw,g.z);float s=(Z.y-u.y)*Q.w,m=(g.z-1.)*Z.w;vec3 w=vec3(Q.x+(u.x-.5)*Q.z,s*sin(Z.z)+m*cos(Z.z)-E.x,Q.y+(Z.y-.5)*Q.w-s*cos(Z.z)+m*sin(Z.z));w.y+=sol(w.xz)+.03;gl_Position=VP*vec4(w,1.);}`;
-  const LF = `${COM}uniform sampler2D tx;uniform vec4 Z;uniform vec2 E;varying vec3 u;void main(){float r=texture2D(tx,u.xy).r,f=smoothstep(.36,.58,r);if(f<.01)discard;
-    float h=clamp((Z.y-u.y)/.50,0.,1.),b=ha(floor(u.xy*vec2(420.,210.))+floor(u.z*31.)*3.7),l=Z.x*1.5-h-.18*u.x-.16*b;if(l<0.)discard;
-    float g1=ha(floor(u.xy*vec2(900.,450.))),chaud=max(1.-smoothstep(0.,.16,l),E.y);vec3 c;
-    if(u.z>.99){vec2 e=vec2(.0035,.007);vec2 t=vec2(texture2D(tx,u.xy-vec2(e.x,0.)).r-texture2D(tx,u.xy+vec2(e.x,0.)).r,texture2D(tx,u.xy+vec2(0.,e.y)).r-texture2D(tx,u.xy-vec2(0.,e.y)).r);
-      vec3 n=normalize(vec3(t*2.4,1.));float d=max(dot(n,normalize(vec3(-.55,.62,.62))),0.);
-      c=mix(mix(vec3(.05,.085,.22),vec3(.92,1.02,1.28),d*d),mix(vec3(.52,.62,.84),vec3(.97,.98,1.),d),J)*(.86+.28*g1)*(.80+.20*(1.-h*.5));}
-    else c=mix(vec3(.035,.06,.16)+vec3(.05,.13,.42)*u.z*u.z,vec3(.40,.50,.74)+.16*u.z,J)*(.8+.4*g1);
-    c=mix(c,mix(vec3(.55,.80,1.35),vec3(.10,.34,.95),J),chaud*.85);gl_FragColor=vec4(c*f,f);}`;
-  let Sb, Ci, Gr, Ob, Lt;
-  try { Sb = prog(SV, SF); Ci = prog(CV, CF); Gr = prog(GV, GF); Ob = prog(OV, OF); Lt = prog(LV, LF); } catch (e) { console.warn('desert', e.message); return plat(); }
+  /* les pixels de l'ouverture. a = place dans le nom, b = place dans la photo (négatif : le pixel n'y sert pas), r = hasard.
+     K = avancée nom → visage, départ de la vague, sortie du sable ; P = pointeur, force, présence ; Z = départ du décor, mouvement, regard */
+  const pxV = `precision highp float;attribute vec3 c,n,r;attribute vec2 a,b;uniform mat4 VP;uniform vec4 N,F,S,K,P,Z;uniform float T;varying vec4 uv,v;varying vec3 no;varying vec2 q;
+    void main(){float pa=step(0.,a.x),pb=step(0.,b.x);vec2 ua=vec2(a.x<0.?-1.-a.x:a.x,a.y),ub=vec2(b.x<0.?-1.-b.x:b.x,b.y);
+      vec3 A=vec3(N.x+(ua.x-.5)*N.w,N.y+(.5-ua.y)*N.w*.25,N.z),B=vec3(F.x+(ub.x-.5)*F.w,F.y+(.5-ub.y)*F.w,F.z);
+      float d=clamp(length(mix(A,B,.5).xy-K.yz)/N.w*.72+r.x*.22,0.,1.),k=clamp(K.x*1.55-.55*d,0.,1.),e=k*k*(3.-2.*k),vo=4.*k*(1.-k),sg=r.y>.5?1.:-1.,phi=r.z*6.283+k*3.4;
+      vec3 p=mix(A,B,e)+vec3(cos(phi)*(.3+r.x*1.4),sin(phi)*(.3+r.y*1.1)+.8,1.5+r.x*3.2)*vo;float yaw=e*6.2832*sg+vo*(r.x-.5)*1.6,pit=vo*(r.z-.5)*3.4,s=mix(S.x*pa,S.y*pb,e)+vo*min(S.x,S.y)*.22*max(pa,pb),vol=vo;
+      float i=clamp(K.w*1.9-.9*(ua.x*.62+r.x*.38),0.,1.),ie=1.-pow(1.-i,3.),iv=4.*ie*(1.-ie);
+      p=mix(vec3(A.x+(r.y-.5)*11.-2.,-.25,A.z+(r.z-.25)*13.),p,ie)+vec3(sin(r.z*6.3)*1.6,1.6+r.y*2.2,0.)*iv;yaw+=(1.-ie)*7.*sg;pit+=(1.-ie)*3.*(r.x-.5);s*=smoothstep(0.,.12,i)*(1.-.35*iv);vol=max(vol,1.-smoothstep(.93,1.,ie));
+      float bas=smoothstep(.79,1.0,ub.y)*smoothstep(.86,1.,e)*Z.y,tb=fract(T*.085+r.y);if(r.x<bas*.92){p+=vec3((r.z-.5)*3.2*tb+sin(tb*7.+r.z*6.)*.18,-tb*tb*3.4-tb*.5,tb*(1.+2.*r.z));s*=(1.-tb)*.92;yaw+=tb*6.*sg;pit+=tb*3.;vol=max(vol,smoothstep(0.,.1,tb));}
+      vec2 w=p.xy-P.xy;float t=exp(-dot(w,w)/2.6)*P.z*(1.-vol);p.z+=t*(1.0+.5*r.x);yaw+=w.x*t*.34;pit-=w.y*t*.34;p.z+=mix(.032,.013,e)*sin(T*.9+r.y*40.)*Z.y;
+      p+=vec3((r.x-.25)*15.,(r.y-.25)*9.,(r.z-.1)*13.)*Z.x;yaw+=Z.x*(3.+r.y*6.)*sg;pit+=Z.x*r.x*4.;s*=(1.-Z.x*.75)*P.w;vol=max(vol,smoothstep(.0,.05,Z.x));
+      vec3 l=c*s*1.008;float cy=cos(yaw),sy=sin(yaw),cp=cos(pit),sp=sin(pit);l=vec3(l.x,l.y*cp-l.z*sp,l.y*sp+l.z*cp);l=vec3(l.x*cy+l.z*sy,l.y,l.z*cy-l.x*sy);vec3 m=vec3(n.x,n.y*cp-n.z*sp,n.y*sp+n.z*cp);no=vec3(m.x*cy+m.z*sy,m.y,m.z*cy-m.x*sy);
+      uv=vec4(ua+vec2(c.x,-c.y*4.)*S.z,ub+vec2(c.x,-c.y)*S.w);v=vec4(e,smoothstep(.0,.10,vol),step(.5,n.z),t);q=n.z*n.z>.5?c.xy:n.x*n.x>.5?c.zy:c.xz;gl_Position=VP*vec4(p+l,1.);}`;
+  const pxF = `precision highp float;uniform sampler2D tn,tp;uniform vec4 Z;uniform float J,T;varying vec4 uv,v;varying vec3 no;varying vec2 q;
+    vec3 peau(float x){float L=pow(x,1.12);return mix(mix(vec3(.010,.020,.058),vec3(1.,1.04,1.09),L)+vec3(-.030,.004,.030)*(1.-abs(L*2.-1.)),vec3(x)*vec3(.97,1.,1.06)+vec3(0.,.012,.05),J);}
+    void main(){
+      float sd=texture2D(tn,uv.xy).r-.5,mA=smoothstep(-.012,.022,sd);vec4 P=texture2D(tp,uv.zw);float en=step(.5,v.x),f=max(mix(mA,P.a,en),v.y);if(f<.02)discard;
+      /* dans les lettres : le regard, à travers une fenêtre qui bouge un peu avec le visiteur */
+      vec2 w=vec2(.482,.464)+(uv.xy-.5)*vec2(.757,.189)+Z.zw;vec4 R=texture2D(tp,w);float bA=(1.-smoothstep(.0,.045,sd))*step(-.02,sd);
+      vec3 g=mix(mix(vec3(.96,.99,1.10),vec3(.26,.56,1.30),smoothstep(.22,.86,uv.y)),mix(vec3(.03,.10,.34),vec3(.10,.38,1.),smoothstep(.20,.86,uv.y)),J),a=mix(g,peau(R.r)*mix(1.12,1.,J),R.a)+mix(vec3(.24,.44,.85),vec3(.0,.10,.42),J)*bA*(.35+.65*R.a);
+      float d=(3.-texture2D(tp,uv.zw+vec2(-.005,-.003)).a-texture2D(tp,uv.zw+vec2(-.011,-.006)).a-texture2D(tp,uv.zw+vec2(-.019,-.010)).a)/3.,h=1.-texture2D(tp,uv.zw+vec2(.006,-.005)).a,r=clamp(d+h*.34,0.,1.);
+      vec3 c=mix(a,mix(peau(P.r),g,(1.-P.a)*v.y)+mix(vec3(.20,.48,1.15),vec3(.05,.16,.5),J)*r*P.a*mix(.62,.35,J)*(.35+.65*smoothstep(0.,.5,r)),smoothstep(.48,.92,v.x));
+      float b=smoothstep(.36,.5,max(abs(q.x),abs(q.y))),lum=.62+.38*clamp(dot(no,normalize(vec3(-.45,.55,.7))),0.,1.);
+      vec3 cote=mix(vec3(.02,.07,.30),vec3(.16,.40,.96),J)*lum+mix(vec3(.16,.44,1.25),vec3(.30,.55,1.),J)*(b*.8+.25*max(no.y,0.));
+      c=mix(cote,c*mix(1.,.55+.6*lum,v.y)+mix(vec3(.12,.32,.95),vec3(.05,.16,.5),J)*b*(v.y*.75+v.w*.35)+vec3(.10,.18,.34)*v.w*(1.-J),v.z);gl_FragColor=vec4(c,1.)*f;}`;
+  /* le code du monument. cur = ligne, place dans la ligne, chaleur, présence ; bat = le curseur qui clignote */
+  const DV = `precision highp float;attribute vec3 g;uniform mat4 VP;uniform vec4 Q;uniform float mirror,Z;varying vec3 u;void main(){vec2 s=g.z<0.?vec2(1.42,1.6):vec2(1.);u=vec3((g.xy-.5)*s+.5,g.z);gl_Position=VP*vec4(Q.x+(u.x-.5)*Q.z,mirror*(Q.y+(.5-u.y)*Q.w),Z+(g.z<0.?-1.6:(g.z-1.)*.62),1.);}`;
+  const DF = `precision highp float;uniform sampler2D tx;uniform vec4 cur;uniform float J,bat;varying vec3 u;
+    float vu(vec2 p,float l,float d){return l<cur.x-.5?1.:l>cur.x+.5?0.:1.-smoothstep(cur.y-d,cur.y+d,p.x);}
+    void main(){float l=floor(u.y*6.),in1=step(abs(u.x-.5),.5)*step(abs(u.y-.5),.5);
+      if(u.z<0.){vec2 d=abs(u.xy-.5)*2.;float a=(1.-smoothstep(.72,1.42,d.x))*(1.-smoothstep(.62,1.6,d.y))*cur.w*.74;vec3 b=texture2D(tx,clamp(u.xy,.01,.99),4.).rgb;float h=max(b.r,max(b.g,b.b))*in1*vu(u.xy,l,.06);
+        gl_FragColor=vec4(mix(vec3(.007,.017,.052),vec3(.90,.94,1.),J)*a+vec3(.05,.22,.80)*h*.85*(1.-J)*cur.w,a);return;}
+      vec3 t=texture2D(tx,u.xy).rgb;float f=smoothstep(.34,.62,max(t.r,max(t.g,t.b)))*vu(u.xy,l,.004),fy=fract(u.y*6.),chaud=l>cur.x-.5&&l<cur.x+.5?exp(-max(cur.y-u.x,0.)*13.)*cur.z:0.;
+      float k=step(abs(l-cur.x),.5)*step(cur.y+.010,u.x)*step(u.x,cur.y+.046)*step(.10,fy)*step(fy,.88)*bat;
+      vec3 n=t.g>t.r&&t.g>t.b?vec3(.27,.62,1.28):t.b>t.r?vec3(.40,.50,.74):vec3(.93,.97,1.10),j=t.g>t.r&&t.g>t.b?vec3(.05,.30,.88):t.b>t.r?vec3(.36,.43,.58):vec3(.03,.06,.16);
+      vec3 c=u.z>.99?mix(n,j,J):mix(vec3(.012,.035,.13)+vec3(.04,.14,.46)*u.z,vec3(.50,.60,.80),J);c=mix(c,mix(vec3(1.05,1.15,1.3),vec3(.10,.38,1.),J),chaud*(u.z>.99?.9:.5));
+      f=max(f,k);if(k>0.)c=mix(vec3(.62,.84,1.30),vec3(.06,.32,.95),J)*(u.z>.99?1.:.5);gl_FragColor=vec4(c,1.)*f*cur.w;}`;
+  /* les traits de lumière du parcours */
+  const IV = `precision highp float;attribute vec3 p;attribute vec4 k;uniform mat4 VP;varying vec4 v;varying float pres;void main(){v=k;gl_Position=VP*vec4(p,1.);pres=smoothstep(8.,14.5,gl_Position.w);}`;
+  const IF = `precision highp float;uniform float J,T;uniform vec2 A;varying vec4 v;varying float pres;void main(){float n=floor(v.w+.5),a=A.x*pres*(1.-smoothstep(A.y-.012,A.y,v.z));
+    if(n>2.5){gl_FragColor=vec4(mix(vec3(.03,.12,.46),vec3(.42,.60,1.),J)*a*.62,a*mix(.42,.62,J));return;}
+    float d=length(v.xy),c=1.-smoothstep(.12,.22,d),h=exp(-d*d*6.)*(1.-smoothstep(.65,1.,d));
+    if(n>.5&&n<1.5)a*=step(0.,sin(T*4.2));if(n>1.5)a*=.22+.78*pow(.5+.5*sin(T*2.8-v.z*46.),2.);
+    float t=exp(-pow((v.z-A.y)*30.,2.))*step(A.y,.999),f=min(1.,c+(.36+t)*h);
+    vec3 b=mix(mix(vec3(.10,.36,1.3),vec3(.90,.97,1.2),c*.88),mix(vec3(.10,.34,.95),vec3(.02,.18,.78),c),J);gl_FragColor=vec4(b*f*a,a*mix(c*.9,f*.95,J));}`;
+  /* les lettres debout : des couches empilées, du bleu nuit au blanc. U = place dans l'image, P = pied et taille, B = largeur, bas, haut, épaisseur, R = rotation, bascule, chaleur */
+  const EV = `precision highp float;attribute vec3 g;uniform mat4 VP;uniform vec4 U,P,B,R;varying vec3 u;varying vec2 w;void main(){u=vec3(mix(U.x,U.z,g.x),mix(U.w,U.y,g.y),g.z);w=vec2(g.x,g.y);
+    vec3 p=vec3(mix(-B.x,B.x,g.x),mix(B.y,B.z,g.y),(g.z-.5)*B.w);float c=cos(R.z),s=sin(R.z);p.xy=vec2(p.x*c-p.y*s,p.x*s+p.y*c);p.xz=vec2(p.x*R.x+p.z*R.y,p.z*R.x-p.x*R.y);gl_Position=VP*vec4(p*P.w+P.xyz,1.);}`;
+  const EF = `precision highp float;uniform sampler2D tx;uniform float J,A,T;uniform vec4 R;varying vec3 u;varying vec2 w;void main(){float a=smoothstep(.36,.62,texture2D(tx,u.xy).r)*A;if(a<.004)discard;
+    float y=clamp(w.y*1.25-.25,0.,1.),f=step(.99,u.z),r=smoothstep(.0,.10,fract(w.x*.55+w.y*.38-T*.10))*(1.-smoothstep(.10,.24,fract(w.x*.55+w.y*.38-T*.10)));
+    vec3 n=f>.5?mix(vec3(.16,.44,1.22),vec3(.97,.99,1.10),smoothstep(-.05,.62,y))+vec3(.30,.40,.42)*r:mix(vec3(.010,.030,.13),vec3(.06,.26,.98),u.z*u.z);
+    vec3 j=f>.5?mix(vec3(.08,.36,.98),vec3(.02,.05,.17),smoothstep(-.05,.60,y))+vec3(.10,.22,.42)*r:mix(vec3(.30,.44,.82),vec3(.10,.34,.96),u.z);
+    vec3 c=mix(n,j,J);c=mix(c,mix(vec3(1.05,1.14,1.3),vec3(.16,.46,1.1),J),clamp(R.w,0.,1.)*(f>.5?.85:.5));gl_FragColor=vec4(c,1.)*a;}`;
+  /* les bugs : verre noir, bords et pattes de lumière. M = place et taille, D = direction, pas, visé */
+  const BV = `precision highp float;attribute vec3 p,n,q;uniform mat4 VP;uniform vec4 M,D;varying vec3 w,o,l;varying float k;void main(){vec3 a=p;a.x+=sin(D.z+q.y)*.26*q.z;a.y+=max(0.,cos(D.z+q.y))*.20*q.z*q.z;l=p;k=q.x;
+    o=vec3(n.x*D.x-n.z*D.y,n.y,n.x*D.y+n.z*D.x);w=vec3(a.x*D.x-a.z*D.y,a.y,a.x*D.y+a.z*D.x)*M.w+M.xyz;gl_Position=VP*vec4(w,1.);}`;
+  const BF = `precision highp float;uniform float J,T;uniform vec3 C;uniform vec4 D;varying vec3 w,o,l;varying float k;void main(){vec3 v=normalize(C-w),n=normalize(o);
+    if(k>.5){gl_FragColor=vec4(mix(mix(vec3(.30,.58,1.25),vec3(.86,.95,1.2),.35+.5*D.w),mix(vec3(.05,.22,.72),vec3(.02,.12,.5),.5),J)*(.72+.28*n.y),1.);return;}
+    float f=pow(1.-max(dot(n,v),0.),2.4),s=pow(max(dot(reflect(-v,n),normalize(vec3(-.6,.62,-.5))),0.),42.),e=step(l.x,.62);
+    float couture=e*(1.-smoothstep(.016,.034,abs(l.z))),raie=e*(1.-smoothstep(.012,.030,abs(abs(l.z)-.40*sqrt(max(0.,1.-pow((l.x+.28)/1.22,2.))))))*.55;
+    vec2 g=vec2((l.x+.95)/.30,(abs(l.z)-.22)/.07);float r=floor(g.x),led=e*step(-.6,g.x)*step(g.x,4.)*(1.-smoothstep(.5,.9,length(vec2((fract(g.x)-.5)*4.2,g.y))))*(.3+.7*step(0.,sin(T*2.6-r*1.1+step(0.,l.z)*1.6)));
+    vec3 c=mix(vec3(.006,.012,.034)+vec3(.02,.05,.15)*max(n.y,0.),vec3(.03,.05,.12)+vec3(.05,.08,.18)*max(n.y,0.),J);
+    c+=vec3(.12,.40,1.15)*f*(.9+.8*D.w)+vec3(.75,.86,1.)*s*.9+(vec3(.18,.48,1.25)*(couture+raie)+vec3(.62,.84,1.25)*led)*(1.+D.w);gl_FragColor=vec4(c,1.);}`;
+  const TV = `precision highp float;attribute vec3 p;attribute vec4 k;uniform mat4 VP;varying vec4 v;void main(){v=k;gl_Position=VP*vec4(p,1.);}`;
+  const TF = `precision highp float;uniform float J;varying vec4 v;void main(){float a,h;if(v.w>.5){float r=dot(v.xy,v.xy);h=exp(-r*16.);a=(h*1.5+.38*exp(-r*4.))*(1.-smoothstep(.6,1.,r));}else{h=v.y*v.y*v.y;a=v.y*v.y*(1.-v.x*v.x);}
+    a=min(a*v.z,1.);gl_FragColor=vec4(mix(mix(vec3(.13,.42,1.25),vec3(.92,.98,1.2),h),vec3(.05,.28,.92),J)*a,a*J);}`;
+  /* les étages du Full-Stack : verre noir, lumière dans les bords. q = matière (0 face, 1 tranche, 2 écran, 3 serveur, 4 base), puis place */
+  const HV = `precision highp float;attribute vec3 p,n,q;uniform mat4 VP;uniform vec4 M,D;varying vec3 w,o,k;void main(){k=q;o=vec3(n.x*D.x+n.z*D.y,n.y,n.z*D.x-n.x*D.y);w=vec3(p.x*D.x+p.z*D.y,p.y,p.z*D.x-p.x*D.y)+M.xyz;gl_Position=VP*vec4(w,1.);}`;
+  const HF = `precision highp float;uniform float J,T;uniform vec3 C;uniform vec4 D;varying vec3 w,o,k;float h1(vec2 p){return fract(sin(dot(p,vec2(41.7,289.1)))*43758.5);}
+    void main(){vec3 v=normalize(C-w),n=normalize(o);float G=D.z,f=pow(1.-max(dot(n,v),0.),3.),s=pow(max(dot(reflect(-v,n),normalize(vec3(-.6,.62,-.5))),0.),24.);vec3 c=mix(vec3(.008,.018,.055)+vec3(.02,.06,.19)*max(n.y,0.)+vec3(.01,.03,.10)*max(n.z,0.),vec3(.62,.71,.90)+vec3(.30,.24,.10)*max(n.y,0.)+vec3(.12,.12,.08)*max(n.z,0.),J),l=mix(vec3(.42,.70,1.30),vec3(.06,.30,.92),J);
+      if(k.x<.5)c+=l*smoothstep(.945,.985,k.y)*(.75+G);
+      else if(k.x<1.5)c=l*(.80+.5*G)*(.55+.45*max(n.y,0.)+.25*max(n.z,0.));
+      else if(k.x<3.5){float y=k.z*3.,r=floor(y),a=fract(y);c+=l*(smoothstep(.93,.985,a)+smoothstep(.07,.015,a))*.45;vec2 g=vec2(k.y*2.6,a);float i=floor(g.x),b=(1.-smoothstep(.17,.25,length(vec2(fract(g.x)-.5,(a-.5)*1.05))))*step(.30,h1(vec2(i,r)));float vie=.25+.75*step(.35,fract(h1(vec2(r,i))*7.+T*(.25+.9*h1(vec2(i,r+4.))*(1.+5.*G))));c+=mix(vec3(.70,.88,1.25),vec3(.02,.24,.85)-c,J)*b*vie*(1.+1.4*G);}
+      else{float a=k.z;c+=l*(smoothstep(.86,.95,a)+smoothstep(.14,.05,a))*(.8+.9*G);float u=k.y*.5,q=exp(-pow((fract(u*.31-T*.12)-.5)*9.,2.));c+=l*q*smoothstep(.16,.10,abs(a-.5))*(.35+1.6*G);}
+      c+=mix(vec3(.10,.32,.95)*f*(.8+G)+vec3(.7,.84,1.)*s*.5,vec3(.10,.10,.10)*s,J);gl_FragColor=vec4(c,1.);}`;
+  let Sb, Ci, Gr, Ob, Cd, Tr, Li, Sc, Lt, Et, Px;
+  try { Sb = prog(SV, SF); Ci = prog(CV, CF); Gr = prog(GV, GF); Ob = prog(OV, OF); Cd = prog(DV, DF); Tr = prog(TV, TF); Li = prog(IV, IF); Sc = prog(BV, BF); Lt = prog(EV, EF); Et = prog(HV, HF); Px = prog(pxV, pxF); } catch (e) { console.warn('desert', e.message); return plat(); }
   const vbo = (d, k = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(k, b); gl.bufferData(k, d, gl.STATIC_DRAW); return b; };
 
   /* ---------- maillages ---------- */
@@ -422,18 +397,14 @@
   { let o = 0, q = 0; for (let j = 0; j <= nR; j++) { const r = .3 * Math.pow(1500, j / nR); for (let i = 0; i <= nA; i++) { gr[o++] = i / nA * 2 - 1; gr[o++] = r; } } for (let j = 0; j < nR; j++) for (let i = 0; i < nA; i++) { const a = j * (nA + 1) + i, b = a + nA + 1; ix.set([a, a + 1, b, b, a + 1, b + 1], q); q += 6; } }
   const bSol = vbo(gr), bIx = vbo(ix, gl.ELEMENT_ARRAY_BUFFER), bQ = vbo(new Float32Array([-1, -1, 3, -1, -1, 3])), nG = coarse ? 2200 : 6500, nD = coarse ? 420 : 900;
   let gs = 11; const al = () => { gs = gs * 16807 % 2147483647; return gs / 2147483647; }; const bG = vbo(new Float32Array(Array.from({ length: nG * 4 }, al)));
-  const M = VOL.mesh(), { maker, rr, bevel } = VOL.geo;
-  const bloc = (() => { const g = maker(), o = rr(1, 1.5, .10), e = .02, t = .34; g.wall(o, bevel(t, e), 3); g.face(o, e, t / 2, 1, 2, (x, y) => [x + .5, .5 - y / 1.5]); g.face(o, e, -t / 2, -1, 3); return new Float32Array(g.V); })();
-  const dalle = (() => { const g = maker(), o = rr(1.5, 1, .07), e = .014, t = .075; g.wall(o, bevel(t, e), 3); g.face(o, e, t / 2, 1, 2, (x, y) => [x / 1.5 + .5, .5 - y]); g.face(o, e, -t / 2, -1, 3); return new Float32Array(g.V); })();
+  const { maker, rr, bevel } = VOL.geo;
   const pierreM = (() => { const g = maker(), o = rr(2.7, 1, .11), e = .05, t = .42; g.wall(o, bevel(t, e), 3); g.face(o, e, t / 2, 1, 2, (x, y) => [x / 2.7 + .5, .5 - y]); g.face(o, e, -t / 2, -1, 3); return new Float32Array(g.V); })();
-  const steleM = (() => { const g = maker(), o = rr(1.36, 1, .07), e = .03, t = .17; g.wall(o, bevel(t, e), 3); g.face(o, e, t / 2, 1, 2, (x, y) => [x / 1.36 + .5, .5 - y]); g.face(o, e, -t / 2, -1, 3); return new Float32Array(g.V); })();
-  const mail = { pierre: { b: vbo(pierreM), n: pierreM.length / 9 }, stele: { b: vbo(steleM), n: steleM.length / 9 }, phone: { b: vbo(M.phone), n: M.phone.length / 9, nu: M.phone.nu }, watch: { b: vbo(M.watch), n: M.watch.length / 9 }, bloc: { b: vbo(bloc), n: bloc.length / 9 }, dalle: { b: vbo(dalle), n: dalle.length / 9 } };
+  const mail = { pierre: { b: vbo(pierreM), n: pierreM.length / 9 } };
   /* ---------- textures : captures réelles, noms des services, texte gravé, lumières de la ville ---------- */
-  let refaire = () => {};   /* une capture arrive : l'image fixe (animations réduites) doit être redessinée */
+  let refaire = () => {};   /* une texture change : l'image fixe (animations réduites) doit être redessinée */
   const an = gl.getExtension('EXT_texture_filter_anisotropic'), tex = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([6, 7, 10])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); return t; };
   const pose = (t, c) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE)); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); };
   const toile = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return [c, x]; };
-  const photo = (src, coupe) => { const t = tex(), i = new Image(); i.decoding = 'async'; i.onload = () => { const [c, x] = toile(coupe ? 512 : coarse ? 512 : 1024, coupe ? 512 : coarse ? 1024 : 2048); coupe ? x.drawImage(i, 0, 0, i.naturalHeight * coupe, i.naturalHeight, 0, 0, c.width, c.height) : x.drawImage(i, 0, 0, c.width, c.height); pose(t, c); refaire(); }; t.va = () => { if (!i.src) i.src = src; }; return t; };
   // Bruit périodique, filtré par mipmaps. Aucune image externe.
   const noiseMap=tex();
   {
@@ -444,100 +415,19 @@
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   }
-  const nomme = (n, i) => {
-    const t=tex(),[c,x]=toile(256,512),bg=x.createLinearGradient(0,0,243,499);
-    bg.addColorStop(0,'#2e497c');bg.addColorStop(.45,'#0b1732');bg.addColorStop(1,'#040919');
-    x.fillStyle=bg;x.fillRect(0,0,256,512);
-    x.fillStyle='#9bcaff';x.font='500 24px monospace';x.fillText('0'+(i+1),21,48);
-    x.fillStyle='#fff';x.font='600 39px system-ui';x.fillText(n,19,108,220);
-    for(let row=0;row<4;row++){
-      const y=148+row*52;
-      x.fillStyle='#050c20';x.fillRect(20,y,216,43);
-      x.fillStyle='#78b5ff';x.fillRect(30,y+16,8,9);
-      x.fillStyle='#3662a4';
-      for(let j=0;j<12;j++)x.fillRect(73+j*11,y+10,3,22);
-    }
-    x.fillStyle='#9ac7ff';x.fillRect(23,390,70,4);pose(t,c);return t;
-  };
-  /* Le texte gravé. En rouge : la profondeur (le texte flouté, dont les bords deviennent des pentes). En vert : l'instant où
-     la pointe passe, de .5 à 1 ; 0 pour ce qui était déjà écrit. trace(u) donne la place de la pointe dans l'image, de 0 à 1. */
-  const tT = tex(), [ct, xt] = toile(1024, 512), nE = coarse ? 3200 : 9000, bE = gl.createBuffer();
-  const tranches = coarse ? 12 : 16, bL = (() => { const v = [], X = 20, Y = 6; for (let t = 0; t < tranches; t++) for (let j = 0; j < Y; j++) for (let i = 0; i < X; i++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]]) v.push((i + a) / X, (j + b) / Y, t / (tranches - 1)); return vbo(new Float32Array(v)); })(), nL = tranches * 720;
-  /* une lettre seule : même volume, maille plus légère */
-  const fines = coarse ? 8 : 12, bLettre = (() => { const v = []; for (let t = 0; t < fines; t++) for (let j = 0; j < 4; j++) for (let i = 0; i < 2; i++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]]) v.push((i + a) / 2, (j + b) / 4, t / (fines - 1)); return vbo(new Float32Array(v)); })(), nLettre = fines * 48, VIE = 720;
-  let neufs = [], premier = 0, naiss = [], couche2 = 0, bord0 = null, glisse = 0;
-  let dit = null, lettres = [], vieux = [], trace = () => [.5, .5], change = 0;
-  const arabe = t => /[\u0600-\u06ff]/.test(t), police = (k, rtl) => `800 ${k}px ${rtl ? '"Noto Sans Arabic",' : ''}Geist,Inter,system-ui,sans-serif`, vert = u => `rgb(0,${Math.round(127.5 + 127.5 * clamp(u))},0)`;
-  const creuse = (t, x, y, k, rtl) => { xt.font = police(k, rtl); xt.shadowColor = '#f00'; xt.shadowBlur = Math.max(2.8, k * .024); xt.shadowOffsetX = 3000; xt.fillStyle = '#f00'; xt.textBaseline = 'middle'; xt.direction = rtl ? 'rtl' : 'ltr'; xt.fillText(t, x - 3000, y); xt.shadowBlur = xt.shadowOffsetX = 0; xt.shadowColor = 'transparent'; };   /* le flou passe par l'ombre portée, dessinée hors de la toile : Safari n'a pas « filter » ici */
-  let pied = .75; const signer = (mot, k) => {   /* le nom : gravé d'un coup, et des grains tirés dans ses lettres pour l'entrée */
-    xt.font = police(k); xt.textAlign = 'left'; xt.textBaseline = 'middle'; const m = xt.measureText(mot); creuse(mot, 512 - m.width / 2, 256, k); pied = (256 + m.actualBoundingBoxDescent) / 512;
-    const d = xt.getImageData(0, 0, 1024, 512).data, g = new Float32Array(nE * 4); let n = 0;
-    for (let i = 0; i < 90000 && n < nE; i++) { const x = al() * 1024 | 0, y = al() * 512 | 0; if (d[(y * 1024 + x) * 4] > 120) g.set([x / 1024, y / 512, clamp(x / 1024 * .55 + (pied - y / 512) * .9), al()], n++ * 4); }
-    gl.bindBuffer(gl.ARRAY_BUFFER, bE); gl.bufferData(gl.ARRAY_BUFFER, g, gl.STATIC_DRAW);
-    xt.globalCompositeOperation = 'lighter'; xt.fillStyle = '#0f0'; xt.fillRect(0, 0, 1024, 512); xt.globalCompositeOperation = 'source-over'; lettres = []; vieux = []; change = 0;
-  };
-  const graver = (s, max = 330, nomV = '') => {
-    const cle = s + '\u0000' + nomV; if (cle === dit) return false; dit = cle; xt.globalCompositeOperation = 'source-over'; xt.fillStyle = '#000'; xt.fillRect(0, 0, 1024, 512);
-    if (max === 330) { signer(s, max); pose(tT, ct); return true; }
-    s = s.replace(/ ([:;!?»])/g, '\u00a0$1'); const mots = s.split(/[^\S\u00a0]+/), rtl = arabe(s); let k = max, L = [s], sk = 0;
-    for (; k > 34; k -= 6) { xt.font = police(k, rtl); sk = nomV ? Math.max(34, k * .42) : 0; L = ['']; mots.forEach(m => { const q = L[L.length - 1], z = q ? q + ' ' + m : m; if (q && xt.measureText(z).width > (haut ? 960 : 800)) L.push(m); else L[L.length - 1] = z; }); if (L.length * k * 1.08 + sk * 1.5 < 480 && L.every(l => xt.measureText(l).width <= (haut ? 975 : 815))) break; }
-    const haut0 = 256 - (L.length * k * 1.08 + sk * 1.5) / 2, C = [], lignes = L.map((t, i) => ({ t, k, rtl, y: haut0 + (i + .5) * k * 1.08 })); if (nomV) lignes.push({ t: '— ' + nomV, k: sk, rtl: arabe(nomV), y: haut0 + L.length * k * 1.08 + sk * .85 });
-    lignes.forEach((l, i) => { l.h = i ? Math.round((lignes[i - 1].y + l.y) / 2) : 0; l.b = i < lignes.length - 1 ? Math.round((l.y + lignes[i + 1].y) / 2) : 512; });   /* une bande par ligne, sans recouvrement */
-    lignes.forEach(l => { xt.font = police(l.k, l.rtl); xt.direction = l.rtl ? 'rtl' : 'ltr'; const w = xt.measureText(l.t).width, d = l.rtl ? -1 : 1, x0 = 512 - d * w / 2; xt.textAlign = l.rtl ? 'right' : 'left'; creuse(l.t, x0, l.y, l.k, l.rtl); let u = '', a = 0; for (const c of l.t) { u += c; const b = Math.max(a, xt.measureText(u).width); C.push({ c: c === '\u00a0' ? ' ' : c, a: x0 + d * a, b: x0 + d * b, y: l.y, k: l.k, h: l.h, l: l.b - l.h }); a = b; } });
-    /* seules les lettres nouvelles passent sous la pointe ; les autres sont déjà dans le sable */
-    let i = 0, j = 0; const n = C.length, o = vieux.length; while (i < n && i < o && C[i].c === vieux[i]) i++; while (j < n - i && j < o - i && C[n - 1 - j].c === vieux[o - 1 - j]) j++;
-    const neuf = C.slice(i, n - j), m = neuf.length; lettres = C.map(c => c.c); change = m;
-    /* en vert, le rang de chaque lettre neuve : elle ne s'imprime dans le sable qu'une fois retombée */
-    xt.globalCompositeOperation = 'lighter'; neuf.forEach((c, i) => { xt.fillStyle = vert((i + .5) / m); const g0 = Math.round(Math.min(c.a, c.b)) - (!i && c.b >= c.a ? 6 : 0), g1 = Math.round(Math.max(c.a, c.b)) + (!i && c.b < c.a ? 6 : 0); xt.fillRect(g0, c.h, g1 - g0, c.l); }); xt.globalCompositeOperation = 'source-over';
-    neufs = neuf; premier = i; naiss.length = Math.min(naiss.length, i + m);
-    /* la ligne se recentre à chaque lettre : on la fait glisser au lieu de sauter */
-    const debut = C.length && lignes.length === 1 ? { x: C[0].a, k: C[0].k } : null; if (debut && bord0 && bord0.k === debut.k && i) glisse += (bord0.x - debut.x) / 1024; bord0 = debut;
-    const fin = C.at(-1) || { a: 512, b: 512, y: 256, k: max }; trace = u => { if (!m) return [fin.b / 1024, fin.y / 512, 0, fin.k]; const f = clamp(u) * m, i = Math.min(m - 1, Math.floor(f)), c = neuf[i], r = f - i; return [mix(c.a, c.b, r) / 1024, (c.y + (u < 1 ? S(r * 9.4) * c.k * .2 : 0)) / 512, c.c === ' ' ? .1 : 1, c.k]; };
-    pose(tT, ct); return true;
-  };
+  /* ce que le sable porte, vu de dessus : l'empreinte et l'ombre des lettres (pousse) */
+  const tT = tex(), [ct, xt] = toile(1024, 512), arabe = t => /[\u0600-\u06ff]/.test(t);
   const tV = tex(); { const [c, x] = toile(2048, 256); x.fillStyle = '#000'; x.fillRect(0, 0, 2048, 256); const bat = (a, w, h) => { x.fillStyle = '#00f'; x.fillRect(a, 256 - h, w, h); }; let a = 60; while (a < 1980) { const m = Math.exp(-Math.pow((a - 1100) / 420, 2)), w = 14 + al() * 44, h = (12 + al() * 34 + 16 * m) * Math.pow(m, .8); bat(a, w, h); a += w * (.7 + al() * .5); }
-    bat(1236, 44, 128); bat(1246, 24, 150); /* un minaret carré, comme il y en a à Rabat */ x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 1100; i++) { const q = 70 + al() * 1900, m = Math.exp(-Math.pow((q - 1100) / 420, 2)); if (al() > m) continue; const y = 254 - al() * 46 * m, r = 1.2 + al() * 1.7; x.fillStyle = `rgba(255,0,0,${.35 + al() * .65})`; x.beginPath(); x.arc(q, y, r, 0, TAU); x.fill(); } x.fillStyle = 'rgba(255,0,0,1)'; x.beginPath(); x.arc(1258, 102, 2.6, 0, TAU); x.fill(); pose(tV, c); }
+    x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 1100; i++) { const q = 70 + al() * 1900, m = Math.exp(-Math.pow((q - 1100) / 420, 2)); if (al() > m) continue; const y = 254 - al() * 46 * m, r = 1.2 + al() * 1.7; x.fillStyle = `rgba(255,0,0,${.35 + al() * .65})`; x.beginPath(); x.arc(q, y, r, 0, TAU); x.fill(); } pose(tV, c); }
 
   /* ---------- les étapes : objets, puis caméra ---------- */
-  const O = [], obj = (k, t, x, z, s, o = {}) => { const e = { k, t, x, z, s, x0: x, z0: z, s0: s, ry: 0, rx: 0, rz: 0, bas: .12, G: 0, m: 0, ...o }; O.push(e); return e; };
-  const PX = '/assets/projets/', E = {};
-  const place = (z, dx = 0) => [chemin(z) + dx, z];
-  const nomsS = NOMS, Z1 = -158, Z2 = -244, Z3 = -330, Z4 = -414;
-  E.services = nomsS.map((n, i) => { const r = i / 5, a = -1.05 + r * 2.1; return obj('bloc', nomme(n,i), chemin(Z1) + S(a) * 10.6, Z1 - Math.cos(a) * 9 + 6, 3.3 + (i % 2) * .7, { ry: -a * .62, rz: (i % 2 ? 1 : -1) * .035, rx: -.04, bas: .018, et: 'services', d: i * .07 }); });
-  blocs = E.services;
-  E.exam = [['cours', 0, 0, 4.82, 0], ['qcm', -7.4, -5, 4.1, .34], ['cartes', 7.4, -6, 4.1, -.34]].map(([n, dx, dz, s, ry], i) => obj('phone', photo(PX + 'exam-ai/' + n + '.webp'), chemin(Z2) + dx, Z2 + dz, s, { ry, rz: [.03, -.05, .06][i], rx: -.05, bas:-.018, et: 'exam', d: i * .12 }));
-  E.odeurs = [obj('phone', photo(PX + 'bibliotheque-odeurs/ios-accueil.webp'), chemin(Z3) + 2.2, Z3 - 2, 4.54, { ry: -.2, rz: -.05, rx: -.05, bas:-.014, et: 'odeurs', ile: true }), obj('watch', photo(PX + 'bibliotheque-odeurs/watch.webp', .83), chemin(Z3) - 4.4, Z3 + 4, 4.1, { ry: .34, rx: -.32, rz: .16, bas: .02, et: 'odeurs', d: .14, h: 1.3 })];
-  /* La pile : l'interface en haut, l'API au milieu, les données en bas. Elles sortent du sable l'une après l'autre. */
-  E.pile=dalles=[9.2,5.55,1.9].map((alt,i)=>obj('dalle',tex(),chemin(Z4),Z4,5.2,{alt,rang:i,et:'pile',ry:-.24,d:(2-i)*.13}));
-  peindre=()=>{
-    const MONO='ui-monospace,Menlo,Consolas,monospace',rtl=root.dir==='rtl',L=920,D=L-54;
-    dalles.forEach((o,i)=>{
-      const [c,x]=toile(1024,512);x.scale(1024/L,1);   /* tailles en puissance de deux (exigées par WebGL) ; un peu serré : couché, le texte s'élargit */
-      const bg=x.createLinearGradient(0,0,600,512);bg.addColorStop(0,['#1b4fb4','#132f63','#0e2045'][i]);bg.addColorStop(1,'#040a1c');x.fillStyle=bg;x.fillRect(0,0,L,512);
-      x.fillStyle='#fff';x.font='600 58px Geist,"Noto Sans Arabic",system-ui';x.textBaseline='middle';x.textAlign=rtl?'right':'left';x.fillText(A.t(['dz.ui','dz.api','dz.base'][i]),rtl?D:54,82);
-      x.fillStyle='#ffffff38';x.fillRect(54,128,L-108,2);x.textAlign='left';
-      if(i===0){   /* la même constellation que dans le ciel */
-        const at=([u,v])=>[250+u*430,168+v*290];x.lineWidth=5;x.strokeStyle='#8fc4ff';
-        TRAITS.forEach(([a,b])=>{x.globalAlpha=b<ciel.vues?1:.3;x.setLineDash(b<ciel.vues?[]:[4,13]);x.beginPath();x.moveTo(...at(PTS[a]));x.lineTo(...at(PTS[b]));x.stroke();});x.setLineDash([]);
-        PTS.forEach((p,n)=>{x.globalAlpha=n<ciel.vues?1:.55;x.fillStyle=n<ciel.vues?'#fff':'#5b86c9';x.beginPath();x.arc(...at(p),n<ciel.vues?16:10,0,TAU);x.fill();});x.globalAlpha=1;
-      }
-      if(i===1)ciel.journal.slice(-2).forEach(([q,r],n,l)=>{const y=196+n*156,neuf=n===l.length-1;x.globalAlpha=neuf?1:.6;x.font=`600 58px ${MONO}`;x.fillStyle='#fff';x.fillText(q,54,y);x.font=`500 50px ${MONO}`;x.fillStyle='#8cc8ff';x.fillText('→ '+r,54,y+66);x.globalAlpha=1;});
-      if(i===2){
-        const l=base.lire().slice(0,ciel.lignes).slice(-4),C=[64,330,620];x.font=`500 40px ${MONO}`;x.fillStyle='#8fb4e8';['id','x','y'].forEach((t,n)=>x.fillText(t,C[n],166));
-        l.forEach((r,n)=>{const y=228+n*68,neuf=n===l.length-1;if(neuf){x.fillStyle='#2563eb99';x.fillRect(42,y-32,L-84,64);}x.font=`600 48px ${MONO}`;x.fillStyle='#fff';[r.id,r.x.toFixed(2),r.y.toFixed(2)].forEach((t,n)=>x.fillText(t,C[n],y));});
-      }
-      pose(o.t,c);
-    });
-    refaire();
-  };
-  peindre();
-  O.forEach(o=>o.baseYaw=o.ry);
+  const Z4 = -414;
   /* caméra : [x, y, z] et cible [x, y, z] ; s : place de l'objet à l'écran, à droite (+) ou à gauche (−) */
   const K = {
     nom: { p: [2, 16.5, 25], c: [0, .2, 1.2], s: 0, g: 1 }, cote: { p: [-30, 15, -50], c: [-78, -4, -112], s: 0 },
-    services: { p: [chemin(Z1) + 1, 6.6, Z1 + 34], c: [chemin(Z1), 2.8, Z1], s: .34 }, exam: { p: [chemin(Z2) - 2, 4.2, Z2 + 29], c: [chemin(Z2), 4.64, Z2], s: .41 },
-    odeurs: { p: [chemin(Z3) + 3, 4, Z3 + 24], c: [chemin(Z3) - .6, 4.36, Z3], s: -.36 }, pile: { p: [chemin(Z4) - 2, 5.4, Z4 + 25], c: [chemin(Z4), 7.6, Z4], s: .40 },
-    large: { p: [22, 30, -452], c: [-30, 2, -560], s: 0 }, savoir: { p: [chemin(-558)-6, 6.8, -510], c: [chemin(-558)+1.5,10,-555], s: .46 }, route: { p: [chemin(-590)+5, 20,-590], c: [chemin(-622),1,-622], s: .39 },
+    bugs: { p: [chemin(-250) + 1.5, 8.6, -230.5], c: [chemin(-250) + 1.2, .9, -250], s: .30 },
+    pile: { p: [chemin(Z4) - 2.5, 9.8, Z4 + 28], c: [chemin(Z4), 6.3, Z4], s: .30 },
+    savoir: { p: [chemin(-558)-6, 6.8, -510], c: [chemin(-558)+1.5,10,-555], s: .46 }, route: { p: [0,0,0], c: [0,0,0], s: .39 },
     term: { p: [chemin(-660) + 3, 5, -660], c: [chemin(-720)-6,11,-730], s: 0 }, trace: { p: [chemin(-742) + .5, 14.5, -722], c: [chemin(-742), 0, -741.5], s: 0, g: 1 }, rabat: { p: [-36, 6.6, -811], c: [-22, 9.5, -879], s: .39, v: 1 }
   };
   const etapes = secs.map(e => ({ e, k: e.dataset.k, ...K[e.dataset.k] })).filter(e => e.p); if (!etapes.length) return plat();
@@ -546,20 +436,15 @@
   let intro=0, debut=null, light=0, arrival=null;
   let W = 0, H = 0, dpr = 1, ech = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 1.5), haut = false, mx = 0, my = 0, ax = 0, ay = 0, souffle = 0, onde = [0, 0, -99], pos = -1, J = jour() ? 1 : 0, nk = 0, fil = 20, t0 = performance.now(), T = 0;
   let aMesurer = false;   /* changer la taille efface la toile : toujours juste avant de dessiner, jamais après */
-  const mesure = () => { aMesurer = false; W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; haut = W / H < .82 || W <= 860; dpr = Math.min(ech, Math.sqrt(3.2e6 / (W * H))); const lw = Math.round(W * dpr), lh = Math.round(H * dpr); if (cv.width !== lw || cv.height !== lh) { cv.width = lw; cv.height = lh; } etapes.forEach(e => { const r = e.e.getBoundingClientRect(); e.y0 = r.top + scrollY; e.h = r.height; e.c0 ??= e.e.querySelector('.dz-c'); e.libre = !e.tenu && getComputedStyle(e.c0).position !== 'sticky'; e.y = e.y0 + (r.height - H) / 2; }); O.forEach((o, i) => { const c = chemin(o.z0), sv = o.et === 'services'; o.x = haut ? c + (o.x0 - c) * (sv ? .50 : .56) : o.x0; o.z = haut && o.k === 'watch' ? o.z0 + 1.5 : o.z0;
-      o.s = o.s0 * (haut && o.k === 'watch' ? .8 : 1);
-      if (haut && sv) {
-        const scale=clamp(W/H*2.1,.66,1);
-        o.x=chemin(Z1)+(i-2.5)*3*scale;
-        o.z=Z1;
-        o.s=2.67*scale;
-      }
-      o.anchor=o.x; }); etapes[0].y = 0; const fin = root.scrollHeight - H; etapes.forEach(e => { e.y = Math.min(e.y, fin); }); };
+  const mesure = () => { aMesurer = false; route.regle(); W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; haut = W / H < .82 || W <= 860 || W <= 1000 && H <= 480; dpr = Math.min(ech, Math.sqrt(3.2e6 / (W * H))); const lw = Math.round(W * dpr), lh = Math.round(H * dpr); if (cv.width !== lw || cv.height !== lh) { cv.width = lw; cv.height = lh; } etapes.forEach(e => { const r = e.e.getBoundingClientRect(); e.y0 = r.top + scrollY; e.h = r.height; e.c0 ??= e.e.querySelector('.dz-c'); e.libre = !e.tenu && getComputedStyle(e.c0).position !== 'sticky'; e.y = e.y0 + (r.height - H) / 2; }); etapes[0].y = 0; ouvre.t = etapes[0].e.querySelector('.dz-t').offsetTop || H * .7; { const t = etapes[iPile]?.e.querySelector('.dz-t'); ouvre.p = t?.offsetTop || H * .5; ouvre.d = t ? t.offsetLeft + t.offsetWidth : W * .42; } const fin = root.scrollHeight - H; etapes.forEach(e => { e.y = Math.min(e.y, fin); }); };
   // Le geste reste natif. La caméra suit le défilement sans jamais repartir en arrière :
   // un cran de molette après l'autre, elle avance. Après une vraie pause entre deux
   // scènes, elle termine doucement dans le sens du geste.
   let lastScroll=-Infinity,sens=1,yVu=scrollY,visee=-1,yPose=null;
+  /* le menu ouvert : la caméra part voir la scène du mot survolé, puis revient */
+  let apercu=null,voyage=-1e9;
   const cible = now => {
+    if(apercu!==null)return visee=apercu;
     if(drawing)return visee=0;
     if(clavier.on)return visee=iSable;
     let i=0;
@@ -611,6 +496,12 @@
 
   // Les légendes : pendant un passage, le navigateur les tient lui-même à l'écran (position:fixed).
   // Un script qui les retient arrive toujours une image trop tard sur iPhone, et le texte tremble.
+  /* où en est le visiteur dans le parcours : un palier à chaque arrêt, le temps de lire */
+  const avanceRoute = (dt, st) => {
+    const e = etapes[iRoute]; if (!route.pas) { marche.i = marche.but = 3; return; }
+    const q = clamp((scrollY - e.y0) / Math.max(1, e.h - H)) * route.n - .5, x = clamp(q, 0, route.n - 1), k = Math.floor(x); marche.but = k + ss(.20, .80, x - k); route.dire(Math.round(marche.but));
+    marche.i = st ? Math.round(marche.but) : Math.abs(marche.but - marche.i) > 2 && Math.abs(pos - iRoute) > .6 ? marche.but : mix(marche.i, marche.but, 1 - Math.exp(-dt * 7)); route.avance(marche.i);
+  };
   let foyer=null;
   addEventListener('focusin',e=>{const s=e.target.closest?.('.dz');foyer=s&&e.target.matches(':focus-visible')&&!(coarse&&s===sable&&e.target.closest('#cForm'))?s:null;vit();});
   addEventListener('focusout',()=>{foyer=null;vit();});
@@ -634,22 +525,30 @@
   /* une dalle couchée vers le visiteur, tournée autour de la verticale */
   const couche = y => { const c = Math.cos(y), s = S(y), a = Math.cos(-.82), b = S(-.82); return new Float32Array([c, 0, -s, s * b, a, c * b, s * a, -b, c * a]); };
   const cam = {};
-  const marche = { i: 0, k: 0, but: 0, on: 0 }, borneZ = i => -622 - i * 10.5;   /* le parcours ouvert : la caméra descend et avance de borne en borne */
+  /* le parcours : la caméra avance d'un arrêt à l'autre, au rythme du défilement. Un arrêt tous les 10,5 m, une fois à gauche, une fois à droite du chemin. */
+  const iRoute = etapes.findIndex(e => e.k === 'route'), marche = { i: 0, but: 0 }, borneZ = i => -622 - i * 10.5, coteR = i => -Math.cos(i * Math.PI), borneX = i => chemin(borneZ(i)) + coteR(i) * 2.9, borneY = i => Math.max(0, sol(borneX(i), borneZ(i)));
+  const suitRoute = () => { const e = etapes[iRoute], m = marche.i, k = Math.floor(m), y = mix(borneY(k), borneY(k + 1), lisse(m - k)), z = borneZ(m); e.p[0] = chemin(z + 9) - coteR(m) * .9; e.p[1] = y + 5.6; e.p[2] = z + 17.5; e.c[0] = chemin(z) + coteR(m) * 2.7; e.c[1] = y + 3.3; e.c[2] = z; };
+  let repere=[0,5,30],ouvre={y:5.5,t:0,p:400,d:600};   /* ouvre : hauteur visée, pour que le visage et le nom tiennent juste au-dessus du texte, sur tous les écrans */
+    /* là où la caméra se pose devant le nom */
   const vise = () => {
-    const i = Math.min(Math.floor(pos), etapes.length - 1), a = etapes[i], b = etapes[Math.min(i + 1, etapes.length - 1)], k = pos - i, rec = haut ? 1.34 : W / H < 1.25 ? 1.14 : 1, q = e => { const p = e.p, c = e.c; return p.map((v, n) => c[n] + (v - c[n]) * (e.g || e.v || e.k === 'cote' || e.k === 'large' ? (haut && e.g ? 1.55 : 1) : rec)); };
+    suitRoute(); const couche = haut && W > H * 1.25;   /* téléphone couché : les objets passent à droite du texte, comme sur un grand écran */
+    {   /* le Mac, l'iPhone et ce qu'il y a dessous remplissent la place libre : à droite du texte, ou au-dessus sur un téléphone debout */
+      const e = etapes[iPile], X = chemin(Z4), debout = haut && !couche, [x0, x1, y0, y1] = debout ? [6, W - 6, 60, Math.max(230, ouvre.p - 8)] : [ouvre.d + W * .012, W * .985, couche ? 50 : clamp(H * .085, 62, 110), H * (couche ? .985 : .95)];
+      const u = Math.max(18.9 / (x1 - x0), 15.7 / (y1 - y0)), d = u * H / 2 / Math.tan((haut ? 27 : 21) * Math.PI / 180), y = 7.5 + u * ((y0 + y1) / 2 - H / 2 * (debout ? .70 : 1)), f = debout ? 1.34 : couche ? .92 : W / H < 1.25 ? 1.14 : 1;
+      e.s = debout ? .3 : (x0 + x1) / W - 1; e.c = [X + .1, y, Z4]; e.p = [X + .1 - d * .088 / f, y + d * .125 / f, Z4 + d * .988 / f];
+    }
+    const i = Math.min(Math.floor(pos), etapes.length - 1), a = etapes[i], b = etapes[Math.min(i + 1, etapes.length - 1)], k = pos - i, rec = haut ? 1.34 : W / H < 1.25 ? 1.14 : 1, q = e => { const p = e.p, c = e.c; return p.map((v, n) => c[n] + (v - c[n]) * (e.g || e.v || e.k === 'cote' ? (haut && e.g ? 1.55 : haut && e.v && W < H ? 1.16 : 1) : couche && e.s && !e.v ? .92 : rec)); };
     const pa = q(a), pb = q(b), P = pa.map((v, n) => mix(v, pb[n], k)), c = a.c.map((v, n) => mix(v, b.c[n], k)), st = calme() ? 0 : 1; // Survoler les décors entre deux étapes au lieu de les traverser.
     const arc=S(Math.PI*k)**2;
-    P[1]+=arc*(a.k==='savoir'?30:a.k==='route'?6:10);
+    P[1]+=arc*(a.k==='savoir'?22:a.k==='route'?6:10);
     if(a.k==='savoir')c[1]+=arc*7;
-    P[0]+=arc*(a.k==='odeurs'?-3:3);
-    const pres=(1-ss(.46,.98,intro))*(1-clamp(pos*2))*st;   /* l'entrée : la caméra attend plus bas, face aux lettres, puis s'élève quand elles tombent */
-    if(pres>0){P[1]-=pres*(haut?7.8:3.6);P[2]+=pres*(haut?3:clamp(15.5*H/W,7,12));P[0]-=pres*(haut?3.3:2.6);c[0]-=pres*(haut?.5:.4);c[1]+=pres*(haut?4.4:3.0);}
-    if(st&&intro>CHUTE&&intro<.9&&pos<.5){const q=(intro-CHUTE)*3.5;P[1]+=S(q*38)*.16*Math.exp(-q*5.5);}
-    const mw = marche.k * (a.k === 'route' ? 1 - k : b.k === 'route' ? k : 0); if (mw > .001) { const z0 = borneZ(0), z1 = borneZ(marche.i), dx = chemin(z1) - chemin(z0), cote = -Math.cos(marche.i * Math.PI) * (haut ? 4.6 : 3.4); P[0] += mw * (dx - 3 + cote * .8); P[1] -= mw * (haut ? 11 : 10.5); P[2] += mw * (z1 - z0 - (haut ? 6 : 7)); c[0] += mw * (dx + cote); c[1] += mw * 1.4; c[2] += mw * (z1 - z0); }
+    P[0]+=arc*3;
+    const pres=(1-lisse(clamp(pos*1.25)))*nom.vu;   /* face au nom, près du sol ; pour dessiner, la caméra s'élève */
+    const plat=haut&&W>H*1.25,v=repere=[haut?-1.2:-1.7,haut?6.4:4.6,haut?31:clamp(27*Math.sqrt(1.6*H/W),24,33)];if(pres>0){const w=[0,ouvre.y,.5];for(let n=0;n<3;n++){P[n]=mix(P[n],v[n],pres);c[n]=mix(c[n],w[n],pres);}}
     P[0] += ax * .9 * st; P[1] += -ay * .55 * st + S(T * .35) * .10 * st; P[1] = Math.max(P[1], sol(P[0], P[2]) + 1.7, 1.5);
     const f = [c[0] - P[0], c[1] - P[1], c[2] - P[2]], l = Math.hypot(...f), F = f.map(v => v / l), r = [-F[2], 0, F[0]], rl = Math.hypot(...r), Rr = r.map(v => v / rl), U = [Rr[1] * F[2] - Rr[2] * F[1], Rr[2] * F[0] - Rr[0] * F[2], Rr[0] * F[1] - Rr[1] * F[0]];
     const V = new Float32Array([Rr[0], U[0], -F[0], 0, Rr[1], U[1], -F[1], 0, Rr[2], U[2], -F[2], 0, -(Rr[0] * P[0] + Rr[1] * P[1] + Rr[2] * P[2]), -(U[0] * P[0] + U[1] * P[1] + U[2] * P[2]), F[0] * P[0] + F[1] * P[1] + F[2] * P[2], 1]);
-    const fov = (haut ? 54 : 42) * Math.PI / 180, fo = mix(1, clavier.z, clavier.k) / Math.tan(fov / 2), n = .85, z = 900, rt = root.dir === 'rtl' ? -1 : 1, sx = haut ? 0 : mix(a.s || 0, b.s || 0, k) * rt, h = e => haut ? (e.g ? (H < 560 && e.k === 'trace' ? .52 : .22) : e.v ? .41 : e.s ? .30 : 0) : 0, sy = mix(mix(h(a), h(b), k), clavier.sy, clavier.k);
+    const fov = (haut ? 54 : 42) * Math.PI / 180, fo = mix(1, clavier.z, clavier.k) / Math.tan(fov / 2), n = .85, z = 900, rt = 1, sx = haut && !couche ? 0 : mix(couche && a.v ? 0 : a.s || 0, couche && b.v ? 0 : b.s || 0, k) * rt, h = e => haut ? (e.g ? (H < 560 && e.k === 'trace' ? .52 : .22) : e.v ? .41 : e.s && !couche ? .30 : 0) : 0, sy = mix(mix(h(a), h(b), k), clavier.sy, clavier.k);
     const PR = new Float32Array([fo * H / W, 0, 0, 0, 0, fo, 0, 0, -sx, -sy, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]);
     cam.P = P; cam.VP = mul(PR, V); cam.VI = inv(cam.VP); cam.W = new Float32Array([V[0], V[1], V[2], V[4], V[5], V[6], V[8], V[9], V[10]]); cam.Y = Math.atan2(F[0], -F[2]); cam.F = F; cam.bas = F[1];
     /* éventail de sable : juste l'angle vu par les quatre coins de l'écran */
@@ -661,46 +560,10 @@
   const com = p => { gl.useProgram(p.p); if (p.u.T && p !== Ob) gl.uniform1f(p.u.T, T); if (p.u.J) gl.uniform1f(p.u.J, J); if(p.u.city)gl.uniform1f(p.u.city,light); if (p.u.C) gl.uniform3fv(p.u.C, cam.P); if (p.u.VP) gl.uniformMatrix4fv(p.u.VP, false, cam.VP); };
   const attr = (p, b, L, st) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); L.forEach(([k, n, o]) => { if (p.a[k] === undefined) return; gl.enableVertexAttribArray(p.a[k]); gl.vertexAttribPointer(p.a[k], n, gl.FLOAT, false, st * 4, o * 4); }); }, fin = p => Object.values(p.a).forEach(i => gl.disableVertexAttribArray(i));
   const unite = (n, t, u) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u, n); };
-  const HT = { phone: VOL.H + .07, watch: 1.5, bloc: 1.5, dalle: .8 };
   /* Repères de la traversée. Un tampon par lieu, coordonnées du terrain,
      deuxième vue sous la ligne d'eau pour les reflets. */
-  // Liaisons de services projetées avec la même caméra que les modules.
-  const links=(()=>{
-    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
-    svg.setAttribute('aria-hidden','true');svg.classList.add('dz-links');
-    $('[data-k=services] .dz-c').prepend(svg);
-    const wires=[[0,1],[1,3],[0,2],[3,4],[3,5],[0,3]].map(([i,j])=>{
-      const path=document.createElementNS(ns,'path');svg.append(path);
-      return {i,j,path};
-    });
-    const dot=document.createElementNS(ns,'circle');svg.append(dot);dot.setAttribute('r','4');
-    let active=false;
-    return vu=>{
-      const fade=clamp(1.25-Math.abs(pos-2)*4);
-      if(!fade){if(active)svg.style.opacity=0;active=false;return;}
-      active=true;svg.style.opacity=fade;dot.style.opacity=0;
-      const nodes=blocs.map(o=>{
-        const obj=vu.find(v=>v.o===o);
-        if(!obj)return null;
-        const m=cam.VP,f=i=>m[i]*o.x+m[4+i]*(obj.y+obj.ht*.5)+m[8+i]*o.z+m[12+i];
-        return [W*(1+f(0)/f(3))*.5,H*(1-f(1)/f(3))*.5];
-      });
-      for(const {i,j,path} of wires){
-        if(!nodes[i]||!nodes[j]){path.d0='';path.removeAttribute('d');continue;}
-        const [x,y]=nodes[i],[u,v]=nodes[j],h=Math.min(y,v)-Math.min(100,22+Math.abs(x-u)*.22);
-        const d='M'+[x,y].map(n=>n.toFixed(1))+' C'+[x,h,u,h,u,v].map(n=>n.toFixed(1));if(path.d0!==d){path.d0=d;path.setAttribute('d',d);}
-        const current=packet&&((packet.from===i&&packet.to===j)||(packet.from===j&&packet.to===i));
-        const t=current?clamp((performance.now()-packet.at)/720):1;
-        path.classList.toggle('active',!!current&&t<1&&!calme());
-        if(current&&!calme()&&t<1){
-          const f=packet.from===i?t:1-t,b=1-f;
-          dot.style.opacity=1;dot.setAttribute('cx',mix(x,u,lisse(f)));
-          dot.setAttribute('cy',y*b*b*b+3*h*f*b+v*f*f*f);
-        }
-      }
-    };
-  })();
-
+  /* la fin du voyage : place du monument, et ce que la lumière a déjà écrit */
+  const MO={x:-21,z:-875,h:24.2,e:17.6,w:27.5,t:14.2,y:14},moi={at:0,g:0,d:0,l:0,u:0,feu:0,la:0,inv:0,invite:false,pas:[],nb:0,ecrit:false,langue:'',bout:null};
   const landscape = (() => {
     const VS = `attribute vec3 p; attribute float material; uniform mat4 VP;
       uniform float mirror,T; varying vec3 world; varying float kind;
@@ -711,7 +574,7 @@
         }
         gl_Position=VP*vec4(world.x,mirror*world.y,world.z,1.);}`;
     const FS = COM + `
-      varying vec3 world; varying float kind;uniform vec4 eclat;
+      varying vec3 world; varying float kind;uniform vec4 eclat,mo;
       void main(){
         vec3 p=world;
         float h=p.y,k=floor(kind+.01), tint=fract(kind);
@@ -738,9 +601,23 @@
           vec2 window=uv*vec2(2.15,2.6);
           float glow=step(.73,ha(floor(window)))*(.45+.55*ha(floor(window)+1.))*step(.46,fract(window.y))*step(.27,fract(window.x));
           c=mix(vec3(.022,.053,.13),vec3(.24,.38,.6),J)*(.35+tint)+vec3(.43,.64,1.)*glow*(1.-J*.8);
-        }else{
-          c=vec3(.035,.11,.32)*(.7+tint)+.45*J;
-          c+=vec3(.26,.44,.7)*pow(.5+.5*cos(uv.x*1.4+uv.y*.14),8.);
+        }else if(k>8.5){ // tiroirs de serveurs : verre noir, voyants
+          float n=(h-1.2)/2.5,v=fract(n);vec2 g=vec2(uv.x*2.3,v*6.),q=floor(g),f=fract(g);q.y+=floor(n)*11.;
+          float r=ha(q),loin=1.-smoothstep(60.,120.,d),on=step(.76,r)*step(.36,f.y)*step(f.y,.70)*step(.16,f.x)*step(f.x,.84)*step(.15,v)*step(v,.86)*(.35+.65*step(-.2,sin(T*(.7+2.6*ha(q.yx))+r*40.)));
+          float fente=.80+.20*step(.18,fract(g.y));
+          c=mix((vec3(.012,.022,.060)+vec3(.075,.13,.32)*tint)*fente,(vec3(.36,.45,.64)+vec3(.30,.32,.34)*tint)*fente,J);
+          c+=mix(vec3(.36,.68,1.35),vec3(-.30,-.16,.16),J)*mix(.10,on,loin);
+        }else{ // les accolades de verre noir, et le trait de lumière qui les parcourt
+          float cote=p.x<mo.w?mo.x:mo.y,monte=clamp((h-1.4)/24.2,0.,1.);
+          if(k<7.5){ // verre noir poli : il reflète le ciel, et garde la lumière dans ses bords
+            float bande=smoothstep(.0,.5,fract(uv.x*.045+h*.030+.12))*(1.-smoothstep(.5,.56,fract(uv.x*.045+h*.030+.12)));
+            c=mix(vec3(.008,.014,.040)+vec3(.09,.15,.34)*pow(tint,1.6)+vec3(.05,.09,.20)*bande*step(.40,tint)*step(tint,.47),vec3(.10,.14,.24)+vec3(.62,.70,.84)*pow(tint,1.3)+vec3(.12)*bande,J);
+            c+=(vec3(.05,.19,.66)*smoothstep(monte-.02,monte+.10,cote)*step(.001,cote)*(.10+1.10*tint*tint)+vec3(.05,.13,.40)*mo.z*exp(-h*.15)*(.15+tint))*(1.-.75*J);
+          }else{
+            float vu=step(tint/.97,cote),tete=exp(-abs(cote-tint/.97)*34.)*step(cote,.999);
+            c=mix(mix(vec3(.02,.05,.15),vec3(.40,.50,.68),J),mix(vec3(.20,.55,1.25),vec3(.06,.32,.90),J),vu);
+            c+=vec3(.7,.85,1.)*tete*vu*(1.-J);
+          }
         }
         float mist=smoothstep(36.,175.,d)*.86;
         if(eclat.w>.004&&p.z< -540.&&p.z> -600.){ // le domaine choisi éclaire son étage
@@ -755,16 +632,9 @@
             c=mix(c,vec3(.36,.47,.75)*(.48+tint),.26)*(.59+.47*J+lit*(.5+uplight*.63));
             c+=vec3(.068,.16,.32)*lit*exp(-.82*abs(h-2.6));
             if(h<2.54 && p.z< -879.) c*=.46+.12*cos(uv.x*1.22);
-          }else if(k<2.5 && h>3.4 && p.z< -871. && p.z> -876. && abs(p.x+25.)<4.1){
-            // Panneaux en creux et entrelacs du minaret.
-            vec2 weave=vec2(p.x*3.72,h*1.9);
-            vec2 rhombus=abs(fract(vec2(weave.x+weave.y,weave.y-weave.x))-.5);
-            float tracery=1.-smoothstep(.045,.14,min(rhombus.x,rhombus.y));
-            c+=vec3(.22,.38,.71)*(.31+.69*lit)*(.29+.58*tracery);
           }else if(k>2.5&&k<3.5)c*=.21+lit*1.65+.66*J;
           else if(k>4.5&&k<5.5)c*=.38+lit*1.02+.46*J;
-          else if(k>5.5)c+=vec3(.09,.22,.57)*lit*(.4+.6*sin(h*.17));
-          mist*=.57;
+          mist*=k>6.5?.34:.57;
         }
         c=mix(c,ciel(normalize(vec3(p.x-C.x,.4,p.z-C.z))),mist);
         gl_FragColor=vec4(c,1.);
@@ -792,65 +662,15 @@
     function save(z,r,water=false) {
       sets.push({z,r,water,buffer:vbo(new Float32Array(data)),count:data.length/4});data=[];
     }
-    function palm(x,z,height,base=0) {
-      const lean=(rand()-.5)*.46, tip=[x+height*lean,base+height,z];
-      for(let i=0;i<8;i++){
-        const trunk=t=>[x+height*lean*t*t,base+height*t,z];
-        beam(trunk(i/8),trunk((i+1)/8),height*(.021-i*.001),2.42);
-      }
-      for(let j=0;j<19;j++){
-        const a=j*2.4,dx=Math.cos(a),dz=S(a),len=height*(.34+.2*rand()),arch=1.14-j*.081;
-        const pos=(t,u=0,drop=0)=>[tip[0]+len*(dx*t-dz*u),tip[1]+len*(arch*t-.92*t*t-drop),z+len*(dz*t+dx*u)];
-        const count=coarse?14:23,shade=.09+.43*rand();
-        for(let n=0;n<count;n++){
-          const t=n/count,e=1/count,v=(.025+.085*S(t*3.13))*(.81+rand()*.34);
-          face(pos(t,-.004),pos(t+e,-.004),pos(t+e,.004),pos(t,.004),4.45);
-          for(const side of [-1,1]){
-            const k=t+v*.81+.036;
-            face(pos(t),pos(t+e*.77),pos(k+.007,side*v,v*.73),pos(k,side*v,v*.72),4+shade+rand()*.18);
-          }
-        }
-      }
-    }
-    for(const z of [Z1,Z2,Z3]){
-      const x=chemin(z);
-      for(const side of [-1,1]){
-        for(let i=0;i<3;i++)palm(x+side*(12+i*4+rand()*2),z-10-i*6,7+rand()*6.4);
-        for(let i=0;i<13;i++)solid(x+side*(10+rand()*18),-2,z-10-rand()*8,2+rand()*3,2.5+rand()*2,3,2,.48,rand());
-      }
-      save(z-15,102,true);
-    }
-
-    // Adrar : ruelles et minaret carré inspirés des murs en pierre de Chinguetti.
-    const ksar=chemin(-558);
-    for(let row=0;row<4;row++)for(let i=-7;i<=7;i++){
-      const x=ksar+i*6+rand(),z=-562-row*7+rand()*2,h=4+rand()*5+row*1.65;
-      solid(x,-2,z,6.65,h+2,6,1,.97);
-      solid(x,h,z,6.52,.4,6.05,1);
-      for(let j=-1;j<=1;j++){
-        solid(x+j*1.72,h-1.64,z+2.99,.48,.67,.18,rand()>.81?3:2);
-        solid(x+j*1.72,h-.52,z+3.05,.17,.17,.6,2);
-      }
-    }
-    const tx=ksar+1.5,tz=-555;
-    solid(tx,0,tz,6.8,19,6.8,1,.84,.28);
-    for(const y of [4,9,14,17.5,18.3,19]){
-      const w=7-y*.055;
-      solid(tx,y,tz,w,.22,w,1,1,.28);
-      if(y<16)solid(tx-.7,y+1.65,tz+3.29-y*.029,.46,1.12,.48,2,1,.28);
-    }
-    for(const i of [-1,1])for(const j of [-1,1]){
-      const x=tx+2.34*(i*.961-j*.276),z=tz+2.34*(j*.961+i*.276);
-      solid(x,19,z,1.1,1.68,1.1,1,.6,.28);solid(x,20.6,z,.42,.67,.42,1,.28);
-    }
-    for(let i=-6;i<7;i++){
-      const x=ksar+i*5,z=-545-Math.abs(i%3);
-      if(i===0)continue;
-      const h=4.4+rand()*2.6;
-      solid(x,-1,z,5.1,h,5,1);
-      solid(x,h-1,z,5.2,.29,5,1);
-      solid(x,1,z+2.52,1.4,2.3,.1,2);
-      for(let j=-2;j<=2;j++)solid(x+j*.27,1.25,z+2.6,.045,1.94,.04,6);
+    // Les compétences : une tour de serveurs, un tiroir par domaine (sept), et ses baies plus basses autour. Pas de 2,5 m.
+    const salle=chemin(-558),tx=salle+1.5,tz=-555;
+    for(let i=0;i<7;i++){solid(tx,1.2+i*2.5,tz,6.6,2.34,6.4,9,1,.28);solid(tx,1.05+i*2.5,tz,6.72,.07,6.52,3,1,.28);}
+    solid(tx,-1,tz,6.3,2.2,6.1,7,1,.28);solid(tx,18.6,tz,6.72,.09,6.52,3,1,.28);solid(tx,18.69,tz,5.6,.5,5.4,7,.9,.28);
+    solid(tx+1.6,19.1,tz-1,.1,4.2,.1,7);solid(tx+1.6,23.2,tz-1,.22,.22,.22,3);
+    for(let row=0;row<3;row++)for(let i=-6;i<=6;i++){
+      const x=salle+i*6.4+(row%2?3.2:0),z=-564-row*9,h=2.5*(1+Math.floor(rand()*2.4)+row);
+      if(!row&&Math.abs(x-tx)<6)continue;
+      solid(x,-1.3,z,4.9,h+2.4,4.2,9,1);solid(x,h+1.12,z,5,.07,4.3,3,1);
     }
     save(-558,99);
     // Feux de bord de piste entre les deux villes.
@@ -864,7 +684,7 @@
     }
     save(-632,75);
 
-    // Bouregreg : rive en pierre, colonnade, tour Hassan, pont et tour Mohammed VI.
+    // Bouregreg : rive en pierre, le monument et le pont.
     for(let i=-54;i<55;i++){
       const x=i*2.5-28,h=2+rand()*7;
       solid(x,-1,-896-rand()*15,3+rand()*4,h+1,6,5);
@@ -879,46 +699,36 @@
         beam([x,height+.3,z],[x,height+1.42,z],.036,2.5);
       }
     }
-    const tower=-24;
-    solid(tower,-1,-878,8.6,23,8.6,1,.95,.29);
-    for(let j=0;j<3;j++){
-      const y=3.4+j*5.91;
-      solid(tower,y,-878,8.95-j*.12,.24,8.95-j*.12,1,1,.29);
-      for(let i=-2;i<=2;i++){
-        const dx=i*1.3,x=tower+dx*.958-1.26,z=-878+dx*.286+4.19-j*.06;
-        solid(x,y+.4,z,.79,3.6,.22,2,1,.29);
-        for(let f=0;f<6;f++){
-          const point=t=>[x+.48*Math.cos(t),y+4+.94*S(t),z+.14*Math.cos(t)+.1];
-          beam(point(f*Math.PI/6),point((f+1)*Math.PI/6),.069,1.92);
+    /* Le monument du développeur : deux accolades de verre noir au bord du fleuve. Le code s'écrit entre elles (voir « moi »). */
+    solid(MO.x,-1.2,MO.z,45,2.1,6,7);solid(MO.x,.9,MO.z,43,.55,4.4,7);solid(MO.x,.55,MO.z+3.03,45,.07,.06,3);
+    {
+      const bez=(a,b,c,d,t)=>a.map((v,i)=>{const u=1-t;return u*u*u*v+3*u*u*t*b[i]+3*u*t*t*c[i]+t*t*t*d[i];}),m=MO.h/2;
+      const demi=[...Array(9)].map((_,i)=>bez([3.1,.9],[.7,.9],[0,1.9],[0,5],i/8)).concat([...Array(12)].map((_,i)=>bez([0,7.4],[0,10.4],[-.8,m],[-3.2,m],i/11)));
+      const large=y=>{const v=Math.abs(y-m)/m;return .40+.86*ss(0,.34,v)-.40*ss(.72,1,v);};
+      for(const s of [1,-1])for(const haute of [0,1]){
+        const P=demi.map(([x,y])=>[x,haute?MO.h-y:y]),n=P.length,C=P.map((p,i)=>{
+          const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;
+          return {p,nx,ny,h:large(p[1])};});
+        const at=(c,k,z)=>[MO.x-s*MO.e+s*(c.p[0]+c.nx*c.h*k),1.45+c.p[1]+c.ny*c.h*k,MO.z+z],lum=(c,k)=>.5+.5*(-.45*s*c.nx*k+.8*c.ny*k),f=1.1;
+        for(let i=0;i<n-1;i++){
+          const a=C[i],b=C[i+1];
+          face(at(a,-.72,f),at(a,.72,f),at(b,.72,f),at(b,-.72,f),7.44);
+          for(const k of [-1,1]){const q=(lum(a,k)+lum(b,k))/2;
+            face(at(a,k*.72,f),at(a,k,f-.42),at(b,k,f-.42),at(b,k*.72,f),7.12+.80*clamp(q));
+            face(at(a,k,f-.42),at(a,k,-f),at(b,k,-f),at(b,k,f-.42),7.04+.42*clamp(q));}
+          const u=i=>8+.97*(haute?1-i/(n-1)*.5:i/(n-1)*.5);   /* le trait de lumière, du pied au sommet */
+          const l=.13,v=(c,k,m)=>[...at(c,k*l/c.h,f+.03),m];data.push(...v(a,-1,u(i)),...v(a,1,u(i)),...v(b,1,u(i+1)),...v(a,-1,u(i)),...v(b,1,u(i+1)),...v(b,-1,u(i+1)));
         }
-        if(i===0)solid(x,y+.4,z+.14,.24,2,.13,3);
+        const c=C[0];face(at(c,-1,f-.42),at(c,1,f-.42),at(c,1,-f),at(c,-1,-f),7.3);face(at(c,-.72,f),at(c,.72,f),at(c,1,f-.42),at(c,-1,f-.42),7.5);
       }
     }
-    for(const [y,w] of [[21.55,8.5],[21.96,8.64],[22.1,8.39],[3.12,8.94]]){
-      solid(tower,y,-878,w,.125,w,1,1,.29);
-    }
-    for(let i=-3;i<=3;i++){
-      const dx=i*1.11;
-      solid(tower+dx*.958-1.28,21,-878+dx*.286+4.14,.29,.34,.22,2,1,.29);
-    }
-    for(let i=0;i<16;i++){
-      const x=tower-8+i*1.4;
-      solid(x,-.3,-871,.58,3+i%3*.38,.58,1);
-      solid(x,2.69+i%3*.38,-871,.76,.19,.76,1);
-    }
-    for(let j=0;j<34;j++){
-      const w=5.6-4.65*Math.pow(j/34,1.8),x=-6+j*.047;
-      solid(x,j*.91,-903,w,.94,w,6,.98,.43);
-      solid(x,j*.91,-903,w+.09,.054,w+.09,3,1,.43);
-    }
-    beam([-4.45,30,-903],[-4.45,34,-903],.065,3.85);
     solid(-58,3,-866,47,.63,1.8,2);
     solid(-58,3.53,-865,47,.115,.18,3);
     for(const x of [-69,-47]){
       solid(x,0,-866,1.1,11,1.1,1,.51);
       for(let j=-9;j<=9;j++)if(j)beam([x,10.9-Math.abs(j)*.32,-866],[x+j*1.18,3.64,-866],.039,3.42);
     }
-    // Promenade, éclairage de rive, garde-corps et balises de la tour.
+    // Promenade, éclairage de rive et garde-corps.
     for(let j=0;j<45;j++){
       const x=-87+j*2.72;
       solid(x,1.4,-879.8,.055,2.25,.05,2);
@@ -930,11 +740,6 @@
       solid(x,3.44,-864.97,.047,.45,.05,3);
     }
     solid(-58,3.94,-864.97,47,.046,.08,3);
-    for(let j=0;j<30;j++){
-      const t=j/30;
-      const edge=u=>[-6+1.58*u+2.4*(1.-u*u),.15+u*30.82,-899.45-u*2.84];
-      beam(edge(t),edge(t+1/30),.044,3.77);
-    }
     save(-882,127,true);
     // Reflet planaire à résolution réduite, échantillonné dans le shader de l'eau.
     const fb=gl.createFramebuffer(),image=tex(),depth=gl.createRenderbuffer(),size=coarse?256:512;
@@ -945,17 +750,17 @@
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
     const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-    function render(mirror,devices){
+    function render(mirror){
       const visible=sets.filter(s=>Math.abs(s.z-cam.P[2])<s.r&&s.z<cam.P[2]+34&&(!mirror||s.water));
       if(!visible.length||mirror&&!ok)return false;
       if(mirror){
         gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,size,size);
         gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       }
-      com(pr);gl.uniform1f(pr.u.mirror,mirror?-1:1);gl.uniform4f(pr.u.eclat,tx,phare.y,tz,phare.f);
+      com(pr);gl.uniform1f(pr.u.mirror,mirror?-1:1);gl.uniform4f(pr.u.eclat,tx,phare.y,tz,phare.f);gl.uniform4f(pr.u.mo,moi.g,moi.d,moi.la,MO.x);
       for(const s of visible){attr(pr,s.buffer,[['p',3,0],['material',1,3]],4);gl.drawArrays(gl.TRIANGLES,0,s.count);}
       fin(pr);
-      if(mirror){drawDevices(devices,-1);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);}
+      if(mirror){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);moi.dessine(-1);gl.depthMask(true);gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);}
       return true;
     }
     /* premier usage d'un nuanceur : la carte graphique le prépare, et l'image attend. Autant le faire avant d'ouvrir le rideau. */
@@ -963,120 +768,416 @@
       for(const f of [fb,null]){
         gl.bindFramebuffer(gl.FRAMEBUFFER,f);
         com(pr);gl.uniform1f(pr.u.mirror,1);attr(pr,sets[0].buffer,[['p',3,0],['material',1,3]],4);gl.drawArrays(gl.TRIANGLES,0,3);fin(pr);
-        gl.useProgram(Ob.p);attr(Ob,mail.bloc.b,[['p',3,0],['q',3,3],['a',2,6],['b',1,8]],9);gl.drawArrays(gl.TRIANGLES,0,3);fin(Ob);
+        gl.useProgram(Ob.p);attr(Ob,mail.pierre.b,[['p',3,0],['q',3,3],['a',2,6],['b',1,8]],9);gl.drawArrays(gl.TRIANGLES,0,3);fin(Ob);
       }
       sets.forEach(s=>gl.bindBuffer(gl.ARRAY_BUFFER,s.buffer));
     }
     return {render,image,chauffe};
   })();
 
-  // Ancrer les deux villes sur le fil réel du relief, même en vue portrait.
-  // Le tracé SVG original sert uniquement de carte de repli sans WebGL.
-  const routePins=(()=>{
-    const box=$('.dz-road'),svg=box.querySelector('svg');
-    const rings=svg.querySelectorAll('circle'),names=svg.querySelectorAll('text');
-    const stage=etapes.findIndex(e=>e.k==='route');
-    let shown=false,trace='';
-    box.classList.add('projected');
-    return ()=>{
-      const fade=clamp(1.2-Math.abs(pos-stage)*5);
-      if(!fade){if(shown)box.style.opacity=0;shown=false;return;}
-      shown=true;
-      box.style.opacity=fade;
-      const m=cam.VP;
-      const lieu=[0,1].map(i=>{
-        const z=i ? (haut?-648:-637) : (haut?-612:-611),x=chemin(z),y=sol(x,z);
-        const f=k=>m[k]*x+m[k+4]*y+m[k+8]*z+m[k+12];
-        return [Math.round(W*(1+f(0)/f(3)))*.5,Math.round(H*(1-f(1)/f(3)))*.5];
+  /* Le code du monument : l'image du texte (rouge : les noms, vert : les valeurs, bleu : la ponctuation), en tranches pour le relief. */
+  const tM=tex(),couches=coarse?4:6,bM=vbo(new Float32Array([-1,...Array(couches).keys()].flatMap(t=>[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]].flatMap(p=>[...p,t<0?-1:t/(couches-1)]))));
+  const ecrisMoi=()=>{
+    if(moi.langue===root.lang)return;moi.langue=root.lang;const L=MOI(),[c,x]=toile(1024,512),px=k=>`600 ${k}px ui-monospace,"SF Mono",Menlo,Consolas,monospace`;
+    x.fillStyle='#000';x.fillRect(0,0,1024,512);x.textBaseline='middle';x.direction='ltr';x.font=px(76);
+    const plus=Math.max(...L.map(([a,b])=>x.measureText(a+': '+b+',').width)),k=Math.min(76,76*940/plus);x.font=px(k);moi.pas=[];
+    L.forEach(([nom,val],i)=>{
+      let X=24;const y=(i+.5)*512/6;
+      for(const [t,teinte] of [[nom,'#f00'],[': ','#00f'],[val,/^\d/.test(val)?'#f00':'#0f0'],[i<5?',':'','#00f']]){
+        if(i===5&&teinte==='#0f0')moi.nb=moi.pas.length;
+        x.fillStyle=teinte;x.fillText(t,X,y);const l=x.measureText(t).width,n=[...t].length;
+        if(arabe(t))moi.pas.push([i,(X+l)/1024]);else for(let j=1;j<=n;j++)moi.pas.push([i,(X+x.measureText([...t].slice(0,j).join('')).width)/1024]);
+        X+=l;
+      }
+      if(i<5)for(let j=0;j<4;j++)moi.pas.push(moi.pas[moi.pas.length-1]);   /* un souffle à chaque ligne */
+    });
+    pose(tM,c);
+  };
+  moi.dessine=sens=>{
+    if(moi.la<=.01)return;gl.useProgram(Cd.p);gl.uniformMatrix4fv(Cd.u.VP,false,cam.VP);gl.uniform1f(Cd.u.J,J);gl.uniform1f(Cd.u.mirror,sens);gl.uniform4f(Cd.u.Q,MO.x,MO.y,MO.w,MO.t);gl.uniform1f(Cd.u.Z,MO.z+1);
+    gl.uniform4f(Cd.u.cur,moi.l,moi.u,moi.feu,moi.la);gl.uniform1f(Cd.u.bat,moi.bat);unite(0,tM,Cd.u.tx);attr(Cd,bM,[['g',3,0]],3);gl.drawArrays(gl.TRIANGLES,0,(couches+1)*6);fin(Cd);
+  };
+  /* le fil bleu longe le quai, trace la première accolade, écrit, puis trace la seconde et attend le visiteur */
+  const CADENCE=30,placeMoi=(l,u)=>[MO.x+(u-.5)*MO.w,MO.y+(.5-(l+.5)/6)*MO.t,MO.z+1.2],quai=u=>[mix(-88,MO.x-MO.e+2.6,u),mix(4.1,2.1,lisse(u))+Math.sin(u*9)*.25,mix(-864.6,MO.z+1.3,u)];
+  const avanceMoi=(now,dt,st)=>{
+    const dernier=etapes.length-1;if(etapes[dernier].k!=='rabat')return;ecrisMoi();
+    if(pos<dernier-1.05){moi.at=0;moi.la=moi.g=moi.d=moi.inv=0;moi.ecrit=false;return;}
+    if(!moi.at&&pos>dernier-.42)moi.at=now;
+    const fin1=moi.pas.length-moi.nb;moi.inv=st?(moi.invite?fin1:0):clamp(moi.inv+dt*(moi.invite?20:-34),0,fin1);
+    if(st){moi.g=moi.d=moi.la=1;moi.ecrit=true;moi.feu=0;moi.bat=1;[moi.l,moi.u]=moi.pas[moi.nb-1+Math.round(moi.inv)];return;}
+    if(!moi.at)return;
+    const a=now-moi.at-900,b=a-650,n=b/CADENCE,c=(n-moi.nb)*CADENCE;moi.g=lisse(clamp(a/800));moi.la=ss(0,500,a);moi.d=lisse(clamp((c-120)/800));moi.ecrit=c>700;
+    const q=clamp(Math.floor(n)+Math.round(moi.inv),0,moi.nb+Math.round(moi.inv));[moi.l,moi.u]=q?moi.pas[q-1]:[0,.02];
+    moi.feu=mix(moi.feu,+(n>0&&n<moi.nb||moi.inv>0&&moi.inv<fin1),1-Math.exp(-dt*7));moi.bat=n<0?0:n<moi.nb||moi.inv>0&&moi.inv<fin1?1:S(now*.0052)>-.2?1:.06;
+    moi.bout=a<0?quai(lisse(clamp((now-moi.at)/900))):n>0&&c<0?placeMoi(moi.l,moi.u+.02):null;
+  };
+  /* où est le monument à l'écran : pour le toucher */
+  const monument={go(){const b=$('#contact [data-ecrire]');moi.invite=true;vit();setTimeout(()=>b&&b.click(),calme()?0:420);}};
+  const surMonument=(X,Y)=>{if(!moi.ecrit||pos<etapes.length-1.4)return false;const a=ecran([MO.x-MO.e-3.4,1.5+MO.h,MO.z]),b=ecran([MO.x+MO.e+3.4,1,MO.z]);return a[2]>0&&X>a[0]&&X<b[0]&&Y>a[1]&&Y<b[1];};
+  /* traînées et éclats : un seul tampon, un seul tracé. k = travers, long, force, éclat rond ou traînée */
+  const bT8=gl.createBuffer();let lueurs=[];
+  const trainee=(pts,l,a)=>{   /* de la queue vers la tête */
+    const P=cam.P,cote=pts.map((p,i)=>{const q=pts[Math.min(i+1,pts.length-1)],r=pts[Math.max(0,i-1)],d=[q[0]-r[0],q[1]-r[1],q[2]-r[2]],e=[p[0]-P[0],p[1]-P[1],p[2]-P[2]],c=[d[1]*e[2]-d[2]*e[1],d[2]*e[0]-d[0]*e[2],d[0]*e[1]-d[1]*e[0]],n=Math.hypot(...c)||1;return c.map(v=>v/n*l);});
+    const v=(i,t)=>[...pts[i].map((x,j)=>x+cote[i][j]*t),t,i/(pts.length-1),a,0];
+    for(let i=0;i<pts.length-1;i++)lueurs.push(...v(i,-1),...v(i,1),...v(i+1,1),...v(i,-1),...v(i+1,1),...v(i+1,-1));
+  };
+  const eclat=(p,r,a)=>{const m=cam.W,v=(x,y)=>[p[0]+(m[0]*x+m[1]*y)*r,p[1]+(m[3]*x+m[4]*y)*r,p[2]+(m[6]*x+m[7]*y)*r,x,y,a,1];lueurs.push(...v(-1,-1),...v(1,-1),...v(1,1),...v(-1,-1),...v(1,1),...v(-1,1));};
+  const traceLueurs=()=>{
+    if(!lueurs.length)return;gl.useProgram(Tr.p);gl.uniformMatrix4fv(Tr.u.VP,false,cam.VP);gl.uniform1f(Tr.u.J,J);gl.bindBuffer(gl.ARRAY_BUFFER,bT8);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(lueurs),gl.DYNAMIC_DRAW);
+    attr(Tr,bT8,[['p',3,0],['k',4,3]],7);gl.drawArrays(gl.TRIANGLES,0,lueurs.length/7);fin(Tr);lueurs=[];
+  };
+
+  /* Le parcours en lumière : deux branches au sol, et un signe à chaque arrêt. Tout est tracé une fois dans un seul tampon ;
+     ensuite, seul l'avancement du trait change. k : travers, bout, avancement, sorte (0 trait, 1 curseur, 2 ondes, 3 fond de verre). */
+  const lignes = (() => {
+    const V = [], fines = 7, bouts = [];
+    const met = (p, a, b, s, k) => V.push(...p, a, b, s, k);
+    const long = P => P.reduce((l, p, i) => i ? l + Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0, 0);
+    /* un trait de demi-largeur l suivant P (deux dimensions), posé dans le monde par M ; s(i) donne l'avancement de chaque point */
+    const trait = (P, l, M, s, k = 0, ferme = false) => {
+      if (ferme) P = P.concat([P[0]]); const n = P.length, R = [];
+      const dir = (a, b) => { const x = P[b][0] - P[a][0], y = P[b][1] - P[a][1], d = Math.hypot(x, y) || 1; return [x / d, y / d]; };
+      for (let i = 0; i < n; i++) {
+        const d0 = i ? dir(i - 1, i) : ferme ? dir(n - 2, n - 1) : dir(0, 1), d1 = i < n - 1 ? dir(i, i + 1) : ferme ? dir(0, 1) : d0, m = [d0[0] + d1[0], d0[1] + d1[1]], q = Math.hypot(...m) || 1, c = Math.max(.45, (m[0] * d1[0] + m[1] * d1[1]) / q), N = [-m[1] / q / c * l, m[0] / q / c * l], [x, y] = P[i];
+        if (!i && !ferme) R.push([x - d1[0] * l, y - d1[1] * l, N, -1, s(0)]); R.push([x, y, N, 0, s(i)]); if (i === n - 1 && !ferme) R.push([x + d0[0] * l, y + d0[1] * l, N, 1, s(i)]);
+      }
+      for (let i = 0; i < R.length - 1; i++) { const [a, b] = [R[i], R[i + 1]], f = (r, t) => met(M(r[0] + r[2][0] * t, r[1] + r[2][1] * t), t, r[3], r[4], k); f(a, -1); f(a, 1); f(b, 1); f(a, -1); f(b, 1); f(b, -1); }
+    };
+    const fond = (P, M, s) => P.forEach((p, i) => { const c = P.reduce((a, q) => [a[0] + q[0] / P.length, a[1] + q[1] / P.length], [0, 0]), q = P[(i + 1) % P.length]; [c, p, q].forEach(v => met(M(...v), 0, 0, s, 3)); });
+    const arc = (x, y, r, a, b, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const t = mix(a, b, i / n); return [x + Math.cos(t) * r, y + S(t) * r]; }), rond = (x, y, r, n = 20) => arc(x, y, r, 0, TAU, n).slice(0, -1), Q = Math.PI / 2;
+    const cadre = (x, y, w, h, r) => [...arc(x + r, y + h - r, r, 2 * Q, Q, 6), ...arc(x + w - r, y + h - r, r, Q, 0, 6), ...arc(x + w - r, y + r, r, 0, -Q, 6), ...arc(x + r, y + r, r, -Q, -2 * Q, 6)];
+    const point = (x, y, r) => [[[x, y], [x + .02, y]], 0, 0, r];
+    const tourne = (P, a) => P.map(([x, y]) => [x * Math.cos(a) - y * S(a), x * S(a) + y * Math.cos(a)]);
+    const tirets = (P, n) => { P = P.concat([P[0]]); const L = long(P), at = d => { for (let i = 1; i < P.length; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (d <= l) return [mix(P[i - 1][0], P[i][0], d / l), mix(P[i - 1][1], P[i][1], d / l)]; d -= l; } return P[0]; }; return Array.from({ length: n }, (_, i) => [0, .2, .4, .6].map(k => [at((i + k) / n * L)])).map(q => q.flat()); };
+    /* les six signes : [points, sorte, fermé] ; { f } : un fond de verre bleu */
+    const g = .62, pilule = tourne([...arc(1.25, 0, 1.08, -Q, Q, 12), ...arc(-1.25, 0, 1.08, Q, 3 * Q, 12)], g), moitie = tourne([[0, -1.08], [0, 1.08], ...arc(-1.25, 0, 1.08, Q, 3 * Q, 12)], g);
+    const SIGNES = [
+      /* ISCAE : la première invite de commande */
+      [{ f: cadre(-2.8, -1.9, 5.6, 3.8, .45) }, [cadre(-2.8, -1.9, 5.6, 3.8, .45), 0, 1], [[[-2.8, 1.05], [2.8, 1.05]]], point(-2.35, 1.47, .72), point(-1.95, 1.47, .72), point(-1.55, 1.47, .72), [[[-1.9, .3], [-1.0, -.38], [-1.9, -1.06]]], [[[-.55, -1.06], [.55, -1.06]], 1]],
+      /* NIC.mr : le .mr de la Mauritanie */
+      [point(-2.75, -1.3, 1.25), [[[-1.95, -1.45], [-1.95, 1.25]]], [[[-1.95, .4], ...arc(-1.15, .4, .8, 2 * Q, 0, 12), [-.35, -1.45]]], [[...arc(.45, .4, .8, 2 * Q, 0, 12), [1.25, -1.45]]], [[[2.15, -1.45], [2.15, 1.25]]], [[[2.15, .4], ...arc(2.95, .4, .8, 2 * Q, Q * .62, 9)]]],
+      /* Syskat : une gélule */
+      [{ f: moitie }, [pilule, 0, 1], [tourne([[0, -1.08], [0, 1.08]], g)], [tourne([[1.0, .55], [1.55, .5]], g)], [[[2.35, 1.95], [2.35, 1.25]]], [[[2.0, 1.6], [2.7, 1.6]]]],
+      /* Rabat : une nouvelle branche */
+      [[[[-1.35, -1.32], [-1.35, 1.32]]], [rond(-1.35, -1.8, .46), 0, 1], [rond(-1.35, 1.8, .46), 0, 1], [[[-1.35, -1.0], [-1.25, -.55], [-.85, -.25], [-.2, -.1], [.45, .02], [.95, .25], [1.3, .62], [1.4, 1.1]]], [rond(1.4, 1.58, .46), 0, 1]],
+      /* NIC.mr, encore : des serveurs qui répondent */
+      [{ f: cadre(-1.7, -2.0, 3.4, 1.1, .26) }, { f: cadre(-1.7, -.7, 3.4, 1.1, .26) }, [cadre(-1.7, -2.0, 3.4, 1.1, .26), 0, 1], [cadre(-1.7, -.7, 3.4, 1.1, .26), 0, 1], point(-1.15, -1.45, .8), point(-1.15, -.15, .8), [[[.1, -1.45], [1.15, -1.45]]], [[[.1, -.15], [1.15, -.15]]], ...[.55, 1.05, 1.55].map(r => [arc(0, .72, r, Q * 1.52, Q * .48, 10), 2])],
+      /* PFE : la place est libre */
+      [...tirets(cadre(-2.7, -1.9, 5.4, 3.8, .5), 17).map(P => [P]), [[[-.55, 0], [.55, 0]]], [[[0, -.55], [0, .55]]], [[[1.25, -.55], [1.25, .55]], 1]]
+    ];
+    const Z0 = -598, fin0 = borneZ(5), sZ = z => (Z0 - z) / (Z0 - fin0), suite = (a, b, x) => { const P = [], n = Math.ceil(Math.abs(b - a) / .7); for (let i = 0; i <= n; i++) { const z = mix(a, b, i / n); P.push([x(z), z]); } return P; };
+    const terre = (x, z) => [x, Math.max(0, sol(x, z)) + .10, z], sent = P => i => sZ(P[Math.min(i, P.length - 1)][1]), gN = z => chemin(z), gR = z => chemin(z) + 1.9, passe = (a, b, de, vers) => z => mix(de(z), vers(z), ss(a, b, -z));
+    const compte = f => { const o = V.length / fines; f(); bouts.push([o, V.length / fines - o]); };
+    const branche = (P, k = 0) => trait(P, .36, terre, sent(P), k);
+    let pret = false, b = null;
+    const batir = () => {
+      pret = true;
+      SIGNES.forEach((l, i) => compte(() => {
+        const x = borneX(i), z = borneZ(i), y = borneY(i) + 3.35, a = -coteR(i) * .16, M = (u, v) => [x + u * Math.cos(a), y + v, z - u * S(a)], T0 = l.reduce((s, q) => s + (q.f ? 0 : long(q[0])), 0) || 1; let fait = 0;
+        l.forEach(q => { if (q.f) return fond(q.f, M, .7); const [P, k = 0, fe = 0, gros = .34] = q, L = long(P), d = [0]; for (let j = 1; j <= P.length; j++) d.push(d[j - 1] + (P[j] ? Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1]) : 0)); trait(P, gros, M, j => (fait + d[Math.min(j, P.length)]) / T0, k, !!fe); fait += L; });
+      }));
+      compte(() => {
+        const f0 = -borneZ(2) + 1.4, f1 = -borneZ(3) - .6, m0 = -borneZ(4) + .7, m1 = m0 + 7.5;
+        branche(suite(Z0, borneZ(4), gN)); branche(suite(-f0, -m1, passe(f0, f1, gN, gR))); branche(suite(-m0, -m1, passe(m0, m1, gN, gR)));
+        for (let z = -m1 - .8; z > fin0 + .6; z -= 1.15) branche([[gR(z), z], [gR(z - .5), z - .5]]);
+        for (let i = 0; i < 6; i++) { const z = borneZ(i), x = (i === 3 || i === 5 ? gR : gN)(z), P = rond(x, z, .62, 22); trait(P, .30, terre, () => sZ(z), 0, true); }
       });
-      const neuf=[W,H,lieu].join();if(neuf===trace)return;trace=neuf;
-      svg.setAttribute('viewBox','0 0 '+W+' '+H);
-      for(let i=0;i<2;i++){
-        const [u,v]=lieu[i];
-        for(const circle of [rings[i],rings[i+2]]){
-          circle.setAttribute('cx',u);circle.setAttribute('cy',v);
+      b = vbo(new Float32Array(V)); V.length = 0;
+    };
+    const st = () => calme();
+    const force = () => iRoute < 0 ? 0 : st() ? +(Math.round(pos) === iRoute) : clamp(1.62 - Math.abs(pos - iRoute) * 2);
+    return { force, dessine() {
+      const f = force(); if (f <= 0) return; if (!pret) batir();
+      const arrive = st() || pos >= iRoute ? 1 : ss(iRoute - .46, iRoute - .02, pos), m = marche.i;
+      gl.useProgram(Li.p); gl.uniformMatrix4fv(Li.u.VP, false, cam.VP); gl.uniform1f(Li.u.J, J); gl.uniform1f(Li.u.T, T); attr(Li, b, [['p', 3, 0], ['k', 4, 3]], fines);
+      const trace = (i, a, p) => { if (a < .01 || p < .005) return; gl.uniform2f(Li.u.A, a, p * 1.03); gl.drawArrays(gl.TRIANGLES, bouts[i][0], bouts[i][1]); };
+      trace(6, f, mix(.02, sZ(borneZ(m)) + .012, arrive));
+      for (let i = 0; i < 6; i++) { const q = m - i; if (q < -.7 || q > .75) continue; trace(i, f * (1 - ss(.16, .46, q)), (st() ? 1 : ss(-.64, -.04, q)) * arrive); }
+      fin(Li);
+    } };
+  })();
+
+  /* « Plantez un mot, il pousse » : chaque lettre tapée sort du sable et tient debout, en épaisseur. Une lettre = un petit ressort
+     (hauteur, inclinaison) ; un mot arabe reste entier, ses lettres sont liées. Le sable garde leur ombre et le creux sous leurs pieds. */
+  const pousse = (() => {
+    const NC = coarse ? 8 : 14, TW = coarse ? 1024 : 2048, TH = TW / 2, F = 100, MG = .10, t = tex(), [c, x] = toile(TW, TH);
+    const b = vbo(new Float32Array([...Array(NC).keys()].flatMap(i => [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]].flatMap(p => [...p, i / (NC - 1)]))));
+    const police = k => `800 ${k}px Geist,"Noto Sans Arabic",Inter,system-ui,sans-serif`, em = s => { x.font = police(F); return x.measureText(s).width / F; };
+    const unites = s => arabe(s) ? s.split(' ') : window.Intl && Intl.Segmenter ? [...new Intl.Segmenter().segment(s)].map(q => q.segment) : [...s];
+    const RG = 1.72, L0 = 3;   /* écart entre deux lignes debout, taille du curseur seul */
+    let L = [], morts = [], cle = null, K0 = L0, bout = null, envoi = 0, but = null, msg = '', nom = '', bat = 0, vide = false;
+    const centre = () => [chemin(-742) - .3, haut ? -742 : -743.2];
+    const compose = () => {
+      const q = [msg, nom, haut, clavier.on].join('\u0000'); if (q === cle) return; cle = q; const [cx, cz] = centre(), larg = haut ? 14.6 : 23, haute = clavier.on ? 7.4 : haut ? 12.5 : 9.4;
+      const mots = msg.replace(/ ([:;!?»])/g, '\u00a0$1').split(/[^\S\u00a0]+/).flatMap(m => m.match(/.{1,22}/gu) || []); let k = haut ? 4.2 : 5.6, R;
+      for (; ; k *= .94) { R = []; let l = ''; mots.forEach(m => { const z = l ? l + ' ' + m : m; if (l && em(z) * k > larg) { R.push(l); l = m; } else l = z; }); if (l) R.push(l); if (k < .9 || (R.every(r => em(r) * k <= larg) && (Math.max(0, R.length - 1) * RG + (nom ? 1.2 : 0)) * k * .6 + .78 * k <= haute)) break; }
+      const D = (Math.max(0, R.length - 1) * RG + (nom && R.length ? 1.2 : 0)) * k, z0 = cz + .55 * k - D / 2, l = R.map((r, i) => ({ r, k, z: z0 + i * RG * k })); if (nom) l.push({ r: '— ' + nom, k: Math.min(k * .56, larg / em('— ' + nom)), z: z0 + D, n: 1 }); K0 = R.length ? k : L0; bout = null;
+      const U = l.flatMap(({ r, k, z, n }) => { const ar = arabe(r), u = unites(r), w = em(r), base = /[gjpqyçŷ]/.test(r) || ar ? .27 * k : .06 * k; let p = ''; const s = u.map(c => { const a = em(p); p += c + (ar ? ' ' : ''); const e = em(ar ? p.trimEnd() : p), m = (a + e) / 2 - w / 2; return { c, x: cx + (ar ? -m : m) * k, z, k, w: em(c), base, n }; }); bout ??= {}; bout[n ? 'n' : 'm'] = [cx + (ar ? -w / 2 : w / 2) * k + .12 * k, z, k]; return s; }).filter(u => u.c.trim());
+      /* les lettres déjà là gardent leur vie et glissent à leur nouvelle place ; seules les nouvelles poussent */
+      let i = 0, j = 0; const n = U.length, o = L.length; while (i < n && i < o && U[i].c === L[i].c) i++; while (j < n - i && j < o - i && U[n - 1 - j].c === L[o - 1 - j].c) j++;
+      morts.push(...L.slice(i, o - j)); const now = performance.now();
+      L = U.map((u, q) => { const v = q < i ? L[q] : q >= n - j ? L[o - (n - q)] : null, a = al() - .5; return v ? Object.assign(v, { tx: u.x, tz: u.z, tk: u.k, base: u.base, w: u.w }) : { ...u, tx: u.x, tz: u.z, tk: u.k, h: 0, v: 0, r: a * 1.3, s: 0, a, ne: now }; }); atlas(); tapis();
+    };
+    /* les lettres, blanches sur noir, chacune une seule fois, aussi grandes que possible */
+    const atlas = () => {
+      const C = [...new Set([...L, ...morts].map(u => u.c))], w = C.map(em); let f = TW * .24, P; for (; f > 24; f *= .92) { let X = 0, Y = 0; const h = 1.34 * f; P = w.map(v => { const l = Math.ceil((v + 2 * MG) * f) + 2; if (X + l > TW) { X = 0; Y += h; } const q = [X, Y]; X += l; return q; }); if (Y + h < TH - 20 && w.every(v => (v + 2 * MG) * f < TW)) break; }
+      x.fillStyle = '#000'; x.fillRect(0, 0, TW, TH); x.fillStyle = '#fff'; x.fillRect(TW - 18, TH - 18, 18, 18); x.font = police(f); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+      const R = new Map(C.map((c, i) => { const [X, Y] = P[i]; x.fillText(c, X + MG * f, Y + f); return [c, [X / TW, Y / TH, (X + (w[i] + 2 * MG) * f) / TW, (Y + 1.32 * f) / TH]]; })); [...L, ...morts].forEach(u => { u.uv = R.get(u.c); }); pose(t, c);
+    };
+    /* vu de dessus : le creux sous chaque lettre (rouge) et son ombre, couchée par la lune (bleu) */
+    const tapis = () => {
+      const N = cadreN(), u = 1024 / N[2]; xt.setTransform(1, 0, 0, 1, 0, 0); xt.globalCompositeOperation = 'source-over'; xt.fillStyle = '#000'; xt.fillRect(0, 0, 1024, 512); xt.globalCompositeOperation = 'lighter';
+      L.forEach(o => { const X = (o.tx - N[0]) * u + 512, Y = (o.tz - N[1]) * u + 256, s = o.tk * u / F, l = Math.max(.18, o.w * .5) * o.tk * u; xt.setTransform(1, 0, 0, .34, X, Y); const g = xt.createRadialGradient(0, 0, 0, 0, 0, l); g.addColorStop(0, 'rgb(92,0,0)'); g.addColorStop(.6, 'rgb(70,0,0)'); g.addColorStop(1, '#000'); xt.fillStyle = g; xt.fillRect(-l, -l, 2 * l, 2 * l);
+        xt.setTransform(s, 0, -.80 * s, -1.05 * s, X, Y); const d = xt.createLinearGradient(0, 0, 0, -F * .8); d.addColorStop(0, 'rgb(0,0,235)'); d.addColorStop(1, 'rgb(0,0,120)'); xt.fillStyle = d; xt.font = police(F); xt.textBaseline = 'alphabetic'; xt.textAlign = 'center'; xt.fillText(o.c, 0, 0); });
+      xt.setTransform(1, 0, 0, 1, 0, 0); xt.globalCompositeOperation = 'source-over'; pose(tT, ct);
+    };
+    const cadreN = () => haut ? [chemin(-742) - .3, -742, 22, 11] : [chemin(-742) - .4, -742, 34, 17];
+    const la = () => iSable < 0 ? 0 : calme() ? +(Math.round(pos) === iSable) : clamp(1.75 - Math.abs(pos - iSable) * 2.6), foyerIci = () => document.activeElement === signe ? 'n' : document.activeElement === champ ? 'm' : '';
+    const vague = o => { const e = T - onde[2]; if (calme() || e < 0 || e > 3) return 0; const r = Math.hypot(o.x - onde[0], o.z - onde[1]) - e * 17; return Math.exp(-r * r * .10) * Math.exp(-e * 1.3); };
+    const curseur = () => { const f = foyerIci(), q = bout && (bout[f] || bout.n || bout.m); return q || [centre()[0] + (haut ? 3.6 : 0), centre()[1] + .5 * K0 + (haut ? 1.8 : 0), K0]; };
+    return {
+      get N() { return cadreN(); }, get actif() { return envoi || morts.length || L.some(o => Math.abs(o.v) > .05 || Math.abs(o.s) > .05 || Math.abs(o.x - o.tx) > .02); },
+      dire(m, n) { if (envoi) { L = []; envoi = 0; cle = null; } msg = m; nom = m ? n : ''; }, refaire() { cle = null; },
+      /* envoyée : les lettres sautent, tournent et se rejoignent là où la note de verre va naître */
+      partir(X, Y) { if (calme() || !L.length || la() < .5) { L = []; msg = nom = ''; cle = null; return; } envoi = performance.now(); but = [X, Y]; onde = [centre()[0], centre()[1], T]; },
+      bouge(now, dt) {
+        const st = calme(); if (la() <= 0) return; if (!envoi) compose(); const p = Math.min(dt, .05) / 2;
+        const vit1 = (o, h) => { if (st) { o.h = h; o.r = 0; o.x = o.tx; o.z = o.tz; o.k = o.tk; return; } const g = 1 - Math.exp(-dt * 12); o.x = mix(o.x, o.tx, g); o.z = mix(o.z, o.tz, g); o.k = mix(o.k, o.tk, g); for (let i = 0; i < 2; i++) { o.v += ((h - o.h) * 190 - o.v * 11.5) * p; o.h += o.v * p; o.s += (-o.r * 130 - o.s * 6.5 + vague(o) * o.a * 90) * p; o.r += o.s * p; } };
+        L.forEach(o => vit1(o, 1)); morts.forEach(o => vit1(o, -.35)); morts = st ? [] : morts.filter(o => o.h > .02);
+        if (envoi && now - envoi > 420 && !vide) { vide = true; const l = L; L = []; tapis(); L = l; } if (envoi && now - envoi > 640 + 620) { envoi = 0; vide = false; L = []; msg = nom = ''; cle = null; }
+        bat = !L.length && !foyerIci() && !$('.mur .libre') ? 0 : st ? 1 : foyerIci() ? (now % 1060 < 600 ? 1 : .08) : .62 + .38 * S(now * .0026);
+      },
+      dessine() {
+        const f = la(); if (f <= 0 || !L) return; gl.useProgram(Lt.p); gl.uniformMatrix4fv(Lt.u.VP, false, cam.VP); gl.uniform1f(Lt.u.J, J); gl.uniform1f(Lt.u.T, calme() ? 1 : T); unite(0, t, Lt.u.tx); attr(Lt, b, [['g', 3, 0]], 3);
+        const now = performance.now(), st = calme(), pas = Math.min(20, 600 / Math.max(1, L.length)), vers = envoi && cam.VI ? auLoin(but[0], but[1], 15) : null;
+        [...morts, ...L].forEach((o, i) => { if (!o.uv) return; const y0 = Math.max(0, sol(o.x, o.z)); let X = o.x, Y = y0 + o.base + (o.h - 1) * 1.2 * o.k - (1 - f) * 1.4 * o.k + vague(o) * 1.5 + (st ? 0 : S(T * 1.3 + i * .8) * .035 * o.k), Z = o.z, k = o.k, ry = st ? 0 : ax * .22, a = 1;
+          if (vers) { const u = clamp((now - envoi - i * pas) / 640), e = u * u * (3 - 2 * u); X = mix(X, vers[0], e); Y = mix(Y, vers[1], e) + S(u * Math.PI) * 2.6; Z = mix(Z, vers[2], e); k *= 1 - .93 * e; ry += e * 6.28 * (o.a > 0 ? 1 : -1); a = 1 - ss(.86, 1, u); }
+          if (a <= 0) return; gl.uniform4f(Lt.u.U, ...o.uv); gl.uniform4f(Lt.u.P, X, Y, Z, k); gl.uniform4f(Lt.u.B, (o.w / 2 + MG), -.32, 1, .20); gl.uniform4f(Lt.u.R, Math.cos(ry), S(ry), o.r, st ? 0 : Math.exp(-(now - o.ne) / 420)); gl.uniform1f(Lt.u.A, a); gl.drawArrays(gl.TRIANGLES, 0, NC * 6); });
+        /* le curseur : une barre de lumière plantée dans le sable */
+        if (!envoi) { const [X, z, k] = curseur(), y = Math.max(0, sol(X, z)) - (1 - f) * k; gl.uniform4f(Lt.u.U, (TW - 12) / TW, (TH - 12) / TH, (TW - 6) / TW, (TH - 6) / TH); gl.uniform4f(Lt.u.P, X, y, z, k); gl.uniform4f(Lt.u.B, .055, .04, .86, .11); gl.uniform4f(Lt.u.R, 1, 0, 0, .75); gl.uniform1f(Lt.u.A, bat * f); gl.drawArrays(gl.TRIANGLES, 0, NC * 6); }
+        fin(Lt);
+      },
+      /* le sable jailli au pied des lettres qui viennent de pousser */
+      jets(grains) { if (la() <= 0 || envoi) return; const now = performance.now(); L.filter(o => now - o.ne < 900).slice(-7).forEach(o => { const e = Math.exp(-(now - o.ne) / 260); gl.uniform4f(Gr.u.Q, o.x, o.z, o.w * o.k * .62, o.k * .62); gl.uniform4f(Gr.u.Z, e, dpr * 1.25, 0, 0); grains(bG, 1, nD >> 2); }); },
+      lueurs() { const f = la(); if (f <= 0 || calme()) return; const now = performance.now(); L.filter(o => now - o.ne < 800).slice(-7).forEach(o => { const e = Math.exp(-(now - o.ne) / 190); eclat([o.x, Math.max(0, sol(o.x, o.z)) + .3, o.z], o.k * (.5 + .7 * (1 - e)), e * f * .8); }); if (envoi) { const u = (now - envoi) / 1260, p = auLoin(but[0], but[1], 15); eclat(p, .5 + 3.2 * u, ss(.15, .7, u) * (1 - ss(.85, 1, u))); } },
+      lumiere() { const [X, z, k] = curseur(); return [X, z + .4, k, envoi ? 0 : bat * la() * .42]; },
+      /* l'étiquette « Votre note ici » se pose au pied du curseur, tant que rien n'est écrit */
+      etiquette() { if (la() < .3) return; const e = $('.mur .libre'); if (!e) return; const [X, z] = curseur(), p = ecran([X, 0, z]), m = e.parentNode, dans = p[2] > 0 && p[0] > 40 && p[0] < W - 40 && p[1] > 0 && p[1] < H; e.style.visibility = dans ? '' : 'hidden'; if (!dans) { e.style.transform = 'none'; return; }   /* hors de l'image, l'étiquette élargissait la page : le téléphone la dézoomait et la faisait remonter */
+        e.style.transform = `translate(${(p[0] - m.offsetLeft).toFixed(1)}px,${(p[1] - m.offsetTop).toFixed(1)}px) translate(-50%,calc(-100% + 46px))`; }
+    };
+  })();
+  /* le point du décor derrière un point de l'écran, à la distance d */
+  const auLoin = (X, Y, d) => { const f = z => { const a = [X / W * 2 - 1, 1 - Y / H * 2, z, 1], o = [0, 1, 2, 3].map(r => a.reduce((s, v, c) => s + cam.VI[c * 4 + r] * v, 0)); return o.slice(0, 3).map(v => v / o[3]); }, a = cam.P, q = f(1), v = q.map((k, i) => k - a[i]), l = Math.hypot(...v); return v.map((k, i) => a[i] + k / l * d); };
+
+  /* Le nom, en distance au bord des lettres : net à toutes les tailles, avec une petite image. */
+  const nom={t:tex(),N:[0,0,.5,1],h:1,on:0,x:0,vu:1,sdf:null};
+  const ecrisNom=()=>{
+    const w=coarse?512:1024,h=w/4,[c,x]=toile(w,h),mot='SEYID',f=k=>`700 ${k}px Geist,Inter,system-ui,sans-serif`;let k=h*1.18;x.fillStyle='#000';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.textBaseline='alphabetic';x.font=f(k);
+    const e=k*.035,L=[...mot].map(l=>x.measureText(l)),T0=L.reduce((s,m)=>s+m.width,0)+e*(mot.length-1),q=Math.min(1,w*.95/T0,h*.90/L[1].actualBoundingBoxAscent);k*=q;x.font=f(k);
+    let X=(w-T0*q)/2;const Y=(h+L[1].actualBoundingBoxAscent*q)/2;[...mot].forEach((l,i)=>{x.fillText(l,X,Y);X+=(L[i].width+e)*q;});
+    /* distance exacte au bord : deux passes (lignes, puis colonnes) sur l'intérieur et sur l'extérieur */
+    const p=x.getImageData(0,0,w,h).data,n=w*h,M=1e9,A=new Float32Array(n),B=new Float32Array(n);for(let i=0;i<n;i++){const v=p[i*4]/255;A[i]=v>=1?0:v<=0?M:Math.max(0,.5-v)**2;B[i]=v>=1?M:v<=0?0:Math.max(0,v-.5)**2;}
+    const D=(g,o,s,m)=>{const r=new Float32Array(m),v=new Int32Array(m),z=new Float32Array(m+1);for(let i=0;i<m;i++)r[i]=g[o+i*s];let j=0;v[0]=0;z[0]=-M;z[1]=M;for(let i=1;i<m;i++){let t;do{t=(r[i]+i*i-r[v[j]]-v[j]*v[j])/(2*i-2*v[j]);}while(t<=z[j]&&--j>-1);j++;v[j]=i;z[j]=t;z[j+1]=M;}for(let i=0,q=0;i<m;i++){while(z[q+1]<i)q++;g[o+i*s]=(i-v[q])**2+r[v[q]];}};
+    for(const g of [A,B]){for(let i=0;i<w;i++)D(g,i,w,h);for(let i=0;i<h;i++)D(g,i*w,1,w);}
+    const o=new Uint8Array(n);for(let i=0;i<n;i++)o[i]=clamp(.5+(Math.sqrt(B[i])-Math.sqrt(A[i]))/w/.0625)*255;
+    nom.sdf={o,w,h};gl.bindTexture(gl.TEXTURE_2D,nom.t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,w,h,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,o);for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+    nom.la=T0*q/w;nom.ha=L[1].actualBoundingBoxAscent*q/h;
+  };
+  ecrisNom();
+  const poseNom=(now,dt,st)=>{
+    /* le nom et le visage occupent la place libre entre le haut de l'écran et le texte ; u = un pixel de l'écran, dans le décor */
+    const plat=haut&&W>H*1.25,u=2*(repere[2]-.5)*Math.tan((haut?27:21)*Math.PI/180)/H,pied=plat?H*.93:ouvre.t-(haut?clamp(H*.022,10,24):clamp(H*.045,22,46)),cime=plat?H*.12:haut?64:clamp(H*.055,40,64),
+      place=Math.max(120,pied-cime)*u,h=Math.min(place*1.02,plat?W*u*.44:haut?W*u*.97:15),l=plat?W*u*.44:haut?W*u*.96:Math.min(W*u*.80,34),x0=plat?W*u*.23+repere[0]*.2:haut?.1:-.2,but=drawing?0:1-ss(.55,.98,pos);
+    nom.on=st?but:Math.abs(but-nom.on)<.004?but:mix(nom.on,but,1-Math.exp(-dt*(drawing?7:16)));nom.h=l/4;const y0=sol(x0,.5)+.1;pixels.F[0]=x0-.004*h;pixels.F[1]=y0+h/2;pixels.F[2]=.5;pixels.F[3]=h;
+    nom.N=[x0,y0+h*.47,.5,l];ouvre.y=y0+u*(pied-H/2*(haut?.78:1));nom.x=mix(nom.x,ax,st?1:1-Math.exp(-dt*5));nom.vu=st?+!drawing:mix(nom.vu,+!drawing,1-Math.exp(-dt*4.5));
+  };
+  /* L'ouverture : chaque grain est un pixel en trois dimensions. Ils sortent du sable et écrivent SEYID, le regard de Seyid dans les lettres ;
+     puis ils s'envolent et recomposent son visage. Après la première révélation, seul un clic relance la transition. */
+  const pixels=(()=>{
+    const img=$('.dz-ph'),t=tex(),CN=coarse?92:150,CF=coarse?46:62,F=[0,0,.5,10],V=[0,0,0,0],G=8;let b=null,ix2=null,n=0,al=null,pret=false,k=0,but=0,quand=0,intr=0,onX=0,onY=0,doigt=0,rx=0,ry=0;
+    const hasard=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647;})();
+    /* une case par pixel : celles du nom (dans l'image du nom), celles du visage (dans la photo), triées de gauche à droite et mariées deux à deux */
+    const batir=()=>{
+      if(!al||!nom.sdf)return;const {o,w,h}=nom.sdf,A=[],B=[];
+      for(let j=0;j<CN/4;j++)for(let i=0;i<CN;i++){let v=0;for(const [p,q] of [[.5,.5],[.12,.12],[.88,.12],[.12,.88],[.88,.88]])v=Math.max(v,o[Math.min(h-1,(j+q)*4/CN*h|0)*w+Math.min(w-1,(i+p)/CN*w|0)]||0);if(v>124)A.push([(i+.5)/CN,(j+.5)*4/CN]);}
+      for(let j=0;j<CF;j++)for(let i=0;i<CF;i++){let v=0;for(const [p,q] of [[.5,.5],[.12,.12],[.88,.12],[.12,.88],[.88,.88]])v=Math.max(v,al[Math.min(199,(j+q)/CF*200|0)*200+Math.min(199,(i+p)/CF*200|0)]);if(v>100)B.push([(i+.5)/CF,(j+.5)/CF]);}
+      const tri=l=>l.map(p=>[p,p[0]+(hasard()-.5)*.16]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);let a=tri(A),c=tri(B);const N=Math.max(a.length,c.length),plein=l=>Array.from({length:N},(_,i)=>{const j=i*l.length/N|0,neuf=!i||(i-1)*l.length/N>>0!==j;return neuf?l[j]:[-1-l[j][0],l[j][1]];});a=plein(a);c=plein(c);n=N;
+      const C=[[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]],D=new Float32Array(N*24*13),I=new Uint32Array(N*36);let d=0,e=0;
+      for(let i=0;i<N;i++){const r=[hasard(),hasard(),hasard()];C.forEach((q,f)=>{const s=i*24+f*4;for(const [u,v] of [[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]]){const p=q[2]?[u*q[2],v,q[2]/2]:q[0]?[q[0]/2,v,-u*q[0]]:[u,q[1]/2,-v*q[1]];D.set([...p,...q,...a[i],...c[i],...r],d);d+=13;}I.set([s,s+1,s+2,s,s+2,s+3],e);e+=6;});}
+      if(b){gl.deleteBuffer(b);gl.deleteBuffer(ix2);}b=vbo(D);ix2=vbo(I,gl.ELEMENT_ARRAY_BUFFER);pret=true;vit();
+    };
+    const charge=()=>{if(!img.naturalWidth)return;const [c,x]=toile(200,200);x.drawImage(img,0,0,200,200);const d=x.getImageData(0,0,200,200).data;al=new Uint8Array(40000);for(let i=0;i<40000;i++)al[i]=d[i*4+3];
+      gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);for(const [a,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,v);batir();};
+    /* le point du plan du nom qui se trouve sous le pointeur */
+    const plan=(X,Y)=>{if(!cam.VI)return null;const f=z=>{const a=[X/W*2-1,1-Y/H*2,z,1],o=[0,1,2,3].map(r=>a.reduce((s,v,c)=>s+cam.VI[c*4+r]*v,0));return o.slice(0,3).map(v=>v/o[3]);},a=f(-1),c=f(1),q=(nom.N[2]-a[2])/(c[2]-a[2]);return[a[0]+(c[0]-a[0])*q,a[1]+(c[1]-a[1])*q];};
+    const bascule=(x,y)=>{V[0]=x;V[1]=y;but=1-but;quand=Infinity;vit();};
+    return {
+      F,batir,get enCours(){return pret&&nom.on>.02&&(intr<1||k!==but);},get visage(){return k;},
+      charge(){if(!img)return;if(img.complete&&img.naturalWidth)setTimeout(charge);else img.addEventListener('load',charge,{once:true});},
+      go(){bascule(rx,ry);},
+      bouge(now,dt,st){
+        if(!pret)return;const vu=nom.on>.02;
+        if(st){intr=1;k=but=1;}
+        else{
+          if(vu&&(intro>.06||pos>.05))intr=Math.min(1,intr+dt/(pos>.1?.8:2.6));if(!vu&&pos>1){k=but=0;quand=0;}
+          if(intr>=1&&!quand)quand=now+1200;if(quand&&now>quand&&intr>=1&&pos<.3&&vu)bascule(nom.N[0],nom.N[1]);
+          k=but>k?Math.min(but,k+dt/1.85):Math.max(but,k-dt/1.85);
         }
-        const left=i===1||u+150>W;
-        names[i].setAttribute('x',u+(left?-24:24));names[i].setAttribute('y',v+6);
-        names[i].setAttribute('text-anchor',left?'end':'start');
+        const p=!coarse&&!st&&now-repos<5000?plan((mx+1)/2*W,(my+1)/2*H):null;doigt=mix(doigt,p&&pos<.3&&(mx||my)?1:0,1-Math.exp(-dt*4));if(p){onX=mix(onX,p[0],1-Math.exp(-dt*9));onY=mix(onY,p[1],1-Math.exp(-dt*9));}
+      },
+      dessine(){
+        if(!pret||nom.on<.01||intr<=0||cam.P[2]<nom.N[2]+1)return;const q=clamp(pos*1.45),l=nom.N[3];
+        gl.depthMask(true);gl.useProgram(Px.p);gl.uniformMatrix4fv(Px.u.VP,false,cam.VP);gl.uniform4f(Px.u.N,...nom.N);gl.uniform4f(Px.u.F,...F);gl.uniform4f(Px.u.S,l/CN,F[3]/CF,1/CN,1/CF);gl.uniform4f(Px.u.K,k,V[0],V[1],intr);gl.uniform4f(Px.u.P,onX,onY,doigt,nom.on);gl.uniform4f(Px.u.Z,calme()?0:q*q,calme()?0:1,nom.x*.014,-ay*.008);gl.uniform1f(Px.u.T,calme()?3:T);gl.uniform1f(Px.u.J,J);
+        unite(0,nom.t,Px.u.tn);unite(1,t,Px.u.tp);attr(Px,b,[['c',3,0],['n',3,3],['a',2,6],['b',2,8],['r',3,10]],13);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ix2);gl.drawElements(gl.TRIANGLES,n*36,gl.UNSIGNED_INT,0);fin(Px);gl.depthMask(false);
+      },
+      sous(X,Y){if(!pret||nom.on<.9||intr<1||drawing||!cam.VP)return false;const f=k>.5,c=f?[F[0],F[1],F[2]]:nom.N,x=f?F[3]*.29:nom.N[3]*nom.la/2,y=f?F[3]*.46:nom.h*nom.ha*.55,a=ecran([c[0]-x,c[1]+y,c[2]]),d=ecran([c[0]+x,c[1]-y,c[2]]);if(!(a[2]>0&&X>a[0]&&X<d[0]&&Y>a[1]&&Y<d[1]))return false;const p=plan(X,Y);rx=p[0];ry=p[1];return true;}
+    };
+  })();
+  /* « Même dans le désert, il y a des bugs » : des scarabées de verre noir marchent sur la dune ; on les corrige en les touchant.
+     Un seul maillage : corps, tête, pattes, antennes. q : 0 verre ou 1 lumière, décalage du pas, amplitude (0 à la hanche, 1 au pied). */
+  const iBug = etapes.findIndex(e => e.k === 'bugs');
+  const insectes = (() => {
+    const V = [], met = (p, n, q) => V.push(...p, ...n, ...q);
+    const galet = (c, r, bas, la, lo, sorte = 0) => { const P = (i, j) => { const u = mix(bas, Math.PI / 2, i / la), v = j / lo * TAU, n = [Math.cos(u) * Math.cos(v), S(u), Math.cos(u) * S(v)], m = n.map((k, w) => k / r[w]), l = Math.hypot(...m); return [n.map((k, w) => c[w] + k * r[w]), m.map(k => k / l)]; };
+      for (let i = 0; i < la; i++) for (let j = 0; j < lo; j++) for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { const [p, n] = P(i + a, j + b); met(p, n, [sorte, 0, 0]); } };
+    const tige = (a, b, r, qa, qb) => { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d), u = d.map(v => v / l), s = Math.abs(u[1]) > .9 ? [1, 0, 0] : [0, 1, 0], x = [u[1] * s[2] - u[2] * s[1], u[2] * s[0] - u[0] * s[2], u[0] * s[1] - u[1] * s[0]], k = Math.hypot(...x), e = x.map(v => v / k), f = [u[1] * e[2] - u[2] * e[1], u[2] * e[0] - u[0] * e[2], u[0] * e[1] - u[1] * e[0]];
+      for (let i = 0; i < 3; i++) { const o = w => { const t = (i + w) / 3 * TAU; return e.map((v, j) => (v * Math.cos(t) + f[j] * S(t)) * r); }, A = o(0), B = o(1), q = (p, w) => p.map((v, j) => v + w[j]); for (const [p, w, z] of [[a, A, qa], [b, A, qb], [b, B, qb], [a, A, qa], [b, B, qb], [a, B, qa]]) met(q(p, w), w.map(v => v / r), z); } };
+    const f = coarse ? 1 : 1.5; galet([-.28, .22, 0], [1.22, .74, .88], -.25, 9 * f | 0, 24 * f | 0); galet([.86, .24, 0], [.46, .50, .66], -.25, 6 * f | 0, 18 * f | 0); galet([1.30, .22, 0], [.34, .30, .40], -.3, 5 * f | 0, 14 * f | 0);
+    [[.78, 1.50, 1.95], [.10, .10, -.10], [-.62, -1.25, -1.95]].forEach(([h, g, p], i) => [-1, 1].forEach(c => { const ph = ((i + (c > 0 ? 1 : 0)) % 2) * Math.PI; tige([h, .22, c * .62], [g, .74, c * (1.20 + (i === 1 ? .16 : 0))], .050, [1, ph, 0], [1, ph, .55]); tige([g, .74, c * (1.20 + (i === 1 ? .16 : 0))], [p, .03, c * (1.62 + (i === 1 ? .26 : 0))], .042, [1, ph, .55], [1, ph, 1]); }));
+    [-1, 1].forEach(c => { tige([1.5, .38, c * .18], [1.92, .74, c * .46], .030, [1, 0, 0], [1, 0, 0]); tige([1.92, .74, c * .46], [2.34, .66, c * .80], .026, [1, 0, 0], [1, 0, 0]); galet([2.36, .66, c * .82], [.07, .07, .07], -Math.PI / 2, 4, 8, 1); });
+    const b = vbo(new Float32Array(V)), n = V.length / 9;
+    const Zb = -250, cx = () => chemin(Zb), aire = () => haut ? [-4.2, 4.2, -5.5, 5] : [-4.6, 9.6, -7.5, 6.5], h = (x, z) => Math.max(0, sol(x, z)), hasard = () => { const a = aire(); return [cx() + mix(a[0], a[1], Math.random()), Zb + mix(a[2], a[3], Math.random())]; };
+    /* places de départ : lisibles, jamais l'une sur l'autre */
+    const DEP = [[.56, .60], [.24, .20], [.86, .34], [.12, .78], [.70, .06]], place = i => { const a = aire(), [u, v] = DEP[i % DEP.length]; return [cx() + mix(a[0], a[1], u), Zb + mix(a[2], a[3], v)]; };
+    let souris = null; const vus = () => iBug < 0 ? 0 : calme() ? +(Math.round(pos) === iBug) : clamp(2.2 - Math.abs(pos - iBug) * 2.6);
+    const bouge = (now, dt) => {
+      const st = calme(); if (!vus()) return;
+      chasse.l.forEach(o => {
+        if (!o.pose || o.haut !== haut) { [o.x, o.z] = place(o.i); o.a ??= o.i * 2.1 + 2.6; o.haut = haut; o.pose = true; o.pas = 0; o.suite = []; o.but = hasard(); o.pause = 0; o.s = (o.i ? 1.05 : 1.45) * (haut ? .92 : 1); if (o.at === null) o.at = now; }
+        if (o.fin || st) return; const t = now - o.at; if (t < 700) return;
+        let d = [o.but[0] - o.x, o.but[1] - o.z], v = 1.5; const l = Math.hypot(...d);
+        if (souris) { const e = [o.x - souris[0], o.z - souris[1]], m = Math.hypot(...e); if (m < 3.4 && m > .01) { d = e; v = 2.4; o.pause = 0; } }
+        const A = aire(); if (l < .8) { o.but = hasard(); o.pause = now + 500 + Math.random() * 1300; }
+        if (o.x < cx() + A[0] - .6 || o.x > cx() + A[1] + .6 || o.z < Zb + A[2] - .6 || o.z > Zb + A[3] + .6) { d = [cx() + (A[0] + A[1]) / 2 - o.x, Zb + (A[2] + A[3]) / 2 - o.z]; o.pause = 0; }
+        chasse.l.forEach(q => { if (q === o || q.fin || !q.pose) return; const e = [o.x - q.x, o.z - q.z], m = Math.hypot(...e); if (m < 3.6 && m > .01) d = d.map((k, i) => k + e[i] / m * 9); });
+        if (now < o.pause) v = 0; o.v = mix(o.v || 0, v, 1 - Math.exp(-dt * 5)); const vers = Math.atan2(d[1], d[0]), w = Math.atan2(S(vers - o.a), Math.cos(vers - o.a)); o.a += clamp(w, -1, 1) * dt * 2.6 * Math.min(1, o.v); o.x += Math.cos(o.a) * o.v * dt; o.z += S(o.a) * o.v * dt; o.pas += o.v * dt * 5.4;
+        const p = o.suite[0]; if (!p || Math.hypot(p[0] - o.x, p[2] - o.z) > .22) { o.suite.unshift([o.x, h(o.x, o.z) + .07, o.z]); o.suite.length > 26 && o.suite.pop(); }
+      });
+    };
+    const etat = o => { const st = calme(), now = performance.now(), t = clamp((now - o.at) / 800), f = o.fin ? clamp((now - o.fin) / 1250) : 0; o.y = h(o.x, o.z) - (st ? 0 : (1 - lisse(t)) * 1.5 * o.s) + f * f * 17; o.k = o.s * (1 - ss(.55, 1, f)); o.X = o.x + f * f * 5 * Math.cos(o.a); o.Zz = o.z - f * f * 9; o.f = f; return o; };
+    return {
+      bouge, vus, liste: () => vus() > .02 ? chasse.l.filter(o => o.pose) : [],
+      pointe(X, Y) { souris = null; if (X === null || calme() || vus() < .6 || !cam.VI) return; const p = point(X, Y); souris = p; },
+      dessine() {
+        const L = this.liste(); if (!L.length) return; gl.useProgram(Sc.p); gl.uniformMatrix4fv(Sc.u.VP, false, cam.VP); gl.uniform1f(Sc.u.J, J); gl.uniform1f(Sc.u.T, T); gl.uniform3fv(Sc.u.C, cam.P); attr(Sc, b, [['p', 3, 0], ['n', 3, 3], ['q', 3, 6]], 9);
+        L.map(etat).forEach(o => { if (o.k < .02) return; gl.uniform4f(Sc.u.M, o.X, o.y, o.Zz, o.k); gl.uniform4f(Sc.u.D, Math.cos(o.a), S(o.a), o.pas + (o.fin ? T * 30 : 0), o === chasse.vise ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, n); }); fin(Sc);
+      },
+      lueurs() {
+        const F = Math.min(1, vus()); this.liste().forEach(o => { if (calme()) return; if (!o.fin && o.suite.length > 3) { const l = o.suite.slice().reverse(); l.push([o.x, h(o.x, o.z) + .07, o.z]); trainee(l, .13, .62 * F); }
+          if (o.fin && o.f < 1) { const q = i => { const f = clamp(o.f - i * .028), g = f * f; return [o.x + g * 5 * Math.cos(o.a), h(o.x, o.z) + g * 17 + .5, o.z - g * 9]; }; trainee([...Array(12)].map((_, i) => q(11 - i)), .30, F * (1 - o.f * .6)); eclat([o.x, h(o.x, o.z) + .3, o.z], 3.4 * (1 - o.f), Math.exp(-o.f * 7)); } });
+      },
+      /* l'étiquette suit son bug ; toucher l'un ou l'autre le corrige */
+      etiquettes() { this.liste().forEach(o => { if (o.fin) return; const p = ecran([o.x, h(o.x, o.z) + 1.55 * o.s, o.z]), w = o.el.offsetWidth / 2 + 6; o.el.style.visibility = p[2] > 0 && p[1] > 0 && p[1] < H - 8 ? '' : 'hidden'; o.el.style.transform = `translate(${clamp(p[0], w, W - w).toFixed(1)}px,${clamp(p[1], 0, H - 8).toFixed(1)}px) translate(-50%,-100%)`; }); },
+      sous(X, Y) { if (vus() < .8) return null; let m = 1, r = null; const f = H / 2 / Math.tan((haut ? 54 : 42) * Math.PI / 360); this.liste().forEach(o => { if (o.fin) return; const [x, y, w] = ecran([o.x, h(o.x, o.z) + .4, o.z]), k = Math.hypot(X - x, (Y - y) * 1.25) / Math.max(30, f / w * o.s * 1.9); if (k < m) { m = k; r = o; } }); return r; }
+    };
+  })();
+
+  /* « Vous voyez un écran. Je fais tout ce qu'il y a dessous. » : un Mac et un iPhone (de vrais éléments de la page, js/appareils.js) posés dans le décor ;
+     sous eux, un serveur et une base de données sortent de terre. Chaque requête descend les étages, puis remonte avec la réponse. */
+  const iPile = etapes.findIndex(e => e.k === 'pile');
+  const etages = (() => {
+    const Z = Z4, X = chemin(Z), XM = X - 1.3, XT = X + 6.55, V = [], lots = [], TOIT = 4.5, met = (p, n, q) => V.push(...p, ...n, ...q);
+    /* un prisme couché : contour arrondi, dessus, dessous et tour ; m = matière du tour */
+    const contour = (l, h, r, n = 9) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([a, b], q) => Array.from({ length: n }, (_, i) => { const t = (q + i / (n - 1)) * Math.PI / 2; return [a * (l / 2 - r) + Math.cos(t) * r, b * (h / 2 - r) + S(t) * r, Math.cos(t), S(t)]; }));
+    const prisme = (C, e, m, y0, dz) => { let p = 0; C.forEach((c, i) => { const d = C[(i + 1) % C.length], s = p, f = p += Math.hypot(d[0] - c[0], d[1] - c[1]); for (const [k, w] of [[c, 0], [d, 0], [d, 1], [c, 0], [d, 1], [c, 1]]) met([k[0], y0 + w * e, k[1] + dz], [k[2], 0, k[3]], [m, k === c ? s : f, w]);
+      for (const [y, z] of [[y0 + e, 1], [y0, -1]]) for (const [v, b] of [[[0, 0], 0], [c, 1], [d, 1]]) met([v[0], y, v[1] + dz], [0, z, 0], [0, b, 0]); }); };
+    const lot = f => { const d = V.length / 9; f(); lots.push([d, V.length / 9 - d]); };
+    lot(() => prisme(contour(13.5, 6, .5), 1.2, 3, TOIT - 1.2, 1.4));
+    lot(() => { const nb = coarse ? 40 : 64, c = Array.from({ length: nb }, (_, i) => { const t = i / nb * TAU; return [Math.cos(t) * 2.7, S(t) * 2.7, Math.cos(t), S(t)]; }); for (let i = 0; i < 3; i++) prisme(c, .74, 4, .22 + i * .90, 1.2); });
+    const b = vbo(new Float32Array(V)), els = [...document.querySelectorAll('.etages li')], cadre = $('.postes'), vols = [], chaud = [0, 0], G = [0, 0], KM = 12.8 / 960, KT = 3.7 / 340;
+    let r = 0, arrive = 0, montre = false;
+    const la = () => iPile < 0 ? 0 : calme() ? +(Math.round(pos) === iPile) : clamp(1.9 - Math.abs(pos - iPile) * 2.4), fuite = () => (1 - Math.min(1, la())) * 6, base = () => Math.max(0, sol(X, Z)) - (TOIT - .06) * (1 - r) - fuite(), bat = i => calme() ? 0 : S(T * .8 + i * 1.7) * .05;
+    const P = window.POSTES, chauffe = i => { chaud[i] = 1; setTimeout(() => { chaud[i] = 0; vit(); }, 200); };
+    /* du décor à la page : la matrice CSS qui pose un élément de w × h pixels au point C (milieu de son bord bas), tourné de a, un pixel valant k */
+    const matrice = (C, k, a, w, h) => {
+      const m = cam.VP, c = Math.cos(a) * k, s = S(a) * k, O = [C[0] - c * w / 2, C[1] + k * h, C[2] + s * w / 2], col = (v, q) => { const g = [0, 1, 2, 3].map(i => m[i] * v[0] + m[4 + i] * v[1] + m[8 + i] * v[2] + m[12 + i] * q); return [(g[0] + g[3]) * W / 2, (g[3] - g[1]) * H / 2, -g[2] * 9000, g[3]]; };
+      const R = [col([c, 0, -s], 0), col([0, -k, 0], 0), col([s, 0, c], 0), col(O, 1)], n = R[3][3] + R[0][3] * w / 2 + R[1][3] * h / 2; return n > 1 ? R.flat().map(v => v / n) : null;
+    };
+    const pose3 = (d, C, k, a, w, h, dt) => {   /* agrandi, l'appareil quitte sa place et vient à plat au milieu de l'écran */
+      const but = +d.grand; d.k = calme() ? but : Math.abs(but - d.k) < .002 ? but : mix(d.k, but, 1 - Math.exp(-dt * 9)); const A1 = matrice(C, k, a, w, h); if (!A1) return false; const g = d.kg || 1, hb = d.genre === 'mac' ? h + 20 : h, B1 = [g, 0, 0, 0, 0, g, 0, 0, 0, 0, g, 0, (W - g * w) / 2, ((window.visualViewport?.height || H) - g * hb) / 2 + (H < 480 ? 0 : d.genre === 'mac' ? 22 : 20), 0, 1], q = lisse(d.k);
+      d.el.style.transform = `matrix3d(${A1.map((v, i) => +mix(v, B1[i], q).toFixed(7)).join()})`; const e = Math.hypot(A1[0] - A1[3] * W / 2, A1[1] - A1[3] * H / 2); if (!d.ke || Math.abs(e / d.ke - 1) > .06 && r === 1 && !fuite()) { d.ke = e; P.taille(d); } return true;
+    };
+    return {
+      X, Z, la, vols, get r() { return r; }, get vif() { return vols.length > 0 || r > 0 && r < 1 || !!P && [P.mac, P.tel].some(d => d.k !== +d.grand); },
+      /* une requête : elle part de l'appareil touché, traverse le serveur, va à la base et revient. Renvoie sa durée, en secondes. */
+      requete(k, tel) { if (k === 2) { chauffe(1); vit(); return 0; } if (calme() || la() < .5) return 0; const v = { at: performance.now(), tel }; vols.push(v); [[230, 0], [470, 1], [700, 0]].forEach(([t, i]) => setTimeout(() => chauffe(i), t)); setTimeout(() => { vols.splice(vols.indexOf(v), 1); vit(); }, 960); vit(); return .92; },
+      bouge(now, dt) {
+        const st = calme(), ici = Math.abs(pos - iPile) < .34; if (P && !ici && (P.mac.grand || P.tel.grand)) P.grandir(null); if (!la()) { arrive = 0; r = 0; return; } if (ici && !arrive) arrive = now;
+        if (ici && apercu === null && P?.attente) P.affiche();
+        if (st) r = 1; else if (arrive && now - arrive > 350 && r < 1) { if (!r) onde = [XM, Z + 1, T]; r = Math.min(1, r + dt / 1.9 * (.4 + 1.2 * S(Math.PI * clamp(r + .12)))); }
+        [0, 1].forEach(i => { G[i] = mix(G[i], chaud[i], 1 - Math.exp(-dt * (chaud[i] ? 18 : 5))); }); this.dt = dt;
+      },
+      dessine() {
+        if (!la()) return; gl.useProgram(Et.p); gl.uniformMatrix4fv(Et.u.VP, false, cam.VP); gl.uniform1f(Et.u.J, J); gl.uniform1f(Et.u.T, calme() ? 1 : T); gl.uniform3fv(Et.u.C, cam.P); attr(Et, b, [['p', 3, 0], ['n', 3, 3], ['q', 3, 6]], 9);
+        lots.forEach(([d, n], i) => { gl.uniform4f(Et.u.M, XM, base() + (i ? 0 : bat(0)), Z, 1); gl.uniform4f(Et.u.D, 1, 0, G[i], 0); gl.drawArrays(gl.TRIANGLES, d, n); }); fin(Et);
+      },
+      /* deux fils relient le serveur à la base, un autre part vers l'iPhone ; la requête les suit */
+      lueurs() {
+        const f = Math.min(1, la()); if (!f) return; const y = base(), t = y + TOIT + bat(0), av = Z + 4.5, fil = [...Array(14)].map((_, i) => { const u = i / 13; return [mix(XM + 6.5, XT, lisse(u)), mix(t - .5, t + .9, u) - S(Math.PI * u) * 1.1, mix(Z + 2, Z + 2.2, u)]; });
+        [-1.7, 1.7].forEach(x => trainee([[XM + x, y + 2.7, Z + 3], [XM + x, t - 1.1, Z + 3]], .09, .8 * f * r)); if (P) trainee(fil, .08, .7 * f * ss(.7, 1, r)); if (calme()) return;
+        const trajet = v => { const a = v.tel ? [[XT, t + .9, Z + 2.2], [XM + 6.6, t - .5, av - 1]] : [[XM, t + .1, av], [XM, t - .4, av]], m = [XM + 1.7, t - .7, av], bs = [XM + 1.7, y + 1.7, Z + 3.95]; return [...a, m, bs, m, ...a.slice().reverse()]; };
+        vols.forEach(v => { const e = (performance.now() - v.at) / 920, p = trajet(v), n = p.length - 1, q = i => { const u = clamp(e - i * .012) * n, j = Math.min(n - 1, Math.floor(u)); return p[j].map((k, w) => mix(k, p[j + 1][w], u - j)); }; trainee([...Array(9)].map((_, i) => q(8 - i)), .30, f); eclat(q(0), 1.7, f); });
+      },
+      lumiere() { return [XM, Z + 4.2, 6.4, Math.min(1, la()) * (.26 + .5 * Math.max(...G))]; },
+      jet(grains) { const q = r * (1 - r) * 4; if (q < .03) return; gl.uniform4f(Gr.u.Q, XM, Z + 1.4, 6.6, 3.6); gl.uniform4f(Gr.u.Z, q, dpr * 1.3, 0, 0); grains(bG, 1, nD); },
+      etiquettes() {
+        const f = la(), dt = this.dt || .016; if (cadre && montre !== f > 0) { montre = f > 0; cadre.style.visibility = montre ? 'visible' : ''; } if (!f) return;
+        const y = base(), t = y + TOIT, st = calme();
+        if (P) {
+          const o = ss(.42, 1, r), C = [XM, t + .29 + bat(0), Z - 1.1], g = lisse(P.mac.k); cadre.style.opacity = f < .7 ? ss(.08, .7, f).toFixed(2) : ''; pose3(P.mac, C, KM, 0, 960, 620, dt); P.mac.lid.style.transform = `rotateX(${mix(mix(-89.5, 7, o), 0, g).toFixed(2)}deg)`;
+          const q = P.tel.grand || P.tel.k > 0 ? 1 : ss(.55, 1, r); P.tel.el.style.visibility = q ? '' : 'hidden'; if (q) pose3(P.tel, [XT, t + .75 + bat(1) * 3 - (1 - q) * 3, Z + 2.2], KT * mix(.05, 1, q), -.20 + (1 - q) * 3 + (st ? 0 : ax * .06), 340, 700, dt);
+        }
+        const debout = haut && W <= H * 1.25; els.forEach((e, i) => { const p = ecran([[XM, t + 8.75, Z - 1.4], [XM - 6.4, t - 1.42 + bat(0), Z + 4.4], [XM + 3.1, y + 1.4, Z + 1.2]][i]); if (!i && debout && p[1] < 76) p[0] = Math.max(p[0], 76 + e.offsetWidth / 2); if (i === 1 && debout) p[0] = Math.max(6, Math.min(p[0], ecran([XM - 2.8, y + 1.4, Z + 1.2])[0] - e.offsetWidth - 6)); const v = ss(.55 + i * .12, .8 + i * .1, r) * Math.min(1, f); e.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(${['-50%,-100%', '0,0', '0,-50%'][i]})`; e.style.opacity = v.toFixed(2); });
       }
     };
   })();
 
-  function drawDevices(vu,flip){
-    /* appareils et blocs */
-    if (vu.length) { gl.useProgram(Ob.p); gl.uniform1f(Ob.u.flip,flip); gl.uniformMatrix4fv(Ob.u.VP, false, cam.VP); gl.uniformMatrix3fv(Ob.u.W, false, cam.W); gl.uniform3fv(Ob.u.C, cam.P); gl.uniform2f(Ob.u.l, ax * .6, ay * .6); if (Ob.u.K) gl.uniform1f(Ob.u.K, 1); gl.uniform1f(Ob.u.Jr, J);
-      vu.forEach(v => { const o = v.o, me = mail[o.k]; o.t.va && o.t.va(); gl.uniformMatrix3fv(Ob.u.R, false, o.alt ? couche(o.ry + (calme() ? 0 : ax * .08)) : R3(o.rx, o.ry + (calme() ? 0 : ax * .05), o.rz)); gl.uniform3f(Ob.u.T, o.x, v.y, o.z); gl.uniform1f(Ob.u.S, o.s); gl.uniform1f(Ob.u.G, o.G); gl.uniform1f(Ob.u.Hs, o.k === 'bloc' || o.alt ? 1 + o.G * 1.4 : 1); unite(0, o.t, Ob.u.t); attr(Ob, me.b, [['p', 3, 0], ['q', 3, 3], ['a', 2, 6], ['b', 1, 8]], 9); gl.drawArrays(gl.TRIANGLES, 0, o.ile ? me.nu : me.n); }); fin(Ob); }
-  }
-  /* La constellation « </> » : chaque étoile allumée est une ligne de la base. */
-  const iPile = etapes.findIndex(e => e.k === 'pile'), nT = 26, bT = vbo(new Float32Array(TRAITS.flatMap(([a, b]) => Array.from({ length: nT }, (_, i) => { const t = .09 + .82 * i / (nT - 1); return [mix(PTS[a][0], PTS[b][0], t), mix(PTS[a][1], PTS[b][1], t), b + t * .95, 0]; }).flat())));
-  let traces = ciel.vues; const nes = [];
-  const constellation = grains => {
-    const f = calme() ? +(Math.round(pos) === iPile) : clamp(1.7 - Math.abs(pos - iPile) * 2.6); if (iPile < 0 || f <= 0) return;
-    const now = performance.now(), z = Z4 - 62, cx = chemin(Z4) + (haut ? 1.5 : 1), cy = haut ? 37.5 : 38, lx = haut ? 27 : 32, ly = haut ? 11.5 : 13.5, ou = i => [cx + (PTS[i][0] - .5) * lx, cy - (PTS[i][1] - .5) * ly, z];
-    traces = calme() ? ciel.vues : ciel.vues < traces ? ciel.vues : Math.min(ciel.vues, traces + .028);
-    gl.uniform4f(Gr.u.Q, cx, cy, lx, ly); const tout = ciel.vues >= PTS.length && traces >= PTS.length ? 1 : 0; gl.uniform4f(Gr.u.Z, f * (tout ? .85 + (calme() ? 0 : .15 * S(T * 2.4)) : .6), dpr * (tout ? 2.6 : 1.9), traces, z); grains(bT, 6, nT * TRAITS.length);
-    const point = (q, taille, a) => { gl.uniform4f(Gr.u.Q, q[0], q[1], q[2], taille); gl.uniform4f(Gr.u.Z, a, dpr, 0, 0); gl.drawArrays(gl.POINTS, 0, 1); }; gl.uniform1f(Gr.u.B, 5);
-    PTS.forEach((_, i) => { const la = i < ciel.vues; if (la && !nes[i]) nes[i] = now; if (!la) nes[i] = 0; const age = now - (nes[i] || now); point(ou(i), la ? (tout ? 54 : 40) * (1 + (calme() || i < DEPART ? 0 : 1.7 * Math.exp(-age / 260))) : 20, f * (la ? .88 + (calme() ? 0 : .12 * S(T * 1.9 + i * 1.7)) : .5)); });
-    if (calme() || !dalles[0].yc) return;
-    ciel.vols.forEach(v => { const t = (now - v.at) / 400, n = Math.floor(t), o = dalles[0], p = [o.x + S(o.ry) * 2.3, o.z + Math.cos(o.ry) * 2.3], y = i => dalles[i].yc;
-      if (n < 4) { const [a, b] = [[0, 1], [1, 2], [2, 1], [1, 0]][n]; gl.uniform4f(Gr.u.Q, p[0], p[1], y(a), y(b)); gl.uniform4f(Gr.u.Z, f, dpr * 2.3, (t - n) * 1.3, 0); grains(bG, 4, nD); return; }
-      const e = clamp((t - 4) / 2.25), but = ou(v.n), a = [p[0], y(0) + .6, p[1]]; gl.uniform1f(Gr.u.B, 5);
-      for (let i = 0; i < 16; i++) { const u = lisse(clamp(e - i * .017)), arc = S(u * Math.PI); point([mix(a[0], but[0], u) - arc * 5, mix(a[1], but[1], u) + arc * 4, mix(a[2], but[2], u)], i ? 20 - i : 46, f * (i ? .55 * (1 - i / 16) : 1)); } });
-  };
-  /* Les compétences : des pierres gravées sortent du minaret, à la hauteur éclairée, et viennent flotter devant le visiteur.
+  /* Les compétences : des tuiles de verre sortent de la tour, à la hauteur éclairée, et viennent flotter devant le visiteur.
      Leur place est calculée une fois, dans le décor, à partir de l'espace libre à l'écran. Changer de domaine les fait retomber. */
-  const gravures = {}, PJ = '/assets/projets/';
-  const LIEU = Object.fromEntries(['savoir', 'large', 'route', 'term'].map(k => [k, { k, i: etapes.findIndex(e => e.k === k), l: [], on: -1, file: k === 'term', debout: k === 'route' }])), dim = { W: 0, H: 0 };
-  const roche = (x, w, h) => {   /* une pierre bleue : veines, grains, deux fissures */
-    const bg = x.createLinearGradient(0, 0, w * .6, h); bg.addColorStop(0, '#6f82b4'); bg.addColorStop(.55, '#43538a'); bg.addColorStop(1, '#2a3664'); x.fillStyle = bg; x.fillRect(0, 0, w, h);
-    for (let k = 0; k < 900; k++) { const r = .6 + al() * al() * 5; x.fillStyle = al() > .5 ? `rgba(196,214,255,${.03 + al() * .10})` : `rgba(8,14,40,${.05 + al() * .16})`; x.beginPath(); x.ellipse(al() * w, al() * h, r * 1.7, r, al() * 3, 0, TAU); x.fill(); }
-    x.strokeStyle = 'rgba(9,15,42,.42)'; x.lineWidth = 2; for (let k = 0; k < 2; k++) { let a = al() * w, b = k ? h : 0; x.beginPath(); x.moveTo(a, b); for (let j = 0; j < 4; j++) x.lineTo(a += (al() - .5) * 46, b += (k ? -1 : 1) * (9 + al() * 16)); x.stroke(); }
+  const gravures = {};
+  const LIEU = Object.fromEntries(['savoir', 'term'].map(k => [k, { k, i: etapes.findIndex(e => e.k === k), l: [], on: -1, file: k === 'term' }])), dim = { W: 0, H: 0 };
+  const roche = (x, w, h) => {   /* une tuile de verre noir : un reflet en biais, un bord allumé */
+    const f = (...c) => { const g = x.createLinearGradient(0, 0, w * .55, h); c.forEach(([k, v]) => g.addColorStop(k, v)); return g; };
+    x.fillStyle = f([0, '#1c3f96'], [.34, '#0b1c4e'], [1, '#050b24']); x.fillRect(0, 0, w, h);
+    x.fillStyle = 'rgba(150,196,255,.10)'; x.beginPath(); x.moveTo(w * .06, 0); x.lineTo(w * .40, 0); x.lineTo(w * .16, h); x.lineTo(-w * .18, h); x.fill();
+    x.strokeStyle = f([0, '#d6e8ff'], [.5, '#4f93ff'], [1, '#2358c8']); x.lineWidth = 9; x.strokeRect(14, 14, w - 28, h - 28);
   };
-  const mot3 = (x, n, cx, cy, kMax, large) => { let k = kMax + 4; do { k -= 4; x.font = `700 ${k}px Geist,"Noto Sans Arabic",Inter,system-ui,sans-serif`; } while (k > 40 && x.measureText(n).width > large); x.textAlign = 'center'; x.textBaseline = 'middle'; const g = (dx, dy, f) => { x.fillStyle = f; x.fillText(n, cx + dx, cy + dy, large + 20); }; g(-2, -4, 'rgba(6,10,32,.85)'); g(2, 3, 'rgba(190,210,255,.35)'); g(0, 0, '#ffffff'); };
+  const mot3 = (x, n, cx, cy, kMax, large) => { let k = kMax + 4; do { k -= 4; x.font = `700 ${k}px Geist,Inter,system-ui,sans-serif`; } while (k > 40 && x.measureText(n).width > large); x.textAlign = 'center'; x.textBaseline = 'middle'; const g = (dx, dy, f) => { x.fillStyle = f; x.fillText(n, cx + dx, cy + dy, large + 20); }; g(-2, -4, 'rgba(6,10,32,.85)'); g(2, 3, 'rgba(190,210,255,.35)'); g(0, 0, '#ffffff'); };
   const graverPierre = (n, sous) => {
     const cle = n + '|' + (sous || ''); if (gravures[cle]) return gravures[cle]; const t = tex(), [c, x] = toile(512, 256); x.scale(512 / 690, 1); roche(x, 690, 256);
     if (sous) { mot3(x, n, 345, 104, 104, 610); x.globalAlpha = .92; mot3(x, sous, 345, 194, 56, 560); x.globalAlpha = 1; } else mot3(x, n, 345, 134, 100, 600); pose(t, c); return gravures[cle] = t;
   };
-  /* une stèle : les vraies captures du projet quand elles existent, sinon le dessin de sa fiche ; son nom gravé dessous */
-  const CAPT = { examai: ['exam-ai/cours', 'exam-ai/qcm', 'exam-ai/cartes'], depenses: ['mes-depenses/operations', 'mes-depenses/accueil', 'mes-depenses/statistiques'], odeurs: ['bibliotheque-odeurs/web-resultats'], ascenseur: ['ascenseur-intelligent/interface'] };
-  const charger = src => new Promise((ok, ko) => { const m = new Image(); m.onload = () => ok(m); m.onerror = ko; m.src = src; });
-  const graverStele = (n, id) => {
-    const cle = 'st|' + id + '|' + n; if (gravures[cle]) return gravures[cle]; const t = tex(), [c, x] = toile(512, 512); x.scale(512 / 696, 1); const R = [26, 24, 644, 372];
-    roche(x, 696, 512); mot3(x, n, 348, 454, 68, 620); x.fillStyle = '#0a1330'; x.fillRect(...R); pose(t, c); gravures[cle] = t;
-    const svg = () => { const s = getComputedStyle(root), q = (window.CONTENT.art[id] || '').replace(/var\((--[\w-]+)[^)]*\)/g, (_, v) => /line|dim/.test(v) ? '#5f7fc0' : /panel|bg|card/.test(v) ? '#0d1a40' : /ink|txt|white/.test(v) ? '#ffffff' : s.getPropertyValue(v).trim() || '#8cc4ff').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" '); return q ? ['data:image/svg+xml;charset=utf-8,' + encodeURIComponent(q)] : []; };
-    Promise.all((CAPT[id] ? CAPT[id].map(f => PJ + f + '.webp') : svg()).map(charger)).then(L => {
-      x.save(); x.beginPath(); x.rect(...R); x.clip(); const [X, Y, l, h] = R;
-      if (L.length === 3) { const bg = x.createLinearGradient(X, Y, X + l, Y + h); bg.addColorStop(0, '#1b4fb4'); bg.addColorStop(1, '#081230'); x.fillStyle = bg; x.fillRect(...R); [[0, 26, 70], [2, l - 206, 70], [1, l / 2 - 104, 26]].forEach(([i, dx, dy], z) => { const w = z === 2 ? 208 : 180, m = L[i]; x.shadowColor = '#000a'; x.shadowBlur = 22; x.fillStyle = '#000'; x.beginPath(); x.roundRect(X + dx - 5, Y + dy - 5, w + 10, 600, 28); x.fill(); x.shadowBlur = 0; x.save(); x.beginPath(); x.roundRect(X + dx, Y + dy, w, 600, 24); x.clip(); x.drawImage(m, X + dx, Y + dy, w, w * m.naturalHeight / m.naturalWidth); x.restore(); }); }
-      else if (L.length) { const m = L[0], mw = m.naturalWidth || 640, mh = m.naturalHeight || 360, k = CAPT[id] ? Math.max(l / mw, h / mh) : Math.min(l / mw, h / mh); x.drawImage(m, X + (l - mw * k) / 2, CAPT[id] ? Y : Y + (h - mh * k) / 2, mw * k, mh * k); }
-      x.restore(); x.strokeStyle = 'rgba(6,10,32,.7)'; x.lineWidth = 5; x.strokeRect(...R); pose(t, c); vit();
-    }).catch(() => {});
-    return t;
-  };
   lancePierres = (k, noms) => {
-    const Z = LIEU[k]; dim.W = innerWidth; dim.H = innerHeight; const now = performance.now(); Z.l.forEach(q => { if (!q.fin) q.fin = now + al() * 160; }); const couche = haut && innerHeight < 560; if (Z.debout) marche.on = +(noms.length > 0 && !couche); if (Z.debout && couche) noms = [];   /* téléphone couché : le texte prend toute la largeur */ if (!noms.length || Z.i < 0) { vit(); return false; }
+    const Z = LIEU[k]; dim.W = innerWidth; dim.H = innerHeight; const now = performance.now(); Z.l.forEach(q => { if (!q.fin) q.fin = now + al() * 160; }); if (!noms.length || Z.i < 0) { vit(); return false; }
     const garder = Z.l.filter(q => q.fin && now - q.fin < 1300), base = { lieu: Z, fin: 0, h: 0 };
-    if (Z.debout) {   /* les bornes : plantées le long du chemin, tournées vers le marcheur */
-      Z.l = garder.concat(noms.map((o, i) => { const z = borneZ(i), x = chemin(z) + (i % 2 ? 5.4 : -5.6), s = haut ? 2.5 : 2.7, y = Math.max(0, sol(x, z)) + s * .42; return { ...base, t: graverPierre(o.n, o.sous), m: mail.pierre, R: 2.7, go: o.go, i, de: [x, y - s * 1.25, z], a: [x, y, z], s, ry: (i % 2 ? -.20 : .16), rx: -.10, rz: (i % 2 ? .035 : -.03), at: now + 250 + i * 150, ph: 0 }; })); vit(); return true;
-    }
-    if (aMesurer || !W) mesure(); const garde = [pos, ax, ay], mk = marche.k; pos = Z.i; ax = ay = 0; marche.k = 0; vise(); const VI = cam.VI, P = cam.P, F = cam.F; [pos, ax, ay] = garde; marche.k = mk; if (pos >= 0) vise();
+    if (aMesurer || !W) mesure(); const garde = [pos, ax, ay]; pos = Z.i; ax = ay = 0; vise(); const VI = cam.VI, P = cam.P, F = cam.F; [pos, ax, ay] = garde; if (pos >= 0) vise();
     /* la place libre : au-dessus du texte sur un téléphone, à côté sur un grand écran */
-    const image = k === 'large', R = image ? 1.36 : 2.7, sec = etapes[Z.i].e, blocs = Z.file ? [sec.querySelector('#icB')] : [sec.querySelector('.dz-t')], bloc = blocs[0].getBoundingClientRect(), rtl = root.dir === 'rtl', n = noms.length;
+    const R = 2.7, sec = etapes[Z.i].e, blocs = Z.file ? [sec.querySelector('#icB')] : [sec.querySelector('.dz-t')], bloc = blocs[0].getBoundingClientRect(), n = noms.length;
     const dessous = parseFloat(getComputedStyle(sec.querySelector('.dz-c')).paddingBottom) || 26;   /* barre de Safari comprise */
-    const bas = Z.file ? bloc.height + sec.querySelector('.dz-c>.dz-b').getBoundingClientRect().height + dessous + 34 : bloc.height + (haut ? dessous : 26), z = Z.file ? { x0: W * .06, x1: W * .94, y0: 66, y1: H - Math.min(H * .84, bas) - 6 } : haut ? { x0: image ? 22 : 14, x1: W - (image ? 22 : 14), y0: 74, y1: H - Math.min(H * .78, bas) - 16 } : { x0: rtl ? W * .045 : W * (image ? .47 : .50), x1: rtl ? W * (image ? .53 : .50) : W * .955, y0: H * (image ? .13 : .15), y1: H * (image ? .86 : .66) }; if (z.y1 - z.y0 < (Z.file ? 56 : 118)) { Z.l = garder; vit(); return false; }
-    let col = n < 4 ? Math.min(n, 2) : n === 4 ? 2 : 3; const ec = haut ? 9 : 20; if (image && haut && n > 1) { const t = c => { const g = Math.ceil(n / c); return Math.min((z.x1 - z.x0 - ec * (c - 1)) / c, (z.y1 - z.y0 - ec * (g - 1)) / g * R); }; col = [2, 3].sort((a, b) => t(b) - t(a))[0]; }
-    const lig = Math.ceil(n / col), max = image ? (haut ? 300 : 330) : haut ? Math.min(250, W * .44) : 270, l = Z.file ? Math.min((z.y1 - z.y0) * .62 * R, haut ? W * .52 : 300) : Math.min((z.x1 - z.x0 - ec * (col - 1)) / col, ((z.y1 - z.y0 - ec * (lig - 1)) / lig) * R, max), h = l / R, d = haut ? 25 : 27, u = 2 * d * Math.tan((haut ? 54 : 42) * Math.PI / 360) / H, lace = Math.atan2(F[0], -F[2]);
+    const bas = Z.file ? bloc.height + sec.querySelector('.dz-c>.dz-b').getBoundingClientRect().height + dessous + 34 : bloc.height + (haut ? dessous : 26), z = Z.file ? { x0: W * .06, x1: W * .94, y0: 66, y1: H - Math.min(H * .84, bas) - 6 } : haut ? { x0: 14, x1: W - 14, y0: 74, y1: H - Math.min(H * .78, bas) - 16 } : { x0: W * .50, x1: W * .955, y0: H * .15, y1: H * .66 }; if (z.y1 - z.y0 < (Z.file ? 56 : 118)) { Z.l = garder; vit(); return false; }
+    let col = n < 4 ? Math.min(n, 2) : n === 4 ? 2 : 3; const ec = haut ? 9 : 20;
+    const lig = Math.ceil(n / col), max = haut ? Math.min(250, W * .44) : 270, l = Z.file ? Math.min((z.y1 - z.y0) * .62 * R, haut ? W * .52 : 300) : Math.min((z.x1 - z.x0 - ec * (col - 1)) / col, ((z.y1 - z.y0 - ec * (lig - 1)) / lig) * R, max), h = l / R, d = haut ? 25 : 27, u = 2 * d * Math.tan((haut ? 54 : 42) * Math.PI / 360) / H, lace = Math.atan2(F[0], -F[2]);
     const X0 = (z.x0 + z.x1) / 2, Y0 = haut && !Z.file ? z.y1 - (lig * h + (lig - 1) * ec) / 2 - Math.max(0, (z.y1 - z.y0 - lig * h - (lig - 1) * ec) * .38) : (z.y0 + z.y1) / 2;
     const monde = (x, y, dd) => { const a = [x / W * 2 - 1, 1 - y / H * 2, 1, 1], o = [0, 1, 2, 3].map(q => a.reduce((s, v, c) => s + VI[c * 4 + q] * v, 0)), ra = P.map((v, q) => o[q] / o[3] - v), av = ra.reduce((s, v, q) => s + v * F[q], 0); return P.map((v, q) => v + ra[q] * dd / av); };
-    const T0 = k === 'savoir' ? () => [chemin(-558) + 1.5, 17.4 - domaine * 2.5, -551.3] : k === 'large' ? i => { const x = -30 + (i - n / 2) * 7, zz = -540 - (i % 2) * 8; return [x, sol(x, zz) - 1, zz]; } : i => monde(X0 + (i - n / 2) * 40, H * .55, 90);
-    if (Z.file) { Z.pas = (haut ? .80 : .86) * l + ec; Z.monde = monde; Z.X0 = X0; Z.Y0 = Y0; Z.d = d; Z.sens = rtl ? -1 : 1; Z.cote = haut ? 1.3 : 3.3; Z.vu = Math.max(0, Z.on); }
+    const T0 = k === 'savoir' ? () => [chemin(-558) + 1.5, 17.4 - domaine * 2.5, -551.3] : i => monde(X0 + (i - n / 2) * 40, H * .55, 90);
+    if (Z.file) { Z.pas = (haut ? .80 : .86) * l + ec; Z.monde = monde; Z.X0 = X0; Z.Y0 = Y0; Z.d = d; Z.sens = 1; Z.cote = haut ? 1.3 : 3.3; Z.vu = Math.max(0, Z.on); }
     Z.l = garder.concat(noms.map((o, i) => {
-      const r = Math.floor(i / col), nb = Math.min(col, n - r * col), kk = rtl ? nb - 1 - i % col : i % col, x = X0 + (kk - (nb - 1) / 2) * (l + ec) + (r % 2 && nb === col && !haut ? l * (image ? .04 : .10) : 0), y = Y0 + (r - (lig - 1) / 2) * (h + ec);
-      return { ...base, t: image ? graverStele(o.n, o.id) : graverPierre(o.n), m: image ? mail.stele : mail.pierre, R, go: o.go, i, de: T0(i), a: monde(x, y, d), s: l / R * u, ry: -lace - (Z.file ? 0 : Math.atan2(x / W * 2 - 1, 1) * (haut ? .10 : .34)) + (al() - .5) * (image ? .07 : .12), rx: -Math.asin(F[1]) + (al() - .5) * .07, rz: (al() - .5) * (image ? .035 : .07), at: now + 160 + i * 95, ph: al() * 6.3 };
+      const r = Math.floor(i / col), nb = Math.min(col, n - r * col), kk = i % col, x = X0 + (kk - (nb - 1) / 2) * (l + ec) + (r % 2 && nb === col && !haut ? l * .10 : 0), y = Y0 + (r - (lig - 1) / 2) * (h + ec);
+      return { ...base, t: graverPierre(o.n), m: mail.pierre, R, go: o.go, i, de: T0(i), a: monde(x, y, d), s: l / R * u, ry: -lace - (Z.file ? 0 : Math.atan2(x / W * 2 - 1, 1) * (haut ? .10 : .34)) + (al() - .5) * .12, rx: -Math.asin(F[1]) + (al() - .5) * .07, rz: (al() - .5) * .07, at: now + 160 + i * 95, ph: al() * 6.3 };
     })); vit(); return true;
   };
   remesurer = () => { aMesurer = true; vit(); };
-  let survol = null, trait = null; marquePierre = (k, i, plein = false) => { const Z = LIEU[k]; Z.plein = plein && haut; if (Z.file && Z.on >= 0 && Z.on !== i && Z.l.length) trait = { de: Z.on, a: i, at: performance.now() }; Z.on = i; if (Z.debout && i >= 0) marche.but = i; vit(); };
+  let survol = null, trait = null; marquePierre = (k, i, plein = false) => { const Z = LIEU[k]; Z.plein = plein && haut; if (Z.file && Z.on >= 0 && Z.on !== i && Z.l.length) trait = { de: Z.on, a: i, at: performance.now() }; Z.on = i; vit(); };
   montreDomaine.change = () => Math.abs(innerWidth - dim.W) > 2 || Math.abs(innerHeight - dim.H) > 130;   /* l'écran a vraiment changé (rotation, fenêtre), pas la barre de Safari */
   let scenePierres = [], tickP = 0;
   const pierres = tick => {
@@ -1088,10 +1189,9 @@
       return Z.l.map(q => {
         const t = st ? 1 : clamp((tick - q.at) / 1050), f = q.fin ? Math.max(0, tick - q.fin) / 1000 : 0; if (t <= 0 || f > 1.3 || (st && q.fin)) return null;
         const actif = !q.fin && (q === survol || Z.on === q.i); q.h = st ? +actif : mix(q.h, +actif, 1 - Math.exp(-dt * 9));
-        const e = 1 - Math.pow(1 - t, 3), chaud = (1 - t) * .9 + (t > .82 && t < 1 ? .25 : 0) + q.h * (Z.file || Z.debout ? .62 : .42);
-        if (Z.debout) return { q, t, f, s: q.s, p: [q.a[0], mix(q.de[1], q.a[1], e) - f * f * 7 - plonge * 8 - Z.couche * q.s * 1.6 - ss(.12, .62, marche.i - q.i) * q.s * 1.5 + q.h * .35, q.a[2]], R: R3(q.rx, q.ry + (st ? 0 : ax * .05), q.rz), G: chaud };
+        const e = 1 - Math.pow(1 - t, 3), chaud = (1 - t) * .9 + (t > .82 && t < 1 ? .25 : 0) + q.h * (Z.file ? .62 : .42);
         let a = q.a, sz = 1; if (Z.file) { const k = q.i - Z.vu, m = Math.abs(k); if (m > Z.cote + .5) return null; sz = (1 - .30 * Math.min(1, m) - .09 * Math.max(0, m - 1)) * clamp((Z.cote + .5 - m) * 2); a = Z.monde(Z.X0 + Z.sens * (k * Z.pas - Math.sign(k) * Math.max(0, m - 1) * Z.pas * .10), Z.Y0 + m * m * 3, Z.d + Math.min(m, 1) * 1.5); }
-        const arc = S(Math.PI * Math.min(1, e)) * (Z.k === 'large' ? 1.7 : 1), vie = st ? 0 : t, b = 1 + 1.5 * Math.pow(t - 1, 3) + .5 * Math.pow(t - 1, 2), pr = q.h * (Z.file ? 0 : 1.6), P = cam.P;
+        const arc = S(Math.PI * Math.min(1, e)) , vie = st ? 0 : t, b = 1 + 1.5 * Math.pow(t - 1, 3) + .5 * Math.pow(t - 1, 2), pr = q.h * (Z.file ? 0 : 1.6), P = cam.P;
         const p = [mix(q.de[0], a[0], e) + arc * 3.2 * (q.ph > 3 ? 1 : -1), mix(q.de[1], a[1], e) + arc * 3.4 + vie * S(T * .9 + q.ph) * .10 - f * f * 19 - plonge * 26, mix(q.de[2], a[2], e)], dd = Math.hypot(P[0] - p[0], P[1] - p[1], P[2] - p[2]) || 1;
         return { q, t, f, R: R3(q.rx + (1 - e) * 2.4 + f * 1.6, q.ry + (1 - e) * 5.2 + (st ? 0 : ax * .10 + S(T * .55 + q.ph) * .05), q.rz + (1 - e) * 1.3 + f * (q.ph - 3) * .5), s: q.s * sz * (.25 + .75 * clamp(b, 0, 1.1)), p: p.map((v, i) => v + (P[i] - v) / dd * pr), G: chaud };
       }).filter(Boolean);
@@ -1099,7 +1199,8 @@
   };
   /* où est chaque pierre à l'écran : pour la toucher ou la survoler */
   const ecran = p => { const m = cam.VP, c = [0, 1, 3].map(r => m[r] * p[0] + m[4 + r] * p[1] + m[8 + r] * p[2] + m[12 + r]); return [(c[0] / c[2] + 1) / 2 * W, (1 - c[1] / c[2]) / 2 * H, c[2]]; };
-  const pierreSous = (X, Y) => { const f = H / 2 / Math.tan((haut ? 54 : 42) * Math.PI / 360); let mieux = null, loin = 1e9; scenePierres.forEach(v => { if (!v.q.go || v.q.fin || v.t < .6) return; const [x, y, w] = ecran(v.p), k = f / w * v.s; if (w > 0 && w < loin && Math.abs(X - x) < k * v.q.R / 2 + 4 && Math.abs(Y - y) < k / 2 + 4) { mieux = v.q; loin = w; } }); return mieux; };
+  pixels.charge();
+  const pierreSous = (X, Y) => { if (surMonument(X, Y)) return monument; if (pixels.sous(X, Y)) return pixels; const ins = insectes.sous(X, Y); if (ins) return ins.cible ??= { go: () => chasse.corrige(ins) }; const f = H / 2 / Math.tan((haut ? 54 : 42) * Math.PI / 360); let mieux = null, loin = 1e9; scenePierres.forEach(v => { if (!v.q.go || v.q.fin || v.t < .6) return; const [x, y, w] = ecran(v.p), k = f / w * v.s; if (w > 0 && w < loin && Math.abs(X - x) < k * v.q.R / 2 + 4 && Math.abs(Y - y) < k / 2 + 4) { mieux = v.q; loin = w; } }); return mieux; };
   /* Inside My Code : la demande voyage d'une étape à la suivante */
   const comete = tick => {
     if (!trait || calme()) return; const u = (tick - trait.at) / 900; if (u >= 1.25) { trait = null; return; } const A1 = scenePierres.find(v => v.q.lieu.file && !v.q.fin && v.q.i === trait.de), B1 = scenePierres.find(v => v.q.lieu.file && !v.q.fin && v.q.i === trait.a); if (!A1 || !B1) return;
@@ -1107,21 +1208,16 @@
   };
   const dessine = () => {
     const tick = performance.now(); vise(); if (drawing) encrer(); gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT);
-    const vu = O.map(o => { const k = leve(o.et, o.d || 0), y = Math.max(0,sol(o.x, o.z)), ht = HT[o.k] * o.s, d = o.z - cam.P[2]; o.m = k;
-      if (o.alt) { o.yc = y - 2.6 + (o.alt + 2.6) * k + (calme() ? 0 : S(T * .7 + o.rang * 1.9) * .09 * k) - o.G * .16; return { o, k, y: o.yc, ht, d }; }
-      return { o, k, y: y + ht * (.5 - o.bas) - (1 - k) * ht * 1.02, ht, d }; }).filter(v => v.k > .002 && v.d < 14 && v.d > -190);
-    const reflections=landscape.render(true,vu);
+    const reflections=landscape.render(true);
     /* sol */
     com(Sb);
     unite(2,landscape.image,Sb.u.water);
     unite(3,noiseMap,Sb.u.noiseMap);
-    gl.uniform1f(Sb.u.start,intro);gl.uniform1f(Sb.u.vent,vent);gl.uniform4fv(Sb.u.plume,plume);gl.uniform4fv(Sb.u.pointe,pointe);
-    gl.uniform3f(Sb.u.screen,cv.width,cv.height,reflections?1:0); gl.uniform1f(Sb.u.Y, cam.Y); gl.uniform1f(Sb.u.Ev, cam.Ev); gl.uniform4fv(Sb.u.N, grave.N); gl.uniform1f(Sb.u.NK, nk); gl.uniform1f(Sb.u.F, fil); gl.uniform1f(Sb.u.om1, intro < CHUTE && !calme() && grave.ou === 'nom' ? grave.N[1] + (pied - .5) * grave.N[3] : 0); gl.uniform1f(Sb.u.P, drawing ? 0 : 1); gl.uniform3fv(Sb.u.O, onde);
-    const a = new Float32Array(NO * 4), b = new Float32Array(NO * 4), l = new Float32Array(16); let nl = 0; const pile = vu.find(v => v.o.rang === 2); if (pile) l.set([pile.o.x, pile.o.z + 1.5, 4.6, pile.k * (.30 + pile.o.G * .9)], nl++ * 4); vu.filter(v => !v.o.alt).slice(0, NO).forEach((v, i) => { const o = v.o, ha = v.ht * (1 - o.bas) * v.k; a.set([o.x, o.z, (o.k === 'phone' ? .53 : o.k === 'watch' ? .42 : .5) * o.s, ha], i * 4); b.set([Math.cos(o.ry), -S(o.ry), sol(o.x, o.z), 0], i * 4); if (o.k !== 'bloc' && nl < 4) l.set([o.x + S(o.ry) * o.s * .75, o.z + Math.cos(o.ry) * o.s * .75, o.s * 1.25, v.k * (o.k === 'phone' ? .62 : .10)], nl++ * 4); else if (o.G > .02 && nl < 4) l.set([o.x + S(o.ry) * 2, o.z + 2, 4, o.G * .9], nl++ * 4); });
+    gl.uniform1f(Sb.u.start,intro);gl.uniform4fv(Sb.u.pointe,pointe);
+    gl.uniform3f(Sb.u.screen,cv.width,cv.height,reflections?1:0); gl.uniform1f(Sb.u.Y, cam.Y); gl.uniform1f(Sb.u.Ev, cam.Ev); gl.uniform4fv(Sb.u.N, grave.N); gl.uniform1f(Sb.u.NK, nk); gl.uniform1f(Sb.u.F, fil); gl.uniform1f(Sb.u.lq, calme() || grave.ou !== 'trace' ? +(grave.ou === 'trace') : nk); gl.uniform1f(Sb.u.P, drawing ? 0 : 1); gl.uniform3fv(Sb.u.O, onde);
+    const a = new Float32Array(NO * 4), b = new Float32Array(NO * 4), l = new Float32Array(16); let nl = 0; { const f = nom.on * (calme() ? 1 : ss(.30, .66, intro)) * (1 + (calme() ? 0 : 2.2 * Math.exp(-Math.pow((intro - CHUTE) * 14, 2)))); if (f > .02) for (const i of [-1, 1]) l.set([nom.N[0] + i * nom.N[3] * .25, nom.N[2] + .8, nom.N[3] * .17, f * .30], nl++ * 4); } { const f = lignes.force(), i = Math.round(marche.i); if (f > .02) l.set([borneX(i), borneZ(i) + 1.6, 3.6, f * (.42 - .8 * Math.min(.5, Math.abs(marche.i - i)))], nl++ * 4); } if (etages.la() && nl < 4) l.set(etages.lumiere(), nl++ * 4); insectes.liste().slice(0, NO).forEach((o, i) => { if (!o.k || o.fin) return; const c = Math.cos(o.a), d = S(o.a); a.set([o.x, o.z, o.s * 1.15, o.s * .8], i * 4); b.set([c, d, sol(o.x, o.z), 0], i * 4); if (nl < 4) l.set([o.x, o.z, o.s * 2.2, .30 * Math.min(1, insectes.vus()) + (o === chasse.vise ? .3 : 0)], nl++ * 4); });
     gl.uniform4fv(Sb.u.ob, a); gl.uniform4fv(Sb.u.oc, b); gl.uniform4fv(Sb.u.lu, l); unite(0, drawing ? encre.t : tT, Sb.u.tx); attr(Sb, bSol, [['g', 2, 0]], 2); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIx); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); fin(Sb);
-    landscape.render(false);
-    links(vu);routePins();
-    drawDevices(vu,1);
+    landscape.render(false); insectes.dessine(); etages.dessine();
     const vol = pierres(tick);
     if (vol.length) { gl.useProgram(Ob.p); gl.uniform1f(Ob.u.flip, 1); gl.uniformMatrix4fv(Ob.u.VP, false, cam.VP); gl.uniformMatrix3fv(Ob.u.W, false, cam.W); gl.uniform3fv(Ob.u.C, cam.P); gl.uniform2f(Ob.u.l, ax * .6, ay * .6); if (Ob.u.K) gl.uniform1f(Ob.u.K, 1); gl.uniform1f(Ob.u.Jr, J); let me = null;
       vol.forEach(v => { if (me !== v.q.m) { me = v.q.m; attr(Ob, me.b, [['p', 3, 0], ['q', 3, 3], ['a', 2, 6], ['b', 1, 8]], 9); } gl.uniformMatrix3fv(Ob.u.R, false, v.R); gl.uniform3f(Ob.u.T, ...v.p); gl.uniform1f(Ob.u.S, v.s); gl.uniform1f(Ob.u.G, v.G); gl.uniform1f(Ob.u.Hs, 1.18 + v.G * .5); unite(0, v.q.t, Ob.u.t); gl.drawArrays(gl.TRIANGLES, 0, me.n); }); fin(Ob); }
@@ -1129,174 +1225,31 @@
     com(Ci); gl.depthFunc(gl.LEQUAL); gl.uniformMatrix4fv(Ci.u.VI, false, cam.VI); const ir = etapes.findIndex(e => e.v), kv = ir < 0 ? 0 : clamp((pos - ir + 1.9) / 1.4); gl.uniform4f(Ci.u.V,  .1, 1.8, .14, kv); unite(1, tV, Ci.u.vi); attr(Ci, bQ, [['g', 2, 0]], 2); gl.drawArrays(gl.TRIANGLES, 0, 3); fin(Ci); gl.depthFunc(gl.LESS);
     /* vent, sable qui coule des objets qui se lèvent, sable soulevé par la plume, étoiles */
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    if (!calme() && intro > .02 && intro < CHUTE + .01 && grave.ou === 'nom') { com(Lt); unite(0, tT, Lt.u.tx); gl.uniform4fv(Lt.u.Q, grave.N); gl.uniform4f(Lt.u.R, 0, 0, 1, 1); gl.uniform2f(Lt.u.E, 0, 0); gl.uniform4f(Lt.u.Z, clamp((intro - .06) / .34), pied, couche1(), haut ? 1.1 : 1.6); attr(Lt, bL, [['g', 3, 0]], 3); gl.drawArrays(gl.TRIANGLES, 0, nL); fin(Lt); }
-    const vives = !calme() && grave.ou === 'trace' && change && !depart ? neufs.map((c, q) => ({ c, t: (tick - (naiss[premier + q] || 1e15)) / VIE })).filter(v => v.t >= 0 && v.t < 1.35 && v.c.c !== ' ') : [];
-    if (vives.length) {   /* chaque lettre sort du sable, se dresse, puis bascule et s'imprime */
-      com(Lt); unite(0, tT, Lt.u.tx); gl.uniform4fv(Lt.u.Q, grave.N); attr(Lt, bLettre, [['g', 3, 0]], 3);
-      vives.forEach(({ c, t }) => { if (t >= 1) return; const x = Math.min(c.a, c.b), pi = (c.y + c.k * .37) / 512, h = c.k * .80 / 512 * grave.N[3], m = 1 - Math.pow(1 - clamp(t / .42), 3), f = clamp((t - .50) / .50);
-        gl.uniform4f(Lt.u.R, x / 1024, c.h / 512, Math.abs(c.b - c.a) / 1024, c.l / 512); gl.uniform2f(Lt.u.E, (1 - m) * h * 1.15, 1 - ss(.10, .62, t)); gl.uniform4f(Lt.u.Z, 9, pi, Math.PI / 2 * (1 - f * f * f), c.k / 512 * grave.N[3] * .17); gl.drawArrays(gl.TRIANGLES, 0, nLettre); }); fin(Lt);
-    }
+    pixels.dessine();pousse.dessine();moi.dessine(1);
     com(Gr); const grains = (b, mode, n) => { gl.uniform1f(Gr.u.B, mode); attr(Gr, b, [['g', 4, 0]], 4); gl.drawArrays(gl.POINTS, 0, n); };
     if (!calme()) { gl.uniform1f(Gr.u.X, souffle); gl.uniform4f(Gr.u.Z, 1, dpr, 0, 0); grains(bG, 0, nG);
-      if (intro < 1 && grave.ou === 'nom') { gl.uniform4fv(Gr.u.Q, grave.N); gl.uniform4f(Gr.u.Z, intro, dpr * (haut ? 1.7 : 2.1), pied, couche1()); grains(bE, 2, nE); }
-      if (envol > 0) { gl.uniform4fv(Gr.u.Q, grave.N); gl.uniform4f(Gr.u.Z, envol, dpr * 1.5, 3, 0); grains(bV, 3, nV); }
       vol.forEach(v => { const e = v.f ? Math.max(0, .8 - v.f) : v.t < 1 ? .85 * S(Math.PI * v.t) : 0; if (e < .05 || v.q.lieu.file) return; const h = v.p[1] - Math.max(0, sol(v.p[0], v.p[2])); if (h < .2) return; gl.uniform4f(Gr.u.Q, v.p[0], v.p[2], v.s * 1.1, h); gl.uniform4f(Gr.u.Z, e, dpr * 1.2, 0, 0); grains(bG, 1, nD >> 2); });   /* le sable qui coule des pierres */
       comete(tick);
       if (drawing && encre.f > .05 && stroke && stroke.moved) { gl.uniform4f(Gr.u.Q, encre.x, encre.z, .5, .9); gl.uniform4f(Gr.u.Z, encre.f * .7, dpr * 1.1, 0, 0); grains(bG, 1, nD >> 2); }
-      vives.slice(-7).forEach(({ c, t }) => { const e = t < .5 ? S(Math.PI * t / .5) : t > .95 ? Math.exp(-(t - .95) * 7) : 0; if (e < .04) return; const N = grave.N, l = c.k / 512 * N[3];   /* le sable jailli à la sortie, puis au choc */
-        gl.uniform4f(Gr.u.Q, N[0] + ((c.a + c.b) / 2048 - .5) * N[2], N[1] + (c.y / 512 - .5) * N[3] + (t < .5 ? l * .34 : 0), l * (t < .5 ? .34 : .62), l * (t < .5 ? .50 : .34)); gl.uniform4f(Gr.u.Z, e * .9, dpr * 1.2, 0, 0); grains(bG, 1, nD >> 2); });
-      vu.forEach(v => { const q = v.k * (1 - v.k) * 4; if (q < .02) return; gl.uniform4f(Gr.u.Q, v.o.x, v.o.z, v.o.s * .6, v.ht * v.k * .9); gl.uniform4f(Gr.u.Z, q, dpr * 1.3, 0, 0); grains(bG, 1, nD); }); }
-    constellation(grains); fin(Gr); gl.depthMask(true);
+      pousse.jets(grains);
+      etages.jet(grains); }
+    fin(Gr); lignes.dessine();
+    if (moi.bout && !calme()) { const t0 = (tick - moi.at) / 900; if (t0 < 1.02) trainee([...Array(16)].map((_, i) => quai(lisse(clamp(t0 - (15 - i) * .022)))), .34, 1); eclat(moi.bout, t0 < 1.02 ? 1.9 : 1.5, .9); }
+    insectes.lueurs(); etages.lueurs(); pousse.lueurs(); traceLueurs(); gl.depthMask(true);
   };
-
-  /* ---------- texte gravé : le nom à l'arrivée, le message du visiteur plus loin ---------- */
-  const grave = { N: [0, 0, 1, 1], ou: '' }, plume = [9, 0, .02, 1], pointe = [0, 0, 0, 0];
-  let mot = '', nomV = '', merci = '', ecrit = 0, feu = 0, vent = 0, envol = 0, depart = 0, nV = 0; const bV = gl.createBuffer();
-  const vise1 = (u, force, caret) => { const [x, y, a, k] = trace(u); pointe[0] = grave.N[0] + (x - .5) * grave.N[2]; pointe[1] = grave.N[1] + (y - .5) * grave.N[3]; pointe[2] = force * a; pointe[3] = caret ? k / 512 * grave.N[3] * .40 : 0; };
-  /* le vent emporte le message, grain par grain, puis le sable répond */
-  const envole = nom => {
-    merci = A.t('dz.merci') + (nom ? ' ' + nom : ''); if (calme() || grave.ou !== 'trace') { mot = nomV = ''; vit(); return; }
-    const d = xt.getImageData(0, 0, 1024, 512).data, L = []; for (let i = 0; i < 90000 && L.length < (coarse ? 2200 : 5200) * 4; i++) { const x = al() * 1024 | 0, y = al() * 512 | 0; if (d[(y * 1024 + x) * 4] > 110) L.push(x / 1024, y / 512, al(), al()); }
-    gl.bindBuffer(gl.ARRAY_BUFFER, bV); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(L), gl.STATIC_DRAW); nV = L.length / 4; ecrit = change; depart = performance.now(); vit();
-  };
-  /* L'entrée, de 0 à 1 : le sable se lève et bâtit SEYID debout (jusqu'à .40), un temps d'arrêt, la bascule (.50), le choc (.62),
-     puis l'onde, la poussière, les pas et le fil. */
-  const BASCULE = .50, CHUTE = .62, couche1 = () => { const f = clamp((intro - BASCULE) / (CHUTE - BASCULE)); return Math.PI / 2 * (1 - f * f * f); };
+  const grave = { N: [0, .5, 24, 12], ou: '' }, pointe = [0, 0, 0, 0];
+  xt.fillRect(0, 0, 1024, 512); pose(tT, ct);
+  /* L'entrée, de 0 à 1 : les pixels sortent du sable et écrivent le nom ; à .62, une onde parcourt le sol. */
+  const CHUTE = .62;
   const texte = (now, dt) => {
-    pointe[2] = 0; plume[1] = 0; if (drawing) {   /* la lumière suit le doigt */
+    pointe[2] = 0; if (drawing) {   /* la lumière suit le doigt */
       grave.N = encre.N || PLEIN; const k = calme() ? 1 : 1 - Math.exp(-dt * 26); if (stroke) { encre.x = mix(encre.x, stroke.p[0], k); encre.z = mix(encre.z, stroke.p[1], k); }
-      encre.f = calme() ? 0 : mix(encre.f, stroke ? 1 : 0, 1 - Math.exp(-dt * (stroke ? 14 : 5))); if (encre.f < .01) encre.f = 0; pointe[0] = encre.x; pointe[1] = encre.z; pointe[2] = encre.f * .85; pointe[3] = 0; return 1; }
-    const st = calme(), i = Math.round(pos), e = etapes[clamp(i, 0, etapes.length - 1)], ou = e.k === 'trace' ? 'trace' : i <= 1 ? 'nom' : '';
-    if (ou && ou !== grave.ou) { grave.ou = ou; dit = null; vieux = []; ecrit = feu = 0; nk = ou === 'trace' ? 1 : 0; }
-    if (grave.ou === 'nom') {
-      grave.N = haut ? [.3, .5, Math.min(20, 42 * W / H), 13] : [-.6, .5, Math.min(31, 17.7 * W / H), 19]; graver('SEYID');
-      if (!st && intro > CHUTE && intro < 1) plume.splice(0, 4, 9, Math.exp(-(intro - CHUTE) * 11), .02, 0);   /* les lettres sont encore chaudes de leur chute */
-    } else if (grave.ou === 'trace') {
-      grave.N = haut ? [chemin(-742) - .3, -742, 20, 10] : [chemin(-742) - .4, -742, 32, 16];
-      if (graver(mot || merci || A.t('tr.ex'), 200, mot ? nomV : '')) ecrit = Math.min(ecrit, change);
-      if (st) return ou === grave.ou ? 1 : 0;
-      grave.N[0] += glisse * grave.N[2]; glisse *= Math.exp(-dt * 9); if (Math.abs(glisse) < .0004) glisse = 0;
-      if (ecrit < change && Math.abs(pos - i) < .3 && !depart) ecrit = Math.min(change, ecrit + dt * Math.max(8.5, (change - ecrit) * 2.2));
-      for (let q = 0; q < Math.ceil(ecrit); q++) if (!naiss[premier + q]) naiss[premier + q] = now;
-      couche2 = 0; while (couche2 < change && naiss[premier + couche2] && now - naiss[premier + couche2] >= (neufs[couche2].c === ' ' ? 0 : VIE)) couche2++;
-      if (couche2 < change) feu = 1; else if (feu) { feu *= Math.exp(-dt * 1.1); if (feu < .02) { feu = 0; vieux = lettres.slice(); change = ecrit = 0; naiss = []; } }
-      const u = change ? ecrit / change : 1; if (feu) plume.splice(0, 4, change ? .5 + .5 * couche2 / change + (couche2 === change ? .1 : 0) : .4, feu, .12 / Math.max(1, change), change * 1.1);
-      if (!depart) vise1(u, ecrit < change ? 1 : document.activeElement === champ ? (S(now * .0055) > -.25 ? .95 : .12) : .42 + .25 * S(now * .003), 1);
-      if (depart) { envol = (now - depart) / 2600; vent = clamp(envol); if (envol > 1.5) { depart = envol = vent = 0; mot = nomV = ''; dit = null; vieux = []; ecrit = feu = 0; } }
-    }
+      encre.f = calme() ? 0 : mix(encre.f, stroke ? 1 : 0, 1 - Math.exp(-dt * (stroke ? 14 : 5))); if (encre.f < .01) encre.f = 0; pointe[0] = encre.x; pointe[1] = encre.z; pointe[2] = encre.f * .85; return 1; }
+    const i = Math.round(pos), e = etapes[clamp(i, 0, etapes.length - 1)], ou = e.k === 'trace' ? 'trace' : i <= 1 ? 'nom' : '';
+    if (ou && ou !== grave.ou) { grave.ou = ou; nk = 0; pousse.refaire(); }
+    if (grave.ou === 'nom') grave.N = [0, .5, 24, 12]; else if (grave.ou === 'trace') { grave.N = pousse.N; const [x, z, , f] = pousse.lumiere(); pointe[0] = x; pointe[1] = z; pointe[2] = f; }
     return ou === grave.ou ? 1 : 0;
   };
-
-  // Projection des objets visibles : les zones suivent la caméra, même en portrait.
-  function cibleObjet(x, y, objets) {
-    let best = 1.4, hit = null;
-    for (const o of objets) {
-      const m = cam.VP, height = HT[o.k]*o.s;
-      const coord = i => m[i]*o.x + m[4+i]*(o.alt?o.yc:Math.max(0,sol(o.x,o.z))+height*(.5-o.bas)) + m[8+i]*o.z + m[12+i];
-      const w = coord(3);
-      if (w <= 0 || o.m < .5) continue;
-      const px = W*(1+coord(0)/w)/2, py = H*(1-coord(1)/w)/2;
-      const scale = H/(2*w*Math.tan((haut ? 27 : 21)*Math.PI/180));
-      const delta = Math.max(Math.abs(x-px)/Math.max(22,o.s*scale*(o.alt?.76:.53)),Math.abs(y-py)/(height*scale*.5));
-      if (delta < best) { best=delta; hit=o; }
-    }
-    return hit;
-  }
-  let selected = -1;
-  function inspect(i) {
-    enCours++;packet=null;
-    selected=i;
-    blocs.forEach((o,j)=>allume(j,i===j ? 1 : 0));
-    etat.textContent=NOMS[i]+' · '+A.t('dz.'+NOMS[i].toLowerCase());
-    vit();
-  }
-  $('#inspect').onclick=()=>inspect((selected+1)%blocs.length);
-  // La question d'exemple reste dans la page. Le téléphone ne montre que de vraies
-  // captures d'Exam AI : celle du QCM passe devant pendant la question.
-  const examHome=E.exam[0].t, examQcm=E.exam[1].t;
-  let avant=null;
-  quizDisplay=()=>{
-    if(quiz.hidden){
-      if(avant)E.exam.forEach((o,k)=>{o.t=avant[k];});
-      avant=null;
-    }else if(!avant){
-      avant=E.exam.map(o=>o.t);
-      const k=avant.indexOf(examQcm);
-      E.exam[k].t=avant[0];E.exam[0].t=examQcm;
-    }
-    vit();
-  };
-  let reading=0;
-  const scentTex=tex(), widget=photo(PX+'bibliotheque-odeurs/ios-widget.webp'),initial=E.odeurs[0].t;
-  function measureScent(){
-    reading++;
-    const [c,x]=toile(512,512),value=[42,76,58,91][reading%4];
-    x.fillStyle='#040b20';x.fillRect(0,0,512,512);
-    x.lineWidth=26;x.lineCap='round';
-    for(const a of [1,value/100]){
-      x.strokeStyle=a===1?'#132855':'#64acff';x.beginPath();x.arc(256,244,174,-Math.PI/2,a*TAU-Math.PI/2);x.stroke();
-    }
-    x.fillStyle='#fff';x.textAlign='center';x.font='700 94px system-ui';x.fillText(value+'%',256,275);
-    pose(scentTex,c);
-    E.odeurs[1].t=scentTex;
-    E.odeurs[0].t=reading%2?widget:initial;
-    $('#sample').textContent=value+' %';vit();
-  }
-  $('#sense').onclick=measureScent;
-
-  function changeScreen(i) {
-    if(!quiz.hidden){quiz.hidden=true;choice=-1;updateQuiz();}
-    const screens=E.exam.map(o=>o.t);
-    E.exam.forEach((o,j)=>{o.t=screens[(i+j)%3];o.ry=o.baseYaw;});
-    vit();
-  }
-  $('#screens').onclick=()=>changeScreen(1);
-  function turn(o) { o.ry=o.ry>o.baseYaw+.25 ? o.baseYaw-.5 : o.baseYaw+.5; vit(); }
-  $('#turn').onclick=()=>E.odeurs.forEach(turn);
-  for (const key of ['services','exam','odeurs','pile']) {
-    const scene=etapes.find(e=>e.k===key).e, group=E[key];
-    const area=document.createElement('div');
-    area.className='dz-handle';
-    area.setAttribute('aria-hidden','true');
-    const hint=document.createElement('span');
-    hint.dataset.i18n=key==='services'?'dz.move':'dz.hint';hint.textContent=A.t(hint.dataset.i18n);area.append(hint);
-    scene.querySelector('.dz-c').append(area);
-    let drag=null;
-    area.onpointerdown=e=>{
-      if(!e.isPrimary||e.button!==0||!cam.VP)return;
-      const o=cibleObjet(e.clientX,e.clientY,group);
-      if(!o)return;
-      drag={o,x:e.clientX,y:e.clientY,angle:o.ry,start:o.x,id:e.pointerId,moved:false};
-      area.setPointerCapture(e.pointerId);
-    };
-    area.onpointermove=e=>{
-      if(!drag||drag.id!==e.pointerId)return;
-      const {o,x,angle,start}=drag, delta=e.clientX-x;
-      if(!drag.moved&&Math.abs(delta)<5)return;
-      drag.moved=true;
-      if(key==='services'){
-        const limit=o.s*(haut ? .11 : .36);
-        o.x=o.anchor+clamp(start-o.anchor+delta*35/H,-limit,limit);
-        o.ry=o.baseYaw+(o.x-o.anchor)*.35;
-      } else if(key==='pile')group.forEach(q=>{q.ry=clamp(angle+delta*.006,-.95,.55);});
-      else o.ry=angle+delta*.012;
-      vit();
-    };
-    area.onpointerup=e=>{
-      if(!drag||drag.id!==e.pointerId)return;
-      const {o,x,y,moved}=drag,i=group.indexOf(o);
-      drag=null;
-      if(moved||Math.hypot(x-e.clientX,y-e.clientY)>10)return;
-      if(key==='services')inspect(i);
-      if(key==='exam'){
-        if(i===0&&(!quiz.hidden||o.t===examHome))startQuiz.click();
-        else changeScreen(i||1);
-      }
-      if(key==='odeurs')measureScent();
-      if(key==='pile')allumer();
-    };
-    area.onlostpointercapture=()=>{drag=null;};
-  }
 
   /* Dessiner dans le sable. Le relief est une image vue de dessus, gardée par la carte graphique : chaque mouvement n'y ajoute
      que son bout de trait. Avant, l'image entière (1024 × 1024) était renvoyée à chaque mouvement, et le trait se cassait en segments. */
@@ -1427,13 +1380,13 @@
     if (sonde > 0) { lent.push(now); if (!--sonde) { const l = milieu(lent); lent = []; if (l[l.length >> 1] > 21) bride = true; else reduire(.8); } raf = requestAnimationFrame(tour); return; }
     if (!st && saut && now - av < 13) { raf = requestAnimationFrame(tour); return; }
     /* personne ne bouge et rien ne s'anime : deux fois moins d'images, le téléphone reste froid */
-    const actif = now - repos < 2600 || intro < 1 || jauge > 0 || packet || ciel.vols.length || depart || (grave.ou === 'trace' && feu > 0) || (arrival !== null && light < 1);
+    const actif = now - repos < 2600 || intro < 1 || pixels.enCours || jauge > 0 || chasse.l.some(o => o.fin) || etages.vif || pousse.actif || (arrival !== null && light < 1) || (moi.at && (!moi.ecrit || moi.feu > .05));
     if (!st && !actif) { if (plein) { plein = false; lent = []; } if (now - av < 30) { raf = requestAnimationFrame(tour); return; } } else if (!plein) { plein = true; lent = []; }
     if (aMesurer) mesure();
     const reel = clamp((now - av) / 1000 || .016, 0, .4), dt = Math.min(.1, reel), c = cible(now);
     av = now; if (pos < 0) pos = c;
     if (st) { pos = c; vel = 0; } else {   /* ressort amorti : départ et arrivée sans à-coup */
-      const w = now - lastScroll > 420 ? 6.2 : 14, x = pos - c, k = (vel + w * x) * dt, e = Math.exp(-w * dt); vel = (vel - w * k) * e; pos = c + (x + k) * e; if (Math.abs(pos - c) < .0004 && Math.abs(vel) < .002) { pos = c; vel = 0; } }
+      const w = now - voyage < 1700 ? 5.2 : now - lastScroll > 420 ? 6.2 : 14, x = pos - c, k = (vel + w * x) * dt, e = Math.exp(-w * dt); vel = (vel - w * k) * e; pos = c + (x + k) * e; if (Math.abs(pos - c) < .0004 && Math.abs(vel) < .002) { pos = c; vel = 0; } }
     pos = clamp(pos, 0, etapes.length - 1);
     T = st ? 6 : (now - t0) / 1000; ax += (mx - ax) * (1 - Math.exp(-dt * 3)); ay += (my - ay) * (1 - Math.exp(-dt * 3)); souffle += dt * Math.abs(ax) * .5;
     clavier.k = st ? +clavier.on : mix(clavier.k, +clavier.on, 1 - Math.exp(-dt * 9)); if (clavier.k < .002) clavier.k = 0;
@@ -1446,25 +1399,25 @@
       if(arrival===null)arrival=now;
       light=st?1:ss(0,2.4,(now-arrival)*.001);
     }
-    const v = texte(now, dt); nk = intro < 1 && pos < .6 && !st && !drawing ? ss(CHUTE - .004, CHUTE + .012, intro) : st||pos<.6||drawing ? 1 : clamp(nk + reel * (v ? 1.4 : -1.8)); const jj = jour() ? 1 : 0; J = st ? jj : Math.abs(jj - J) < .004 ? jj : J + (jj - J) * (1 - Math.exp(-dt * 6));
-    fil = st ? -2000 : mix(fil, etapes[clamp(Math.round(pos), 0, etapes.length - 1)] ? cam.P ? cam.P[2] - 95 : 20 : 20, 1 - Math.exp(-dt * 2.2)); marche.k = st ? marche.on : mix(marche.k, marche.on, 1 - Math.exp(-dt * 3)); marche.i = st ? marche.but : mix(marche.i, marche.but, 1 - Math.exp(-dt * 2.8)); phare.f = st ? +(phare.but >= 0) : mix(phare.f, +(phare.but >= 0), 1 - Math.exp(-dt * 4)); if (phare.but >= 0) { const y = 17.4 - phare.but * 2.5; phare.y = st || phare.f < .05 ? y : mix(phare.y, y, 1 - Math.exp(-dt * 5)); } O.forEach(o => { o.G = st ? (o.on || 0) : mix(o.G,o.on||0,1-Math.exp(-dt*9)); });
-    captions();
+    const v = texte(now, dt); nk = drawing ? 1 : grave.ou === 'nom' ? 0 : st ? 1 : clamp(nk + reel * (v ? 1.4 : -1.8)); const jj = jour() ? 1 : 0; J = st ? jj : Math.abs(jj - J) < .004 ? jj : J + (jj - J) * (1 - Math.exp(-dt * 6));
+    fil = st ? -2000 : mix(fil, etapes[clamp(Math.round(pos), 0, etapes.length - 1)] ? cam.P ? cam.P[2] - 95 : 20 : 20, 1 - Math.exp(-dt * 2.2)); avanceRoute(dt, st); phare.f = st ? +(phare.but >= 0) : mix(phare.f, +(phare.but >= 0), 1 - Math.exp(-dt * 4)); if (phare.but >= 0) { const y = 17.4 - phare.but * 2.5; phare.y = st || phare.f < .05 ? y : mix(phare.y, y, 1 - Math.exp(-dt * 5)); }
+    captions();avanceMoi(now,dt,st);poseNom(now,dt,st);pixels.bouge(now,dt,st);
     const end=etapes[etapes.length-1].e;
     if(end.classList.contains('illumine')!==(light>.64))end.classList.toggle('illumine',light>.64);
-    dessine(); if (!cv.classList.contains('la')) cv.classList.add('la');
+    insectes.bouge(now, dt); pousse.bouge(now, dt); etages.bouge(now, dt); dessine(); insectes.etiquettes(); etages.etiquettes(); pousse.etiquette(); if (!cv.classList.contains('la')) cv.classList.add('la');
     if (!st) { if (plein && now - debut > 900 && document.hasFocus()) surveille(now); if (!dur) raf = requestAnimationFrame(tour); }
   };
   const va = () => { if (!raf) { lent = []; raf = requestAnimationFrame(tour); } }, vit = () => { repos = performance.now(); va(); };
   addEventListener('scroll', () => {lastScroll=performance.now();vit();}, { passive: true }); addEventListener('resize', () => { aMesurer = true; vit(); }, { passive: true }); addEventListener('themechange', vit); document.addEventListener('visibilitychange', va);
-  addEventListener('pointermove', e => { if (drawing || e.pointerType !== 'mouse') return; mx = e.clientX / W * 2 - 1; my = e.clientY / H * 2 - 1; const q = e.target.closest('a,button,input,textarea,dialog,[role=dialog],pre') ? null : pierreSous(e.clientX, e.clientY); if (q !== survol) { survol = q; root.classList.toggle('sur-pierre', !!q); } vit(); }, { passive: true });
+  addEventListener('pointermove', e => { if (drawing || e.pointerType !== 'mouse') return; mx = e.clientX / W * 2 - 1; my = e.clientY / H * 2 - 1; const q = e.target.closest('a,button,input,textarea,dialog,[role=dialog],pre') ? null : pierreSous(e.clientX, e.clientY); if (q !== survol) { survol = q; root.classList.toggle('sur-pierre', !!q); } insectes.pointe(e.target.closest('a,button,dialog') ? null : e.clientX, e.clientY); if (!dlg?.open) moi.invite = q === monument || !!e.target.closest('#contact [data-ecrire]'); vit(); }, { passive: true });
   /* toucher le sable : une onde part du doigt */
   const touche = (X, Y) => { if (calme() || !cam.VI) return; const f = z => { const a = [X / W * 2 - 1, 1 - Y / H * 2, z, 1], o = [0, 1, 2, 3].map(r => a.reduce((s, v, c) => s + cam.VI[c * 4 + r] * v, 0)); return o.slice(0, 3).map(v => v / o[3]); }, a = f(-1), b = f(1), d = b.map((v, i) => v - a[i]); if (d[1] >= 0) return; const t = (a[1] - 1) / -d[1]; onde = [a[0] + d[0] * t, a[2] + d[2] * t, T]; vit(); };
-  addEventListener('click', e => { if (drawing || e.target.closest('.dz-handle,a,button,input,textarea,select,label,dialog,[role=dialog],.vr,pre,summary')) return; const pq = pierreSous(e.clientX, e.clientY); if (pq) { pq.go(); return; } touche(e.clientX, e.clientY); if (champ && e.target.closest('[data-k=trace] .dz-c') && !e.target.closest('.vc-g')) champ.focus({ preventScroll: true }); });   /* toucher le sable de la dernière scène : on écrit dessus */
+  addEventListener('click', e => { if (drawing || e.target.closest('a,button,input,textarea,select,label,dialog,[role=dialog],.vr,pre,summary')) return; const pq = pierreSous(e.clientX, e.clientY); if (pq) { pq.go(); return; } touche(e.clientX, e.clientY); if (champ && e.target.closest('[data-k=trace] .dz-c') && !e.target.closest('.vc-g')) champ.focus({ preventScroll: true }); });   /* toucher le sable de la dernière scène : on écrit dessus */
+  /* « M'écrire » : le code se complète avec le visiteur */
+  document.addEventListener('focusin', e => { if (!dlg?.open) { const v = !!e.target.closest?.('#contact [data-ecrire]:focus-visible'); if (v !== moi.invite) { moi.invite = v; vit(); } } }); if (dlg) { new MutationObserver(() => { moi.invite = dlg.open; vit(); }).observe(dlg, { attributes: true, attributeFilter: ['open'] }); }
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 1; cv.classList.remove('la'); plat(); });
-  new ResizeObserver(() => { aMesurer = true; va(); }).observe(document.body); if (document.fonts) document.fonts.ready.then(() => { dit = null; nomsS.forEach((n, i) => { gl.deleteTexture(E.services[i].t); E.services[i].t = nomme(n,i); }); va(); });
-  /* les captures des applications : chargées une par une quand la page est au calme, pas au moment où elles entrent en scène */
-  if (!navigator.connection?.saveData) { const file = O.filter(o => o.t.va), suite = () => { if (!file.length) return; if (performance.now() - lastScroll < 500 || jauge) return setTimeout(suite, 300); file.shift().t.va(); setTimeout(suite, 260); }; setTimeout(suite, 2600); }
-  refaire = va; window.DESERT = { graver: (s, nom) => { mot = (s || '').trim(); nomV = (nom || '').trim(); merci = ''; depart = envol = vent = 0; vit(); }, envole, blocs: E.services, vit, touche, get pos() { return pos; }, get echelle() { return dpr; }, get fixe() { return dur; }, get rythme() { return mAv; }, get etat() { return [couts.map(c => c.toFixed(1)).join(' '), reduit, bride ? 'bridé' : '', saut ? 'une sur deux' : ''].join(' | '); } };
+  new ResizeObserver(() => { aMesurer = true; va(); }).observe(document.body); if (document.fonts) document.fonts.ready.then(() => { pousse.refaire(); ecrisNom(); pixels.batir(); va(); });
+  refaire = va; window.DESERT = { requete: (k, tel) => etages.requete(k, tel), get immobile() { return calme(); }, get pileVue() { return etages.la() > .5; }, apercu(id) { const el = id && document.getElementById(id), i = el ? etapes.findIndex(e => e.e === el || e.e.contains(el)) : -1, v = i < 0 || calme() ? null : i; if (v === apercu) return; apercu = v; voyage = performance.now(); vit(); }, voyage() { apercu = null; voyage = performance.now(); vit(); }, graver: (s, nom) => { pousse.dire((s || '').trim(), (nom || '').trim()); vit(); }, envole: (x, y) => { pousse.partir(x, y); vit(); }, vague: o => { if (!calme() && o.pose) onde = [o.x, o.z, T]; }, vit, touche, get pos() { return pos; }, get echelle() { return dpr; }, get fixe() { return dur; }, get rythme() { return mAv; }, get etat() { return [couts.map(c => c.toFixed(1)).join(' '), reduit, bride ? 'bridé' : '', saut ? 'une sur deux' : ''].join(' | '); } };
   /* les modules communs parlent encore à la lumière de fond : ici, leur onde court dans le sable */
   window.FOND = window.FOND || { onde: (x, y) => touche(x, y), vers() {}, aube() {}, sur() {}, regler() {}, reveil() {}, plein() {} };
   mesure(); va();
