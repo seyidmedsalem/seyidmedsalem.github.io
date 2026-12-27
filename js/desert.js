@@ -59,7 +59,7 @@
     SORTIE[0].forEach(sort); dire(); A.onLang && A.onLang(() => { nommer(); dire(); }); return c;
   })();
   const champ = $('#cMsg'), signe = $('#cNom'); [champ, signe].forEach(e => e && ['input', 'focus', 'blur'].forEach(k => e.addEventListener(k, () => { if (window.DESERT) DESERT.graver(champ.value, signe ? signe.value : ''); })));
-  /* « Explorer mes compétences » : les domaines s'ouvrent ici, et la tour s'éclaire à la hauteur choisie.
+  /* « Explorer mes compétences » : les domaines s'ouvrent ici, et le minaret s'éclaire à la hauteur choisie.
      Les technologies viennent de CONTENT.sky, comme dans la version détaillée. */
   const skB=$('#skB'),skGo=$('#skGo'),skL=$('#skL'),SKY=['front','back','mob','ops','db','ia','iot'].map(id=>window.CONTENT.sky.find(f=>f.id===id));
   let domaine=0,lancePierres=()=>false,marquePierre=()=>{},remesurer=()=>{};
@@ -559,12 +559,6 @@
           vec2 window=uv*vec2(2.15,2.6);
           float glow=step(.73,ha(floor(window)))*(.45+.55*ha(floor(window)+1.))*step(.46,fract(window.y))*step(.27,fract(window.x));
           c=mix(vec3(.022,.053,.13),vec3(.24,.38,.6),J)*(.35+tint)+vec3(.43,.64,1.)*glow*(1.-J*.8);
-        }else if(k>8.5){ // tiroirs de serveurs : verre noir, voyants
-          float n=(h-1.2)/2.5,v=fract(n);vec2 g=vec2(uv.x*2.3,v*6.),q=floor(g),f=fract(g);q.y+=floor(n)*11.;
-          float r=ha(q),loin=1.-smoothstep(60.,120.,d),on=step(.76,r)*step(.36,f.y)*step(f.y,.70)*step(.16,f.x)*step(f.x,.84)*step(.15,v)*step(v,.86)*(.35+.65*step(-.2,sin(T*(.7+2.6*ha(q.yx))+r*40.)));
-          float fente=.80+.20*step(.18,fract(g.y));
-          c=mix((vec3(.012,.022,.060)+vec3(.075,.13,.32)*tint)*fente,(vec3(.36,.45,.64)+vec3(.30,.32,.34)*tint)*fente,J);
-          c+=mix(vec3(.36,.68,1.35),vec3(-.30,-.16,.16),J)*mix(.10,on,loin);
         }else{ // les accolades de verre noir, et le trait de lumière qui les parcourt
           float cote=p.x<mo.w?mo.x:mo.y,monte=clamp((h-1.4)/24.2,0.,1.);
           if(k<7.5){ // verre noir poli : il reflète le ciel, et garde la lumière dans ses bords
@@ -620,17 +614,40 @@
     function save(z,r,water=false) {
       sets.push({z,r,water,buffer:vbo(new Float32Array(data)),count:data.length/4});data=[];
     }
-    // Les compétences : une tour de serveurs, un tiroir par domaine (sept), et ses baies plus basses autour. Pas de 2,5 m.
-    const salle=chemin(-558),tx=salle+1.5,tz=-555;
-    for(let i=0;i<7;i++){solid(tx,1.2+i*2.5,tz,6.6,2.34,6.4,9,1,.28);solid(tx,1.05+i*2.5,tz,6.72,.07,6.52,3,1,.28);}
-    solid(tx,-1,tz,6.3,2.2,6.1,7,1,.28);solid(tx,18.6,tz,6.72,.09,6.52,3,1,.28);solid(tx,18.69,tz,5.6,.5,5.4,7,.9,.28);
-    solid(tx+1.6,19.1,tz-1,.1,4.2,.1,7);solid(tx+1.6,23.2,tz-1,.22,.22,.22,3);
-    for(let row=0;row<3;row++)for(let i=-6;i<=6;i++){
-      const x=salle+i*6.4+(row%2?3.2:0),z=-564-row*9,h=2.5*(1+Math.floor(rand()*2.4)+row);
-      if(!row&&Math.abs(x-tx)<6)continue;
-      solid(x,-1.3,z,4.9,h+2.4,4.2,9,1);solid(x,h+1.12,z,5,.07,4.3,3,1);
+    // Les compétences : le minaret carré de Chinguetti et ses ruelles de pierre. Un étage par domaine, tous les 2,5 m.
+    const graine=seed;
+    const ksar=chemin(-558);
+    for(let row=0;row<4;row++)for(let i=-7;i<=7;i++){
+      const x=ksar+i*6+rand(),z=-562-row*7+rand()*2,h=4+rand()*5+row*1.65;
+      solid(x,-2,z,6.65,h+2,6,1,.97);
+      solid(x,h,z,6.52,.4,6.05,1);
+      for(let j=-1;j<=1;j++){
+        solid(x+j*1.72,h-1.64,z+2.99,.48,.67,.18,rand()>.81?3:2);
+        solid(x+j*1.72,h-.52,z+3.05,.17,.17,.6,2);
+      }
+    }
+    const tx=ksar+1.5,tz=-555;
+    solid(tx,0,tz,6.8,19,6.8,1,.84,.28);
+    for(const y of [4,9,14,17.5,18.3,19]){
+      const w=7-y*.055;
+      solid(tx,y,tz,w,.22,w,1,1,.28);
+      if(y<16)solid(tx-.7,y+1.65,tz+3.29-y*.029,.46,1.12,.48,2,1,.28);
+    }
+    for(const i of [-1,1])for(const j of [-1,1]){
+      const x=tx+2.34*(i*.961-j*.276),z=tz+2.34*(j*.961+i*.276);
+      solid(x,19,z,1.1,1.68,1.1,1,.6,.28);solid(x,20.6,z,.42,.67,.42,1,.28);
+    }
+    for(let i=-6;i<7;i++){
+      const x=ksar+i*5,z=-545-Math.abs(i%3);
+      if(i===0)continue;
+      const h=4.4+rand()*2.6;
+      solid(x,-1,z,5.1,h,5,1);
+      solid(x,h-1,z,5.2,.29,5,1);
+      solid(x,1,z+2.52,1.4,2.3,.1,2);
+      for(let j=-2;j<=2;j++)solid(x+j*.27,1.25,z+2.6,.045,1.94,.04,1);
     }
     save(-558,99);
+    seed=graine;for(let i=0;i<39;i++)rand();   // la ville d'après garde son dessin
     // Feux de bord de piste entre les deux villes.
     for(let i=0;i<33;i++){
       const z=-594-i*2.4;
@@ -1100,7 +1117,7 @@
     };
   })();
 
-  /* Les compétences : des tuiles de verre sortent de la tour, à la hauteur éclairée, et viennent flotter devant le visiteur.
+  /* Les compétences : des tuiles de verre sortent du minaret, à la hauteur éclairée, et viennent flotter devant le visiteur.
      Leur place est calculée une fois, dans le décor, à partir de l'espace libre à l'écran. Changer de domaine les fait retomber. */
   const gravures = {};
   const LIEU = Object.fromEntries(['savoir', 'term'].map(k => [k, { k, i: etapes.findIndex(e => e.k === k), l: [], on: -1, file: k === 'term' }])), dim = { W: 0, H: 0 };

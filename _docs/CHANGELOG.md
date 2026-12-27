@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 9.0.2 — 27 décembre 2026
+
+- Compétences : le minaret et les maisons de pierre de Chinguetti (version 8.3) remplacent la tour et les immeubles.
+
 ## 9.0.1 — 27 décembre 2026
 
 - Accueil : bouton « Inside My Code » retiré, ainsi que ses entrées dans le terminal et la recherche. La page `/inside/` existe toujours.
