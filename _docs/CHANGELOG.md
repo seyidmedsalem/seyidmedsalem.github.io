@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 8.1 — 27 décembre 2026 — « La traversée », décors et interactions
+
+- Travail de Codex : oasis avec palmiers et reflets, ville de pierre, route, Rabat (tour Hassan, pont, tour moderne) ; dessin dans le sable, carte postale de Nouakchott, question d'exemple, match simulé, commande `nouakchott`. La scène de l'arrosage devient celle des tournois.
+- Corrigé ensuite : la page ne s'élargit plus à l'arrivée à Rabat sur téléphone ; l'iPhone d'Exam AI ne montre que de vraies captures ; la commande simulée suit le vrai trajet (Gateway, Eureka, Orders, puis Customers et Products) ; petits textes lisibles dans les deux thèmes.
+
 ## 8.0 — 27 décembre 2026 — « La traversée »
 
 - L'accueil (`/`) devient un seul voyage au-dessus du désert, de Nouakchott à Rabat : 12 scènes, une phrase par scène. 262 mots au lieu de 1 138.

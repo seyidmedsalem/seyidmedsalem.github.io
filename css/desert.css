@@ -76,3 +76,163 @@ body.calm .dz{height:auto}body.calm .dz-c{position:relative;height:auto;min-heig
 @media(prefers-reduced-motion:reduce){.dz-f i::after{animation:none;translate:0 0}.dz-t.at>*{opacity:1;translate:0 0;transition:none!important}}
 @media(forced-colors:active){#desert,.dz-c::before{display:none!important}}
 @media print{#desert,.dz-f,.dz-m,.dz-w,.dz-dlg{display:none!important}.dz,.dz-c{height:auto!important;min-height:0!important;position:static!important;padding:0 0 14px!important}.dz-c::before{display:none!important}.dz-t.at>*{opacity:1;translate:none}}
+
+/* Le voile disparaît à la jonction de deux scènes. */
+body[data-desert] .dz-c::before{mask-image:linear-gradient(transparent,#000 16%,#000 79%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 79%,transparent)}
+.dz-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.dz-act{font:inherit;font-size:15px;font-weight:500;line-height:1.2;min-height:44px;color:var(--ink);cursor:pointer;border:1px solid rgb(var(--r-ink)/.28);border-radius:14px;padding:10px 16px;background:rgb(var(--ombre)/.48);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 1px #ffffff1c}
+.dz-act:is(:hover,:focus-visible,[aria-pressed=true]){border-color:#80bfff;background:#1e50b9;color:white}
+.dz-act:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.dz-act[hidden],.nogl .dz-act:not([id$=Goal]),.nogl .dz-a .dz-tools{display:none}
+.dz-a .dz-tools{margin:0;position:absolute;inset-inline-start:50%;transform:translateX(-50%);bottom:clamp(30px,6vh,64px)}
+[dir=rtl] .dz-a .dz-tools{transform:translateX(50%)}
+.dz[data-k=match] .dz-tools{width:max-content;max-width:100%;gap:10px}
+#score{font:600 20px/1.3 ui-monospace,monospace;white-space:nowrap}
+.dz[data-k=nom].drawing .dz-c{cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.dz[data-k=nom].drawing .dz-f{visibility:hidden}
+.dz[data-k=nom].drawing .dz-t{visibility:hidden}
+.dz-handle{position:absolute;inset:12% 1% 12% 42%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dz-handle:active{cursor:grabbing}
+.dz-d .dz-handle,[dir=rtl] .dz:not(.dz-d) .dz-handle{inset:12% 42% 12% 1%}
+[dir=rtl] .dz-d .dz-handle{inset:12% 1% 12% 42%}
+.dz-handle span{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-size:14px;color:var(--soft);white-space:nowrap;text-shadow:0 1px 5px rgb(var(--ombre))}
+.nogl .dz-handle{display:none}
+@media(min-width:861px) and (min-aspect-ratio:82/100){
+ .dz:is([data-k=exam],[data-k=services],[data-k=odeurs],[data-k=match]) .dz-t{width:39%;z-index:1}
+ .dz:is([data-k=exam],[data-k=services],[data-k=odeurs],[data-k=match]){--h:clamp(34px,4.35vw,76px)}
+}
+@media(max-width:860px),(max-aspect-ratio:82/100){
+ .dz-a .dz-tools{position:static;transform:none!important}
+ body[data-desert] #main .dz .dz-handle{inset:10% 0 46%}
+ .dz-handle span{bottom:0}
+ .dz-tools{gap:7px;margin-top:10px}
+ .dz-act{padding:9px 11px;font-size:14px}
+ .dz .dz-b{gap:8px 16px}
+ .dz[data-k=services] .dz-n{margin-top:4px}
+ .dz[data-k=services] .dz-tools{margin-top:4px}
+ .dz:is([data-k=services],[data-k=match],[data-k=exam],[data-k=odeurs]){--h:clamp(26px, min(8vw,4vh),44px)}
+}
+@media(max-width:860px) and (max-height:680px){.dz-handle span{display:none}.dz-t>p,.dz .dz-b{margin-top:6px}}
+
+/* Escales */
+.dz-place{display:flex;align-items:center;gap:14px;margin-bottom:21px;text-transform:uppercase;letter-spacing:.16em;font:500 12px/1.4 var(--mono,monospace);color:var(--soft)}
+.dz-place::before{content:"";width:42px;height:1px;background:var(--cyan);box-shadow:0 0 9px #498cff}
+:lang(ar) .dz-place{letter-spacing:0}
+#main #competences .dz-t{width:min(49%,680px)}
+#main #competences{--h:clamp(36px,4.8vw,78px)}
+#main #competences .dz-o{font-size:clamp(18px,1.64vw,25px);line-height:1.64;max-width:27em}
+#main .dz-z .dz-t{width:min(54%,710px)}
+#main .dz-z{--h:clamp(38px,4.65vw,72px)}
+#main .dz-z .dz-c{align-items:center;padding-top:80px}
+.dz-act{border-color:rgb(var(--r-ink)/.31);background:linear-gradient(155deg,rgb(var(--r-ink)/.14),transparent 60%),rgb(var(--ombre)/.5);box-shadow:inset 0 1px 1px #ffffff52,inset 0 -2px 8px #86baff21,0 6px 22px #02082024}
+.dz [hidden]{display:none!important}
+.dz .dz-handle span{padding:5px 10px;border-radius:10px;background:rgb(var(--ombre)/.51)}
+.dz .dz-b:has(#screens),.dz .dz-b:has(#turn){gap:6px 14px}
+#quiz{margin-top:14px;font-size:17px}
+#quiz p{margin:0}
+#quiz .dz-tools{width:max-content}
+#answer{display:block;min-height:22px;font-size:15px;margin-top:6px}
+#quiz button[aria-pressed=true]{border-color:var(--cyan)}
+.dz-w .vc-g,#standings{backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);background:linear-gradient(120deg,rgb(var(--r-ink)/.08),transparent),rgb(var(--ombre)/.36);border:1px solid rgb(var(--r-ink)/.2);box-shadow:inset 0 1px 1px #ffffff36,inset 0 -3px 16px #7ebdff17;border-radius:22px;padding:20px;box-sizing:border-box}
+#standings{margin-top:16px;width:min(100%,315px);font-size:14px;padding:13px 18px;border-radius:16px}
+#standings span{color:var(--soft)}
+#standings ol{margin:6px 0 0;padding:0}
+#standings li{display:flex;justify-content:space-between;padding:3px 0;font-variant-numeric:tabular-nums}
+#goalLight{position:absolute;top:9%;left:70%;translate:-50% 0;font-size:clamp(28px,4vw,68px);font-weight:650;letter-spacing:-.05em;opacity:0;pointer-events:none;text-shadow:0 0 26px #4084ff}
+[dir=rtl] #goalLight{left:30%}
+.dz-road{width:min(42vw,55vh);position:absolute;inset-inline-end:7%;pointer-events:none;filter:drop-shadow(0 3px 6px rgb(var(--ombre)))}
+.dz-road svg{display:block;width:100%;overflow:visible}
+#track{stroke:currentColor;stroke-width:1.5;opacity:.65}
+.dz-road .road-glow{filter:blur(6px);color:#409aff;stroke-width:14}
+.dz-road .road-ray{color:#fff;stroke-dasharray:.13 .87;animation:track-flow 4s linear infinite;filter:drop-shadow(0 0 4px #57afff)}
+@keyframes track-flow{to{stroke-dashoffset:-1}}
+.dz-road circle{fill:#4e94ff44;stroke:#91caff;stroke-width:1}
+.dz-road circle[r="4"]{fill:#fff;filter:drop-shadow(0 0 6px #499eff)}
+.dz-road text{fill:var(--ink);font:500 19px system-ui;paint-order:stroke;stroke:rgb(var(--ombre)/.77);stroke-width:4}
+.dz-m .vr{filter:drop-shadow(0 20px 45px #0b36b24d)}
+.dz-m .lab-s{isolation:isolate}
+.dz-m .lab-s::before{content:"";position:absolute;inset:-17% -25%;background:radial-gradient(ellipse at 65% 34%,#1150ee4a,transparent 56%);pointer-events:none}
+.dz-m .dz-c{overflow:clip}
+.nogl #quiz .dz-act,.nogl #tryQuiz{display:inline-flex}
+.calm .road-ray{animation:none}
+@media(prefers-reduced-motion:reduce){.dz-road .road-ray{animation:none}}
+@media(max-width:860px),(max-aspect-ratio:82/100){
+ #main #competences .dz-t,#main .dz-z .dz-t{width:100%}
+ #main #competences,#main .dz-z{--h:clamp(30px,8.4vw,45px)}
+ #main .dz-z .dz-c{align-items:flex-end}
+ .dz-place{font-size:11px;margin-bottom:10px}
+ .dz-w .vc-g{padding:16px}
+ .dz-road{inset:9% auto auto 50%;transform:translateX(-50%);width:min(86vw,36svh)}
+ #main #parcours{--h:clamp(28px,8.5vw,46px)}
+ #main .dz .dz-b{gap:4px 12px}
+ #main .dz .dz-b .tlink{font-size:15px}
+ #standings{margin-top:6px;padding:8px 12px}
+ #goalLight,[dir=rtl] #goalLight{left:50%;top:8%}
+ #quiz{margin-top:4px}
+ #main .dz:has(#quiz:not([hidden])) .dz-handle span{display:none}
+ #main .dz:has(#quiz:not([hidden])) #p2-h + p{display:none}
+ #main .dz .dz-handle span{bottom:1%}
+}
+@media(max-height:630px){.dz-road,.dz-place{display:none} #main .dz .dz-b{margin-top:8px}}
+.dz-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;opacity:0}
+.dz-links path{fill:none;stroke:#74baff;stroke-width:1.35;opacity:.65}
+.dz-links path.active{stroke:#b4edff;stroke-width:2;filter:drop-shadow(0 0 4px #007bff);opacity:1}
+.dz-links circle{fill:#fff;filter:drop-shadow(0 0 6px #2684ff)}
+[data-theme=lunar] .dz-links path{stroke:#1a54ba}
+#main .dz[data-k=exam]:has(#quiz:not([hidden])) .dz-handle span{display:none}
+#sample:not(:empty){font-variant-numeric:tabular-nums;color:var(--ink);margin-inline-start:.4em}
+html:not(.nogl) .dz-road.projected{inset:0;width:100%;height:100%;opacity:0;transform:none;overflow:hidden}
+.dz-road.projected :is(path,use){display:none}
+.dz-road.projected svg{height:100%}
+.dz-road.projected text{font-size:clamp(15px,1.4vw,21px)}
+.dz-road.projected circle[r="13"]{fill:#095fc566;stroke:#a5d2ff;stroke-width:1.4}
+.dz-z .dz-q{width:fit-content;padding:0 12px;margin-inline-start:-12px;background:rgb(var(--ombre)/.63);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px}
+.dz-m .lab-s::before{mask-image:linear-gradient(transparent,#000 28%,#000 76%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 76%,transparent)}
+.dz-m .vr .vr-w{box-shadow:inset 0 1px 2px #ffffff80,inset 0 -2px 16px #619cff38,0 26px 60px #02081859}
+@media(max-width:860px){.dz-z .dz-q{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(min-width:861px) and (max-width:1030px){.dz-a .dz-t{max-width:36%}.dz-a h1{font-size:21px}}
+
+/* Légendes, souvenir du littoral et arrivée */
+@media screen and (prefers-reduced-motion:no-preference){
+ html:not(.nogl) .dz-c:not(:has(:focus-visible)){opacity:var(--caption,1)}
+ html:not(.nogl) .dz-c:not(:has(:focus-visible)){translate:0 var(--lift,0)}
+ html:not(.nogl) .dz.faded .dz-c:not(:has(:focus-visible)){pointer-events:none}
+ .illumine .dz-q::before{animation:escale 1.8s ease-out both}
+ #postcard[open] article{animation:ouvrir .48s cubic-bezier(.16,1,.3,1)}
+ #postcard[open] .ink-path{stroke-dasharray:1;animation:escale-bleue 1.4s ease-out both}
+}
+/* la lumière part de la tour : à côté du texte sur grand écran, au-dessus sinon. Elle ne sort jamais de l'écran, donc la page ne s'élargit pas. */
+.dz-z{--dep:translateY(-30vh)}@media(min-width:1201px){.dz-z{--dep:translateX(38vw)}[dir=rtl] .dz-z{--dep:translateX(-38vw)}}
+@keyframes escale{0%{opacity:0;transform:var(--dep)}22%{opacity:1}75%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ouvrir{from{opacity:0;transform:translateY(20px) rotate(-3deg)}}
+@keyframes escale-bleue{from{stroke-dashoffset:1}}
+.dz-z .dz-q{position:relative}
+.dz-z .dz-q::before{content:"";position:absolute;right:5%;top:48%;height:3px;width:5px;opacity:0;background:white;box-shadow:0 0 8px 4px #89c8ff,0 0 24px 12px #1c63ff;border-radius:100%;pointer-events:none}
+.dz-z .dz-q a{transition:text-decoration-color .8s}
+.dz-z.illumine .dz-q a{text-decoration-color:var(--cyan)}
+.dz-star{pointer-events:none;position:absolute;top:-3%;width:clamp(90px,15vw,240px);height:2px;opacity:0;background:linear-gradient(90deg,white,#96cfff7d,transparent);filter:drop-shadow(0 0 7px #59adff)}
+.dz-a .dz-j em{color:var(--cyan);font-weight:550}
+.dz-a .dz-j{font-size:clamp(18px,1.58vw,26px)}
+.dz-a .dz-t>p:last-child{font-size:15px}
+#memory{display:inline-flex;gap:9px;align-items:center;margin-top:17px}
+#postcard{width:min(480px,91vw);max-height:88svh;overflow:auto;border-radius:28px;padding:0;border:1px solid #9ec9ff75;background:#050c1bed;color:#f9fbff;box-shadow:0 25px 120px #0009,inset 0 0 14px #9ec9ff20;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#postcard::backdrop{background:#02081c9c;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#postcard article>button{position:absolute;inset-inline-end:15px;top:15px;width:44px;font-size:23px;padding:0;border-radius:50%;color:white;background:#071126a8}
+#postcard article>svg{width:100%;display:block}
+#postcard article>div{padding:22px 7% 28px}
+#main #postcard h2{font-size:clamp(22px,4vw,30px);line-height:1.18;letter-spacing:-.03em;margin:0;color:white}
+#postcard p{margin:14px 0 20px;color:#dce6f7;font-size:17px;line-height:1.55}
+#postcard small{color:#a9bfdc;font-size:14px}
+#postcard code{color:#9bcbff}
+@media(min-width:861px){#main #about{--h:clamp(40px,5.3vw,86px)}#main #about .dz-t{width:min(810px,75vw)}}
+@media(max-width:860px) and (max-height:740px){#main #about{--h:clamp(27px,8vw,39px)}}
+
+@media(min-width:861px) and (min-aspect-ratio:82/100){
+ #main .dz-z .dz-c::before{background:radial-gradient(57% 60% at var(--vx) 55%,rgb(var(--ombre)/.83),rgb(var(--ombre)/.57) 46%,transparent)}
+}
+
+/* Thème clair : les petits textes restent lisibles devant les palmiers, l'arène et l'eau */
+/* même fond, dans les deux thèmes, pour les réponses qui s'affichent au-dessus de l'eau */
+#dzS:not(:empty),#answer:not(:empty),[data-theme=lunar] .dz[data-k=odeurs] .dz-t>.dz-n{width:fit-content;padding:4px 10px;margin-inline-start:-10px;border-radius:10px;background:rgb(var(--ombre)/.86)}
+[data-theme=lunar] .dz[data-k=match]{--soft:rgb(20 28 48)}
+[data-theme=lunar] body[data-desert] .dz-q .linkbtn{color:#0F2F86}
