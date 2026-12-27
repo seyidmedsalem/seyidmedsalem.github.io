@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 9.0.3 — 27 décembre 2026
+
+- Monument : « départ », « arrivée » et « stage » retirés. Une ligne vivante, « crée », écrit les applications l'une après l'autre.
+- Rabat : « Rabat · Bouregreg » retiré. À la place, le visiteur écrit son prénom : il s'affiche dans le monument et dans son reflet, puis dans le formulaire s'il l'ouvre. Rien n'est gardé ni envoyé sans lui.
+
 ## 9.0.2 — 27 décembre 2026
 
 - Compétences : le minaret et les maisons de pierre de Chinguetti (version 8.3) remplacent la tour et les immeubles.

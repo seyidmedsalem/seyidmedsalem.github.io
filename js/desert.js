@@ -42,8 +42,17 @@
   const dlg = $('#ecrire'); let deOu = null;
   if (dlg) { document.addEventListener('click', e => { const b = e.target.closest('[data-ecrire]'); if (b) { deOu = b; dlg.showModal(); } if (e.target === dlg || (dlg.contains(e.target) && e.target.closest('[data-close]'))) dlg.close(); }); dlg.addEventListener('close', () => { if (deOu && deOu.isConnected) deOu.focus({ preventScroll: true }); }); }
   /* La fin du voyage : Seyid, en quelques lignes de code. Rien d'autre que ce qui est déjà dit sur le site. */
-  const MOI = () => ({ fr: [['nom', '"Seyid"'], ['métier', '"Full-Stack"'], ['départ', '"Nouakchott"'], ['arrivée', '"Rabat"'], ['stage', '2027'], ['avec', '"vous"']], en: [['name', '"Seyid"'], ['job', '"Full-Stack"'], ['from', '"Nouakchott"'], ['to', '"Rabat"'], ['internship', '2027'], ['with', '"you"']] })[root.lang.slice(0, 2)] || [];
-  const pre = $('.dz-code'), ditMoi = () => { if (pre) pre.textContent = '{\n' + MOI().map(([a, b]) => '  ' + a + ': ' + b).join(',\n') + '\n}'; }; ditMoi(); A.onLang && A.onLang(ditMoi);
+  /* le visiteur écrit son prénom : il prend la place de « vous » dans le monument. Rien n'est gardé ni envoyé. */
+  const avN = $('#avNom'); let prenom = '';
+  /* une ligne vivante : elle écrit les vraies applications l'une après l'autre (mêmes noms que sur le Mac) */
+  const CREE = { fr: ['Exam AI', 'Mes Dépenses', 'Entretien', 'Nez', 'Boutique', 'Tournois', 'Arrosage', 'Ascenseur'], en: ['Exam AI', 'Mes Dépenses', 'Entretien', 'Nez', 'Shop', 'Tournaments', 'Irrigation', 'Elevator'] };
+  const MOI = (mot = 0) => { const en = root.lang.startsWith('en'), [a, b, c, d, v] = en ? ['name', 'job', 'builds', 'with', 'you'] : ['nom', 'métier', 'crée', 'avec', 'vous']; return [[a, '"Seyid"'], [b, '"Full-Stack"'], [c, `"${CREE[en ? 'en' : 'fr'][mot]}"`], [d, `"${prenom || v}"`]]; };
+  const pre = $('.dz-code'), ditMoi = () => { if (pre) pre.textContent = '{\n' + MOI().map(([a, b]) => '  ' + a + ': ' + b).join(',\n') + '\n}'; if (avN) { avN.placeholder = A.t('dz.av'); avN.setAttribute('aria-label', A.t('dz.avA')); avN.parentElement.firstElementChild.textContent = MOI()[3][0] + ':'; avN.style.width = ([...(avN.value || avN.placeholder)].length + .4) + 'ch'; } }; ditMoi(); A.onLang && A.onLang(ditMoi);
+  if (avN) {
+    avN.addEventListener('input', () => { prenom = avN.value.replace(/["\\]/g, '').replace(/\s+/g, ' ').trim(); ditMoi(); window.DESERT?.vit?.(); });
+    avN.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); avN.blur(); } });
+    document.addEventListener('click', e => { const n = $('#nom'); if (prenom && n && !n.value && e.target.closest('[data-ecrire]')) n.value = prenom; });
+  }
   /* « Même dans le désert, il y a des bugs » : la chasse. Corriger le premier en fait sortir d'autres, comme dans la vraie vie. Cinq en tout.
      Chaque bug est un vrai bouton : il se corrige aussi au clavier, et sans 3D. */
   const chasse = (() => {
@@ -298,13 +307,13 @@
       c=mix(cote,c*mix(1.,.55+.6*lum,v.y)+mix(vec3(.12,.32,.95),vec3(.05,.16,.5),J)*b*(v.y*.75+v.w*.35)+vec3(.10,.18,.34)*v.w*(1.-J),v.z);gl_FragColor=vec4(c,1.)*f;}`;
   /* le code du monument. cur = ligne, place dans la ligne, chaleur, présence ; bat = le curseur qui clignote */
   const DV = `precision highp float;attribute vec3 g;uniform mat4 VP;uniform vec4 Q;uniform float mirror,Z;varying vec3 u;void main(){vec2 s=g.z<0.?vec2(1.42,1.6):vec2(1.);u=vec3((g.xy-.5)*s+.5,g.z);gl_Position=VP*vec4(Q.x+(u.x-.5)*Q.z,mirror*(Q.y+(.5-u.y)*Q.w),Z+(g.z<0.?-1.6:(g.z-1.)*.62),1.);}`;
-  const DF = `precision highp float;uniform sampler2D tx;uniform vec4 cur;uniform float J,bat;varying vec3 u;
-    float vu(vec2 p,float l,float d){return l<cur.x-.5?1.:l>cur.x+.5?0.:1.-smoothstep(cur.y-d,cur.y+d,p.x);}
-    void main(){float l=floor(u.y*6.),in1=step(abs(u.x-.5),.5)*step(abs(u.y-.5),.5);
+  const DF = `precision highp float;uniform sampler2D tx;uniform vec4 cur;uniform float J,bat,cr;varying vec3 u;
+    float vu(vec2 p,float l,float d){return abs(l-2.)<.5&&cur.x>2.5?1.-smoothstep(cr-d,cr+d,p.x):l<cur.x-.5?1.:l>cur.x+.5?0.:1.-smoothstep(cur.y-d,cur.y+d,p.x);}
+    void main(){float l=floor(u.y*4.),in1=step(abs(u.x-.5),.5)*step(abs(u.y-.5),.5);
       if(u.z<0.){vec2 d=abs(u.xy-.5)*2.;float a=(1.-smoothstep(.72,1.42,d.x))*(1.-smoothstep(.62,1.6,d.y))*cur.w*.74;vec3 b=texture2D(tx,clamp(u.xy,.01,.99),4.).rgb;float h=max(b.r,max(b.g,b.b))*in1*vu(u.xy,l,.06);
         gl_FragColor=vec4(mix(vec3(.007,.017,.052),vec3(.90,.94,1.),J)*a+vec3(.05,.22,.80)*h*.85*(1.-J)*cur.w,a);return;}
-      vec3 t=texture2D(tx,u.xy).rgb;float f=smoothstep(.34,.62,max(t.r,max(t.g,t.b)))*vu(u.xy,l,.004),fy=fract(u.y*6.),chaud=l>cur.x-.5&&l<cur.x+.5?exp(-max(cur.y-u.x,0.)*13.)*cur.z:0.;
-      float k=step(abs(l-cur.x),.5)*step(cur.y+.010,u.x)*step(u.x,cur.y+.046)*step(.10,fy)*step(fy,.88)*bat;
+      vec3 t=texture2D(tx,u.xy).rgb;float f=smoothstep(.34,.62,max(t.r,max(t.g,t.b)))*vu(u.xy,l,.004),fy=fract(u.y*4.),vif=step(abs(l-2.),.5)*step(2.5,cur.x)*step(cr,1.),chaud=l>cur.x-.5&&l<cur.x+.5?exp(-max(cur.y-u.x,0.)*13.)*cur.z:vif*exp(-max(cr-u.x,0.)*13.);
+      float k=step(abs(l-cur.x),.5)*step(cur.y+.010,u.x)*step(u.x,cur.y+.046)*step(.19,fy)*step(fy,.79)*bat;k=max(k,vif*step(cr+.010,u.x)*step(u.x,cr+.046)*step(.19,fy)*step(fy,.79));
       vec3 n=t.g>t.r&&t.g>t.b?vec3(.27,.62,1.28):t.b>t.r?vec3(.40,.50,.74):vec3(.93,.97,1.10),j=t.g>t.r&&t.g>t.b?vec3(.05,.30,.88):t.b>t.r?vec3(.36,.43,.58):vec3(.03,.06,.16);
       vec3 c=u.z>.99?mix(n,j,J):mix(vec3(.012,.035,.13)+vec3(.04,.14,.46)*u.z,vec3(.50,.60,.80),J);c=mix(c,mix(vec3(1.05,1.15,1.3),vec3(.10,.38,1.),J),chaud*(u.z>.99?.9:.5));
       f=max(f,k);if(k>0.)c=mix(vec3(.62,.84,1.30),vec3(.06,.32,.95),J)*(u.z>.99?1.:.5);gl_FragColor=vec4(c,1.)*f*cur.w;}`;
@@ -521,7 +530,7 @@
   /* Repères de la traversée. Un tampon par lieu, coordonnées du terrain,
      deuxième vue sous la ligne d'eau pour les reflets. */
   /* la fin du voyage : place du monument, et ce que la lumière a déjà écrit */
-  const MO={x:-21,z:-875,h:24.2,e:17.6,w:27.5,t:14.2,y:14},moi={at:0,g:0,d:0,l:0,u:0,feu:0,la:0,inv:0,invite:false,pas:[],nb:0,ecrit:false,langue:'',bout:null};
+  const MO={x:-21,z:-875,h:24.2,e:17.6,w:27.5,t:14.2,y:14},moi={at:0,g:0,d:0,l:0,u:0,feu:0,la:0,inv:0,invite:false,pas:[],nb:0,ecrit:false,langue:'',bout:null,mot:0,vif:[],cr:2,tour:0};
   const landscape = (() => {
     const VS = `attribute vec3 p; attribute float material; uniform mat4 VP;
       uniform float mirror,T; varying vec3 world; varying float kind;
@@ -753,37 +762,44 @@
   /* Le code du monument : l'image du texte (rouge : les noms, vert : les valeurs, bleu : la ponctuation), en tranches pour le relief. */
   const tM=tex(),couches=coarse?4:6,bM=vbo(new Float32Array([-1,...Array(couches).keys()].flatMap(t=>[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]].flatMap(p=>[...p,t<0?-1:t/(couches-1)]))));
   const ecrisMoi=()=>{
-    if(moi.langue===root.lang)return;moi.langue=root.lang;const L=MOI(),[c,x]=toile(1024,512),px=k=>`600 ${k}px ui-monospace,"SF Mono",Menlo,Consolas,monospace`;
+    const cle=root.lang+prenom+'|'+moi.mot;if(moi.langue===cle)return;moi.langue=cle;if(!!prenom!==!!moi.av){moi.av=!!prenom;moi.inv=0;}const L=MOI(moi.mot),[c,x]=toile(1024,512),px=k=>`600 ${k}px ui-monospace,"SF Mono",Menlo,Consolas,monospace`;
     x.fillStyle='#000';x.fillRect(0,0,1024,512);x.textBaseline='middle';x.direction='ltr';x.font=px(76);
-    const plus=Math.max(...L.map(([a,b])=>x.measureText(a+': '+b+',').width)),k=Math.min(76,76*940/plus);x.font=px(k);moi.pas=[];
+    const plus=Math.max(...L.map(([a,b],i)=>i===3?0:i===2?x.measureText(a+': "Mes Dépenses",').width:x.measureText(a+': '+b+',').width)),k=Math.min(76,76*940/plus);x.font=px(k);moi.pas=[];moi.vif=[];
     L.forEach(([nom,val],i)=>{
-      let X=24;const y=(i+.5)*512/6;
-      for(const [t,teinte] of [[nom,'#f00'],[': ','#00f'],[val,/^\d/.test(val)?'#f00':'#0f0'],[i<5?',':'','#00f']]){
-        if(i===5&&teinte==='#0f0')moi.nb=moi.pas.length;
+      let X=24;const y=(i+.5)*512/4;
+      for(const [t,teinte] of [[nom,'#f00'],[': ','#00f'],[val,/^\d/.test(val)?'#f00':'#0f0'],[i<3?',':'','#00f']]){
+        if(i===3&&teinte==='#0f0')moi.nb=moi.pas.length;if(i===2&&teinte==='#0f0')moi.vif.push(X/1024);
         x.fillStyle=teinte;x.fillText(t,X,y);const l=x.measureText(t).width,n=[...t].length;
         if(arabe(t))moi.pas.push([i,(X+l)/1024]);else for(let j=1;j<=n;j++)moi.pas.push([i,(X+x.measureText([...t].slice(0,j).join('')).width)/1024]);
         X+=l;
       }
-      if(i<5)for(let j=0;j<4;j++)moi.pas.push(moi.pas[moi.pas.length-1]);   /* un souffle à chaque ligne */
+      if(i===2)moi.vif.push(...moi.pas.filter(q=>q[0]===2&&q[1]>moi.vif[0]+.001).map(q=>q[1]));
+      if(i<3)for(let j=0;j<4;j++)moi.pas.push(moi.pas[moi.pas.length-1]);   /* un souffle à chaque ligne */
     });
     pose(tM,c);
   };
   moi.dessine=sens=>{
     if(moi.la<=.01)return;gl.useProgram(Cd.p);gl.uniformMatrix4fv(Cd.u.VP,false,cam.VP);gl.uniform1f(Cd.u.J,J);gl.uniform1f(Cd.u.mirror,sens);gl.uniform4f(Cd.u.Q,MO.x,MO.y,MO.w,MO.t);gl.uniform1f(Cd.u.Z,MO.z+1);
-    gl.uniform4f(Cd.u.cur,moi.l,moi.u,moi.feu,moi.la);gl.uniform1f(Cd.u.bat,moi.bat);unite(0,tM,Cd.u.tx);attr(Cd,bM,[['g',3,0]],3);gl.drawArrays(gl.TRIANGLES,0,(couches+1)*6);fin(Cd);
+    gl.uniform4f(Cd.u.cur,moi.l,moi.u,moi.feu,moi.la);gl.uniform1f(Cd.u.bat,moi.bat);gl.uniform1f(Cd.u.cr,moi.cr);unite(0,tM,Cd.u.tx);attr(Cd,bM,[['g',3,0]],3);gl.drawArrays(gl.TRIANGLES,0,(couches+1)*6);fin(Cd);
   };
   /* le fil bleu longe le quai, trace la première accolade, écrit, puis trace la seconde et attend le visiteur */
-  const CADENCE=30,placeMoi=(l,u)=>[MO.x+(u-.5)*MO.w,MO.y+(.5-(l+.5)/6)*MO.t,MO.z+1.2],quai=u=>[mix(-88,MO.x-MO.e+2.6,u),mix(4.1,2.1,lisse(u))+Math.sin(u*9)*.25,mix(-864.6,MO.z+1.3,u)];
+  const CADENCE=30,placeMoi=(l,u)=>[MO.x+(u-.5)*MO.w,MO.y+(.5-(l+.5)/4)*MO.t,MO.z+1.2],quai=u=>[mix(-88,MO.x-MO.e+2.6,u),mix(4.1,2.1,lisse(u))+Math.sin(u*9)*.25,mix(-864.6,MO.z+1.3,u)];
   const avanceMoi=(now,dt,st)=>{
     const dernier=etapes.length-1;if(etapes[dernier].k!=='rabat')return;ecrisMoi();
-    if(pos<dernier-1.05){moi.at=0;moi.la=moi.g=moi.d=moi.inv=0;moi.ecrit=false;return;}
+    moi.cr=2;if(pos<dernier-1.05){moi.at=moi.tour=0;moi.la=moi.g=moi.d=moi.inv=0;moi.ecrit=false;return;}
     if(!moi.at&&pos>dernier-.42)moi.at=now;
-    const fin1=moi.pas.length-moi.nb;moi.inv=st?(moi.invite?fin1:0):clamp(moi.inv+dt*(moi.invite?20:-34),0,fin1);
+    const fin1=moi.pas.length-moi.nb;veut=moi.invite||!!prenom;moi.inv=st?(veut?fin1:0):clamp(moi.inv+dt*(veut?20:-34),0,fin1);
     if(st){moi.g=moi.d=moi.la=1;moi.ecrit=true;moi.feu=0;moi.bat=1;[moi.l,moi.u]=moi.pas[moi.nb-1+Math.round(moi.inv)];return;}
     if(!moi.at)return;
     const a=now-moi.at-900,b=a-650,n=b/CADENCE,c=(n-moi.nb)*CADENCE;moi.g=lisse(clamp(a/800));moi.la=ss(0,500,a);moi.d=lisse(clamp((c-120)/800));moi.ecrit=c>700;
     const q=clamp(Math.floor(n)+Math.round(moi.inv),0,moi.nb+Math.round(moi.inv));[moi.l,moi.u]=q?moi.pas[q-1]:[0,.02];
     moi.feu=mix(moi.feu,+(n>0&&n<moi.nb||moi.inv>0&&moi.inv<fin1),1-Math.exp(-dt*7));moi.bat=n<0?0:n<moi.nb||moi.inv>0&&moi.inv<fin1?1:S(now*.0052)>-.2?1:.06;
+    /* la ligne vivante : on lit, on efface, on écrit l'application suivante */
+    if(moi.ecrit&&!dur){
+      if(!moi.tour)moi.tour=now+1500;const e=now-moi.tour,V=moi.vif,f=V.length-1,q=Math.floor(e/38);
+      if(e>=0&&!moi.neuf){if(q<=f)moi.cr=V[f-q];else{moi.neuf=true;moi.mot=(moi.mot+1)%CREE.fr.length;moi.tour=now+160;moi.cr=V[0];}}
+      else if(moi.neuf){const m=Math.floor(Math.max(0,e)/72);if(m<f)moi.cr=V[m];else{moi.neuf=false;moi.tour=now+2300;}}
+    }else moi.neuf=false;
     moi.bout=a<0?quai(lisse(clamp((now-moi.at)/900))):n>0&&c<0?placeMoi(moi.l,moi.u+.02):null;
   };
   /* où est le monument à l'écran : pour le toucher */
