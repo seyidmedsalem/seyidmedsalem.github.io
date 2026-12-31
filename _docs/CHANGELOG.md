@@ -1,5 +1,18 @@
 # Historique des versions
 
+## 9.2 — 31 décembre 2026
+
+- Mac et iPhone en vraie 3D : on les fait tourner, les touches s'enfoncent, la pomme est au dos.
+- « Je viens de Nouakchott » : un câble sous-marin à brancher. Le signal part en mer, revient, et chaque fibre amène un projet qui s'ouvre au toucher. Le ping affiché et son tracé viennent de vraies mesures vers ce site.
+- Scène des bugs : titre court, pictogrammes, scarabées en 3D (boule de code, bug qui fait le mort, capture entre accolades).
+- Corrigé : sable noir après une touche du clavier ; Dock visible au dos du Mac dans Safari.
+
+## 9.1 — 28 décembre 2026 (publiée avec la 9.2)
+
+- Mac : vrai clavier français (les touches s'enfoncent quand le visiteur tape, rien n'est gardé), haut-parleurs, bords fins, démarrage à l'ouverture, Dock qui grossit au survol, applications réelles qui s'ouvrent l'une après l'autre.
+- iPhone : cadre en titane, boutons, îlot qui s'élargit et donne le code de la réponse, autre écran de la même application que sur le Mac.
+- Le serveur, la base de données et leurs légendes sont retirés : le Mac et l'iPhone flottent au-dessus du sable, avec une ombre. Une requête passe de l'un à l'autre en un trait de lumière.
+
 ## 9.0.3 — 27 décembre 2026
 
 - Monument : « départ », « arrivée » et « stage » retirés. Une ligne vivante, « crée », écrit les applications l'une après l'autre.

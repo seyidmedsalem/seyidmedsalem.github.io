@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#030a21"/><stop offset=".31" stop-color="#102e84"/><stop offset=".54" stop-color="#367df6"/><stop offset=".69" stop-color="#bbe7ff"/><stop offset="1" stop-color="#183d9d"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="white"/><stop offset=".16" stop-color="#90ceff" stop-opacity=".7"/><stop offset=".46" stop-color="#4899ff" stop-opacity=".5"/><stop offset="1" stop-color="#296cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sand" x1=".14" y1=".07" x2=".52" y2=".86">
+      <stop stop-color="#e1faff"/><stop offset=".09" stop-color="#85ceff"/><stop offset=".26" stop-color="#267aff"/><stop offset=".61" stop-color="#072366"/><stop offset="1" stop-color="#010818"/>
+    </linearGradient>
+    <linearGradient id="shade" x1=".55" y1="0" x2=".28" y2=".88">
+      <stop stop-color="#0f44b0"/><stop offset=".44" stop-color="#031548"/><stop offset="1" stop-color="#02091f"/>
+    </linearGradient>
+    <linearGradient id="crest" x1=".03" y1=".14" x2=".88" y2=".4">
+      <stop stop-color="#0a278e"/><stop offset=".45" stop-color="#358cff"/><stop offset=".89" stop-color="#adf3ff"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".05" y1=".45" x2=".86" y2=".55">
+      <stop stop-color="#72c1ff"/><stop offset=".36" stop-color="#175bff"/><stop offset=".69" stop-color="#062584"/><stop offset="1" stop-color="#010d32"/>
+    </linearGradient>
+    <pattern id="dots" width="319" height="211" patternUnits="userSpaceOnUse" fill="#e7f5ff">
+      <circle cx="29" cy="90" r="1.5"/><circle cx="70" cy="28" r=".8"/><circle cx="294" cy="61" r="1.2"/><circle cx="101" cy="143" r="1.6"/><circle cx="130" cy="116" r=".9"/><circle cx="305" cy="165" r=".7"/><circle cx="165" cy="197" r="1.1"/><circle cx="186" cy="9" r="1"/><circle cx="248" cy="94" r=".8"/><circle cx="206" cy="78" r="1.9"/><circle cx="23" cy="150" r=".8"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v760H0z"/>
+  <path fill="url(#dots)" opacity=".65" d="M0 0h1200v425H0z"/>
+  <circle cx="985" cy="260" r="361" fill="url(#halo)"/>
+  <circle cx="985" cy="260" r="53" fill="#f3faff"/>
+  <path d="M0 430Q208 375 403 430T810 422T1200 397V760H0" fill="#3476ea"/>
+  <path d="M0 315C180 310 250 544 670 486S1070 358 1200 372V760H0Z" fill="url(#sand)"/>
+  <path d="M0 315C154 321 106 468 548 542L0 699Z" fill="url(#shade)"/>
+  <path d="M0 574C388 606 624 501 880 426C1027 383 1081 345 1200 290V760H0Z" fill="url(#sand)"/>
+  <path d="M0 574C388 606 624 501 880 426C1027 383 1081 345 1200 290" stroke="url(#crest)" stroke-width="4"/>
+  <path d="M0 697C471 623 846 735 1139 320L1200 290V760H0Z" fill="url(#shade)"/>
+  <path d="M0 486C187 481 391 679 687 646T1200 477V760H0Z" fill="url(#fold)"/>
+  <path d="M0 486C187 481 391 679 687 646T1200 477" stroke="url(#crest)" stroke-width="3"/>
+  <path d="M0 486C188 488 132 680 734 760H0Z" fill="url(#shade)"/>
+  <path d="M230 760C610 668 787 738 1200 555V760H230" fill="url(#shade)"/>
+  <path d="M230 760C610 668 787 738 1200 555" stroke="url(#crest)" stroke-width="2"/>
+</svg>
