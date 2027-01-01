@@ -4,8 +4,8 @@
 Usage (depuis la racine du site) :
     python3 _tools/build.py
 
-Trois pages : l'accueil (/), la version détaillée (/complet/) et Inside My Code (/inside/), plus la page d'erreur (404.html).
-Les anciennes pages (projets, parcours, contact, laboratoires…) ont été retirées : leurs adresses mènent à la bonne partie de l'accueil (REDIR).
+Une seule page : l'accueil (/), plus la page d'erreur (404.html).
+Les anciennes pages (version détaillée, Inside My Code, projets, parcours, contact, laboratoires…) ont été retirées : leurs adresses mènent à la bonne partie de l'accueil (REDIR).
 
 Ce qui est généré (fichiers à committer, GitHub Pages les sert tels quels) :
     index.html, */index.html, 404.html, sitemap.xml
@@ -47,17 +47,14 @@ def prefill(s):
 
 # ---------- pages ----------
 SHELL = read('_src/shell.html')
-# menu plein écran, feuille de style, polices et icône : ni en-tête, ni barre du bas
-SHELL_HOME = SHELL.replace('{{menu}}', read('_src/partials/menu-accueil.html'))
-SHELL_HOME = SHELL_HOME.replace('/css/site.css', '/css/home.css').replace('family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&', 'family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&')
-SHELL_HOME = SHELL_HOME.replace('/assets/brand/favicon.svg', '/assets/brand/favicon-accueil.svg').replace('/assets/brand/favicon-32.png', '/assets/brand/favicon-accueil-32.png')
-# la lumière liquide de la page (js/fond.js) : une toile fixe, première dans la page, donc sous tout le reste
-SHELL_HOME = SHELL_HOME.replace('<canvas id="sky" aria-hidden="true"></canvas>\n', '<canvas id="sky" aria-hidden="true"></canvas>\n<canvas id="fond" aria-hidden="true"></canvas>\n')
-SHELL_HOME = SHELL_HOME.replace('{{part:frise}}\n', read('_src/partials/signature.html') + '\n')
-assert SHELL_HOME.count('<main') == 1 and SHELL_HOME.count('id="fond"') == 1 and '<footer' in SHELL_HOME and 'tabbar' not in SHELL_HOME and SHELL_HOME.count('Geist+Mono') == 2 and '/css/home.css' in SHELL_HOME and SHELL_HOME.count('favicon-accueil') == 2 and 'id="signature"' in SHELL_HOME and 'IoT' not in SHELL_HOME
-# « La traversée » (/) : le désert (js/desert.js) remplace la lumière liquide, avec un menu plus court ; l'accueil détaillé reste entier dans /complet/
-SHELL_DES = SHELL_HOME.replace('<canvas id="fond"', '<canvas id="desert"').replace('/css/home.css', '/css/traversee.css').replace(read('_src/partials/signature.html'), '').replace(read('_src/partials/menu-accueil.html'), read('_src/partials/menu-desert.html')).replace('<body data-page', '<body data-desert data-page')
-assert SHELL_DES.count('id="desert"') == 1 and SHELL_DES.count('/complet/') == 1 and 'id="fond"' not in SHELL_DES and 'signature' not in SHELL_DES and SHELL_DES.count('<body data-desert') == 1
+# le désert (js/desert.js), un menu plein écran, ses polices et son icône
+SHELL_DES = SHELL.replace('{{menu}}', read('_src/partials/menu-desert.html')).replace('/css/site.css', '/css/traversee.css')
+SHELL_DES = SHELL_DES.replace('family=Archivo:wdth,wght@125,400..600&family=Inter:wght@400;500;600;700&', 'family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..700&')
+SHELL_DES = SHELL_DES.replace('/assets/brand/favicon.svg', '/assets/brand/favicon-accueil.svg').replace('/assets/brand/favicon-32.png', '/assets/brand/favicon-accueil-32.png')
+SHELL_DES = SHELL_DES.replace('<canvas id="sky" aria-hidden="true"></canvas>\n', '<canvas id="sky" aria-hidden="true"></canvas>\n<canvas id="desert" aria-hidden="true"></canvas>\n').replace('<body data-page', '<body data-desert data-page')
+# la scène du contact finit la page : pas de bas de page qui répète ses liens
+SHELL_DES = re.sub(r'<footer class="foot">.*?</footer>\n*', '', SHELL_DES, flags=re.S)
+assert SHELL_DES.count('<main') == 1 and SHELL_DES.count('id="desert"') == 1 and '<footer' not in SHELL_DES and SHELL_DES.count('Geist+Mono') == 2 and SHELL_DES.count('favicon-accueil') == 2 and SHELL_DES.count('/css/traversee.css') == 1 and SHELL_DES.count('<body data-desert') == 1
 PERSON = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/", "inLanguage": ["fr", "en"],
   "mainEntity": {"@type": "Person", "name": "Seyid Ahmedsalem Cheikh", "jobTitle": "Développeur Full-Stack",
     "description": "Étudiant en Master 2 Ingénierie du Développement Logiciel et Décisionnel à l'Université Mohammed V de Rabat, en recherche d'un stage de fin d'études (PFE) en 2027.",
@@ -67,7 +64,6 @@ PERSON = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE 
     "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Université Mohammed V de Rabat"}, {"@type": "CollegeOrUniversity", "name": "ISCAE"}],
     "knowsLanguage": ["ar", "fr", "en"],
     "knowsAbout": ["Java", "Spring Boot", "Spring Cloud", "Microservices", "Node.js", "React", "Python", "Django", "PHP", "Laravel", "Swift", "Docker", "Machine Learning", "Business Intelligence", "IoT", "ESP32", "MQTT"]}}
-THREE = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>'
 S = lambda *names: '\n'.join(f'<script src="/js/{n}?v={V}" defer></script>' for n in names)
 
 def expand(s):
@@ -83,13 +79,11 @@ BASE = ('tokens', 'global', 'sections', 'v3', 'mobile', 'themes', 'design', 'app
 def sheet(name, parts):
     write(f'css/{name}.css', '/* Généré par _tools/build.py à partir des autres feuilles de css/. Ne pas modifier ici. */\n' + '\n'.join(css_min(read(f'css/{n}.css')) for n in parts) + '\n')
 # noir, blanc, bleu : css/accueil.css est la base commune
-sheet('home', BASE + ('accueil', 'fond', 'verre', 'seyid'))
 sheet('traversee', BASE + ('accueil', 'seyid', 'desert', 'macos'))
 
 PAGES = [
   # chemin, fragment, page, section (menu), clé du titre, description, scripts avant le noyau, scripts après
   ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", '', S('volume.js', 'accueil.js', 'commandes.js', 'verre.js', 'contact.js', 'details.js', 'pages.js', 'appareils.js', 'desert.js')),
-  ('/complet/', 'complet', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", S('github-data.js'), S('fond.js', 'accueil.js', 'signal.js', 'coeur.js', 'logo3d.js', 'intro.js', 'volume.js', 'scenes.js', 'systeme.js', 'commandes.js', 'verre.js', 'commits.js', 'contact.js', 'details.js')),
 ]
 
 def render(path, content, page, sec, tkey, desc, pre, post, *, title=None, robots='index, follow', ogtype='website', jsonld=None, css=''):
@@ -99,7 +93,7 @@ def render(path, content, page, sec, tkey, desc, pre, post, *, title=None, robot
     rep = {'title': html.escape(title), 'desc': html.escape(desc), 'robots': robots, 'canonical': canonical, 'ogtype': ogtype,
            'jsonld': f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 'v': V, 'page': page, 'sec': sec, 'titlekey': tkey,
            'content': prefill(content), 'prescripts': pre, 'scripts': post, 'css': css, 'year': str(datetime.date.today().year)}
-    out = re.sub(r'\{\{(\w+)\}\}', lambda m: rep[m.group(1)], SHELL_DES if path == '/' else SHELL_INSIDE if page == 'inside' else SHELL_HOME)
+    out = re.sub(r'\{\{(\w+)\}\}', lambda m: rep[m.group(1)], SHELL_DES)
     rel = path.strip('/') + '/index.html' if path != '/' else 'index.html'
     if path.endswith('.html'): rel = path.strip('/')
     write(rel, prefill(out))
@@ -128,26 +122,19 @@ for path, frag, page, sec, tkey, desc, pre, post in PAGES:
     src = read(f'_src/pages/{frag}.html')
     for k, v in FORM_TXT.items(): src = src.replace(k, v)
     body = expand(src).replace('novalidate data-endpoint=""', 'novalidate ' + FORM_ATTR)
-    det = path == '/complet/'   # l'accueil détaillé : accessible, mais c'est « / » que les moteurs doivent montrer
-    built.append(render(path, body, page, sec, tkey, desc, pre, post, robots='noindex, follow' if det else 'index, follow'))
-    if not det: sitemap.append(path)
-# ---------- /inside/ : page plein écran, autonome. Sa 3D n'est chargée que là, jamais par l'accueil ----------
-_head = SHELL_HOME[:SHELL_HOME.index('</head>') + len('</head>\n')]
-_head = _head.replace('/css/home.css', '/css/inside.css'); _head = re.sub(r'\n<link rel="stylesheet" href="/css/print[^\n]*', '', _head)
-SHELL_INSIDE = _head + read('_src/pages/inside.html'); assert SHELL_INSIDE.count('/css/inside.css') == 1 and 'home.css' not in SHELL_INSIDE and SHELL_INSIDE.count('<main') == 1
-INSIDE_JS = S('inside/moteur.js', 'inside/gravures.js', 'inside/extraits.js', 'inside/ecommerce.js', 'inside/projets.js', 'inside/app.js')
-built.append(render('/inside/', '', 'inside', '', 'page.inside', "Et si vous pouviez entrer dans mes applications ? Suivez une commande depuis l'écran jusqu'à la base de données, dans une architecture en verre et en 3D.", '', INSIDE_JS, title='Inside My Code | Seyid Ahmedsalem Cheikh')); sitemap.append('/inside/')
+    built.append(render(path, body, page, sec, tkey, desc, pre, post, robots='index, follow'))
+    sitemap.append(path)
 # page d'erreur : autonome (style et textes dedans), GitHub Pages la montre pour toute adresse inconnue
 write('404.html', read('_src/pages/404.html')); built.append('404.html')
 
 # ---------- anciennes adresses : chacune mène à la bonne partie de l'accueil, dans la langue demandée ----------
-REDIR = {'univers': '', 'projets': '#projets', 'parcours': '#parcours', 'competences': '#competences', 'contact': '#contact', 'documents': '#contact', 'explorer': '', 'journal': '', 'etudes-techniques': '#projets',
+REDIR = {'complet': '', 'inside': '', 'univers': '', 'projets': '#projets', 'parcours': '#parcours', 'competences': '#competences', 'contact': '#contact', 'documents': '#contact', 'explorer': '', 'journal': '', 'etudes-techniques': '#projets',
          'terminal': '#terminal', 'laboratoires': '#terminal', 'laboratoires/architecture': '#terminal', 'laboratoires/playground': '#terminal', 'laboratoires/data': '#terminal'}
 # un projet présent dans le Mac et l'iPhone s'y ouvre (js/appareils.js) ; un stage mène au parcours
 REDIR.update({f"projets/{p['slug']}": {'gestion-pharmacie-syskat': '#parcours', 'nic-mr': '#parcours', 'dari': '#projets'}.get(p['slug'], f"#projet/{p['slug']}") for p in FR['projects']})
 for old, vers in REDIR.items():
     write(f'{old}/index.html', f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Seyid Ahmedsalem Cheikh</title><link rel="canonical" href="{SITE}/">'
-          f'<script>location.replace("/"+(/[?&]lang=(en)\\b/.test(location.search)?"?lang="+RegExp.$1:"")+"{vers}")</script>'
+          f'<script>location.replace("/"+(/[?&]lang=(en)\\b/.test(location.search)?"?lang="+RegExp.$1:"")+{json.dumps(vers) if vers else "location.hash"})</script>'
           f'<meta http-equiv="refresh" content="0; url=/{vers}"></head><body><a href="/{vers}">Seyid Ahmedsalem Cheikh</a></body></html>\n')
 
 today = datetime.date.today().isoformat()

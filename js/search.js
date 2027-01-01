@@ -38,8 +38,6 @@
       [['expertises', 'xp.t'], ['competences', 'co.title'], ['parcours', 'ci.title'], ['contact', 'mc.contact']].forEach(([id, k]) => { const h = document.querySelector('#' + id + ' h2,#' + id + ' h1'); if (h) add('sect', h.textContent.trim(), '', () => A.aller(id), id); });
     } else add('cmd', T('Réglages d\'affichage', 'Display settings'), T('Langue et thème', 'Language and theme'),
       () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres theme');
-    /* les deux autres pages du site */
-    add('page', t('dz.tout'), '', '/complet/', 'complet version detaillee detailed');
     add('page', T('Mes projets, sur GitHub', 'My projects, on GitHub'), 'github.com/seyidmedsalem', 'https://github.com/seyidmedsalem', 'projets projects github code depot repo java spring react mobile');
     return out;
   }
@@ -115,7 +113,6 @@
     if (!it) return;
     close();
     if (typeof it.act === 'function') { it.act(); return; }
-    if (A.ouvrirLieu && A.ouvrirLieu(it.act)) return;
     const u = new URL(it.act, location.origin);
     if (u.pathname === location.pathname && u.hash) { location.hash = u.hash; return; }
     location.href = it.act;

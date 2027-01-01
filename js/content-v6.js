@@ -4,7 +4,6 @@
   put({
     'sg.sign': ['Je connecte le monde physique aux expériences numériques.', 'I connect the physical world to digital experiences.'],
     /* « La traversée », l'accueil court */
-    'dz.tout': ['Version détaillée', 'Detailed version'],
     'dz.abP': ['J\'y ai étudié l\'informatique. Je continue à Rabat.', 'I studied computer science there. I am carrying on in Rabat.'],
     'dz.recu':['Bien reçue, merci. Tout le monde la verra après ma relecture.','Received, thank you. Everyone will see it once I have read it.'],
     'dz.prec':['Précédent','Previous'],'dz.suiv':['Suivant','Next'],'dz.fin':['Recommencer','Start again'],
@@ -109,7 +108,7 @@
     'cu.l0': ['Interface', 'Interface'], 'cu.l1': ['API', 'API'], 'cu.l2': ['Services', 'Services'], 'cu.l3': ['Base de données', 'Database'],
     'cu.k1': ['Compte', 'Account'], 'cu.k2': ['Quota du jour', 'Daily quota'], 'cu.k3': ['Clé d\'IA', 'AI key'], 'cu.g1': ['Résumé', 'Summary'], 'cu.g2': ['QCM', 'Quiz'], 'cu.g3': ['Cartes', 'Cards'], 'cu.a1': ['200 arbres', '200 trees'], 'cu.a2': ['Seuil 70 %', '70% threshold'],
     'sy.map': ['Système', 'System'], 'sy.lead': ['Choisissez une technologie : ce qui travaille avec elle s\'allume.', 'Pick a technology: whatever works with it lights up.'], 'sy.in': ['Dans', 'Used in'], 'sy.with': ['Avec', 'Along with'],
-    'cm.core': ['Trois couches autour d\'un centre. C\'est la sphère de l\'accueil, vue en coupe.', 'Three layers around a centre. It is the home page sphere, seen in section.'], 'cm.coreL': ['Ouvrir la sphère', 'Open the sphere'],
+    'cm.core': ['Trois couches autour d\'un centre. C\'est la sphère de l\'accueil, vue en coupe.', 'Three layers around a centre. It is the home page sphere, seen in section.'], 
     'cm.pts': ['À l\'écran en ce moment : {n} points dans la sphère.', 'On screen right now: {n} points in the sphere.'], 'cm.sac': ['Seyid Ahmedsalem Cheikh', 'Seyid Ahmedsalem Cheikh'], 'cm.light': ['Thème clair.', 'Light theme.'], 'cm.dark': ['Thème sombre.', 'Dark theme.'],
     'mx.com': ['Empreintes', 'Visitors'],
     'vc.t': ['Laissez votre empreinte.', 'Leave your mark.'], 'vc.l': ['Vous avez exploré mon univers. Vous pouvez maintenant en faire partie.', 'You have explored my world. Now you can be part of it.'],
@@ -129,14 +128,15 @@
     /* laboratoire */
     'la.title': ['Le laboratoire.', 'The laboratory.'],
     'la.lead': ['Un terminal, un assistant et mon activité GitHub, dans votre navigateur.', 'A terminal, an assistant and my GitHub activity, in your browser.'],
-    'in.aria': ['Inside My Code : entrer dans mes applications, en 3D', 'Inside My Code: step inside my applications, in 3D'],     'la.list': ['Instruments', 'Instruments'], 'la.open': ['Ouvrir', 'Open'],
     'la.q': ['Quels projets utilisent Spring Boot ?', 'Which projects use Spring Boot?'],
     'la.r': ['E-commerce, Tournois sportifs et Gestion de pharmacie.', 'E-commerce, Sports tournaments and Pharmacy management.'],
     'la.loc': ['Réponse trouvée dans la page. Rien n\'est envoyé.', 'Answer found in the page. Nothing is sent.'],
     'la.jr': ['Premiers articles en cours de rédaction', 'First articles being written'],
     'la.sim': ['Simulation', 'Simulation'],
     /* contact */
-    'cx.t': ['Construisons quelque\u00a0chose ensemble.', 'Let\'s build something together.'],
+    'cx.t': ['Parlons', 'Say hi'], 'cx.hi': ['Bonjour', 'Hello'], 'cx.ok': ['Merci', 'Thanks'], 'cx.sent': ['Message envoyé.', 'Message sent.'],
+    'cx.q1': ['Votre nom', 'Your name'], 'cx.q2': ['Votre e-mail', 'Your email'], 'cx.q3': ['Votre message', 'Your message'], 'cx.next': ['Suivant', 'Next'], 'cx.back': ['Retour', 'Back'],
+    'cx.priv': ['Envoyé par Formspree, qui en garde une copie. Sert seulement à vous répondre.', 'Sent through Formspree, which keeps a copy. Only used to reply to you.'],
     /* ouverture */
     'hh.av': ['Disponible pour un stage PFE en 2027', 'Available for a final-year internship in 2027'],
     'hh.lead': ['Étudiant en Master 2 à Rabat, je développe des applications web et mobiles, des API et des architectures distribuées.', 'Second-year Master\'s student in Rabat, I build web and mobile applications, APIs and distributed architectures.'],

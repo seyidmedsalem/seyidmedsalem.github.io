@@ -1,6 +1,6 @@
 # Portfolio de Seyid Ahmedsalem Cheikh — version 3
 
-Site statique (accueil, version détaillée, Inside My Code), publié avec GitHub Pages : https://seyidmedsalem.github.io
+Site statique d'une seule page, publié avec GitHub Pages : https://seyidmedsalem.github.io
 
 Aucun framework ni étape de compilation côté serveur : HTML, CSS et JavaScript. Un petit script Python
 génère les pages HTML à partir de modèles.

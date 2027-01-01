@@ -1,5 +1,20 @@
 # Historique des versions
 
+## 9.4 — 1er janvier 2027
+
+- Compétences, « La tour s'ouvre » : le minaret de Chinguetti se sépare en cinq étages, un par domaine, la lumière passe entre les pierres. À chaque palier, l'étage sort de la tour et se pose devant le visiteur, ses technologies gravées dans la pierre, en français ou en anglais. On le tourne à la souris ou au doigt, on touche un étage pour l'appeler. Une pierre qu'on n'affiche plus retourne dans la tour ; après la dernière, la tour se referme et la ville reste allumée.
+- Parcours, « D'un seul trait » : même style (route, ligne bleue, dessins de lumière, grande année), en plus fin. Le fil bleu de la route se soulève et dessine chaque étape en volume : invite de commande, .mr, gélule, toque, serveurs, et l'entreprise du stage à venir, porte éclairée. D'une étape à l'autre, le dessin retombe sur la route et devient le suivant. On le tourne à la main, on le touche pour passer à la suite.
+- Parcours, moins de mots : un seul grand nombre dont le dernier chiffre tourne, les détails derrière un « + ». « De Nouakchott à Rabat. » n'est plus affiché, il reste lu par les lecteurs d'écran. Route en asphalte noir à peine mouillé, bords fins, petites bornes, plus de traces de pas ; une vraie lune à la place de la tache de lumière, le ruban bleu du ciel presque effacé.
+- Entre les compétences et le parcours, la caméra contourne le minaret au lieu de le traverser ; les toits ont de vraies pierres.
+- Le grand titre et la liste ne sont plus affichés : la pierre les remplace. La liste reste lue par les lecteurs d'écran et s'écrit en clair sans 3D, en mouvement réduit, sur un téléphone couché et à l'impression.
+- Pierres de la tour et de la ville refaites : lits et longueurs inégaux, joints creux, plus de motif répété. Une partie des fenêtres de la ville s'allume à chaque étage. Le rectangle bleu posé sur la pierre est retiré.
+- Contact, « La ville qui écrit » : de l'autre côté du fleuve, les fenêtres des immeubles écrivent PARLONS, avec leur reflet dans l'eau. Le visiteur tape son nom : la ville l'affiche. Quand le message est vraiment parti, elle répond MERCI. Un nom trop long défile ; les autres alphabets (arabe compris) sont dessinés aussi. Rien n'est envoyé ni gardé : le nom s'affiche seulement sur l'écran de celui qui le tape.
+- Beaucoup moins d'écriture : plus de grand titre, un bouton « M'écrire », trois icônes (CV, LinkedIn, GitHub) et l'e-mail. La fenêtre du formulaire est remplacée par une question à la fois : nom, e-mail, message. Entrée avance, Échap ferme. La phrase sur Formspree reste à la dernière étape.
+- Anciennes versions supprimées : la version détaillée (/complet/) et Inside My Code (/inside/) n'existent plus, ni leur lien dans le menu, ni leur entrée dans la recherche. Le site tient en une seule page ; les vieilles adresses déjà partagées mènent à la bonne partie de l'accueil.
+- Le bas de page, qui répétait les mêmes liens, est retiré.
+- Lune vraiment ronde avec ses taches, son vrai reflet dans l'eau ; pont en béton avec joints, coulures et pied humide ; de vrais immeubles à la place des lumières. Sur téléphone, la caméra se tourne vers la ville.
+- Mouvement réduit : les mots s'allument d'un coup, rien ne défile. Sans 3D : le titre « Parlons » redevient visible et le formulaire marche.
+
 ## 9.3 — 1er janvier 2027
 
 - Nouvelle entrée, « Le sable se lève » : le fil bleu touche le désert, les grains se lèvent et montrent le regard de Seyid (sa vraie photo, rongée par le vent). Le regard s'effondre, son sable coule sur la dune et dresse SEYID AHMEDSALEM CHEIKH. Les lettres sont dessinées à la main comme des dunes : crêtes vives, rides du vent, pied fondu dans le sol, ombres de lune.

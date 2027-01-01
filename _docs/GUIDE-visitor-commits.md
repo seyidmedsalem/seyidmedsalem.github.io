@@ -1,5 +1,7 @@
 # Visitor Commits : comment ça marche
 
+> Depuis la 9.4, le mur des visiteurs n'est plus affiché : il vivait dans la version détaillée, supprimée. `data/commits.json` et `_tools/commits.py` sont gardés.
+
 Les visiteurs laissent un mot sur l'accueil, section « Laissez votre empreinte. ». Le site est statique (GitHub Pages) : il n'a pas de base de données. Le chemin d'une empreinte est donc celui-ci.
 
 1. Le visiteur écrit un message (3 à 140 caractères), un nom s'il le veut, et choisit une réaction.
