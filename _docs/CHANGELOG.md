@@ -1,5 +1,31 @@
 # Historique des versions
 
+## 9.3 — 1er janvier 2027
+
+- Nouvelle entrée, « Le sable se lève » : le fil bleu touche le désert, les grains se lèvent et montrent le regard de Seyid (sa vraie photo, rongée par le vent). Le regard s'effondre, son sable coule sur la dune et dresse SEYID AHMEDSALEM CHEIKH. Les lettres sont dessinées à la main comme des dunes : crêtes vives, rides du vent, pied fondu dans le sol, ombres de lune.
+- Le texte du bas réagit à la chute : la vague part du sable tombé, court dans la dune et fait sauter chaque lettre quand elle passe dessous. Le petit nom s'effrite, s'imprime en grains sur le sol, et ces grains vont dresser le grand.
+- Le vent de la souris ou du doigt écarte les grains, qui reviennent. Toucher le nom ramène le regard. On dessine directement dans le sable, devant le nom ; le vent efface. En descendant, le nom retombe en sable.
+- « Nouakchott → Rabat » et le bouton « Dessiner dans le sable » retirés de l'ouverture.
+- Le Mac est un MacBook Air noir : vraies proportions, flancs en métal, MagSafe, deux prises Thunderbolt et prise casque nettes. Clavier QWERTY avec les vrais symboles (F1 à F12, tabulation, majuscule, retour, globe), métal en dégradé et grand pavé tactile. Au dos, une pomme noire et brillante.
+- Dedans, un vrai bureau macOS : barre des menus, Finder, Dock qui grossit, fenêtres à déplacer, réduire et agrandir, Mission Control, recherche, centre de contrôle. Fond noir où des tubes lumineux écrivent SAC, et cinq widgets avec de vraies données : vraie météo de Rabat (Open-Meteo ; sans réseau, l'heure, le soleil et la lune calculés), contributions et langages GitHub, calendrier, pages déjà visitées dans les applications. Icônes de la barre, dossier et Dock aux formes de macOS, miniature du vrai CV, corbeille qui se remplit et se vide.
+- L'iPhone est un iPhone 18 Pro Max noir, construit en millimètres d'après des photos : plateau sur toute la largeur, trois objectifs aux reflets en profondeur, flash, LiDAR, lignes d'antenne, boutons, Commande de l'appareil photo, pomme brillante. De face : bords fins, petit îlot, écran verrouillé avec l'heure, puis les applications. Fond graphite où des lignes de lumière écrivent S, A, C.
+- La scène n'a plus aucun texte : le Mac et l'iPhone seuls. Le Mac, de face, tombe fermé dans le sable et soulève un nuage de grains ; le fil bleu lui apporte la lumière, il s'ouvre et éclaire le sable. L'iPhone tombe à plat à côté, la tête sur un petit tas de sable : il se lève quand on le touche, puis se recouche.
+- Le sable est une vraie matière : quand on déplace le Mac ou l'iPhone, il se creuse, se pousse devant les bords, s'écoule en grains, et la trace reste quelques secondes avant que le vent la rebouche. Vraies ombres de lune. Le Mac ne se soulève jamais : il pivote à plat sur place, freiné par le sable, et reste où on l'a laissé ; un geste vers le bas ferme son écran, vers le haut il l'ouvre, et un simple toucher le remet de face. « Réinitialiser la démo » est dans le menu SAC du Mac.
+- Exam AI, Mes Dépenses et Entretien s'ouvrent dans leur version ordinateur ; Dari, Pharmacie, Tournois et Nez dans leur version web. Toutes les pages et leurs boutons sont visitables.
+- Plus aucun son sur le site : effets sonores et leur réglage retirés.
+- Quand on est dans le Mac ou l'iPhone, le site ne défile plus.
+- Corrigé : écran vu à l'envers au dos du Mac dans Safari ; bord avant du Mac en pointillés ; clic perdu quand le Dock grossit ; projet ouvert depuis le câble.
+- L'accueil passe de 9 scènes à 5 : le nom, le Mac et l'iPhone, les compétences, le parcours, le contact. Retirées : « Je viens de Nouakchott » (câble, ping, canard, carte postale), les bugs, le terminal, les notes des visiteurs.
+- Le terminal est devenu une application du Mac : icône dans le Dock, fenêtre à déplacer, réduire et agrandir, menus, recherche. `ls` montre les applications, `open nez` en ouvre une. C'est toujours une simulation : aucune commande n'atteint un vrai système.
+- Du nom au Mac, la caméra vole plus haut et garde l'horizon. Le menu a 5 lignes. Les anciennes adresses (`#lab`, `#commits`, `#about`…) mènent à la bonne partie. Les notes et l'ancien terminal restent dans la version détaillée.
+- Compétences : plus de bouton ni de panneau. Le minaret s'allume étage par étage pendant qu'on descend, de l'interface (en haut) à l'infrastructure (en bas) ; au dernier étage, toute la ville s'allume. Toucher un étage y mène. Mêmes technologies qu'avant.
+- Parcours : schéma git et noms de branches retirés. Une grande année, le titre, le lieu, un seul fil au sol ; une toque pour le Master.
+- Contact : champ « votre prénom », accolades et code retirés. Un pont à haubans prolonge la route du parcours : le fil bleu le traverse, les haubans s'allument, puis la ville.
+- Téléphone : sur un écran vertical, l'iPhone est posé devant le Mac ; les deux sont environ une fois et demie plus grands et la caméra se règle seule selon l'écran. Coucher ou redresser le téléphone change la disposition.
+- Téléphone : LinkedIn et GitHub restent ensemble sur leur ligne, e-mail et FR / EN plus faciles à toucher, texte lisible quand les animations sont réduites, « Ouvrir le terminal » absent de la recherche (c'est une application du Mac).
+- Corrigé dans le terminal : « undefined » dans l'aide, « dz.arch » sous le schéma.
+- Corrigé dans la recherche : les titres traduits étaient introuvables (« terminal », « ouvrir », « thème »…).
+
 ## 9.2 — 31 décembre 2026
 
 - Mac et iPhone en vraie 3D : on les fait tourner, les touches s'enfoncent, la pomme est au dos.

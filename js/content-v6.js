@@ -4,55 +4,23 @@
   put({
     'sg.sign': ['Je connecte le monde physique aux expériences numériques.', 'I connect the physical world to digital experiences.'],
     /* « La traversée », l'accueil court */
-    'dz.memory': ['Carte postale', 'Postcard'],
-    'dz.coast': ['Nouakchott, Mauritanie', 'Nouakchott, Mauritania'],
-    'dz.homeNote': ['Entre les dunes et l’Atlantique, j’ai étudié l’informatique à l’ISCAE. Aujourd’hui, je poursuis mon master à Rabat.', 'Between the dunes and the Atlantic, I studied computer science at ISCAE. Today I’m pursuing my master’s in Rabat.'],
-    'dz.secret': ['Dans le terminal, tapez', 'In the terminal, type'],
-    'dz.fil': ['Nouakchott → Rabat', 'Nouakchott → Rabat'], 'dz.tout': ['Version détaillée', 'Detailed version'],
-    'dz.ab': ['Je viens de Nouakchott, là où le désert touche l\'océan.', 'I come from Nouakchott, where the desert meets the ocean.'],
+    'dz.tout': ['Version détaillée', 'Detailed version'],
     'dz.abP': ['J\'y ai étudié l\'informatique. Je continue à Rabat.', 'I studied computer science there. I am carrying on in Rabat.'],
-    'dz.skBack': ['Refermer', 'Close'],
     'dz.recu':['Bien reçue, merci. Tout le monde la verra après ma relecture.','Received, thank you. Everyone will see it once I have read it.'],
     'dz.prec':['Précédent','Previous'],'dz.suiv':['Suivant','Next'],'dz.fin':['Recommencer','Start again'],
-    'dz.draw': ['Dessiner dans le sable', 'Draw in the sand'],
-    'dz.stop': ['Terminer', 'Done'],
-    'dz.erase': ['Effacer', 'Clear'],
-    'dz.stone':['Compétences','Skills'],
-    'dz.av':['votre prénom','your name'],
-    'dz.avA':['Votre prénom : il s’écrit dans le monument','Your name: it gets written in the monument'],
-    'dz.night':['Laboratoire de nuit','Night lab'],
     'dz.git': ['Tout mon code est sur GitHub', 'All my code is on GitHub'], 'dz.gitP': ['Mes projets s\'ouvrent dans le Mac et l\'iPhone de l\'accueil. Le code public est sur GitHub.', 'My projects open in the Mac and the iPhone on the home page. The public code is on GitHub.'], 'dz.apps': ['Applications', 'Apps'],
     'dz.co': ['De l’interface à l’infrastructure.', 'From interface to infrastructure.'],
     'dz.ci': ['De Nouakchott à Rabat.', 'From Nouakchott to Rabat.'],
-    'rt.nkc': ['branche nouakchott', 'nouakchott branch'], 'rt.rba': ['branche rabat', 'rabat branch'], 'rt.y6': ['2027', '2027'], 'rt.t6': ['Stage PFE', 'Final-year internship'], 'rt.o6': ['Votre entreprise', 'Your company'], 'rt.go': ['Approuver et m\'écrire', 'Approve and write to me'],
-    'rt.n1': ['Hello world, puis beaucoup de points-virgules.', 'Hello world, then a lot of semicolons.'],
-    'rt.n2': ['J\'ai surveillé des domaines. Quand ça tombe, c\'est toujours le DNS.', 'I monitored domains. When it goes down, it is always DNS.'],
-    'rt.n3': ['Une pharmacie. Effets secondaires : Java, Spring Boot, MySQL.', 'A pharmacy. Side effects: Java, Spring Boot, MySQL.'],
-    'rt.n4': ['git checkout rabat. Nouvelle branche, même développeur.', 'git checkout rabat. New branch, same developer.'],
-    'rt.n5': ['Retour chez NIC.mr. Le ping répond toujours.', 'Back at NIC.mr. The ping still answers.'],
-    'rt.n6': ['Pull request ouverte. Il ne manque que votre avis.', 'Pull request open. Only your review is missing.'],
+ 'rt.y6': ['2027', '2027'], 'rt.t6': ['Stage PFE', 'Final-year internship'], 'rt.o6': ['Votre entreprise', 'Your company'],
     'dz.la': ['Tapez, je réponds.', 'Type, I answer.'],
-    'dz.vc': ['Plantez un mot, il pousse.', 'Plant a word. Watch it grow.'], 'dz.f1': ['planter(', 'plant('], 'dz.ph': ['votre message', 'your message'], 'dz.nom': ['votre nom', 'your name'], 'dz.go': ['Laisser ma note', 'Leave my note'],
     /* ses notes, écrites comme des commentaires de code */
-    'nt.nom': ['Tout ce sable est du code. J\'en retrouve encore dans mon clavier.', 'All this sand is code. I still find some in my keyboard.'],
-    'nt.cote': ['Je parle arabe, français, anglais et Java.', 'I speak Arabic, French, English and Java.'],
-    'fs.t': ['Vous voyez un écran. Je fais tout ce qu\'il\u00a0y\u00a0a\u00a0dessous.', 'You see a screen. I build everything underneath.'], 'fs.go': ['Choisir un projet', 'Choose a project'],
+    'fs.t': ['Vous voyez un écran. Je fais tout ce qu\'il\u00a0y\u00a0a\u00a0dessous.', 'You see a screen. I build everything underneath.'],
     'fs.raz': ['Réinitialiser la démo', 'Reset demo'],
     'fs.re': ['Requêtes simulées · {n}', 'Simulated requests · {n}'], 'fs.vide': ['Démo réinitialisée.', 'Demo reset.'],
     'fs.n': ['Démonstration. Tout reste dans votre navigateur.', 'Demo. Everything stays in your browser.'],
-'dz.ping': ['Brancher', 'Plug in'], 'dz.fib': ['Mes projets', 'My projects'],     'bg.t': ['Même ici, des bugs.', 'Even here, bugs.'], 'bg.nt': ['Attrapez-les. Ils ne mordent pas, ils plantent.', 'Catch them. They don\'t bite, they crash.'],
-    'bg.go': ['Corriger un bug', 'Fix a bug'], 'bg.re': ['Tout recasser', 'Break it all again'], 'bg.fix': ['Corriger : {n}', 'Fix: {n}'], 'bg.pv': ['; manquant', 'missing ;'], 'bg.git': ['Mon GitHub', 'My GitHub'],
-    'bg.0': ['1 bug en liberté.', '1 bug on the loose.'], 'bg.1': ['Corrigé. Deux autres sont apparus.', 'Fixed. Two more showed up.'], 'bg.2': ['Corrigé. Encore deux de plus. Tout est normal.', 'Fixed. Two more again. This is normal.'],
-    'bg.3': ['Celui-là marchait très bien sur ma machine.', 'That one worked fine on my machine.'], 'bg.4': ['Ah non, lui, c\'était une fonctionnalité.', 'Oh wait, that one was a feature.'], 'bg.5': ['0 bug. Je ne touche plus à rien.', '0 bugs. Nobody touch anything.'],
-    'nt.full': ['L\'avantage du full-stack : quand ça casse, je sais qui a écrit le bug.', 'The good thing about full-stack: when it breaks, I know who wrote the bug.'],
-    'nt.java': ['Pas de « Java 87 % » ici : je n\'ai jamais retrouvé les 13 % qui manquent.', 'No “Java 87%” here: I never found the missing 13%.'],
-    'nt.the': ['Tapez « thé ». Le serveur a son avis sur la question.', 'Type “tea”. The server has an opinion about it.'],
     'nt.418': ['418 : je suis une théière.', '418: I\'m a teapot.'], 'nt.418b': ['Chez moi, en Mauritanie, le thé se sert en trois verres. Revenez deux fois.', 'Back home in Mauritania, tea is served in three glasses. Come back twice.'],
-    'nt.ok': ['Réponse attendue : 200 OK.', 'Expected response: 200 OK.'],
     'nt.console': ['Vous lisez la console ? On va bien s\'entendre.', 'Reading the console? We will get along.'],
-    'nt.mur': ['Le mur de notes', 'The wall of notes'], 'nt.vide': ['Votre note ici', 'Your note here'], 'nt.ep': ['épinglée', 'pinned'], 'nt.autres': ['Voir d\'autres notes', 'See other notes'], 'nt.att': ['Visible par vous seul, le temps que je la relise.', 'Only visible to you until I have read it.'],
-    'nt.s1': ['Je lis tout, même les messages sans point-virgule.', 'I read everything, even messages without a semicolon.'], 'nt.s2': ['Un bug ? Écrivez-le ici. Je ferai semblant d\'être surpris.', 'Found a bug? Write it here. I will act surprised.'],
-    'dz.priv': ['Formspree me la transmet. Je la relis avant de l\'afficher.', 'Formspree sends it to me. I read it before putting it up.'],
+ 'nt.vide': ['Votre note ici', 'Your note here'], 'nt.att': ['Visible par vous seul, le temps que je la relise.', 'Only visible to you until I have read it.'],
     'dz.ecr': ['M\'écrire', 'Write to me'],
     'sg.proj': ['Mes projets', 'My projects'],
     /* accueil en une page */
@@ -101,7 +69,6 @@
     'sg.a4': ['Du capteur à l\'écran.', 'From sensor to screen.'],
     'sg.a4d': ['Trois applications que j\'ai développées.', 'Three apps I built.'],
     'sg.skip': ['Aller aux projets', 'Skip to projects'],
-
     /* projets */
     'cp.title': ['Quatre projets, quatre signaux.', 'Four projects, four signals.'],
     'cp.more': ['Voir le projet', 'View the project'],
@@ -128,14 +95,13 @@
     'ms.products': ['products-service : le catalogue, et la réservation du stock.', 'products-service: the catalogue, and stock reservation.'],
     'ms.stock': ['La base H2 du service des produits : chaque service garde ses propres données.', 'The products service\'s H2 database: each service keeps its own data.'],
     'ms.done': ['Réponse envoyée au client.', 'Response sent to the client.'],
-
     /* compétences */
     'co.title': ['Mes compétences.', 'My skills.'],
     'co.lead': ['Touchez une technologie : ses liens et ses projets apparaissent.', 'Tap a technology to reveal its links and projects.'],
     'co.map': ['Constellation', 'Constellation'], 'co.list': ['Liste', 'List'], 'co.view': ['Affichage des compétences', 'Skills view'],
     'co.none': ['Pas de projet public associé.', 'No public project attached.'],
+    'co.e.db': ['Données et IA', 'Data and AI'], 'co.e.ops': ['DevOps et IoT', 'DevOps and IoT'],
     'co.f.back': ['Backend', 'Backend'], 'co.f.front': ['Frontend', 'Frontend'], 'co.f.mob': ['Mobile', 'Mobile'], 'co.f.ia': ['IA et données', 'AI and data'], 'co.note': ['Machine Learning, Data Mining et BI : étudiés pendant mon Master.', 'Machine Learning, Data Mining and BI: studied in my Master\'s.'], 'co.f.iot': ['IoT', 'IoT'], 'co.f.db': ['Bases de données', 'Databases'], 'co.f.ops': ['DevOps', 'DevOps'],
-
     /* parcours */
     'ci.title': ['Mon parcours.', 'My journey.'],
     'ci.lead': ['Études et stages, de Nouakchott à Rabat.', 'Studies and internships, from Nouakchott to Rabat.'],
@@ -160,7 +126,6 @@
     'ab.eduR': ['Licence à l\'ISCAE de Nouakchott, puis Master à l\'Université Mohammed V de Rabat', 'Bachelor\'s at ISCAE in Nouakchott, then Master\'s at Mohammed V University in Rabat'],
     'ci.next': ['La prochaine étape.', 'The next step.'],
     'ci.team': ['Et si c\'était votre équipe ?', 'What if it were your team?'],
-
     /* laboratoire */
     'la.title': ['Le laboratoire.', 'The laboratory.'],
     'la.lead': ['Un terminal, un assistant et mon activité GitHub, dans votre navigateur.', 'A terminal, an assistant and my GitHub activity, in your browser.'],
@@ -170,10 +135,8 @@
     'la.loc': ['Réponse trouvée dans la page. Rien n\'est envoyé.', 'Answer found in the page. Nothing is sent.'],
     'la.jr': ['Premiers articles en cours de rédaction', 'First articles being written'],
     'la.sim': ['Simulation', 'Simulation'],
-
     /* contact */
     'cx.t': ['Construisons quelque\u00a0chose ensemble.', 'Let\'s build something together.'],
-
     /* ouverture */
     'hh.av': ['Disponible pour un stage PFE en 2027', 'Available for a final-year internship in 2027'],
     'hh.lead': ['Étudiant en Master 2 à Rabat, je développe des applications web et mobiles, des API et des architectures distribuées.', 'Second-year Master\'s student in Rabat, I build web and mobile applications, APIs and distributed architectures.'],
@@ -244,7 +207,6 @@
     'cx.l': ['Je recherche un stage de fin d\'études en 2027. Une opportunité, une idée ou simplement une question ? Je serais ravi d\'en discuter.', 'I am looking for a final-year internship in 2027. An opportunity, an idea or just a question? I would be glad to talk about it.'],
     'cx.time': ['Heure à Rabat', 'Time in Rabat']
   });
-
   /* ---------- accueil : ordre et catégories des projets (la page Projets et les fiches gardent les leurs) ----------
      Full-Stack = une interface et son serveur, écrits dans le même projet. */
   window.CONTENT.accueil = {
@@ -256,7 +218,6 @@
     chaines: { ecommerce: ['Gateway', 'orders-service', 'OpenFeign', 'products-service', 'H2'], tournois: ['Gateway', 'match-service', 'OpenFeign', 'equipe-service', 'H2'], examai: ['iPhone, Android', 'Worker', 'Gemini', 'Firestore'], odeurs: ['MQTT', 'FastAPI', 'scikit-learn', 'PostgreSQL', 'WebSocket'], depenses: ['SwiftUI', 'SwiftData', 'CloudKit'], irrigation: ['ESP32', 'MQTT', 'Node.js', 'SQLite', 'React'], ascenseur: ['Swing', 'ReentrantLock', 'Thread ×3'], dari: ['Flutter', 'Laravel'], pharmacie: ['Spring Boot', 'MySQL'], nicmr: [] },
     ciel: ['back', 'front', 'mob', 'db', 'ops', 'ia', 'iot']
   };
-
   /* ---------- constellation : familles, technologies, projets liés ----------
      p : projets (identifiants des fiches) où la technologie figure réellement ; i : icône (assets/icons) ; g : dessin original quand il n'y en a pas */
   const T = (fr, en) => ({ fr, en });

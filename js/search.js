@@ -20,8 +20,8 @@
   const norm = s => String(s || '').replace(/\u00a0/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
   function items() {
-    const out = [];
-    const add = (g, title, sub, act, extra) => out.push({ g, title, sub: sub || '', act, key: norm([title, sub, extra || ''].join(' ')) });
+    const out = [], mots = v => v && typeof v === 'object' ? Object.values(v).join(' ') : v || '';   /* les deux langues se cherchent */
+    const add = (g, title, sub, act, extra) => out.push({ g, title, sub: sub || '', act, key: norm([title, sub, extra].map(mots).join(' ')) });
     /* commandes */
     ['fr', 'en'].filter(l => l !== A.lang).forEach(l => add('cmd', { fr: 'Français', en: 'English' }[l], T('Changer la langue', 'Change language'), () => A.applyLang(l), 'langue language lang ' + l + ' ' + { fr: 'francais french', en: 'anglais english' }[l]));
     add('cmd', T('Télécharger le CV (PDF)', 'Download the CV (PDF)'), '', A.cv(), 'cv resume pdf curriculum');
@@ -31,13 +31,13 @@
     if (A.page === 'home') {
       /* accueil : tout se passe dans la page */
       add('cmd', T('Changer de thème', 'Switch theme'), THEMES.name === 'lunar' ? T('Passer au thème sombre', 'Go to the dark theme') : T('Passer au thème clair', 'Go to the light theme'), () => THEMES.set(THEMES.name === 'lunar' ? 'deep' : 'lunar'));
-      add('cmd', T('Ouvrir le terminal', 'Open the terminal'), T('Explorer le portfolio en ligne de commande', 'Explore the portfolio from the command line'), () => { const b = document.querySelector('[data-lab=term]'); if (b) b.click(); A.aller('terminal'); if (window.VERRE) setTimeout(VERRE.focus, 700); });
-      if (window.POSTES) add('sect', T('Projets', 'Projects'), T('Huit démonstrations', 'Eight demos'), () => A.aller('projets'), 'apps portfolio');
+      if (!window.POSTES || POSTES.terminal) add('cmd', T('Ouvrir le terminal', 'Open the terminal'), T('Explorer le portfolio en ligne de commande', 'Explore the portfolio from the command line'), () => { if (window.POSTES) { A.aller('projets'); POSTES.montre('terminal'); return; } const b = document.querySelector('[data-lab=term]'); if (b) b.click(); A.aller('terminal'); if (window.VERRE) setTimeout(VERRE.focus, 700); });
+      if (window.POSTES) add('sect', T('Projets', 'Projects'), '', () => A.aller('projets'), 'apps portfolio');
       (window.POSTES ? POSTES.liste : []).forEach(p => add('cmd', p.t, T('Ouvrir le projet · ' + p.s, 'Open the project · ' + p.s), () => { A.aller('projets'); POSTES.montre(p.id); }, 'projet project application app ' + p.id + ' ' + p.s));
       add('cmd', T('Me contacter', 'Contact me'), 'E-mail, LinkedIn, GitHub', () => A.aller('contact'), 'contact message email stage pfe hire');
-      [['about', 'ab.t'], ['expertises', 'xp.t'], ['competences', 'co.title'], ['parcours', 'ci.title'], ['lab', 'la.t'], ['commits', 'vc.t'], ['contact', 'mc.contact']].forEach(([id, k]) => { const h = document.querySelector('#' + id + ' h2,#' + id + ' h1'); if (h) add('sect', h.textContent.trim(), '', () => A.aller(id), id); });
-    } else add('cmd', T('Réglages d\'affichage', 'Display settings'), T('Langue, thème et son', 'Language, theme and sound'),
-      () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres theme son');
+      [['expertises', 'xp.t'], ['competences', 'co.title'], ['parcours', 'ci.title'], ['contact', 'mc.contact']].forEach(([id, k]) => { const h = document.querySelector('#' + id + ' h2,#' + id + ' h1'); if (h) add('sect', h.textContent.trim(), '', () => A.aller(id), id); });
+    } else add('cmd', T('Réglages d\'affichage', 'Display settings'), T('Langue et thème', 'Language and theme'),
+      () => { const b = document.querySelector('[data-settings]'); b && b.click(); }, 'reglages settings parametres theme');
     /* les deux autres pages du site */
     add('page', t('dz.tout'), '', '/complet/', 'complet version detaillee detailed');
     add('page', T('Mes projets, sur GitHub', 'My projects, on GitHub'), 'github.com/seyidmedsalem', 'https://github.com/seyidmedsalem', 'projets projects github code depot repo java spring react mobile');

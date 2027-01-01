@@ -2,8 +2,8 @@
 /* une transition de page interrompue par une redirection n'est pas une erreur */
 ['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var v=e.viewTransition,f=function(){};if(v){v.ready.catch(f);v.finished.catch(f)}})});
 /* ancres de l'ancien site : elles mènent à la partie correspondante (#projet/<nom> ouvre la fiche, voir features.js) */
-var an={'#playground':'#lab','#labos':'#lab','#voyage':'#parcours','#experiences':'#parcours','#formation':'#parcours','#activite':'#competences','#apropos':'#about','#methode':'#projets','#profil':'#about'}[location.hash];
-if(an&&B.dataset.page==='home')history.replaceState(null,'',location.pathname+location.search+an);
+var an={'#playground':'#terminal','#labos':'#terminal','#lab':'#terminal','#commits':'#contact','#voyage':'#parcours','#experiences':'#parcours','#formation':'#parcours','#activite':'#competences','#about':'#parcours','#apropos':'#parcours','#methode':'#projets','#profil':'#parcours'}[location.hash];
+if(an&&B.hasAttribute('data-desert'))history.replaceState(null,'',location.pathname+location.search+an);
 if(['fr','en'].indexOf(l)<0)l=g('lang');if(['fr','en'].indexOf(l)<0)l='fr';
 d.lang=l;d.dir='ltr';
 /* thème : adresse (?theme=), puis choix enregistré, puis Deep Space. « auto » (réglage choisi) suit l'appareil. */
@@ -16,6 +16,8 @@ if(!g('v4')){try{if(g('astro')==='right')localStorage.removeItem('astro');localS
 try{['mode','calm','quality'].forEach(function(k){localStorage.removeItem(k)});sessionStorage.removeItem('mode')}catch(e){}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)B.classList.add('calm');
 B.classList.add('astro-off');
+/* l'ouverture de l'accueil : le nom attend que les grains l'écrivent (js/desert.js). Jamais avec les animations réduites, une ancre ou une page déjà défilée. */
+if(B.hasAttribute('data-desert')&&!B.classList.contains('calm')&&window.WebGLRenderingContext&&!location.hash&&scrollY<9)d.classList.add('arrive');
 /* introduction de l'accueil : entière à la première visite de la session, courte ensuite. Jamais avec les animations réduites, une adresse à ancre ou un navigateur sans WebGL 2 :
    la page s'affiche alors directement. Rien n'est bloqué : tout le contenu est déjà là (js/intro.js, css/seyid.css). ?intro=1 la rejoue. */
 if(B.dataset.page==='home'&&!B.hasAttribute('data-desert')&&!B.classList.contains('calm')&&window.WebGL2RenderingContext&&!location.hash){var vu='1';try{vu=sessionStorage.getItem('signal')}catch(e){}d.classList.add('fs',vu&&!q.get('intro')?'fs-c':'fs-l')}})();

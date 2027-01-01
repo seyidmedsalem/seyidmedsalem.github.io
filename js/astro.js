@@ -34,7 +34,7 @@
 
   const say = (msg, ms = 4200) => {
     if (body.classList.contains('astro-off')) return;
-    bub.textContent = msg; bub.classList.add('on'); A.tone(660, 990, .15, .04, 'triangle');
+    bub.textContent = msg; bub.classList.add('on');
     clearTimeout(bt); bt = setTimeout(() => bub.classList.remove('on'), ms);
   };
   bub.addEventListener('click', () => bub.classList.remove('on'));

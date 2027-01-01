@@ -84,11 +84,11 @@ def sheet(name, parts):
     write(f'css/{name}.css', '/* Généré par _tools/build.py à partir des autres feuilles de css/. Ne pas modifier ici. */\n' + '\n'.join(css_min(read(f'css/{n}.css')) for n in parts) + '\n')
 # noir, blanc, bleu : css/accueil.css est la base commune
 sheet('home', BASE + ('accueil', 'fond', 'verre', 'seyid'))
-sheet('traversee', BASE + ('accueil', 'verre', 'seyid', 'desert'))
+sheet('traversee', BASE + ('accueil', 'seyid', 'desert', 'macos'))
 
 PAGES = [
   # chemin, fragment, page, section (menu), clé du titre, description, scripts avant le noyau, scripts après
-  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", '', S('volume.js', 'accueil.js', 'commandes.js', 'verre.js', 'commits.js', 'contact.js', 'details.js', 'appareils.js', 'desert.js')),
+  ('/', 'home', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", '', S('volume.js', 'accueil.js', 'commandes.js', 'verre.js', 'contact.js', 'details.js', 'pages.js', 'appareils.js', 'desert.js')),
   ('/complet/', 'complet', 'home', 'home', 'meta.title', "Seyid Ahmedsalem Cheikh, développeur Full-Stack, étudiant en Master 2 à l'Université Mohammed V de Rabat. Applications web et mobiles, API et architectures distribuées. Recherche un stage PFE en 2027.", S('github-data.js'), S('fond.js', 'accueil.js', 'signal.js', 'coeur.js', 'logo3d.js', 'intro.js', 'volume.js', 'scenes.js', 'systeme.js', 'commandes.js', 'verre.js', 'commits.js', 'contact.js', 'details.js')),
 ]
 
@@ -142,7 +142,7 @@ write('404.html', read('_src/pages/404.html')); built.append('404.html')
 
 # ---------- anciennes adresses : chacune mène à la bonne partie de l'accueil, dans la langue demandée ----------
 REDIR = {'univers': '', 'projets': '#projets', 'parcours': '#parcours', 'competences': '#competences', 'contact': '#contact', 'documents': '#contact', 'explorer': '', 'journal': '', 'etudes-techniques': '#projets',
-         'terminal': '#terminal', 'laboratoires': '#lab', 'laboratoires/architecture': '#lab', 'laboratoires/playground': '#lab', 'laboratoires/data': '#lab'}
+         'terminal': '#terminal', 'laboratoires': '#terminal', 'laboratoires/architecture': '#terminal', 'laboratoires/playground': '#terminal', 'laboratoires/data': '#terminal'}
 # un projet présent dans le Mac et l'iPhone s'y ouvre (js/appareils.js) ; un stage mène au parcours
 REDIR.update({f"projets/{p['slug']}": {'gestion-pharmacie-syskat': '#parcours', 'nic-mr': '#parcours', 'dari': '#projets'}.get(p['slug'], f"#projet/{p['slug']}") for p in FR['projects']})
 for old, vers in REDIR.items():

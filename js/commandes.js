@@ -8,7 +8,7 @@
     /* la sphère de l'accueil, en coupe */
     core: () => {
       const l = [[T('Interfaces', 'Interfaces'), 'React, SwiftUI, Kotlin', 24, 164, 27], [T('API et services', 'API and services'), 'Spring Boot, FastAPI, Node.js', 72, 160, 57], [T('Données', 'Data'), 'PostgreSQL, MySQL, Firestore', 120, 136, 88]];
-      return `<span class="tx-c" dir="ltr"><svg viewBox="0 0 460 168" role="img" aria-label="${esc(l.map(x => L(x[0])).join(', '))}"><g>${[104, 74, 44].map((r, i) => anneau(r, i)).join('')}</g><svg x="86" y="60" width="48" height="48" viewBox="0 0 64 64"><use href="/assets/brand/logo-mono.svg#sac"/></svg>${l.map((x, i) => `<path class="f" d="M${x[3]} ${x[4]}L236 ${x[2] + 4}H250"/><text x="258" y="${x[2] + 8}">${esc(L(x[0]))}</text><text class="s" x="258" y="${x[2] + 24}">${esc(x[1])}</text>`).join('')}</svg><span class="li">${l.map(x => `<b>${esc(L(x[0]))}</b><br>${esc(x[1])}`).join('<br>')}</span></span>${document.body.hasAttribute('data-desert') ? esc(t('dz.arch'))+'\n<a href="#projets">'+esc(t('dz.demo'))+'</a>' : `${esc(t('cm.core'))}\n<a href="#accueil" data-coe>${esc(t('cm.coreL'))}</a>`}`;
+      return `<span class="tx-c" dir="ltr"><svg viewBox="0 0 460 168" role="img" aria-label="${esc(l.map(x => L(x[0])).join(', '))}"><g>${[104, 74, 44].map((r, i) => anneau(r, i)).join('')}</g><svg x="86" y="60" width="48" height="48" viewBox="0 0 64 64"><use href="/assets/brand/logo-mono.svg#sac"/></svg>${l.map((x, i) => `<path class="f" d="M${x[3]} ${x[4]}L236 ${x[2] + 4}H250"/><text x="258" y="${x[2] + 8}">${esc(L(x[0]))}</text><text class="s" x="258" y="${x[2] + 24}">${esc(x[1])}</text>`).join('')}</svg><span class="li">${l.map(x => `<b>${esc(L(x[0]))}</b><br>${esc(x[1])}`).join('<br>')}</span></span>${document.body.hasAttribute('data-desert') ? '' : `${esc(t('cm.core'))}\n<a href="#accueil" data-coe>${esc(t('cm.coreL'))}</a>`}`;
     },
     /* Nouakchott, Rabat : les mêmes dates que la section Parcours */
     journey: () => `<span class="tx-j" dir="ltr"><svg viewBox="0 0 460 74" role="img" aria-label="Nouakchott, Rabat"><path class="b" d="M18 50C130 50 150 18 290 18S420 18 442 18"/><path class="p" pathLength="1" d="M18 50C130 50 150 18 290 18S420 18 442 18"/><circle cx="18" cy="50" r="4"/><circle class="r" cx="290" cy="18" r="4"/><circle class="r" cx="442" cy="18" r="4"/><text x="18" y="70">Nouakchott</text><text x="290" y="42" text-anchor="middle">Rabat</text><text x="442" y="42" text-anchor="end">2027</text></svg></span>` + [4, 3, 2, 1, 5].map(n => `<span class="c">${esc(t(`tl.${n}y`))}</span>  <span class="g">${esc(t(`tl.${n}t`))}</span>\n  ${esc(t(`tl.${n}o`))}`).join('\n') + `\n<span class="c">2027</span>  <span class="g">${esc(t('ci.next'))}</span> ${esc(t('ci.team'))}`,
@@ -25,25 +25,10 @@
   };
   /* ce qu'affiche « help » : [français, anglais] */
   const AIDE = { core: ['le système, en coupe', 'the system, in section'], journey: ['de Nouakchott à Rabat', 'from Nouakchott to Rabat'], 'behind-the-scenes': ['comment ce site est fait', 'how this site is made'], sac: ['mon logo', 'my logo'], commits: ['les empreintes des visiteurs', 'visitors\' marks'], theme: ['theme light ou theme dark', 'theme light or theme dark'] };
-  if(document.body.hasAttribute('data-desert')){
-    CMD.nouakchott=()=>{
-      const sky=document.querySelector('.dz-m .dz-c');
-      if(sky&&A.motion()&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-        for(let i=0;i<5;i++){
-          const star=document.createElement('i');
-          star.className='dz-star';star.setAttribute('aria-hidden','true');
-          star.style.left=(18+i*21)+'%';sky.append(star);
-          const flight=star.animate([{transform:'translate(0,0) rotate(-35deg)',opacity:0},
-            {opacity:.9,offset:.22},{transform:'translate(-53vw,38vw) rotate(-35deg)',opacity:0}],
-            {duration:1380,delay:i*245,easing:'ease-out'});
-          flight.onfinish=flight.oncancel=()=>star.remove();
-        }
-      }
-      return '<span class="c">Nouakchott → Rabat</span>\n'+esc(t('dz.homeNote'))+'\n<a href="#about">'+esc(t('dz.memory'))+' ↗</a>';
-    };
-  }
+  /* l'accueil : le Terminal est une application du Mac (js/appareils.js) ; les empreintes des visiteurs restent dans la version détaillée */
+  const mac = document.body.hasAttribute('data-desert'); if (mac) { delete CMD.commits; delete AIDE.commits; }
   /* la théière du protocole HTTP (RFC 2324) */
   CMD.the = () => `<span class="c">${esc(t('nt.418'))}</span>\n${esc(t('nt.418b'))}`;
-  window.CMDS = { CMD, AIDE };
+  window.CMDS = { CMD, AIDE, OUVRE: mac && ['ouvrir une application : open nez', 'open an app: open nez'] };
   document.addEventListener('click', e => { if (!e.target.closest('#out [data-coe]') || !A.coeur) return; e.preventDefault(); const f = () => { A.aller('accueil'); setTimeout(() => A.coeur('front'), A.motion() ? 900 : 60); }; window.VERRE ? VERRE.sortir(f) : f(); });
 })();

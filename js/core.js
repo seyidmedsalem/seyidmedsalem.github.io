@@ -1,5 +1,5 @@
 /* Noyau commun à toutes les pages : préférences, langue, modes, ciel étoilé,
-   navigation, réglages, son, mini-jeu et chargement des modules à la demande.
+   navigation, réglages, mini-jeu et chargement des modules à la demande.
    Les fonctionnalités propres à une page s'enregistrent via APP.onLang. */
 const CORE_SRC=(document.currentScript&&document.currentScript.src)||'';
 {
@@ -107,7 +107,7 @@ addEventListener('themechange',()=>{if(syncSky())langCbs.forEach(f=>f.sky&&f());
 size();
 /* effet demandé hors du mode exploration : le ciel s'affiche le temps de l'effet, puis disparaît */
 let skyT=0;const borrowSky=ms=>{if(isXp())return;body.classList.add('sky-on');if(!W||cv.width<2)size();startTicker();clearTimeout(skyT);if(ms)skyT=setTimeout(()=>body.classList.remove('sky-on'),ms)};
-const warp=(d=2200)=>{if(!motion())return;borrowSky(d+1600);target=4;dispatchEvent(new Event('hyperespace'));rumble(2);setTimeout(()=>target=0,d)};
+const warp=(d=2200)=>{if(!motion())return;borrowSky(d+1600);target=4;dispatchEvent(new Event('hyperespace'));setTimeout(()=>target=0,d)};
 
 /* ---------- constellation du nom ---------- */
 function makeCons(txt){const oc=document.createElement('canvas');oc.width=W;oc.height=H;const o=oc.getContext('2d',{willReadFrequently:true});
@@ -120,21 +120,12 @@ function makeCons(txt){const oc=document.createElement('canvas');oc.width=W;oc.h
   consStep=step;const pool=stars.slice().sort(()=>Math.random()-.5);stars.forEach(s=>s.tx=null);cons=[];
   pts.forEach(([x,y],k)=>{const s=pool[k];s.tx=x;s.ty=y;s.dx=x;s.dy=y;cons.push(s)})}
 let consTimer=0;
-function constellation(){borrowSky(6200);if(!W)size();makeCons('SEYID');formT=1;body.classList.add('cons');chime();if(!motion())skyFrame();
+function constellation(){borrowSky(6200);if(!W)size();makeCons('SEYID');formT=1;body.classList.add('cons');if(!motion())skyFrame();
   clearTimeout(consTimer);consTimer=setTimeout(()=>{formT=0;body.classList.remove('cons');if(!motion()){dropTmp();skyFrame()}else consTimer=setTimeout(dropTmp,2500)},5000)}
 const dropTmp=()=>{stars=stars.filter(s=>!s.tmp)};
 const setSky=n=>{borrowSky(0);skyPick=skyMode=((n%4)+4)%4;store.set('ciel',String(skyPick));langCbs.forEach(f=>f.sky&&f());if(!motion())skyFrame()};
 
-/* ---------- son (désactivé par défaut, préférence mémorisée) ---------- */
-let AC=null,sound=store.get('sound')==='1';
-const ensureAC=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}return !!AC};
-addEventListener('pointerdown',()=>{if(sound)ensureAC()},{once:true});
-const tone=(f1,f2,d,v=.05,type='sine')=>{if(!sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.02)};
-const rumble=(d=1.6)=>{if(!sound||!AC)return;const n=AC.currentTime,b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;const src=AC.createBufferSource(),lp=AC.createBiquadFilter(),g=AC.createGain();src.buffer=b;lp.type='lowpass';lp.frequency.setValueAtTime(120,n);lp.frequency.linearRampToValueAtTime(600,n+d*.6);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.35,n+.3);g.gain.exponentialRampToValueAtTime(.0001,n+d);src.connect(lp).connect(g).connect(AC.destination);src.start(n)};
-const chime=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,f*1.01,.6,.04,'triangle'),i*120));
-const setSound=on=>{sound=on&&ensureAC();store.set('sound',sound?'1':'0');syncSettings();langCbs.forEach(f=>f.snd&&f());if(sound)chime()};
-let lastBlip=0,lastEl=null;
-document.addEventListener('pointerover',e=>{const el=e.target.closest?.('a,button,.proj');if(!el||el===lastEl)return;lastEl=el;const n=performance.now();if(n-lastBlip<90)return;lastBlip=n;tone(880,1500,.07,.03)});
+store.del('sound');   /* le site ne fait plus aucun son ; on efface l'ancien réglage */
 
 /* ---------- navigation : menus déroulants, passage automatique au menu hamburger ---------- */
 /* l'accueil n'a pas d'en-tête (son menu plein écran est dans accueil.js) : des éléments détachés tiennent la place */
@@ -230,13 +221,12 @@ const setAstro=v=>{store.set('astro',v);syncAstro();syncSettings()};
 /* ---------- panneau de réglages ---------- */
 var SD=$('#settings');
 function syncSettings(){if(!SD)return;const set=(n,v)=>{const r=SD.querySelector(`input[name="${n}"][value="${v}"]`);if(r)r.checked=true};
-  set('s-lang',LANG);set('s-astro',astroNow());set('s-theme',TH.pref);
-  const sn=SD.querySelector('input[name="s-snd"]');if(sn)sn.checked=sound}
+  set('s-lang',LANG);set('s-astro',astroNow());set('s-theme',TH.pref);}
 if(SD){SD.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;
-    if(n==='s-lang')applyLang(v);else if(n==='s-snd')setSound(e.target.checked);else if(n==='s-astro')setAstro(v);else if(n==='s-theme')TH.set(v)});
+    if(n==='s-lang')applyLang(v);else if(n==='s-astro')setAstro(v);else if(n==='s-theme')TH.set(v)});
   document.addEventListener('click',e=>{if(e.target.closest('[data-settings]')){setMenu(false);syncSettings();SD.showModal()}});
   SD.addEventListener('click',e=>{if(e.target===SD||e.target.closest('[data-close]'))SD.close()});
-  $('#sReset')?.addEventListener('click',()=>{['theme','lang','sound','astro','profil','ciel'].forEach(k=>store.del(k));location.href=location.pathname})}
+  $('#sReset')?.addEventListener('click',()=>{['theme','lang','astro','profil','ciel'].forEach(k=>store.del(k));location.href=location.pathname})}
 
 /* ---------- copier l'e-mail, imprimer ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-mail]');if(b){const a=mailAddr(),lab=b.querySelector('span')||b,old=lab.textContent,done=()=>{lab.textContent=t('ctl.copied');b.classList.add('fait');setTimeout(()=>{lab.textContent=old;b.classList.remove('fait')},1800)};
@@ -251,11 +241,11 @@ const VQ=(CORE_SRC.split('?')[1]||'');
 const load=src=>loaded[src]||(loaded[src]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src+(VQ&&src.startsWith('/')?(src.includes('?')?'&':'?')+VQ:'');s.onload=ok;s.onerror=()=>{delete loaded[src];ko(new Error(src))};document.head.appendChild(s)}));
 const THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const qs=new URLSearchParams(location.search);
-window.APP={cv:cvUrl,c:TH.c,hex:TH.hex,themes:TH,t,L,esc,$,$$,store,loops,statics,startTicker,drawStatics,motion,coarse,fine,DPR,locale,tone,chime,rumble,addShoot,warp,constellation,setSky,openGame,closeGame,mailHref,mailAddr,load,page:PAGE,qs,
-  get lang(){return LANG},get quality(){return quality},get sound(){return sound},get skyMode(){return skyMode},
+window.APP={cv:cvUrl,c:TH.c,hex:TH.hex,themes:TH,t,L,esc,$,$$,store,loops,statics,startTicker,drawStatics,motion,coarse,fine,DPR,locale,addShoot,warp,constellation,setSky,openGame,closeGame,mailHref,mailAddr,load,page:PAGE,qs,
+  get lang(){return LANG},get quality(){return quality},get skyMode(){return skyMode},
   three:()=>window.THREE?Promise.resolve(window.THREE):load(THREE_URL).then(()=>window.THREE),
   onLang:f=>langCbs.add(f),onScroll:f=>scrollCbs.add(f),mods:{},
-  isXp,applyLang,setSound,setAstro,setMenu,
+  isXp,applyLang,setAstro,setMenu,
   /* changement de page avec la transition hyperespace (si les animations sont actives) */
   go(url){if(!motion()||!isXp()){location.href=url;return}const z=$('#zoom');if(z){z.hidden=false;z.classList.remove('go');void z.offsetWidth;z.classList.add('go')}target=2.5;setTimeout(()=>location.href=url,420)}};
 addEventListener('pageshow',e=>{if(e.persisted){target=0;const z=$('#zoom');if(z)z.hidden=true}});

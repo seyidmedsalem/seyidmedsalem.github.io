@@ -19,7 +19,7 @@ fr: {
   "hero.ctaProjects": "Voir mes projets", "hero.ctaCV": "Télécharger mon CV", "hero.ctaContact": "Me contacter",
   "hero.warp": "Saut hyperespace", "hero.warping": "Vitesse lumière…", "hero.cons": "Écrire mon nom dans les étoiles",
   "hero.sky": "Ciel : ", "hero.pres": "Mode présentation", "hero.presOn": "Présentation en cours…", "hero.presStop": "Arrêter la présentation",
-  "hero.snd": "Son : ", "hero.on": "activé", "hero.off": "coupé",
+  
   "hero.note": "Rabat, Maroc · Cliquez dans le ciel pour lancer une étoile filante.",
   "hero.planet": "Planète 3D, déplacez la souris pour la faire tourner",
   "rec.avail": "Recherche", "rec.availV": "Stage de fin d'études (PFE) en 2027, en développement logiciel",
@@ -98,7 +98,7 @@ en: {
   "hero.ctaProjects": "See my projects", "hero.ctaCV": "Download my CV", "hero.ctaContact": "Contact me",
   "hero.warp": "Hyperspace jump", "hero.warping": "Light speed…", "hero.cons": "Write my name in the stars",
   "hero.sky": "Sky: ", "hero.pres": "Presentation mode", "hero.presOn": "Presenting…", "hero.presStop": "Stop the presentation",
-  "hero.snd": "Sound: ", "hero.on": "on", "hero.off": "off",
+  
   "hero.note": "Rabat, Morocco · Click the sky to launch a shooting star.",
   "hero.planet": "3D planet, move your mouse to rotate it",
   "rec.avail": "Looking for", "rec.availV": "A final-year software development internship (PFE) in 2027",

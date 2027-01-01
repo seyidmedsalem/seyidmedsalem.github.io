@@ -15,7 +15,7 @@
     en: { whoami: 'who I am', about: 'my background in short', projects: 'where my projects are', skills: 'my technical areas', experience: 'my internships', education: 'my studies', github: 'my public code', contact: 'reach me', cv: 'open my CV', interests: 'what I like', clear: 'clear the screen' }
   };
   const { C, HELP, alias } = E;
-  C.aide = () => { const l = (o, ks) => ks.map(k => `  <span class="c">${k.padEnd(k.length > 13 ? k.length + 2 : 14)}</span>${esc(o[k] ?? HELP.fr[k])}`).join('\n'); return `<span class="g">${esc(HELP[A.lang].title)}</span>\n${l(AIDE[A.lang], Object.keys(AIDE[A.lang]))}\n${l(HELP[A.lang], ['explore', 'voyage', 'master', 'langues', 'langue', 'date'])}\n<span class="q">${esc(t('vr.hint'))}</span>`; };
+  C.aide = () => { const l = (o, ks) => ks.map(k => `  <span class="c">${k.padEnd(k.length > 13 ? k.length + 2 : 14)}</span>${esc(o[k] ?? HELP.fr[k])}`).join('\n'); return `<span class="g">${esc(HELP[A.lang].title)}</span>\n${l(AIDE[A.lang], Object.keys(AIDE[A.lang]))}\n${l(HELP[A.lang], ['voyage', 'master', 'langues', 'langue', 'date'])}\n<span class="q">${esc(t('vr.hint'))}</span>`; };
   C.whoami = () => `<span class="g">Seyid Ahmedsalem Cheikh</span>\n${esc(t('vr.w2'))}, ${esc(t('vr.w3'))}\n${esc(t('vr.who'))}\n${esc(t('hh.av'))}`;
   C.projets = () => `${esc(t('dz.gitP'))}\n${lien('https://github.com/seyidmedsalem', 'github.com/seyidmedsalem')}`;
   C.education = () => K.education.map(x => `<span class="c">${esc(L(x.when))}</span>\n  <span class="g">${esc(L(x.t))}</span>\n  ${esc(L(x.o))}`).join('\n');
@@ -25,7 +25,7 @@
   C.competences = () => K.skills.map(s => `<span class="c">${esc(L(s.n))}</span>\n  ${esc(L(s.d))}`).join('\n');
   C.experiences = () => K.experiences.map(x => `<span class="g">${esc(x.org)}</span>  <span class="q">${esc(L(x.when))}</span>\n  ${esc(L(x.role))}\n${L(x.pts).map(p => `  <span class="q">·</span> ${esc(p)}`).join('\n')}`).join('\n\n');
   /* commandes originales (commandes.js) ; elles se rangent dans l'aide juste après « contact » */
-  const X = window.CMDS; if (X) { Object.assign(C, X.CMD); ['fr', 'en'].forEach((l, n) => { const o = {}; Object.entries(AIDE[l]).forEach(([k, v]) => { o[k] = v; if (k === 'interests') Object.entries(X.AIDE).forEach(([a, b]) => { o[a] = b[n]; }); }); AIDE[l] = o; }); }
+  const X = window.CMDS; if (X) { Object.assign(C, X.CMD); ['fr', 'en'].forEach((l, n) => { const o = {}; Object.entries(AIDE[l]).forEach(([k, v]) => { o[k] = v; if (k === 'projects' && X.OUVRE) o.open = X.OUVRE[n]; if (k === 'interests') Object.entries(X.AIDE).forEach(([a, b]) => { o[a] = b[n]; }); }); AIDE[l] = o; }); }
   const non = C.sudo; C.sudo = a => /^hire\s+seyid\b/.test(a || '') ? `<span class="g">${esc(t('vr.hire'))}</span>\n${lien('#contact', t('vr.go'), 0)}` : non(a);
   Object.assign(alias, { apropos: 'apropos', studies: 'education', etudes: 'education', 'études': 'education', interets: 'interests', 'intérêts': 'interests', hobbies: 'interests', history: 'historique', project: 'projets', projet: 'projets', skill: 'competences' });
   C.historique = () => E.hist.map((h, i) => `<span class="q">${String(i + 1).padStart(3)}</span>  ${esc(h)}`).join('\n');
@@ -43,11 +43,13 @@
   E.cmd.addEventListener('keydown', e => {
     if ((e.ctrlKey && !e.altKey && !e.metaKey) && e.key.toLowerCase() === 'l') { e.preventDefault(); e.stopImmediatePropagation(); E.out.innerHTML = ''; return; }
     if (e.key !== 'Tab' || e.shiftKey || !E.cmd.value.trim()) return;
-    const v = E.cmd.value.toLowerCase(), m0 = /^(\S+)\s+(\S*)$/.exec(v), src = m0 ? (['langue', 'lang'].includes(m0[1]) ? ['fr', 'en'] : m0[1] === 'theme' ? ['light', 'dark'] : []) : NOMS(), deb = m0 ? m0[2] : v, m = src.filter(k => k.startsWith(deb)); e.stopImmediatePropagation();
+    const v = E.cmd.value.toLowerCase(), m0 = /^(\S+)\s+(\S*)$/.exec(v), src = m0 ? (['langue', 'lang'].includes(m0[1]) ? ['fr', 'en'] : m0[1] === 'theme' ? ['light', 'dark'] : m0[1] === 'open' ? E.apps || [] : []) : NOMS(), deb = m0 ? m0[2] : v, m = src.filter(k => k.startsWith(deb)); e.stopImmediatePropagation();
     if (!m.length) return; e.preventDefault(); let c = m[0]; m.forEach(k => { while (!k.startsWith(c)) c = c.slice(0, -1); });
-    const plus = m.length === 1 ? (!m0 && ['langue', 'lang', 'theme'].includes(c) ? ' ' : '') : ''; if (c.length > deb.length || plus) E.cmd.value = (m0 ? m0[1] + ' ' : '') + c + plus; else if (m.length > 1) E.print(`<span class="q" dir="ltr">${m.map(esc).join('   ')}</span>`);
+    const plus = m.length === 1 ? (!m0 && ['langue', 'lang', 'theme', 'open'].includes(c) ? ' ' : '') : ''; if (c.length > deb.length || plus) E.cmd.value = (m0 ? m0[1] + ' ' : '') + c + plus; else if (m.length > 1) E.print(`<span class="q" dir="ltr">${m.map(esc).join('   ')}</span>`);
     E.caret();
   }, true);
+  /* sur l'accueil, la fenêtre est celle du Mac (js/appareils.js) : ici, seulement les commandes */
+  E.accueil = accueil; if (!puces) { accueil(); A.onLang(accueil); return; }
   /* commandes rapides : la commande s'écrit, puis s'exécute */
   puces.innerHTML = ['whoami', 'projects', 'skills', 'core', 'journey', 'contact', 'help'].map(k => `<button type="button" data-c="${k}">${k}</button>`).join('');
   let ecrit = 0; const taper = c => { clearTimeout(ecrit); if (!live()) { E.cmd.value = ''; E.run(c); E.caret(); return; } let i = 0; const pas = () => { E.cmd.value = c.slice(0, ++i); E.caret(); E.tw.scrollTop = E.tw.scrollHeight; ecrit = setTimeout(i < c.length ? pas : () => { E.cmd.value = ''; E.caret(); E.run(c); }, i < c.length ? 26 : 130); }; pas(); };

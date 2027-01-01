@@ -87,7 +87,7 @@
         if (!r.ok || j.ok !== true && !j.next || j.ok === false || (j.errors && j.errors.length)) throw new Error((j.errors && j.errors.map(x => x.message).join(', ')) || r.status);
       }
       say('good', t('f.ok')); dispatchEvent(new CustomEvent('contact:ok')); F.reset(); try { sessionStorage.removeItem(DRAFT); } catch (_) {} count();
-      for (let k = 0; k < 6; k++) setTimeout(() => A.addShoot(), k * 150); A.chime();
+      for (let k = 0; k < 6; k++) setTimeout(() => A.addShoot(), k * 150);
     } catch (err) {
       say('bad', t(err.key || (err.name === 'AbortError' ? 'f.timeout' : 'f.err')), true);
     } finally { clearTimeout(to); busy(false); reveal(); }

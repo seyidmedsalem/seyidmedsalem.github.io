@@ -1,7 +1,7 @@
 /* Fonctionnalités de section. Chaque bloc ne s'active que si ses éléments existent sur la page :
    le même fichier sert l'accueil, les projets, le parcours, les compétences, le terminal et le contact. */
 {
-const A=window.APP,{t,L,esc,$,$$,store,loops,statics,motion,coarse,fine,DPR,locale,tone,chime}=A;
+const A=window.APP,{t,L,esc,$,$$,store,loops,statics,motion,coarse,fine,DPR,locale}=A;
 const K=window.CONTENT,body=document.body,root=document.documentElement;
 const go=url=>A.go(url);
 
@@ -11,8 +11,6 @@ if($('#warp')){
   $('#consBtn').addEventListener('click',A.constellation);
   const skyLabel=()=>{$('#skyBtn').textContent=t('hero.sky')+K.skies[A.lang][A.skyMode]};skyLabel.sky=true;A.onLang(skyLabel);
   $('#skyBtn').addEventListener('click',()=>A.setSky(A.skyMode+1));
-  const sndLabel=()=>{$('#sndBtn').textContent=t('hero.snd')+t(A.sound?'hero.on':'hero.off');$('#sndBtn').setAttribute('aria-pressed',A.sound)};sndLabel.snd=true;A.onLang(sndLabel);
-  $('#sndBtn').addEventListener('click',()=>A.setSound(!A.sound));
 }
 
 /* ---------- accueil, mode exploration : gestes du ciel et bouton « Effets spatiaux » ---------- */
@@ -36,7 +34,7 @@ if($('#fxBtn')){
 
 /* ---------- les anciennes adresses /#projet/<nom> mènent au Mac et à l'iPhone de l'accueil, le projet ouvert s'il y est ---------- */
 if(A.page==='home'){
-  const parAdresse=()=>{const m=location.hash.match(/^#projet\/([\w-]+)$/);if(!m)return;history.replaceState(history.state,'',location.pathname+location.search+'#projets');$('#projets')?.scrollIntoView({behavior:'instant'});window.POSTES?.montre(m[1])};
+  const parAdresse=()=>{const m=(document.body.hasAttribute('data-desert')&&location.hash==='#terminal'?'#projet/terminal':location.hash).match(/^#projet\/([\w-]+)$/);if(!m)return;history.replaceState(history.state,'',location.pathname+location.search+'#projets');$('#projets')?.scrollIntoView({behavior:'instant'});window.POSTES?.montre(m[1])};
   addEventListener('hashchange',parAdresse);if(document.readyState==='complete')parAdresse();else addEventListener('load',parAdresse);
 }
 
