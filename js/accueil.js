@@ -15,28 +15,77 @@
 
   /* ---------- menu plein écran ---------- */
   const menu = $('#menu'), btn = $('#menuB'), rest = [$('#main'), $('.foot'), $('.skip-link')].filter(Boolean), links = $$('#links a'); let open = false, back = true;
+  const liste = $('#links');
   const menuLabel = () => btn.setAttribute('aria-label', t(open ? 'nav.close' : 'nav.menu'));
   const setMenu = on => {
     if (on === open) return; open = on;
     root.classList.toggle('mx-on', on); body.classList.toggle('menu-open', on);   /* mobile.js suit « menu-open » : le geste retour ferme le menu */
     menu.inert = !on; rest.forEach(e => { e.inert = on; }); btn.setAttribute('aria-expanded', on); menuLabel();
-    if (on && vivant) requestAnimationFrame(() => viser(null)); else if (vivant && window.DESERT && DESERT.voyage) DESERT.voyage();
+    if (on) fil.ouvre(); else { fil.ferme(); window.DESERT?.voyage?.(); }
     if (on) { back = true; (links.find(a => a.classList.contains('on')) || links[0]).focus({ preventScroll: true }); } else if (back) btn.focus({ preventScroll: true });
   };
   A.setMenu = setMenu; A.onLang(menuLabel);
-  /* accueil : chaque mot est coupé en trois lames ; le fil de lumière suit le mot visé, et le décor derrière le menu part voir sa scène */
-  const liste = $('#links'), vivant = body.hasAttribute('data-desert'); let vise = 0;
-  const viser = a => { if (!vivant) return; const q = a || links.find(x => x.classList.contains('on')) || links[0]; liste.style.setProperty('--yl', q.offsetTop + q.offsetHeight / 2 + 'px'); links.forEach(x => x.classList.toggle('vise', x === q)); clearTimeout(vise); vise = setTimeout(() => window.DESERT && DESERT.apercu && open && DESERT.apercu(a ? a.dataset.at : null), a ? 130 : 0); };
-  if (vivant) {
-    A.onLang(() => links.forEach(a => { const s = a.querySelector('.tx'); s.dataset.t = s.textContent; }));
-    links.forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') viser(a); }); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) viser(a); }); });
-    liste.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') viser(null); });
-  }
+  /* Le fil : les cinq mots y sont posés. La souris ou le doigt glisse dessus, la perle suit, le mot visé grandit, le fil ploie sous lui,
+     et la caméra traverse le site au même endroit. x va de 0 (accueil) à 4 (contact). */
+  const fil = (() => {
+    const nav = $('.mx-n'), svg = $('.mx-f'), [pale, vif] = svg.querySelectorAll('path'), perle = svg.lastElementChild, points = svg.querySelector('g'), N = links.length, debout = matchMedia('(max-width:560px),(max-width:700px) and (orientation:portrait)');
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lisse = v => (v = clamp(v, 0, 1)) * v * (3 - 2 * v), ici = () => Math.max(0, links.findIndex(a => a.classList.contains('on')));
+    points.innerHTML = '<circle/>'.repeat(N); const P = [...points.children];
+    let c = [], long = 0, base = 0, x = 0, v = 0, but = 0, creux = 0, vc = 0, raf = 0, av = 0, decor = null;
+    const mesure = () => {
+      const r = svg.getBoundingClientRect(), D = debout.matches, b = links.map(a => a.getBoundingClientRect()), fm = parseFloat(getComputedStyle(links[0]).fontSize);
+      c = b.map(q => D ? q.top + q.height / 2 - r.top : q.left + q.width / 2 - r.left); long = D ? r.height : r.width; base = D ? nav.getBoundingClientRect().left - r.left + 12 : r.height - (innerHeight <= 520 ? 26 : 34);
+      /* le mot visé grandit, mais ne touche jamais ses voisins */
+      const k0 = clamp((D ? 23 : 21) / fm, .3, .62), L = links.map(a => a.firstElementChild.offsetWidth), k1 = D ? Math.min(1, (b[0].width - 40) / Math.max(...L)) : Math.min(1, ...L.flatMap((w, i) => [L[i - 1], L[i + 1]].filter(Boolean).map(o => (2 * (c[1] - c[0] - 12) - o * k0) / w)));
+      liste.style.setProperty('--k0', k0.toFixed(3)); liste.style.setProperty('--k1', Math.max(k0, k1).toFixed(3));
+    };
+    const le = s => { const k = clamp(Math.floor(s), 0, N - 2), f = s - k; return c[k] + (c[k + 1] - c[k]) * f; };   /* de 0–4 à des pixels ; déborde aux deux bouts */
+    const dessine = t => {
+      const D = debout.matches, px = le(x), pas = (c[1] - c[0]), L = pas * .44, B = D ? -11 : 15, tr = clamp(v * (D ? 3.2 : 5), -13, 13);
+      const plis = q => { const d = q - px, e = Math.exp(-d * d / L / L); return base + e * (B * creux) + tr * Math.sin(d / (L * .34)) * Math.exp(-Math.abs(d) / (L * 1.5)) + (motion() ? Math.sin(q / 90 + t * 1.1) * 1.4 : 0); };
+      const pt = q => D ? plis(q).toFixed(1) + ' ' + q.toFixed(1) : q.toFixed(1) + ' ' + plis(q).toFixed(1), trait = (a, b) => { let s = 'M' + pt(a); for (let q = a + 9; q < b; q += 9) s += 'L' + pt(q); return s + 'L' + pt(b); };
+      const a = D ? c[0] - 22 : 0, z = D ? c[N - 1] + 22 : long, m = clamp(px, a, z);
+      pale.setAttribute('d', trait(a, z)); vif.setAttribute('d', trait(a, m)); const q = pt(m).split(' '); perle.setAttribute('cx', q[0]); perle.setAttribute('cy', q[1]);
+      const on = ici(); P.forEach((e, i) => { const w = pt(c[i]).split(' '); e.setAttribute('cx', w[0]); e.setAttribute('cy', w[1]); e.setAttribute('r', i === on ? 6.5 : 3); e.classList.toggle('la', i === on); });
+      links.forEach((e, i) => e.style.setProperty('--p', lisse(1 - Math.abs(x - i) / .82).toFixed(3)));
+    };
+    const tour = now => {
+      raf = 0; if (!open) return; const dt = clamp((now - av) / 1000, .001, .04); av = now;
+      if (!motion()) { x = Math.round(but); v = 0; creux = 1; dessine(0); return; }
+      v += ((but - x) * 150 - v * 21) * dt; x += v * dt;   /* la perle : un ressort vif */
+      const cb = lisse(1 - Math.abs(x - Math.round(x)) * 2.4); vc += ((cb - creux) * 260 - vc * 11) * dt; creux += vc * dt;   /* le creux : une corde qui rebondit */
+      dessine(now / 1000); raf = requestAnimationFrame(tour);
+    };
+    const va = () => { if (!raf) { av = performance.now(); raf = requestAnimationFrame(tour); } };
+    const vise = s => { but = clamp(s, 0, N - 1); if (but !== decor) { decor = but; window.DESERT?.apercu?.(but); } links.forEach((a, i) => a.classList.toggle('vise', i === Math.round(but))); va(); };
+    /* autour d'un mot, la caméra se pose ; entre deux, elle voyage */
+    const sous = e => { const r = svg.getBoundingClientRect(), q = debout.matches ? e.clientY - r.top : e.clientX - r.left; let k = 0; while (k < N - 2 && q > c[k + 1]) k++; const f = (q - c[k]) / (c[k + 1] - c[k]); return k + lisse((f - .3) / .4); };
+    let permis = false; const choisit = i => { permis = true; links[i].click(); permis = false; };
+    let doigt = null;
+    nav.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') { menu.classList.add('souris'); return vise(sous(e)); }
+      if (!doigt || doigt.id !== e.pointerId) return; if (!doigt.glisse && Math.hypot(e.clientX - doigt.x, e.clientY - doigt.y) > 15) doigt.glisse = true; if (doigt.glisse) vise(sous(e));
+    });
+    nav.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { doigt = e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY, glisse: false } : null; vise(Math.round(sous(e))); } });
+    /* le doigt se lève sur le fil : on y va. Plus loin : rien, on regarde seulement */
+    nav.addEventListener('pointerup', e => { const d = doigt; if (!d?.glisse || d.id !== e.pointerId) return; const r = nav.getBoundingClientRect(); vise(Math.round(but)); if (e.clientX > r.left - 24 && e.clientX < r.right + 24 && e.clientY > r.top - 30 && e.clientY < r.bottom + 30) choisit(Math.round(but)); });
+    nav.addEventListener('pointercancel', () => { doigt = null; vise(Math.round(but)); });
+    nav.addEventListener('click', e => { if (doigt?.glisse && !permis) { e.preventDefault(); e.stopPropagation(); doigt = null; } }, true);
+    nav.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') vise(Math.round(but)); });
+    nav.addEventListener('dragstart', e => e.preventDefault()); nav.addEventListener('contextmenu', e => { if (doigt) e.preventDefault(); });
+    links.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focus-visible')) vise(i); }));
+    /* toucher le décor : on entre dans la scène qu'on regarde */
+    menu.addEventListener('click', e => { if (e.target === menu || e.target === nav || e.target === liste) choisit(Math.round(but)); });
+    addEventListener('resize', () => { if (open) { mesure(); va(); } }); A.onLang(() => { if (open) { mesure(); va(); } }); addEventListener('themechange', () => open && va());
+    return { ouvre() { doigt = null; mesure(); x = -.7; v = 0; creux = 0; vc = 0; decor = null; vise(ici()); }, ferme() { doigt = null; } };
+  })();
   btn.addEventListener('click', () => setMenu(!open));
   addEventListener('keydown', e => {
+    menu.classList.remove('souris');   /* le cadre du clavier ne se montre qu'au clavier */
     if (!open || document.querySelector('dialog[open]')) return;
     if (e.key === 'Escape') { e.preventDefault(); setMenu(false); return; }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const i = links.indexOf(document.activeElement); if (i >= 0) { e.preventDefault(); links[(i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus(); } return; }
+    const pas = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (pas) { const i = links.indexOf(document.activeElement); if (i >= 0) { e.preventDefault(); links[(i + pas + links.length) % links.length].focus(); } return; }
     if (e.key !== 'Tab') return;
     /* le clavier reste dans le menu, bouton de fermeture compris */
     const f = [tb, btn, ...menu.querySelectorAll('a[href],button')], i = f.indexOf(document.activeElement); if (i < 0) return;
@@ -60,7 +109,7 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.closest('dialog')) return;
     const id = a.getAttribute('href').slice(1); if (!document.getElementById(id)) return; e.preventDefault();
-    if (open) { back = false; setMenu(false); if (vivant && window.DESERT && !root.classList.contains('nogl')) goTo(id, true, true); else setTimeout(() => goTo(id), 140); } else goTo(id);   /* le menu commence à s'effacer, puis la page part */
+    if (open) { back = false; setMenu(false); if (window.DESERT && !root.classList.contains('nogl')) goTo(id, true, true); else setTimeout(() => goTo(id), 140); } else goTo(id);   /* le menu commence à s'effacer, puis la page part */
   });
 
   /* arrivée par une adresse avec ancre : la page finit de se composer après le premier placement, on se recale tant que le visiteur n'a rien touché */

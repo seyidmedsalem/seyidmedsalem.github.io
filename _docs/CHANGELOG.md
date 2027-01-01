@@ -1,5 +1,18 @@
 # Historique des versions
 
+## 9.5 — 1er janvier 2027
+
+- Menu, « Le fil qui voyage » : les cinq mots descendent en bas, posés sur le fil bleu, et le décor reste entier au-dessus, au lieu d'être caché derrière de grands mots. Glisser la souris ou le doigt le long du fil fait traverser tout le site à la caméra, en direct ; le mot visé grandit et le fil ploie sous lui. Cliquer le décor entre dans la scène qu'on regarde. Lever le doigt sur un mot y va ; le lever ailleurs ne fait que regarder.
+- Le Mac et l'iPhone restent allumés derrière le menu. Le décor recule un peu pour laisser la place aux mots.
+- Commandes de terminal à côté des mots retirées ; la ligne sombre qui coupait les lettres dans Safari a disparu (les mots ne sont plus découpés en trois bandes).
+- Clavier : flèches dans les quatre sens, Entrée, Échap. Mouvement réduit : rien ne voyage, rien n'ondule. Sans 3D : les mots au milieu d'un fond uni.
+- Mac et iPhone, « D'un écran à l'autre » : à chaque projet, l'application quitte la fenêtre du Mac, traverse l'air et se pose dans l'iPhone, qui s'était endormi et s'allume. La première arrive environ deux secondes après l'ouverture du Mac, qui démarre maintenant pendant qu'il s'ouvre.
+- Mac et iPhone, « La lumière des écrans » : chaque application éclaire le clavier et le sable de sa couleur, l'iPhone allumé aussi ; la nuit est plus noire autour d'eux.
+- Le Mac est noir la nuit comme le jour, ouvert, fermé et de dos.
+- Une vraie lune dans toutes les scènes, à la place de la tache de lumière ; elle suit le voyage sans sauter.
+- Barre des menus du Mac : le menu que l'encoche coupait (« Aide ») passe de l'autre côté, comme sur un vrai Mac.
+- Le Mac ouvert pendant son démarrage est prêt tout de suite. Au repos, plus aucun flou à recalculer dans son écran.
+
 ## 9.4 — 1er janvier 2027
 
 - Compétences, « La tour s'ouvre » : le minaret de Chinguetti se sépare en cinq étages, un par domaine, la lumière passe entre les pierres. À chaque palier, l'étage sort de la tour et se pose devant le visiteur, ses technologies gravées dans la pierre, en français ou en anglais. On le tourne à la souris ou au doigt, on touche un étage pour l'appeler. Une pierre qu'on n'affiche plus retourne dans la tour ; après la dernière, la tour se referme et la ville reste allumée.

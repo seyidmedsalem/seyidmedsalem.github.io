@@ -151,24 +151,8 @@ html.arrive:not(.nogl) .dz-a .dz-t>*{-webkit-mask-position:100% 0;mask-position:
 
 @keyframes verre{0%{opacity:0;scale:1.25 .06;filter:brightness(5) blur(5px)}35%{opacity:1;filter:brightness(3.4) blur(2px)}100%{scale:1;filter:none}}
 
-/* 9.0 : le menu. Le décor reste vivant derrière : viser un mot envoie la caméra voir sa scène. Chaque mot est fait de trois lames, comme le nom à l'arrivée. */
-.mx{background:linear-gradient(90deg,rgb(var(--ombre)/.90),rgb(var(--ombre)/.70) 40%,rgb(var(--ombre)/.18) 78%,rgb(var(--ombre)/.06)),linear-gradient(transparent 62%,rgb(var(--ombre)/.86))}.nogl .mx{background:var(--bg)}
-body[data-desert] #main{transition:opacity .3s}.mx-on body[data-desert] #main{opacity:0}
-.mx-l{--fm:min(8.200svh,8.600vw,98px);position:relative;padding-inline-start:clamp(26px,3vw,48px)}
-.mx-l::before{content:"";position:absolute;left:3px;top:.4em;bottom:.4em;width:2px;border-radius:2px;background:linear-gradient(transparent,rgb(76 155 255/.75) 12%,rgb(76 155 255/.75) 88%,transparent);scale:1 0;transform-origin:top;transition:scale .5s}.mx-on .mx-l::before{scale:1;transition:scale 1.1s cubic-bezier(.2,.7,.2,1) .1s}
-.mx-l::after{content:"";position:absolute;left:4px;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:#eaf4ff;box-shadow:0 0 0 5px rgb(76 155 255/.25),0 0 26px 6px #3c8cff;transform:translateY(var(--yl,40px));transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
-.mx-l a{align-items:baseline;gap:clamp(14px,2vw,34px)}.mx-l a::before{display:none}
-.mx-l .tx{overflow:visible;padding:.02em .06em .12em 0;white-space:nowrap}.mx-l .tx::before,.mx-l .tx::after{position:absolute;inset:0;padding:inherit;content:attr(data-t)}@supports (content:"a"/""){.mx-l .tx::before,.mx-l .tx::after{content:attr(data-t)/""}}
-.mx-l .tx{flex:none}.mx-l .tx::before{clip-path:inset(-.2em -.2em .725em -.2em)}.mx-l .tx>span{clip-path:inset(.455em -.2em .315em -.2em)}.mx-l .tx::after{clip-path:inset(.765em -.2em -.3em -.2em)}
-.mx-l .tx::before,.mx-l .tx::after,.mx-l .tx>span{opacity:0;transition:transform .26s ease-in,opacity .2s}.mx-l .tx::before{transform:translateX(-.9em)}.mx-l .tx>span{transform:translateX(1.3em)}.mx-l .tx::after{transform:translateX(-1.8em)}
-.mx-on .mx-l .tx::before,.mx-on .mx-l .tx::after,.mx-on .mx-l .tx>span{opacity:1;transform:none;transition:transform .8s cubic-bezier(.17,.89,.26,1.12) calc(40ms + var(--i)*45ms),opacity .3s calc(40ms + var(--i)*45ms)}
-.mx-l em{align-self:center;color:rgb(140 196 255);font:500 clamp(14px,1.2vw,18px)/1.2 var(--mono);letter-spacing:0;white-space:nowrap;opacity:0;clip-path:inset(-4px 100% -4px 0);transition:clip-path .16s,opacity .16s}.mx-l em::before{content:"$ ";color:rgb(var(--r-ink)/.72)}[data-theme=lunar] .mx-l em{color:#1450d8}
-.mx-on .mx-l a.vise em{opacity:1;clip-path:inset(-4px 0 -4px 0);transition:clip-path .42s steps(12) .12s,opacity .01s .12s}
-.mx-l a.vise .tx{text-shadow:0 0 .5em rgb(76 155 255/.5)}[data-theme=lunar] .mx-l a.vise .tx{color:#1450d8;text-shadow:none}
-@media(hover:hover){.mx-l:hover a:not(:hover){opacity:.6}.mx-l a:hover .tx{translate:none}
-@media(prefers-reduced-motion:no-preference){.mx-l a.vise:hover .tx::before{animation:lame .5s cubic-bezier(.2,.8,.25,1) both;--d:.13em}.mx-l a.vise:hover .tx>span{animation:lame .5s cubic-bezier(.2,.8,.25,1) both;--d:-.10em}.mx-l a.vise:hover .tx::after{animation:lame .5s cubic-bezier(.2,.8,.25,1) both;--d:.07em}}}@keyframes lame{30%{transform:translateX(var(--d))}100%{transform:none}}.calm .mx-l .tx *,.calm .mx-l .tx::before,.calm .mx-l .tx::after{animation:none!important}
-@media(max-width:860px){.mx{background:linear-gradient(rgb(var(--ombre)/.72),rgb(var(--ombre)/.55) 40%,rgb(var(--ombre)/.90) 84%)}.mx-l{--fm:min(6.900svh,10.300vw,58px)}.mx-l a{gap:12px}.mx-l em::before{display:none}.mx-l em{font-size:12.5px;opacity:0;clip-path:none}.mx-on .mx-l em{opacity:1;transition:opacity .5s calc(.35s + var(--i)*50ms)}.mx-on .mx-l a.vise em{clip-path:none;transition:opacity .5s .35s}}
-@media(max-height:520px) and (min-width:560px){.mx-l::before,.mx-l::after,.mx-l em{display:none}.mx-l{--fm:min(9.600svh,40px)}}
+/* le menu ouvert : les textes des scènes s'effacent, le Mac et l'iPhone restent allumés (le reste du menu : css/accueil.css) */
+body[data-desert] #main .dz-c{transition:opacity .3s}.mx-on body[data-desert] #main .dz-c{opacity:0!important}
 /* 9.0 : les étages du Full-Stack. Les noms suivent les objets ; js/desert.js les place. */
 
 /* La photo : dessinée en lames de verre par js/desert.js ; l'image elle-même n'apparaît que si la 3D est absente. */
@@ -216,12 +200,6 @@ img.po-ic{object-fit:cover;background:none}.po-i button:nth-child(even) img.po-i
 @media(max-width:1000px) and (max-height:480px){html:not(.nogl) #main .dz:is([data-k=savoir],[data-k=rabat]){--h:clamp(23px,6.600vh,28px)}}
 @media(max-width:860px) and (max-height:360px){html:not(.nogl) #main .dz:not([data-k=route]) .nt{display:none}}
 
-/* Les huit entrées gardent le même fil, même avec les liens sur deux lignes. */
-.mx{grid-template-rows:minmax(min-content,1fr) auto}
-.mx-l{--fm:min(7.35svh,8.6vw,92px)}
-@media(max-width:860px){.mx-l{--fm:min(6svh,10vw,56px)}}
-@media(max-height:520px) and (min-width:560px){.mx-l{--fm:min(8svh,5.2vw,40px)}}
-@media(max-width:360px){.mx-l em{display:none}}
 
 /* Exam AI : dimensions relatives à la largeur de l'écran simulé, Mac et iPhone. */
 .apj-exam-ai .apj-ecran{container-type:inline-size}
@@ -453,3 +431,6 @@ html:not(.nogl) #main #competences.pas .dz-c::before{display:none}}
 .sur-pierre #parcours .dz-c{cursor:grab}
 @media(prefers-reduced-motion:reduce){.rt-c>span{transition:none}}
 @media(max-width:860px),(max-aspect-ratio:82/100){#parcours.pas .rt details ul{max-height:min(31vh,260px)}}
+/* l'application qui vole du Mac à l'iPhone : deux images l'une sur l'autre, la page du Mac s'efface en route */
+.vole{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}.vole img{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;object-fit:cover;object-position:50% 0}.vole img:first-child{object-fit:fill;border-radius:var(--rx)/var(--ry);box-shadow:0 0 0 1px rgb(var(--lu)/.5),0 0 54px 2px rgb(var(--lu)/.34)}
+.po-veille>*{transition:opacity .28s}.po-veille.dort{background:#020203}.po-veille.dort>*{opacity:0}.po-veille.dort::after{opacity:0}

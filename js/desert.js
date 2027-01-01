@@ -99,11 +99,11 @@
     if(bu.z>0.&&z> -30.){vec2 o=vec2(e,0.);h+=butte(p);k4+=vec4(butte(p+o),butte(p-o),butte(p+o.yx),butte(p-o.yx));}
     return h+vec3(0.,k4.x-k4.y,k4.z-k4.w)*.5;}`;
   const LUM = [-.60, .27, -.75];   /* la lune : basse, devant, du côté de l'océan */
-  const COM = `precision highp float;uniform float T,J,city;uniform vec3 C;
+  const COM = `precision highp float;uniform float T,J,city;uniform vec3 C;uniform vec4 Lc;
   const vec3 L=vec3(${LUM.map(v => (v / Math.hypot(...LUM)).toFixed(4)).join()});
   float ha(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*43.7);}
-  vec3 ciel(vec3 d){float y=max(d.y,0.),m=max(dot(normalize(vec3(d.x,d.y*1.6,d.z)),L),0.);
-    vec3 n=mix(vec3(.030,.066,.175),vec3(.003,.005,.013),pow(y,.42))+vec3(.10,.19,.46)*pow(m,5.)*.55+(vec3(.62,.76,1.)*pow(m,60.)*.34+vec3(.9,.95,1.)*pow(m,420.)*.45)*(1.-.9*smoothstep(-592.,-612.,C.z)*(1.-smoothstep(-700.,-740.,C.z)));
+  vec3 ciel(vec3 d){float y=max(d.y,0.),m=max(dot(d,Lc.xyz),0.);
+    vec3 n=mix(vec3(.030,.066,.175),vec3(.003,.005,.013),pow(y,.42))+Lc.w*(vec3(.10,.19,.46)*pow(m,5.)*.50+vec3(.34,.50,.95)*(pow(m,60.)*.13+pow(m,520.)*.16));
     vec3 j=mix(vec3(.93,.955,1.),vec3(.66,.78,.98),pow(y,.6))+vec3(.10)*pow(m,10.);float angle=atan(d.x,-d.z),star=ha(floor(vec2(angle,y)*480.));
     float night=1.-smoothstep(17.,65.,abs(C.z+660.));
     n+=vec3(.65,.8,1.)*smoothstep(.9983,1.,star)*smoothstep(.01,.2,y)*(.35+.65*night);
@@ -119,8 +119,8 @@
       n+=bay*vec3(.24,.47,1.)*(.33*exp(-moon*11.)+.26*exp(-moon*47.));
     }
     return mix(n,j,J);}
-  vec3 brume(vec3 d){float m=max(dot(normalize(d),L),0.),y=0.;
-    vec3 n=vec3(.030,.066,.175)+vec3(.10,.19,.46)*pow(m,5.)*.55+vec3(.62,.76,1.)*pow(m,60.)*.34;
+  vec3 brume(vec3 d){float m=max(dot(normalize(d),Lc.xyz),0.),y=0.;
+    vec3 n=vec3(.030,.066,.175)+Lc.w*(vec3(.10,.19,.46)*pow(m,5.)*.50+vec3(.34,.50,.95)*pow(m,60.)*.13);
     float night=1.-smoothstep(17.,65.,abs(C.z+660.)),bay=smoothstep(763.,809.,-C.z);
     if(night+bay>.001){float angle=atan(d.x,-d.z);
       float arc=y-.16-.11*sin(4.*angle+.26*T)-.04*sin(9.*angle-.16*T);
@@ -136,7 +136,7 @@
   const NAPPE = `uniform sampler2D sa;uniform vec4 sr;uniform float carre;
   vec3 remue(vec2 p){vec2 q=(p-sr.xy)*sr.zw;if(sr.z<=0.||q.x<=0.||q.y<=0.||q.x>=1.||q.y>=1.)return vec3(0.);vec3 t=texture2D(sa,q).rgb*255.;return vec3((t.r-130.)/180.,(t.g-128.)/62.,(t.b-128.)/62.);}`;
   const SV = `${COM}${REL}${NAPPE}attribute vec2 g;uniform mat4 VP;uniform float Y,Ev;varying vec3 w;varying float om0;void main(){float az=Y+g.x*Ev;vec2 p=carre>.5?g:C.xz+vec2(sin(az),-cos(az))*g.y;float h=sol(p);if(carre>.5)h+=remue(p).x;w=vec3(p.x,max(h,0.),p.y);float o=1.,t=.9;for(int i=0;i<9;i++){vec3 q=vec3(p.x,h+.25,p.y)+L*t;o=min(o,1.+(q.y-sol(q.xz))*3.2/t);t*=1.55;}om0=smoothstep(.0,1.,o);gl_Position=VP*vec4(w,1.);}`;
-  const SF = `${COM}${REL}${REL3}${NAPPE}varying vec3 w;varying float om0;uniform sampler2D water,tx,noiseMap;uniform float start;uniform vec4 pointe;uniform vec3 screen;uniform vec4 N;uniform float NK,F,P;uniform vec3 O;uniform vec4 lu[4];uniform vec3 qc[3],qu[3],qv[3];uniform vec2 qe[3],qn;uniform vec3 ecl,imp;uniform float couche;
+  const SF = `${COM}${REL}${REL3}${NAPPE}varying vec3 w;varying float om0;uniform sampler2D water,tx,noiseMap;uniform float start;uniform vec4 pointe;uniform vec3 screen;uniform vec4 N;uniform float NK,F,P;uniform vec3 O;uniform vec4 lu[4];uniform vec3 qc[3],qu[3],qv[3];uniform vec2 qe[3],qn;uniform vec3 ecl,lte,volc,imp;uniform vec3 vol;uniform float couche;
   /* ce qui creuse le sable, vu de dessus : en rouge la profondeur, en bleu l'ombre des lettres debout */
   float plein;uniform vec2 nq;
   float txt(vec2 p){
@@ -177,8 +177,8 @@
   void main(){vec2 p=w.xz;if(carre<.5&&sr.z>0.){vec2 q=(p-sr.xy)*sr.zw;if(q.x>.016&&q.y>.016&&q.x<.984&&q.y<.984)discard;}vec3 mo=remue(p);float bouge=smoothstep(.012,.07,abs(mo.x)+length(mo.yz)*.06);vec3 E=C-w;float d=length(E);E/=d;float e=mix(.035,.6,clamp(d/160.,0.,1.));vec3 rel=sol3(p,e);float hc=rel.x;vec3 c,S=brume(vec3(-E.x,0.,-E.z));
     if(hc<.02){ /* l'océan */
       float n1=sin(p.x*.9+T*.9+sin(p.y*.35)*2.)*.5+sin(p.y*1.3-T*1.2+p.x*.4)*.5,n2=sin(p.x*3.1-T*1.7+p.y*1.9)*.5+sin(p.y*4.3+T*2.1)*.5,f=1./(1.+d*.012);
-      vec3 N3=normalize(vec3(n1*.09+n2*.07*f,1.,n1*.06-n2*.06*f)),R=reflect(-E,N3),baie=vec3(smoothstep(-800.,-808.,p.y));float sp=pow(max(dot(R,L),0.),90.)*(1.-baie.x),fr=.04+.96*pow(1.-max(dot(E,N3),0.),5.);
-      c=mix(mix(vec3(.004,.010,.030),vec3(.10,.30,.78),J),ciel(R),fr*.85)+mix(vec3(.75,.86,1.),vec3(1.),J)*(sp*1.7+(1.-baie.x)*pow(max(dot(R,L),0.),14.)*smoothstep(.45,1.,sin(p.x*3.7+sin(p.y*2.3+T)*2.)*sin(p.y*4.9-T*1.3+sin(p.x*1.7)*2.))*.55*f);
+      vec3 N3=normalize(vec3(n1*.09+n2*.07*f,1.,n1*.06-n2*.06*f)),R=reflect(-E,N3),baie=vec3(smoothstep(-800.,-808.,p.y));float sp=pow(max(dot(R,Lc.xyz),0.),90.)*(1.-baie.x),fr=.04+.96*pow(1.-max(dot(E,N3),0.),5.);
+      c=mix(mix(vec3(.004,.010,.030),vec3(.10,.30,.78),J),ciel(R),fr*.85)+mix(vec3(.75,.86,1.),vec3(1.),J)*(sp*1.7+(1.-baie.x)*pow(max(dot(R,Lc.xyz),0.),14.)*smoothstep(.45,1.,sin(p.x*3.7+sin(p.y*2.3+T)*2.)*sin(p.y*4.9-T*1.3+sin(p.x*1.7)*2.))*.55*f);
       if(screen.z>.5){
         vec2 uv=gl_FragCoord.xy/screen.xy;
         vec2 waves=texture2D(noiseMap,p*vec2(.034,.16)+vec2(.007,-.021)*T).rb-.5;
@@ -218,9 +218,11 @@
         vec3 k=g-qc[0],m=cross(qv[0],qu[0]);vec2 q=abs(vec2(dot(k,qu[0]),dot(k,qv[0])))-qe[0]+.42;float d=max(length(max(q,0.))-.42,0.),v=max(-dot(k,m),0.);pres=qn.x*(.78*exp(-d*5.5/(1.+3.*v))+.22*exp(-d*.7))/(1.+1.3*v);if(couche>0.){k=g-qc[2];m=cross(qv[2],qu[2]);q=abs(vec2(dot(k,qu[2]),dot(k,qv[2])))-qe[2]+.42;d=max(length(max(q,0.))-.42,0.);v=max(dot(k,m)-.415,0.);pres=max(pres,qn.x*couche*(.80*exp(-d*4.5/(1.+2.5*v))+.20*exp(-d*.8))/(1.+1.2*v));}}   /* l'iPhone couché touche le sable */
       if(NK>.01){vec2 q=(p-N.xy)/N.zw+.5;if(abs(q.x-.5)<.499&&abs(q.y-.5)<.499)om*=1.-.88*NK*nq.y*texture2D(tx,q).b;}
       float rim=pow(1.-max(dot(n,E),0.),3.);
-      float lu2=pow(df,1.12)*om;vec3 nuit=vec3(.0075,.0125,.031)*(.55+1.1*n.y)+mix(vec3(.74,.90,1.35),vec3(1.30,1.36,1.46),lu2)*lu2*1.02+vec3(.05,.10,.26)*rim*.6;nuit=nuit/(1.+nuit*.32);
+      float lu2=pow(df,1.12)*om;vec3 nuit=vec3(.0075,.0125,.031)*(.55+1.1*n.y)+mix(vec3(.74,.90,1.35),vec3(1.30,1.36,1.46),lu2)*lu2*1.02+vec3(.05,.10,.26)*rim*.6;nuit=nuit/(1.+nuit*.32)*(1.-.40*qn.x);
       vec3 clair=mix(vec3(.60,.665,.80),vec3(.985,.988,1.),clamp(pow(df,.62)*1.25,0.,1.)*mix(.35,1.,om));c=mix(nuit,clair,J);c*=1.-pres*mix(.86,.62,J);c*=1.-.30*clamp(-mo.x*5.,0.,1.);
       if(ecl.z>0.){vec3 k=qc[1]-vec3(p.x,w.y,p.y);float q=dot(k,k);k/=sqrt(q);c+=ecl*max(-dot(k,cross(qu[1],qv[1])),0.)*(.22+.78*max(dot(n,k),0.))*95./(q+26.)*(.62+.76*g2*g)*(1.-.8*pres)*mix(1.,.16,J);}   /* l'écran éclaire le sable devant lui */
+      if(volc.z>0.){vec3 k=vol-vec3(p.x,w.y,p.y);float q=dot(k,k);c+=volc*(.30+.70*max(dot(n,k)/sqrt(q),0.))*9./(q+5.)*(.55+.9*g2*g)*(1.-.6*pres)*mix(1.,.16,J);}   /* l'application qui vole éclaire le sable sous elle */
+      if(lte.z>0.){vec3 k=qc[2]-vec3(p.x,w.y,p.y),m=cross(qu[2],qv[2]);float d=length(vec3(max(abs(dot(k,qu[2]))-qe[2].x,0.),max(abs(dot(k,qv[2]))-qe[2].y,0.),dot(k,m)));c+=lte*(.34+.95*max(-dot(k/max(length(k),.01),m),0.))*exp(-d*.40)*(.60+.80*g2*g)*(1.-.45*pres)*mix(1.,.14,J);}   /* l'iPhone allumé aussi, tout autour de lui */
       c*=1.+near*(grain.g*.21+fleck.b*.12+cloud.g*.14);
       float et=step(.9972,ha(floor(p*34.)))*(1.-smoothstep(4.,30.,d));c+=et*df*om*mix(vec3(.8,.9,1.2),vec3(.2),J)*(.5+.5*sin(T*2.+g*40.));
       if(lu[0].w>0.)for(int i=0;i<4;i++){vec4 l=lu[i];if(l.w<=0.)break;vec2 v=l.xy-p;float r2=dot(v,v);c+=vec3(.42,.55,1.)*l.w*(.55+.45*g2)/(1.+r2/(l.z*l.z)*3.2)*max(n.y,0.)*mix(1.,.10,J);}
@@ -356,7 +358,7 @@
           float d=bo(a-vec2(0.,7.20),vec2(2.84,1.785),.16);                                 /* le pavé tactile */
           al*=mix(1.035,1.,smoothstep(-e,e,d));af*=1.-min(.42,.008/pz)*(1.-smoothstep(.002,.002+pz*1.2,abs(d)));em+=vec3(.05,.055,.065)*pl(abs(d-.018)-.006,pz)*min(1.,.012/pz)*mix(1.,.4,J);
           float n=bo(a-vec2(0.,9.16),vec2(1.04,.075),.06);af*=1.-.50*(1.-smoothstep(-.05,.02,n));  /* l'encoche où l'on pose le doigt */
-          al*=mix(vec3(.62),vec3(1.95,1.93,1.88)*mix(1.,.74,J),pow(clamp(a.y/9.15,0.,1.),1.05));                                    /* le métal s'éclaircit de la charnière vers les mains */
+          al*=mix(vec3(mix(.40,.62,J)),mix(vec3(.66,.67,.70),vec3(1.44,1.43,1.39),J),pow(clamp(a.y/9.15,0.,1.),1.05));                                    /* le métal s'éclaircit de la charnière vers les mains */
           float cu=bo(a-vec2(0.,3.056),vec2(5.29,2.19),.125),ha=1.-smoothstep(.86,1.05,a.y);af*=1.-(.42-.42*ha)*pl(abs(cu-.012)-.010,pz);em+=vec3(.075,.085,.10)*ha*pl(abs(cu-.018)-.014,pz)*mix(1.,.5,J);}
         else if(t<1.5){float n=bo(vec2(l.x,l.y),vec2(1.04,.105),.10);if(lo.z>.4)af*=1.-(.30+.38*smoothstep(-.10,0.,l.y))*(1.-smoothstep(-.05,.02,n));af*=mix(.55,1.,smoothstep(-.50,-.12,l.y));}
         float a=V3.z,q=length(l.xz-V3.xy)-a*8.5,on=exp(-q*q*.9)*exp(-a*1.5)*step(0.,a);
@@ -376,7 +378,7 @@
         if(t<1.5&&lo.z>-.3){float v=smoothstep(-e,e,bo(l.xy-vec2(0.,4.47),vec2(6.415,4.46),.37));al*=v;me=v;ru=mix(.35,ru,v);}
         float dos=1.-smoothstep(-.80,-.15,lo.z);if(dos>0.){vec2 u=vec2(-l.x,4.70-l.y)/2.105+.5;float po=smoothstep(.36,.64,texture2D(tx,vec2(clamp(u.x,.01,.99)*.09668,.80664+clamp(u.y,.01,.99)*.19336)).r);
           float hh=clamp(l.y/9.02,0.,1.);al=mix(al,vec3(.012),po);me*=1.-po;ru=mix(.42,.10,po);                     /* le dos, d'après la photo : clair en haut, sombre en bas, pomme noire et brillante */
-          em=mix(mix(vec3(.108,.134,.166),vec3(.325,.345,.392),hh*(.55+.45*hh))*mix(.80,.42,J),vec3(mix(.022,.150,smoothstep(3.72,5.20,l.y))),po)*dos;}}
+          em=mix(mix(vec3(.108,.134,.166),vec3(.325,.345,.392),hh*(.55+.45*hh))*mix(.26,.42,J),mix(vec3(.90,.96,1.10)*mix(.012,.070,smoothstep(3.72,5.20,l.y)),vec3(mix(.022,.150,smoothstep(3.72,5.20,l.y))),J),po)*dos;}}
       else{                                                                            /* ---- l'iPhone 18 Pro Max noir, en millimètres, mesuré sur les photos de Seyid. s : vu de dos, depuis l'axe et le haut ; z : depuis la vitre ---- */
         const float U=21.081;vec2 s=vec2(-l.x,7.751-l.y)*U;float z=(-.004-l.z)*U,p=e*U/max(nv,.22),h=clamp(s.y/163.4,0.,1.);
         vec2 O1=s-vec2(-24.7,14.3),O2=s-vec2(-24.7,33.7),O3=s-vec2(-6.6,24.2);
@@ -425,6 +427,7 @@ float lw=max(.13,p*.60),x1=(ra-8.02)/lw,x2=(ra-7.50)/lw,co=min(1.,.15/lw+.22),ha
           em+=v1*mix(1.,.85,J);}
         if(t>6.5&&t<7.5){al=vec3(.9);me=0.;}}
       vec3 c=al*ciel(N,1.)*mix(1.,.42,me)*af+ciel(R,ru)*mix(vec3(.040+F*.55*(1.-ru)),al*(.60+F*.35),me)*mix(af,1.,.15*me);
+      if(L.z>.5&&L.z<1.5&&lo.z<-.3)c*=mix(vec3(.46,.51,.62),vec3(.86,.90,1.),J);   /* le dos reste noir, même couché sous la lune */
       if(t<1.5&&L.z<1.5){float so=1.-step(.5,L.z),plan=so>.5?smoothstep(.70,.98,lo.y):smoothstep(.70,.98,abs(lo.z)),h=so>.5?clamp(-l.y/.33,0.,1.):clamp((-l.z-.004)/.138,0.,1.);
         /* le flanc : la lumière du ciel y glisse, claire en haut, sombre sous l'arrondi */
         float flanc=(1.-plan)*(1.-smoothstep(.55,.95,-lo.y*so)),bande=so>.5?.34+.66*exp(-pow((h-.26)/.20,2.))+.20*exp(-pow((h-.62)/.10,2.)):.40+.60*exp(-pow((h-.42)/.30,2.));
@@ -432,7 +435,7 @@ float lw=max(.13,p*.60),x1=(ra-8.02)/lw,x2=(ra-7.50)/lw,co=min(1.,.15/lw+.22),ha
         /* le filet de lumière sur l'arête, jamais plus fin qu'un pixel : pas de pointillés */
         float g=so>.5?bo(l.xz-vec2(0.,4.575),vec2(6.465,4.575),.42):bo(l.xy-vec2(0.,4.47),vec2(6.465,4.51),.42),dd=plan>.5?-g:so>.5?-l.y:min(l.z+.142,-.004-l.z),lg=max(.015,e*1.15/max(nv,.30)),x=max(0.,dd-.008)/lg;
         c+=vec3(.42,.47,.56)*exp(-x*x)*min(1.,.020/lg+.12)*step(-.2,lo.y+1.-so)*(.45+.75*smoothstep(.20,.95,ciel(normalize(R+vec3(0.,.5,0.)),.5).g))*mix(.80,.45,J)*(1.-creux);}
-      if(L.z<.5){float z=max(l.z,0.),h=.5-.5*z/sqrt(z*z+64.);c+=E*(al*.75+.012)*h*max(lo.y,.15)*step(.0,l.z)*smoothstep(9.5,4.,abs(l.x))*af;}   /* l'écran éclaire le clavier */
+      if(L.z<.5){float z=max(l.z,0.),h=.5-.5*z/sqrt(z*z+64.);c+=E*(al*.85+.050)*h*max(lo.y,.15)*step(.0,l.z)*smoothstep(9.5,4.,abs(l.x))*af;}   /* l'écran éclaire le clavier */
       gl_FragColor=vec4(c*mix(1.,.80,J)+em,1.);}`;
   let Mt, Sb, Ci, Gr, Tr, Px, Ec, Le;
   try { Mt = prog(MV, MF); Sb = prog(SV, SF); Ci = prog(CV, CF); Gr = prog(GV, GF); Tr = prog(TV, TF); Px = prog(pxV, pxF); Ec = prog(ecV, ecF); Le = prog(leV, leF); } catch (e) { console.warn('desert', e.message); return plat(); }
@@ -485,7 +488,7 @@ float lw=max(.13,p*.60),x1=(ra-8.02)/lw,x2=(ra-7.50)/lw,co=min(1.,.15/lw+.22),ha
   // scènes, elle termine doucement dans le sens du geste.
   let lastScroll=-Infinity,sens=1,yVu=scrollY,visee=-1,yPose=null;
   /* le menu ouvert : la caméra part voir la scène du mot survolé, puis revient */
-  let apercu=null,voyage=-1e9;
+  let apercu=null,voyage=-1e9,menu=false,recul=0;   /* recul : menu ouvert, le décor s'éloigne un peu et monte, les mots ont leur place en bas */
   const cible = now => {
     if(apercu!==null)return visee=apercu;
     let i=0;
@@ -536,12 +539,13 @@ float lw=max(.13,p*.60),x1=(ra-8.02)/lw,x2=(ra-7.50)/lw,co=min(1.,.15/lw+.22),ha
     return new Float32Array([(a11 * b11 - a12 * b10 + a13 * b09) * d, (a02 * b10 - a01 * b11 - a03 * b09) * d, (a31 * b05 - a32 * b04 + a33 * b03) * d, (a22 * b04 - a21 * b05 - a23 * b03) * d, (a12 * b08 - a10 * b11 - a13 * b07) * d, (a00 * b11 - a02 * b08 + a03 * b07) * d, (a32 * b02 - a30 * b05 - a33 * b01) * d, (a20 * b05 - a22 * b02 + a23 * b01) * d, (a10 * b10 - a11 * b08 + a13 * b06) * d, (a01 * b08 - a00 * b10 - a03 * b06) * d, (a30 * b04 - a31 * b02 + a33 * b00) * d, (a21 * b02 - a20 * b04 - a23 * b00) * d, (a11 * b07 - a10 * b09 - a12 * b06) * d, (a00 * b09 - a01 * b07 + a02 * b06) * d, (a31 * b01 - a30 * b03 - a32 * b00) * d, (a20 * b03 - a21 * b01 + a22 * b00) * d]); };
   /* une dalle couchée vers le visiteur, tournée autour de la verticale */
   const couche = y => { const c = Math.cos(y), s = S(y), a = Math.cos(-.82), b = S(-.82); return new Float32Array([c, 0, -s, s * b, a, c * b, s * a, -b, c * a]); };
-  const cam = {};
+  const cam = { L: [0, 1, 0, 0] };
   /* le parcours : la caméra avance d'un arrêt à l'autre, au rythme du défilement. Un arrêt tous les 10,5 m, une fois à gauche, une fois à droite du chemin. */
   const iSavoir = etapes.findIndex(e => e.k === 'savoir'), iRoute = etapes.findIndex(e => e.k === 'route'), iVille = etapes.findIndex(e => e.v), marche = { i: 0, but: 0 }, borneZ = i => -622 - i * 10.5, borneY = i => Math.max(0, sol(chemin(borneZ(i)), borneZ(i)));
   const suitRoute = () => { const e = etapes[iRoute], m = marche.i, k = Math.floor(m), y = mix(borneY(k), borneY(k + 1), lisse(m - k)), z = borneZ(m); const g = route.pas ? 0 : -2.6;   /* en liste, le dessin se pousse à droite du texte */ e.p[0] = chemin(z) + 1.6 + g; e.p[1] = y + 5.2; e.p[2] = z + 17; e.c[0] = chemin(z) + g; e.c[1] = y + 3.2; e.c[2] = z; };
   let repere=[0,5,30],ouvre={y:5.5,t:0,h:0};   /* ouvre : hauteur visée, pour que le visage et le nom tiennent juste au-dessus du texte, sur tous les écrans */
     /* là où la caméra se pose devant le nom */
+  let cieux = []; const unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
   const cadrage = { cle: '' }, cadreDeux = () => {
     const cle = W + '|' + H; if (cadrage.cle === cle) return cadrage; cadrage.cle = cle;
     const el = 20.5 * Math.PI / 180, D = [0, S(el), Math.cos(el)], U = [0, D[2], -D[1]], m = H / 2 / Math.tan(27 * Math.PI / 180), b = [W * .035, W * .965, clamp(H * .11, 76, 130), H - clamp(H * .06, 26, 64)], c = [MAC[0], MAC[2] + 3, Z4 + 2]; let d;
@@ -564,18 +568,26 @@ float lw=max(.13,p*.60),x1=(ra-8.02)/lw,x2=(ra-7.50)/lw,co=min(1.,.15/lw+.22),ha
       const e = etapes[iPile], p = q(e), F0 = e.c.map((v, i) => v - p[i]), l = Math.hypot(...F0), F = F0.map(v => v / l), h = Math.hypot(F[0], F[2]), R = [-F[2] / h, 0, F[0] / h], fo = 1 / Math.tan((haut ? 27 : 21) * Math.PI / 180), dt = haut && !couche;
       e.vue = { P: p, F, R, U: [-R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1]], m: fo * H / 2, x: W / 2, y: H / 2, z: dt ? [6, W - 6, 74, H - 30] : [W * .03, W * .97, couche ? 12 : 26, H * .97] };
     }
-    const pa = q(a), pb = q(b), P = pa.map((v, n) => mix(v, pb[n], k)), c = a.c.map((v, n) => mix(v, b.c[n], k)), st = calme() ? 0 : 1; // Survoler les décors entre deux étapes au lieu de les traverser.
-    const arc=S(Math.PI*k)**2;
-    P[1]+=arc*({nom:18,savoir:27,route:6}[a.k]||10);   /* du nom au Mac, 400 m : plus haut, le regard sur l'horizon */
-    c[1]+=arc*({nom:16,savoir:7}[a.k]||0);
-    P[0]+=arc*(a.k==='savoir'?-15:3);   /* elle contourne le minaret */
-    const pres=1-lisse(clamp(pos*1.25));   /* face au portrait, près du sol */
-    const plat=haut&&W>H*1.25,v=repere=[haut?-1.2:-1.7,(haut?6.4:4.6),haut?31:clamp(27*Math.sqrt(1.6*H/W),24,33)];if(pres>0){const w=[0,ouvre.y,.5];for(let n=0;n<3;n++){P[n]=mix(P[n],v[n]+(n===1?ouvre.h:0),pres);c[n]=mix(c[n],w[n],pres);}}
+    const st = calme() ? 0 : 1, v = repere = [haut ? -1.2 : -1.7, haut ? 6.4 : 4.6, haut ? 31 : clamp(27 * Math.sqrt(1.6 * H / W), 24, 33)];
+    /* l'œil et ce qu'il regarde, n'importe où dans la traversée. Entre deux étapes il survole les décors au lieu de les traverser. */
+    const oeil = x => {
+      const i = Math.min(Math.floor(x), etapes.length - 1), a = etapes[i], b = etapes[Math.min(i + 1, etapes.length - 1)], k = x - i, pb = q(b), P = q(a).map((v, n) => mix(v, pb[n], k)), c = a.c.map((v, n) => mix(v, b.c[n], k)), arc = S(Math.PI * k) ** 2;
+      P[1] += arc * ({ nom: 18, savoir: 27, route: 6 }[a.k] || 10);   /* du nom au Mac, 400 m : plus haut, le regard sur l'horizon */
+      c[1] += arc * ({ nom: 16, savoir: 7 }[a.k] || 0);
+      P[0] += arc * (a.k === 'savoir' ? -15 : 3);   /* elle contourne le minaret */
+      const pres = 1 - lisse(clamp(x * 1.25)), w = [0, ouvre.y, .5];   /* face au portrait, près du sol */
+      if (pres > 0) for (let n = 0; n < 3; n++) { P[n] = mix(P[n], v[n] + (n === 1 ? ouvre.h : 0), pres); c[n] = mix(c[n], w[n], pres); }
+      return [P, c];
+    }, [P, c] = oeil(pos);
     P[0] += ax * .9 * st; P[1] += -ay * .55 * st + S(T * .35) * .10 * st; P[1] = Math.max(P[1], sol(P[0], P[2]) + 1.7, 1.5);
     const f = [c[0] - P[0], c[1] - P[1], c[2] - P[2]], l = Math.hypot(...f), F = f.map(v => v / l), r = [-F[2], 0, F[0]], rl = Math.hypot(...r), Rr = r.map(v => v / rl), U = [Rr[1] * F[2] - Rr[2] * F[1], Rr[2] * F[0] - Rr[0] * F[2], Rr[0] * F[1] - Rr[1] * F[0]];
     const V = new Float32Array([Rr[0], U[0], -F[0], 0, Rr[1], U[1], -F[1], 0, Rr[2], U[2], -F[2], 0, -(Rr[0] * P[0] + Rr[1] * P[1] + Rr[2] * P[2]), -(U[0] * P[0] + U[1] * P[1] + U[2] * P[2]), F[0] * P[0] + F[1] * P[1] + F[2] * P[2], 1]);
     const fov = (haut ? 54 : 42) * Math.PI / 180, fo = 1 / Math.tan(fov / 2), n = .85, z = 900, rt = 1, sx = haut && !couche ? 0 : mix(a.s || 0, b.s || 0, k) * rt, h = e => haut ? (e.g ? .22 : e.v ? .41 : e.s && !couche ? .30 : 0) : 0, sy = mix(h(a), h(b), k);
-    const PR = new Float32Array([fo * H / W, 0, 0, 0, 0, fo, 0, 0, -sx, -sy, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]);
+    /* où la lune se voit, scène par scène : une place dans l'image, jamais derrière le logo ni le texte */
+    const voit = (i, x, y) => { const [P, c] = oeil(i), e = etapes[i], F = unit(c.map((v, n) => v - P[n])), R = unit([-F[2], 0, F[0]]), U = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]], u = (x * 2 - 1 - (haut && !couche ? 0 : e.s || 0)) * W / H / fo, w = (1 - y * 2 - h(e)) / fo; return unit(F.map((f, n) => f + R[n] * u + U[n] * w)); };
+    cieux = (haut && W < H ? [[.24, .135], [.24, .135], [.22, .15]] : [[.15, .19], [.125, .19], [.30, .13]]).map(([x, y], i) => i < etapes.length ? voit(i, x, y) : LUNE);
+    const rk = lisse(recul), debout = haut && W < H, rz = 1 - rk * (debout ? .32 : .18);
+    const PR = new Float32Array([fo * rz * H / W, 0, 0, 0, 0, fo * rz, 0, 0, -sx * rz, -(sy * rz + rk * (debout ? .32 : .13)), (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]);
     cam.P = P; cam.VP = mul(PR, V); cam.VI = inv(cam.VP); cam.W = new Float32Array([V[0], V[1], V[2], V[4], V[5], V[6], V[8], V[9], V[10]]); cam.Y = Math.atan2(F[0], -F[2]); cam.F = F; cam.bas = F[1]; cam.sx = sx; cam.sy = sy;
     /* éventail de sable : juste l'angle vu par les quatre coins de l'écran */
     cam.Ev = Math.min(1.5, .03 + Math.max(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => { const m = cam.VI, d = i => (m[i] * x + m[4 + i] * y + m[8 + i] + m[12 + i]) / (m[3] * x + m[7] * y + m[11] + m[15]) - P[i]; return Math.abs(Math.atan2(S(Math.atan2(d(0), -d(2)) - cam.Y), Math.cos(Math.atan2(d(0), -d(2)) - cam.Y))); })));
@@ -583,7 +595,7 @@ float lw=max(.13,p*.60),x1=(ra-8.02)/lw,x2=(ra-7.50)/lw,co=min(1.,.15/lw+.22),ha
   const leve = (et, d = 0) => { const i = etapes.findIndex(e => e.k === et); return i < 0 ? 0 : calme() ? (pos > i - .6 ? 1 : 0) : lisse(clamp((pos - (i - .72) - d) / .5)); };
 
   /* ---------- image ---------- */
-  const com = p => { gl.useProgram(p.p); if (p.u.T) gl.uniform1f(p.u.T, T); if (p.u.J) gl.uniform1f(p.u.J, J); if(p.u.city)gl.uniform1f(p.u.city,light); if (p.u.C) gl.uniform3fv(p.u.C, cam.P); if (p.u.VP) gl.uniformMatrix4fv(p.u.VP, false, cam.VP); if (p.u.bu) gl.uniform4fv(p.u.bu, B0); if (p.u.MACS) gl.uniform3fv(p.u.MACS, PLAT); if (p.u.TAS) gl.uniform2fv(p.u.TAS, TAS); };
+  const com = p => { gl.useProgram(p.p); if (p.u.T) gl.uniform1f(p.u.T, T); if (p.u.J) gl.uniform1f(p.u.J, J); if(p.u.city)gl.uniform1f(p.u.city,light); if (p.u.C) gl.uniform3fv(p.u.C, cam.P); if (p.u.Lc) gl.uniform4f(p.u.Lc, ...cam.L); if (p.u.VP) gl.uniformMatrix4fv(p.u.VP, false, cam.VP); if (p.u.bu) gl.uniform4fv(p.u.bu, B0); if (p.u.MACS) gl.uniform3fv(p.u.MACS, PLAT); if (p.u.TAS) gl.uniform2fv(p.u.TAS, TAS); };
   const attr = (p, b, L, st) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); L.forEach(([k, n, o]) => { if (p.a[k] === undefined) return; gl.enableVertexAttribArray(p.a[k]); gl.vertexAttribPointer(p.a[k], n, gl.FLOAT, false, st * 4, o * 4); }); }, fin = p => Object.values(p.a).forEach(i => gl.disableVertexAttribArray(i));
   const unite = (n, t, u) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u, n); };
   /* Repères de la traversée. Un tampon par lieu, coordonnées du terrain,
@@ -1376,7 +1388,7 @@ ${PIERRE}
       return { b: vbo(new Float32Array(V)), lots, t, ou: touches.map(([, x, y, l, h]) => [(x + l / 2 - 427.5) * K0, Z0 + (y + h / 2) * K0]), num: new Map(touches.map(([c], i) => [c, i + 1])) };
     };
     /* le tour de chaque appareil : lacet a, bascule b, élan v ; lâché, il revient de face */
-    const tour = { mac: { a: 0, b: 0, v: 0, fin: 0 }, tel: { a: 0, b: 0, v: 0, fin: 0 } }, bas = [], ti = [0, 0, 0, 0], tv = [0, 0, 0, 0], lueur = [.25, .42, .95]; let tenu = null;
+    const tour = { mac: { a: 0, b: 0, v: 0, fin: 0 }, tel: { a: 0, b: 0, v: 0, fin: 0 } }, bas = [], ti = [0, 0, 0, 0], tv = [0, 0, 0, 0], lueur = [.25, .42, .95], LUNUIT = [.035, .060, .135], lueurT = [...LUNUIT]; let tenu = null, feuille = null;
     const repere = (a, b) => { const c = Math.cos(a), s = S(a), d = Math.cos(b), e = S(b); return [[c, s * e, -s * d], [0, d, e], [s, -c * e, c * d]]; };
     const place = (C, U, p, k = 1) => C.map((v, i) => v + p[i] * k - (U[0][i] * p[0] + U[1][i] * p[1] + U[2][i] * p[2]) * k);   /* il tourne autour de son centre, pas de sa charnière */
     const la = () => iPile < 0 ? 0 : calme() ? +(Math.round(pos) === iPile) : clamp(1.9 - Math.abs(pos - iPile) * 2.4), fuite = () => (1 - Math.min(1, la())) * 6, base = () => MAC[2] - fuite(), bat = i => calme() ? 0 : S(T * .85 + i * 1.9) * .15;
@@ -1453,20 +1465,20 @@ ${PIERRE}
       };
     }; let sable = creeSable();
     return {
-      X, Z, la, vols, get sable() { return sable; }, get r() { return r; }, get vif() { return this.monte || la() > 0 && sable.vif || vols.length > 0 || performance.now() - Math.max(choc, choc2) < 2400 || r > 0 && r < 1 || bas.length > 0 || performance.now() - onde3[2] < 2600 || !!tenu || la() > 0 && (tour.tel.a || tour.tel.b || tour.mac.v || tour.mac.ferme || (tour.mac.a || tour.mac.b) && (performance.now() > tour.mac.fin || P?.mac.grand)) || !!P && [P.mac, P.tel].some(d => d.k !== +d.grand); },
+      X, Z, la, vols, get sable() { return sable; }, get r() { return r; }, get vif() { return !!feuille || this.monte || la() > 0 && sable.vif || vols.length > 0 || performance.now() - Math.max(choc, choc2) < 2400 || r > 0 && r < 1 || bas.length > 0 || performance.now() - onde3[2] < 2600 || !!tenu || la() > 0 && (tour.tel.a || tour.tel.b || tour.mac.v || tour.mac.ferme || (tour.mac.a || tour.mac.b) && (performance.now() > tour.mac.fin || P?.mac.grand)) || !!P && [P.mac, P.tel].some(d => d.k !== +d.grand); },
       /* une requête : elle part de l'appareil touché, traverse le serveur, va à la base et revient. Renvoie sa durée, en secondes. */
       requete(k, tel) { if (k === 2) { chauffe(1); vit(); return 0; } if (calme() || la() < .5) return 0; const v = { at: performance.now(), tel }; vols.push(v); [[230, 0], [470, 1], [700, 0]].forEach(([t, i]) => setTimeout(() => chauffe(i), t)); setTimeout(() => { vols.splice(vols.indexOf(v), 1); vit(); }, 960); vit(); return .92; },
       bouge(now, dt) {
         if (sable.devant !== devant) { sable.jette(); [XT, ZT] = TEL; sable = creeSable(); }   /* le téléphone a été tourné */
-        const st = calme(), ici = Math.abs(pos - iPile) < .34; if (P && !ici && (P.mac.grand || P.tel.grand)) P.grandir(null); if (!la()) { arrive = 0; r = 0; sable.oublie(); Object.assign(tour.mac, { a: 0, b: 0, v: 0, fin: 0, ferme: false }); return; } if (ici && !arrive) arrive = now;
+        const st = calme(), ici = Math.abs(pos - iPile) < .34; if (P && !ici && (P.mac.grand || P.tel.grand)) P.grandir(null); if (!la()) { this.envole(); arrive = 0; r = 0; sable.oublie(); Object.assign(tour.mac, { a: 0, b: 0, v: 0, fin: 0, ferme: false }); return; } if (ici && !arrive) arrive = now;
         if (ici && now - arrive > (st ? 600 : 1500) && apercu === null && P?.attente) P.affiche();
-        if (st) r = 1; else if (arrive && now - arrive > 250 && r < 1) { const a = r; r = Math.min(1, r + dt / 2.7); if (a < SOL && r >= SOL) { choc = now; onde = [MAC[0], MAC[1], T]; } if (a < PIQUE && r >= PIQUE) choc2 = now; }
+        if (st) r = 1; else if (arrive && now - arrive > 250 && r < 1) { const a = r; r = Math.min(1, r + dt / 2.7); if (a < SOL && r >= SOL) { choc = now; onde = [MAC[0], MAC[1], T]; } if (a < PIQUE && r >= PIQUE) choc2 = now; if (a < .5 && r >= .5) P?.demarre?.(); }
         for (const n of ['mac', 'tel']) { const t = tour[n]; if (tenu?.n === n) { if (now - tenu.t > 60) t.v *= Math.exp(-dt * 12); continue; } if (t.ferme) { const v = st ? 0 : t.b - FERME; t.b -= Math.min(v, dt * (1.2 + v * 9)); if (t.b <= FERME + .001) { t.b = FERME; t.ferme = false; if (!st) { choc = now; onde = [MAC[0], MAC[1], T]; } } } if (st) continue; t.a += t.v * dt; t.v *= Math.exp(-dt * (n === 'mac' ? 6 : 2.4)); if (Math.abs(t.v) < .004) t.v = 0;   /* le sable freine le Mac */
           if (now > t.fin || P?.[n].grand) { const k = 1 - Math.exp(-dt * 3.2), f = Math.round(t.a / TAU) * TAU; t.a = mix(t.a, f, k); t.b = mix(t.b, 0, k); if (Math.abs(t.a - f) < .002 && Math.abs(t.b) < .002) t.a = t.b = t.v = 0; } }
         for (let i = 0; i < 4; i++) { const q = bas[i]; ti[i] = q ? q.n : 0; tv[i] = q ? (q.v = Math.min(1, q.v + dt * (now - q.at < 130 ? 22 : -9))) : 0; } for (let i = bas.length; i--;) if (bas[i].v <= 0 && now - bas[i].at > 130) bas.splice(i, 1);
         {   /* il se lève : touché, pris, ou ouvert ; la souris au-dessus le soulève à peine */
           const t = tour.tel, but = P?.tel.grand || P?.tel.k > .05 || tenu?.n === 'tel' || now < t.fin || Math.abs(t.a) > .02 ? 1 : survol && r === 1 ? .22 : 0; leve3 = st ? +(but === 1) : Math.abs(but - leve3) < .002 ? but : mix(leve3, but, 1 - Math.exp(-dt * (but > leve3 ? 7 : 4))); this.monte = leve3 !== but; }
-        const lu = P?.lueur || lueur; lu.forEach((v, i) => { lueur[i] = mix(lueur[i], v, 1 - Math.exp(-dt * 5)); });
+        const lu = P?.lueur || lueur; lu.forEach((v, i) => { lueur[i] = mix(lueur[i], v, st ? 1 : 1 - Math.exp(-dt * 5)); }); { const t = P?.lueurTel; LUNUIT.forEach((v, i) => { const but = t ? t[i] * .62 : v; lueurT[i] = st || Math.abs(but - lueurT[i]) < .002 ? but : mix(lueurT[i], but, 1 - Math.exp(-dt * 6)); }); }
         [0, 1].forEach(i => { G[i] = mix(G[i], chaud[i], 1 - Math.exp(-dt * (chaud[i] ? 18 : 5))); }); this.dt = dt;
       },
       /* la requête : un trait de lumière qui saute du Mac à l'iPhone, ou l'inverse, et revient */
@@ -1487,6 +1499,26 @@ ${PIERRE}
           b = boite(coins(U, D)); const dx = (Math.max(0, z[0] - b[0]) - Math.max(0, b[1] - z[1])) * b[4] / g.m; for (let i = 0; i < 3; i++) D[i] += g.R[i] * dx;
         }
         pose(); return { D, k: r0[4] / (r0[4] + k) };
+      },
+      /* D'un écran à l'autre : l'application quitte la fenêtre du Mac, traverse l'air et se pose dans l'iPhone. C'est une vraie feuille dans le décor,
+         vue par la même caméra. o : de (la page dans la fenêtre), web et tel (ses deux images), lueur (sa couleur), ms, fini. Sans o, le vol est annulé. */
+      envole(o) {
+        if (feuille && !feuille.pose) { feuille.el.remove(); feuille = null; }
+        if (!o || calme() || la() < .9 || r < 1 || tenu || P.mac.grand || P.tel.grand || P.mac.k > .01 || P.tel.k > .01 || leve3 > .5 || Math.cos(tour.mac.a) < .6 || tour.mac.b < -.5) return false;
+        let x = 0, y = 0; for (let e = o.de; e && e !== P.mac.ui; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } const s = 914 / P.mac.ui.offsetWidth, w = o.de.offsetWidth * s, h = o.de.offsetHeight * s; if (!(w > 40 && h > 40)) return false;
+        feuille?.el.remove(); const el = document.createElement('div'); el.className = 'vole'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = `--lu:${o.lueur.map(v => Math.round(90 + v * 165)).join(' ')};width:600px;height:${Math.round(600 * h / w)}px;--rx:${(44.7 / 317.8 * 100).toFixed(2)}%;--ry:${(44.7 / 689.8 * 100).toFixed(2)}%`; el.append(o.tel, o.web); cadre.append(el);
+        feuille = { ...o, el, at: performance.now(), x: (23 + x * s + w / 2 - 480) * KM, y: (645 - y * s - h / 2) * KM, w: w * KM, h: h * KM, H: Math.round(600 * h / w) }; vit(); return true;
+      },
+      plane(mac, tel) {
+        const f = feuille, now = performance.now(), t = clamp((now - f.at) / f.ms), a = mac.L * Math.PI / 180, add = (p, ...L) => p.map((v, i) => v + L.reduce((s, [d, n]) => s + d[i] * n, 0)), E = mac.U[1].map((v, i) => v * Math.cos(a) - mac.U[2][i] * S(a)), N = mac.U[1].map((v, i) => v * S(a) + mac.U[2][i] * Math.cos(a));
+        const A = add(mac.C, [mac.U[0], f.x], [E, f.y], [N, .05]), B = add(tel.C, [tel.U[1], 3.875], [tel.U[2], .04]), P1 = add(A, [N, 3.4], [[0, 1, 0], 1.1]), P2 = add(B, [tel.U[2], 5.2]), e = t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t), u = 1 - e, C = A.map((v, i) => v * u * u * u + 3 * P1[i] * u * u * e + 3 * P2[i] * u * e * e + B[i] * e * e * e);
+        const q = ss(.28, .97, t), g = ss(.05, .74, t), w = mix(f.w, 317.8 * KT, g), h = mix(f.h, 689.8 * KT, g), pr = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), X0 = unit(mac.U[0].map((v, i) => mix(v, tel.U[0][i], q))), Y1 = E.map((v, i) => mix(v, tel.U[1][i], q)), k = pr(X0, Y1), Y0 = unit(Y1.map((v, i) => v - X0[i] * k)), p = -.20 * S(Math.PI * ss(.08, .96, t)), c = Math.cos(p), s = S(p), X = X0.map((v, i) => v * c + Y0[i] * s), Y = Y0.map((v, i) => v * c - X0[i] * s), Z3 = [X[1] * Y[2] - X[2] * Y[1], X[2] * Y[0] - X[0] * Y[2], X[0] * Y[1] - X[1] * Y[0]];
+        f.C = C; const M = matrice(add(C, [Y, -h / 2]), 1, [X.map(v => v * w / 600), Y.map(v => v * h / f.H), Z3.map(v => v * w / 600)], 600, f.H); if (M) f.el.style.transform = `matrix3d(${M.map(v => +v.toFixed(7)).join()})`;
+        f.web.style.opacity = (1 - ss(.24, .50, t)).toFixed(3);
+        if (t >= 1 && !f.pose) {   /* posée : l'iPhone s'allume, le sable saute autour de lui */
+          f.pose = now; f.lueur.forEach((v, i) => { lueurT[i] = v * 1.15; }); f.fini(); for (let i = 0; i < (coarse ? 14 : 34); i++) { const c = Math.random() < .5, n = Math.random() * 2 - 1, m = Math.random() < .5 ? -1 : 1, [x, y] = c ? [m * 1.95, n * 3.9] : [n * 1.95, m * 4], z = add(tel.C, [tel.U[0], x], [tel.U[1], 3.875 + y]), v = .7 + Math.random() * 1.3; sable.grain(z[0], Math.max(z[1], terre(z[0], z[2])) + .05, z[2], (tel.U[0][0] * x / 1.95 + tel.U[1][0] * y / 4) * v, .9 + Math.random() * 1.2, (tel.U[0][2] * x / 1.95 + tel.U[1][2] * y / 4) * v); }
+        }
+        if (f.pose) { const o = 1 - (now - f.pose - 90) / 200; if (o <= 0) { f.el.remove(); feuille = null; } else f.el.style.opacity = Math.min(1, o).toFixed(3); }
       },
       /* où sont les deux appareils, et comment ils sont tournés */
       poses(t, st) {
@@ -1512,7 +1544,7 @@ ${PIERRE}
         for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) { const q = pt(p.C, p.U[0], -1.85 + i * 1.2333, p.U[1], j * 7.75 / 6), v = q.map((c, k) => c - cam.P[k]); for (const [O, A, B, w, h, N] of F) { const den = dot(v, N); if (Math.abs(den) < 1e-4) continue; const t = dot(O.map((c, k) => c - cam.P[k]), N) / den; if (t <= 0 || t > .995) continue; const k = cam.P.map((c, i) => c + v[i] * t - O[i]); if (Math.abs(dot(k, A)) < w + .25 && Math.abs(dot(k, B)) < h + .25) return true; } } return false;
       },
       dessine() {
-        if (!P || !la()) return; if (!forme) forme = modele(P.touches); const { q, mac, tel, o } = this.poses(base() + TOIT, calme()); com(Mt); unite(0, forme.t, Mt.u.tx); attr(Mt, forme.b, [['p', 3, 0], ['n', 3, 3], ['q', 3, 6]], 9); gl.uniform4fv(Mt.u.ti, ti); gl.uniform4fv(Mt.u.tv, tv); { const a = (performance.now() - onde3[2]) / 1000; gl.uniform3f(Mt.u.V3, onde3[0], onde3[1], a < 3 && !calme() ? a : -1); } gl.uniform3fv(Mt.u.E, lueur.map(v => v * o * mix(.32, .14, J)));
+        if (!P || !la()) return; if (!forme) forme = modele(P.touches); const { q, mac, tel, o } = this.poses(base() + TOIT, calme()); com(Mt); unite(0, forme.t, Mt.u.tx); attr(Mt, forme.b, [['p', 3, 0], ['n', 3, 3], ['q', 3, 6]], 9); gl.uniform4fv(Mt.u.ti, ti); gl.uniform4fv(Mt.u.tv, tv); { const a = (performance.now() - onde3[2]) / 1000; gl.uniform3f(Mt.u.V3, onde3[0], onde3[1], a < 3 && !calme() ? a : -1); } gl.uniform3fv(Mt.u.E, lueur.map(v => v * o * mix(1.05, .16, J)));
         const pose = (i, d, k, th) => { gl.uniform4f(Mt.u.O, ...d.C, k); gl.uniformMatrix3fv(Mt.u.A, false, d.U.flat()); gl.uniform4f(Mt.u.L, Math.cos(th), S(th), i, 0); gl.drawArrays(gl.TRIANGLES, ...forme.lots[i]); };
         if (P.mac.k <= .004 && (r || P.mac.k)) { pose(0, mac, mac.k, 0); pose(1, mac, mac.k, mac.L * Math.PI / 180); } if (q && P.tel.k <= .004) pose(2, tel, tel.k / KT, 0); fin(Mt);
       },
@@ -1544,10 +1576,10 @@ ${PIERRE}
       },
       /* ce qui fait de l'ombre sur le sable : le socle, l'écran, l'iPhone. Centre, deux axes, demi-tailles */
       ombres(u) {
-        const f = P && la() ? Math.min(1, la() * 1.6) : 0; sable.regle(u, f > 0); gl.uniform2f(u.qn, f, 0); gl.uniform3f(u.ecl, 0, 0, 0); gl.uniform3f(u.imp, 0, 0, 0); gl.uniform1f(u.couche, 0); if (!f) return; const { mac: d, tel: p, q } = this.poses(base() + TOIT, calme()), a = d.L * Math.PI / 180, Y = d.U[1], V = d.U[2], e = Y.map((v, i) => v * Math.cos(a) - V[i] * S(a)), pt = (C, ...L) => C.map((c, i) => c + L.reduce((s, [A, n]) => s + A[i] * n, 0)), m = 1 - ss(0, .5, P.mac.k), n = q * (1 - ss(0, .5, P.tel.k));
+        const f = P && la() ? Math.min(1, la() * 1.6) : 0; sable.regle(u, f > 0); gl.uniform2f(u.qn, f, 0); gl.uniform3f(u.ecl, 0, 0, 0); gl.uniform3f(u.lte, 0, 0, 0); gl.uniform3f(u.volc, 0, 0, 0); gl.uniform3f(u.imp, 0, 0, 0); gl.uniform1f(u.couche, 0); if (!f) return; const { mac: d, tel: p, q } = this.poses(base() + TOIT, calme()), a = d.L * Math.PI / 180, Y = d.U[1], V = d.U[2], e = Y.map((v, i) => v * Math.cos(a) - V[i] * S(a)), pt = (C, ...L) => C.map((c, i) => c + L.reduce((s, [A, n]) => s + A[i] * n, 0)), m = 1 - ss(0, .5, P.mac.k), n = q * (1 - ss(0, .5, P.tel.k));
         gl.uniform3fv(u.qc, [pt(d.C, [V, 4.575], [Y, -.33]), pt(d.C, [e, 4.47]), pt(p.C, [p.U[1], 3.875])].flat()); gl.uniform3fv(u.qu, [d.U[0], d.U[0], p.U[0]].flat()); gl.uniform3fv(u.qv, [V, e, p.U[1]].flat()); gl.uniform2fv(u.qe, [6.465 * m, 4.575 * m, 6.465 * m, 4.47 * m, 1.85 * n, 3.875 * n]); gl.uniform2f(u.qn, f * Math.max(m, n * .01), f * m * aTerre());
         gl.uniform1f(u.couche, n && r >= PIQUE ? (1 - ss(0, .5, leve3)) * n : 0);
-        const o = d.L > -60 ? ss(-60, 15, d.L) * f * m : 0; gl.uniform3fv(u.ecl, [.20, .40, 1].map((v, i) => mix(v, lueur[i], .45) * o * 1.25)); if (!calme() && r < 1) gl.uniform3f(u.imp, mix(MAC[1] + 30, MAC[1] + 5, ss(.26, .48, r)), ss(.24, .30, r) * (1 - ss(.46, .52, r)), ss(.44, .50, r) * (1 - ss(.52, .96, r)) * 1.5);
+        const o = d.L > -60 ? ss(-60, 15, d.L) * f * m : 0; gl.uniform3fv(u.ecl, lueur.map(v => v * o * 2.1)); if (feuille?.C && !feuille.pose) { const t = (performance.now() - feuille.at) / feuille.ms, k = ss(0, .25, t) * f; gl.uniform3fv(u.vol, feuille.C); gl.uniform3fv(u.volc, feuille.lueur.map(v => v * k)); } gl.uniform3fv(u.lte, lueurT.map(v => v * n * f * (r >= PIQUE ? 1 : 0))); if (!calme() && r < 1) gl.uniform3f(u.imp, mix(MAC[1] + 30, MAC[1] + 5, ss(.26, .48, r)), ss(.24, .30, r) * (1 - ss(.46, .52, r)), ss(.44, .50, r) * (1 - ss(.52, .96, r)) * 1.5);
       },
       lumiere() { return [XM + 2, Z + 7, 6.4, Math.min(1, la()) * (.02 + .5 * Math.max(...G))]; },
       jet(grains) {
@@ -1559,7 +1591,7 @@ ${PIERRE}
         const y = base(), t = y + TOIT, st = calme();
         if (P) {
           const { o, q, mac, tel } = this.poses(t, st), g = lisse(P.mac.k); cadre.style.opacity = f < .7 ? ss(.08, .7, f).toFixed(2) : ''; pose3(P.mac, mac.C, KM * mac.k, mac.U, 960, 668, dt); P.mac.lid.style.transform = `rotateX(${mix(mac.L, 0, g).toFixed(2)}deg)`;
-          P.tel.el.style.visibility = q ? '' : 'hidden'; if (q) { pose3(P.tel, tel.C, tel.k, tel.U, 340, 712, dt); const m = P.tel.k < .004 && P.mac.k < .004 && this.cache(mac, tel); if (m !== P.tel.masque) P.tel.el.classList.toggle('masque', P.tel.masque = m); this.decoupe(tel); } for (const [d, e, h] of [[P.mac, mac, 4], [P.tel, tel, 3.875]]) {
+          if (feuille) this.plane(mac, tel); P.tel.el.style.visibility = q ? '' : 'hidden'; if (q) { pose3(P.tel, tel.C, tel.k, tel.U, 340, 712, dt); const m = P.tel.k < .004 && P.mac.k < .004 && this.cache(mac, tel); if (m !== P.tel.masque) P.tel.el.classList.toggle('masque', P.tel.masque = m); this.decoupe(tel); } for (const [d, e, h] of [[P.mac, mac, 4], [P.tel, tel, 3.875]]) {
             const l = d === P.mac ? mac.L * Math.PI / 180 : 0, n = e.U[1].map((v, i) => v * S(l) + e.U[2][i] * Math.cos(l)), c = e.C.map((v, i) => cam.P[i] - v - (e.U[1][i] * Math.cos(l) - e.U[2][i] * S(l)) * h), u = n.reduce((s, v, i) => s + v * c[i], 0) / Math.hypot(...c);
             d.el.classList.toggle('vol', d.k > .004); d.el.classList.toggle('dos', d.k <= .004 ? u < .015 : !!d.M && envers(d.M, d === P.mac ? 960 : 340, d === P.mac ? 668 : 712, l * (1 - g))); const b = Math.round((e.U[2][0] * 1.5 + e.U[2][1] * .5) * 400) / 2; if (b !== d.gl) d.el.style.setProperty('--gl', (d.gl = b) + '%');
           }
@@ -1574,16 +1606,19 @@ ${PIERRE}
   const LUNE = [S(-.118) * Math.cos(.265), S(.265), -Math.cos(.118) * Math.cos(.265)], HAUTE = () => {   /* au-dessus de la route, elle garde sa place dans l'image : entre le texte et le dessin sur grand écran, sous le logo sur téléphone */
     const debout = haut && W <= H * 1.25, fo = 1 / Math.tan((haut ? 27 : 21) * Math.PI / 180), F = [-1.6, -2, -17].map(v => v / Math.hypot(1.6, 2, 17)), h = Math.hypot(F[0], F[2]), R = [-F[2] / h, 0, F[0] / h], U = [-R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1]];
     const x = ((debout ? .23 : .365) * 2 - 1 - (debout ? 0 : etapes[iRoute].s || 0)) / (fo * H / W), y = (1 - (debout ? .165 : .125) * 2 - (debout ? .30 : 0)) / fo, v = F.map((f, i) => f + R[i] * x + U[i] * y), l = Math.hypot(...v); return v.map(q => q / l);
-  }, sur = () => iRoute >= 0 && pos < iRoute + .5, astre = (q = sur() ? HAUTE() : LUNE) => cam.P.map((v, i) => v + q[i] * 800);
+  }, sur = () => iRoute >= 0 && pos < iRoute + .5,
+    /* sa direction suit la traversée : d'une place à l'autre, sans saut */
+    lune = () => { if (!sur()) return LUNE; const i = Math.min(iRoute, Math.floor(pos)), D = [...cieux.slice(0, iRoute), HAUTE()], a = D[i], b = D[Math.min(iRoute, i + 1)], k = lisse(clamp(pos - i)); return unit(a.map((v, n) => mix(v, b[n], k))); },
+    brille = () => sur() ? 1 - ss(iRoute + .12, iRoute + .45, pos) : iVille < 0 ? 0 : ss(iVille - .5, iVille - .2, pos), astre = (q = lune()) => cam.P.map((v, i) => v + q[i] * 800);
   pixels.charge();
   /* toucher un étage du minaret y mène */
   let survol = null;
   const etagesT = Array.from({ length: etage.n }, (_, i) => ({ go() { etage.aller(i === etage.i && !minaret.fini ? i + 1 : i); } }));   /* toucher l'étage sorti appelle le suivant ; le dernier rentre */
   const sousMain = (X, Y) => { if (pixels.sous(X, Y)) return pixels; const i = minaret.sous(X, Y); return i < 0 ? dessin.sous(X, Y) : etagesT[i]; };
   const dessine = () => {
-    vise(); if (encre.k > 0 || pixels.ombre > 0) encrer(); gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT);
+    vise(); cam.L = [...lune(), brille()]; if (encre.k > 0 || pixels.ombre > 0) encrer(); gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT);
     const reflections=landscape.render(true);
-    etages.creuse();
+    etages.creuse(); etages.dessine();   /* le Mac et l'iPhone d'abord : le sable qu'ils cachent n'est pas calculé */
     /* sol */
     com(Sb);
     unite(2,landscape.image,Sb.u.water);
@@ -1592,9 +1627,9 @@ ${PIERRE}
     gl.uniform3f(Sb.u.screen,cv.width,cv.height,reflections?1:0); gl.uniform1f(Sb.u.Y, cam.Y); gl.uniform1f(Sb.u.Ev, cam.Ev); gl.uniform4fv(Sb.u.N, grave.N); gl.uniform1f(Sb.u.NK, nk); gl.uniform1f(Sb.u.F, fil); gl.uniform1f(Sb.u.P, 1); gl.uniform1f(Sb.u.plie, chemin(.5) - B0[0]); gl.uniform3fv(Sb.u.O, onde);
     const l = new Float32Array(16); let nl = 0; { const st = calme(), f = nom.on * (st ? 1 : ss(.34, .9, intro) + 2.4 * Math.exp(-Math.pow((intro - TOUCHE - .02) * 17, 2))) * (1 - .8 * pixels.chute), h = pixels.F[3], q = lisse(pixels.k); if (f > .02) for (const i of [-1, 1]) l.set([mix(pixels.F[0] + i * h * .25, i * (haut ? 4 : 9), q), mix(1.4, 4, q), mix(h * .17, haut ? 4 : 7, q), f * mix(.30, .15, q)], nl++ * 4); } { const f = dessin.force(), i = Math.round(marche.i); if (f > .02) l.set([...dessin.place, 4.6, f * (.40 - .6 * Math.min(.5, Math.abs(marche.i - i)))], nl++ * 4); } { const f = ss(4, 5, phare.f) * (1 - clamp(Math.abs(pos - iSavoir) * 1.4 - .5)); if (f > .02 && nl < 4) l.set([chemin(-558) + .5, -547, 9, f * .55], nl++ * 4); } if (etages.la() && nl < 4) l.set(etages.lumiere(), nl++ * 4);
     gl.uniform4fv(Sb.u.lu, l); etages.ombres(Sb.u); { const a = encre.k > 0 || pixels.ombre > 0; unite(0, a ? encre.t : tT, Sb.u.tx); gl.uniform2f(Sb.u.nq, a ? encre.k : 1, a ? pixels.ombre : 1); } attr(Sb, bSol, [['g', 2, 0]], 2); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIx); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_INT, 0); if (etages.la()) etages.sable.nappe(); fin(Sb);
-    landscape.render(false); minaret.render(); etages.dessine();
+    landscape.render(false); minaret.render();
     /* ciel, au fond */
-    com(Ci); gl.depthFunc(gl.LEQUAL); gl.uniformMatrix4fv(Ci.u.VI, false, cam.VI); { const m = astre(), e = ecran(m), r = .0225 / Math.tan((haut ? 27 : 21) * Math.PI / 180), k = e[2] <= 0 ? 0 : sur() ? ss(iRoute - .55, iRoute - .12, pos) * (1 - ss(iRoute + .12, iRoute + .45, pos)) : iVille < 0 ? 0 : ss(iVille - .5, iVille - .2, pos); gl.uniform4f(Ci.u.lune, e[0] / W * 2 - 1, 1 - e[1] / H * 2, W / H, k); gl.uniform4f(Ci.u.V, r, sur() ? 1 : 0, 0, 2.2 / (r * cv.height)); } unite(1, noiseMap, Ci.u.noiseMap); attr(Ci, bQ, [['g', 2, 0]], 2); gl.drawArrays(gl.TRIANGLES, 0, 3); fin(Ci); gl.depthFunc(gl.LESS);
+    com(Ci); gl.depthFunc(gl.LEQUAL); gl.uniformMatrix4fv(Ci.u.VI, false, cam.VI); { const m = astre(), e = ecran(m), r = .0225 / Math.tan((haut ? 27 : 21) * Math.PI / 180), k = e[2] <= 0 ? 0 : brille(); gl.uniform4f(Ci.u.lune, e[0] / W * 2 - 1, 1 - e[1] / H * 2, W / H, k); gl.uniform4f(Ci.u.V, r, sur() ? 1 : 0, 0, 2.2 / (r * cv.height)); } unite(1, noiseMap, Ci.u.noiseMap); attr(Ci, bQ, [['g', 2, 0]], 2); gl.drawArrays(gl.TRIANGLES, 0, 3); fin(Ci); gl.depthFunc(gl.LESS);
     /* vent, sable qui coule des objets qui se lèvent, sable soulevé par la plume, étoiles */
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     pixels.dessine();
@@ -1734,14 +1769,14 @@ if (pont.f > 0 && pont.f < 1) { const p = (k, y) => { const u = mix(-.10, 1, pon
     if (sonde > 0) { lent.push(now); if (!--sonde) { const l = milieu(lent); lent = []; if (l[l.length >> 1] > 21) bride = true; else reduire(.8); } raf = requestAnimationFrame(tour); return; }
     if (!st && saut && now - av < 13) { raf = requestAnimationFrame(tour); return; }
     /* personne ne bouge et rien ne s'anime : deux fois moins d'images, le téléphone reste froid */
-    const actif = now - repos < 2600 || intro < 1 || vent.vif || pixels.enCours || stroke || encre.k > 0 && encre.k < 1 || jauge > 0 || etages.vif || phare.f !== phare.but || pont.at > 0 && light < 1 || ville.vif || minaret.vif || dessin.vif;
+    const actif = now - repos < 2600 || recul > 0 && recul < 1 || intro < 1 || vent.vif || pixels.enCours || stroke || encre.k > 0 && encre.k < 1 || jauge > 0 || etages.vif || phare.f !== phare.but || pont.at > 0 && light < 1 || ville.vif || minaret.vif || dessin.vif;
     if (!st && !actif) { if (plein) { plein = false; lent = []; } if (now - av < 30) { raf = requestAnimationFrame(tour); return; } } else if (!plein) { plein = true; lent = []; }
     if (aMesurer) mesure();
     const dt = clamp((now - av) / 1000 || .016, 0, .1), c = cible(now);
     av = now; if (pos < 0) pos = c;
     if (st) { pos = c; vel = 0; } else {   /* ressort amorti : départ et arrivée sans à-coup */
       const w = now - voyage < 1700 ? 5.2 : now - lastScroll > 420 ? 6.2 : 14, x = pos - c, k = (vel + w * x) * dt, e = Math.exp(-w * dt); vel = (vel - w * k) * e; pos = c + (x + k) * e; if (Math.abs(pos - c) < .0004 && Math.abs(vel) < .002) { pos = c; vel = 0; } }
-    pos = clamp(pos, 0, etapes.length - 1);
+    pos = clamp(pos, 0, etapes.length - 1); recul = st ? +menu : clamp(recul + (menu ? dt : -dt) / .7, 0, 1);
     T = st ? 6 : (now - t0) / 1000; ax += (mx - ax) * (1 - Math.exp(-dt * 3)); ay += (my - ay) * (1 - Math.exp(-dt * 3)); souffle += dt * Math.abs(ax) * .5;
     if (jauge) { vise(); chrono(); raf = requestAnimationFrame(tour); return; }
     if(debut===null)debut=now;
@@ -1792,7 +1827,7 @@ if (pont.f > 0 && pont.f < 1) { const p = (k, y) => { const u = mix(-.10, 1, pon
     addEventListener('pointerup', fin, true); addEventListener('pointercancel', fin, true); addEventListener('blur', fin);
     document.querySelector('.postes')?.addEventListener('dragstart', e => { if (!e.target.closest?.('.po-dock [data-p]')) e.preventDefault(); });
   }
-  refaire = va; window.DESERT = { ville, minaret, dessin, eclaire: (x, z) => etages.vague(x, z), requete: (k, tel) => etages.requete(k, tel), clavier: (c, t) => etages.clavier(c, t), get enfoncees() { return etages.enfoncees; }, get tour() { return etages.tour; }, get cadre() { return etages.cadre; }, get tenu() { return etages.tenu; }, get leve() { return etages.leve; }, get sable() { return etages.sable; }, get immobile() { return calme(); }, get pileVue() { return etages.la() > .5; }, get pileOuverte() { return etages.la() > .5 && etages.r > .97; }, apercu(id) { const el = id && document.getElementById(id), i = el ? etapes.findIndex(e => e.e === el || e.e.contains(el)) : -1, v = i < 0 || calme() ? null : i; if (v === apercu) return; apercu = v; voyage = performance.now(); vit(); }, voyage() { apercu = null; voyage = performance.now(); vit(); }, vit, touche, get pos() { return pos; }, get echelle() { return dpr; }, get fixe() { return dur; }, get rythme() { return mAv; }, get etat() { return [couts.map(c => c.toFixed(1)).join(' '), reduit, bride ? 'bridé' : '', saut ? 'une sur deux' : ''].join(' | '); } };
+  refaire = va; window.DESERT = { ville, minaret, dessin, eclaire: (x, z) => etages.vague(x, z), requete: (k, tel) => etages.requete(k, tel), clavier: (c, t) => etages.clavier(c, t), envole: o => etages.envole(o), get enfoncees() { return etages.enfoncees; }, get tour() { return etages.tour; }, get cadre() { return etages.cadre; }, get tenu() { return etages.tenu; }, get leve() { return etages.leve; }, get sable() { return etages.sable; }, get immobile() { return calme(); }, get pileVue() { return etages.la() > .5; }, get pileOuverte() { return etages.la() > .5 && etages.r > .97; }, apercu(i) { const v = i === null || calme() ? null : clamp(i, 0, etapes.length - 1); menu = true; vit(); if (v === apercu) return; apercu = v; voyage = performance.now(); }, voyage() { apercu = null; menu = false; voyage = performance.now(); vit(); }, vit, touche, get pos() { return pos; }, get echelle() { return dpr; }, get fixe() { return dur; }, get rythme() { return mAv; }, get etat() { return [couts.map(c => c.toFixed(1)).join(' '), reduit, bride ? 'bridé' : '', saut ? 'une sur deux' : ''].join(' | '); } };
   /* les modules communs parlent encore à la lumière de fond : ici, leur onde court dans le sable */
   window.FOND = window.FOND || { onde: (x, y) => touche(x, y), vers() {}, aube() {}, sur() {}, regler() {}, reveil() {}, plein() {} };
   ville.ecrit(A.motVille ? A.motVille() : A.t('cx.t')); mesure(); va();

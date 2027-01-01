@@ -265,7 +265,7 @@
     for (const p of P) {
       const b = bt('', signe(p), () => { d.ouvre(p.id); if (!actif(d)) grandir(d, true); }, L(X.ouvrir) + L(p.t)); b.setAttribute('aria-description', p.s); b.dataset.p = b.dataset.f = p.id; b.append(el('span', '', L(p.t))); b.firstChild.setAttribute('draggable', 'false');
       b.draggable = !vif; if (!vif) {
-        b.title = L(['Glisser vers l’iPhone', 'Drag to the iPhone']); const voir = () => { demo.vu = true; demo.libre = Date.now() + 4200; if (!transfert && cibleTel !== p) apercu(p); };
+        b.title = L(['Glisser vers l’iPhone', 'Drag to the iPhone']); const voir = () => { demo.vu = true; demo.libre = Date.now() + 5200; if (!transfert && cibleTel !== p) envoie(p, 160); };
         b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') voir(); }); b.addEventListener('focus', voir);
       }
       g.append(b);
@@ -321,6 +321,11 @@
   navigator.getBattery?.().then(b => { pile = b; const f = () => document.querySelectorAll('.po-pile').forEach(peintPile); b.onlevelchange = b.onchargingchange = f; f(); }).catch(() => {});
   const copie = t => { t && navigator.clipboard?.writeText(t).catch(() => {}); };
   /* la barre des menus. Chaque ligne fait quelque chose. */
+  /* la barre des menus évite l'encoche, comme sur un vrai Mac : le menu qui la toucherait passe de l'autre côté, et ce qui ne tient plus disparaît */
+  const loge = d => {
+    const b = d.ui.querySelector('.po-m'), dr = b?.querySelector('.po-dr'); if (!dr || !d.U) return; const c = d.U / 2, n = sans3D() ? 0 : 64 * d.U / 914, fin = d.U - 29 - dr.offsetWidth; let saut = !n;
+    for (const e of b.children) { if (e === dr) break; e.style.cssText = ''; if (!e.offsetWidth) continue; if (!saut && e.offsetLeft + e.offsetWidth > c - n) { saut = true; e.style.marginLeft = (c + n - e.offsetLeft).toFixed(1) + 'px'; } if (saut && e.offsetLeft + e.offsetWidth > fin) e.style.display = 'none'; }
+  };
   const barreMac = (d, id, vif) => {
     const w = id && d.fen.get(id), app = !!projet(id), ter = id === 'terminal', p = app && projet(id), e = w?.e, S = null;
     const plein = [L(w?.plein ? ['Quitter le plein écran', 'Exit full screen'] : ['Passer en plein écran', 'Enter full screen']), () => d.pleine(id)], reste = d.ordre.filter(k => !d.mini.has(k));
@@ -424,7 +429,7 @@
     d.fen = new Map(); d.ordre = []; d.mini = new Map(); d.etat = {}; d.finder = true; const sol = () => d.ui.querySelector('.po-bureau'), icone1 = id => d.ui.querySelector(`.po-dock [data-f="${id}"]`), front = () => d.ordre.filter(k => !d.mini.has(k)).at(-1) || null;
     const cree = id => { const w = d.etat[id] ??= (() => { const n = d.ordre.length - 1; return { id, dx: id === 'finder' ? 0 : (n % 4) * 26 - 26, dy: id === 'finder' ? 0 : (n % 4) * 12 }; })(); w.el = fenetre(d, w, true); d.fen.set(id, w); pose(d, w); sol().querySelector('.po-dock').before(w.el); w.regle?.(); return w; };
     const maj = () => { const k = front(), avant = d.app; d.app = k && projet(k) ? k : null; d.ordre.forEach((id, i) => { const w = d.fen.get(id); if (!w) return; w.el.style.zIndex = i + 1; w.el.classList.toggle('avant', id === k); }); const b = sol(); b.classList.toggle('occupe', !!k); b.classList.toggle('plein', !!(k && d.fen.get(k)?.plein)); for (const q of b.querySelectorAll('.po-dock [data-f]')) q.classList.toggle('ici', d.ordre.includes(q.dataset.f)); d.barre(); d.anneaux?.(); return avant; };
-    d.barre = () => { const v = d.ui.querySelector('.po-m'), n = barreMac(d, actif(d) ? front() : demo.p?.id, actif(d)); d.menu = null; d.ui.querySelectorAll('.po-mu').forEach(m => m.remove()); v ? v.replaceWith(n) : d.ui.append(n); };
+    d.barre = () => { const v = d.ui.querySelector('.po-m'), n = barreMac(d, actif(d) ? front() : demo.p?.id, actif(d)); d.menu = null; d.ui.querySelectorAll('.po-mu').forEach(m => m.remove()); v ? v.replaceWith(n) : d.ui.append(n); loge(d); };
     d.rend = () => {
       const vif = actif(d); d.fen.clear(); d.expo = false; d.el.setAttribute('aria-label', 'Mac'); d.touche.setAttribute('aria-label', L(X.agrandir) + ' (Mac)'); taille(d); d.ui.replaceChildren(bureau(d)); d.ui.classList.toggle('vif', vif);
       if (vif) { d.ordre.forEach(k => { const w = cree(k); if (d.mini.has(k)) { w.el.style.visibility = 'hidden'; w.el.inert = true; range(k, d.mini.get(k)); } }); maj(); } else { d.app = null; const q = demo.p; demo.p = null; d.barre(); if (q) joue(q); }
@@ -460,7 +465,7 @@
     d.replace = () => d.fen.forEach(w => { const z = w.el.style.zIndex, v = w.el.style.visibility; pose(d, w); w.el.style.zIndex = z; w.el.style.visibility = v; });
   };
   /* la lumière que l'écran jette sur le clavier, selon l'application ouverte */
-  const LUEURS = { nuit: [.25, .42, .95], 'exam-ai': [.34, .32, .74], 'mes-depenses': [.26, .40, .44], entretien: [.18, .54, .72], nez: [.42, .46, .80], dari: [.40, .40, .92], pharmacie: [.16, .50, .40], tournoi: [.46, .40, .34] };
+  const LUEURS = { nuit: [.25, .42, .95], 'exam-ai': [.46, .28, 1], 'mes-depenses': [.10, .74, .46], entretien: [.05, .60, .84], nez: [.44, .48, .95], dari: [.26, .36, 1], pharmacie: [.08, .72, .36], tournoi: [.16, .70, .34] };
   const joue = (p, bouge) => {
     const sc = mac.ui.querySelector('.po-scene'); if (!sc || !p || (demo.p === p && sc.firstChild)) return;
     demo.p = p; const w = { id: p.id, dx: 0, dy: 0 }; w.el = fenetre(mac, w, false); w.el.classList.add('avant'); sc.replaceChildren(w.el); pose(mac, w); mac.barre();
@@ -469,22 +474,35 @@
   };
   const VRAIS = P.filter(p => p.vrai), autre = p => VRAIES[p.id].veille || VRAIES[p.id].debut;
   const prepare = p => [VRAIES[p.id].web || VRAIES[p.id].debut, autre(p)].forEach(v => { new Image().src = IA + p.id + '/' + v + '.webp'; });
+  /* premier regard : le Mac démarre pendant qu'il s'ouvre, comme un vrai, puis l'application part vers l'iPhone */
+  const demarre = () => {
+    if (demo.vu || attente || mac.app || mac.grand || tel.grand || transfert || sans3D()) return;
+    demo.vu = true; prepare(VRAIS[0]); demo.libre = Date.now() + 9200; if (!mvt()) return apercu(VRAIS[0]);
+    const b = el('i', 'po-boot', el('i'), el('b')); mac.el.querySelector('.po-reflet').before(b); DESERT.eclaire?.(5.1, .55); setTimeout(() => { b.remove(); if (mac.app || demo.p) return; envoie(VRAIS[0], 620); }, 1400);
+  };
   const avance = () => {
     if (document.hidden || mac.app || mac.grand || tel.grand || transfert || sans3D() || !visible() || !DESERT.pileOuverte || DESERT.tenu) return;
-    if (!demo.vu) {   /* premier regard : le Mac démarre, l'iPhone se déverrouille */
-      demo.vu = true; prepare(VRAIS[0]); demo.libre = Date.now() + 10200; if (!mvt()) return apercu(VRAIS[0]);
-      const b = el('i', 'po-boot', el('i'), el('b')); mac.el.querySelector('.po-reflet').before(b); DESERT.eclaire?.(5.1, .55); setTimeout(() => { b.remove(); if (mac.app || demo.p) return; joue(VRAIS[0], true); setTimeout(() => { if (demo.p === VRAIS[0] && !cibleTel && !transfert && !mac.app) apercu(VRAIS[0]); }, 4600); }, 1500); return;
-    }
+    if (!demo.vu) return demarre();
     if (Date.now() < demo.libre || !mvt() || mac.ui.matches(':focus-within') || mac.ui.querySelector('.po-dock:hover')) return;
-    const p = VRAIS[(VRAIS.indexOf(demo.p) + 1) % VRAIS.length]; demo.libre = Date.now() + 5200; tape(L(p.t)); apercu(p); prepare(VRAIS[(VRAIS.indexOf(p) + 1) % VRAIS.length]);
+    const p = VRAIS[(VRAIS.indexOf(demo.p) + 1) % VRAIS.length]; demo.libre = Date.now() + 6400; tape(L(p.t)); envoie(p, 950); prepare(VRAIS[(VRAIS.indexOf(p) + 1) % VRAIS.length]);
   };
   const LAMPE = () => el('i', 'po-rond', svg('<path fill="currentColor" stroke="none" d="M7.600 2.800h8.800v2.400H7.600zM7.600 6.600h8.800v.8c0 1.700-1.900 2.600-1.900 4.600v8a1.200 1.200 0 0 1-1.200 1.200h-2.600A1.200 1.200 0 0 1 9.500 20v-8c0-2-1.900-2.900-1.900-4.600zM12 11.300a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/>')), PHOTO = () => el('i', 'po-rond b', svg('<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M9.100 4.800h5.800l1.300 2.100h2.700A2.100 2.100 0 0 1 21 9v8.200a2.100 2.100 0 0 1-2.100 2.100H5.100A2.100 2.100 0 0 1 3 17.200V9a2.100 2.100 0 0 1 2.100-2.100h2.700zM12 8.700a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400zm0 1.500a2.700 2.700 0 1 1 0 5.400 2.700 2.700 0 0 1 0-5.400z"/>'));
   const verrou = el('div', 'po-veille');
   verrou.setAttribute('aria-hidden', 'true');
-  let cibleTel, delai;
-  const apercu = p => {
-    clearTimeout(delai);
-    cibleTel = p; if (p && !mac.app) joue(p, true);
+  let cibleTel, delai, depart, montree, trajet = 0;
+  /* l'application s'ouvre sur le Mac, puis s'envole vers l'iPhone ; sans mouvement, elle y est tout de suite */
+  const envoie = (p, attend) => {
+    if (!mvt() || !window.DESERT?.envole || sans3D() || mac.app) return apercu(p);
+    clearTimeout(delai); clearTimeout(depart); DESERT.envole(); const n = ++trajet, V = VRAIES[p.id], im = v => { const i = new Image(); i.alt = ''; i.src = IA + p.id + '/' + v + '.webp'; return i; }, web = im(V.web || V.debut), vue = im(autre(p));
+    cibleTel = p; joue(p, true); tel.touche.setAttribute('aria-label', L(X.ouvrir) + L(p.t) + ' (iPhone)');
+    depart = setTimeout(() => Promise.all([web, vue].map(i => i.decode())).catch(() => 0).then(() => {
+      if (n !== trajet) return; const de = mac.ui.querySelector('.po-scene .apj-ecran'); if (transfert || !de || !DESERT.envole({ de, web, tel: vue, lueur: LUEURS[p.id] || LUEURS.nuit, ms: 1050, fini: () => { if (n === trajet) apercu(p, true); } })) return apercu(p);
+      montree = null; verrou.classList.add('dort');   /* l'iPhone s'endort, puis s'allume quand l'application se pose */
+    }), attend);
+  };
+  const apercu = (p, arrivee) => {
+    clearTimeout(delai); clearTimeout(depart); trajet++; window.DESERT?.envole?.();
+    cibleTel = montree = p; if (p && !mac.app) joue(p, true);
     const pastille = el('div', 'po-notif');
     if (p) {
       const ic = signe(p);
@@ -498,9 +516,9 @@
       svg('<path d="M5 12h14m-6-6 6 6-6 6"/>'));
     const reel = p?.vrai && !transfert, ec = reel && el('img', 'po-vue');
     if (ec) { ec.src = IA + p.id + '/' + autre(p) + '.webp'; ec.alt = ''; ec.width = 640; ec.height = 1391; }
-    verrou.classList.toggle('reel', !!reel);
+    verrou.classList.remove('dort'); verrou.classList.toggle('reel', !!reel);
     verrou.replaceChildren(...(ec ? [ec, ...(VRAIES[p.id].barre ? [barreTel()] : [])] : [el('div', 'po-date', dateLocale()), el('b', 'po-h', heure()), ...(p ? [pastille] : []), ...(p || transfert ? [bas] : [LAMPE(), PHOTO()])]));
-    if (ec && mvt() && !tel.grand) ec.animate([{ transform: 'scale(.3) translateY(40%)', opacity: 0, borderRadius: '90px' }, { transform: 'none', opacity: 1, borderRadius: '46px' }], { duration: 480, easing: 'cubic-bezier(.2,.85,.25,1)' });
+    if (ec && mvt() && !tel.grand && !arrivee) ec.animate([{ transform: 'scale(.3) translateY(40%)', opacity: 0, borderRadius: '90px' }, { transform: 'none', opacity: 1, borderRadius: '46px' }], { duration: 480, easing: 'cubic-bezier(.2,.85,.25,1)' });
     if (p && !ec && mvt() && !tel.grand && !mac.grand) pastille.animate(
       [{ transform: 'translateY(12px) scale(.92)', opacity: .42 }, { transform: 'none', opacity: 1 }],
       { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
@@ -639,7 +657,7 @@
     if (d.genre === 'mac') {   /* le bureau a autant de points que l'écran affiche de pixels : le texte garde sa vraie taille */
       const vu = large * 914 / 960, U = d.grand || nu ? Math.round(borne(780, vu * e / .92, 1470) / 2) * 2 : 1060;
       if (d.U !== U) { d.U = U; d.H = Math.round(U * 594 / 914); d.m = Math.round(d.H * .035); d.ui.style.cssText = `width:${U}px;height:${d.H}px;--m:${d.m}px;--nuit:${d.ui.style.getPropertyValue('--nuit') || 0}`; d.fen && d.replace(); }
-      d.ui.style.transform = `translateZ(0) scale(${(vu / U).toFixed(5)})`; d.el.classList.toggle('etroit', U < 900); d.el.classList.toggle('serre', U < 1140);
+      d.ui.style.transform = `translateZ(0) scale(${(vu / U).toFixed(5)})`; d.el.classList.toggle('etroit', U < 900); d.el.classList.toggle('serre', U < 1140); loge(d);
     } else { const t = Math.max(large / 21, Math.min((d.grand ? 16 : 11) / e, large / 15.500)); d.ui.style.fontSize = t.toFixed(2) + 'px'; d.el.classList.toggle('etroit', large / t < 36); }
     const petit = !d.grand && !nu && (mobile.matches || d.genre === 'tel' || (d.ke || 1) < .36); d.el.classList.toggle('petit', petit); d.ui.inert = petit;
     if (d.genre === 'mac') {
@@ -672,7 +690,7 @@
     }
     if (d && oui && !sans3D()) {
       rendu ??= document.activeElement;
-      dimensionner(d);
+      dimensionner(d); mac.el.querySelector('.po-boot')?.remove();   /* ouvert pendant qu'il démarre : il est prêt tout de suite */
       d.grand = true;
       (d === tel ? mac : tel).el.inert = true;
       d.el.classList.add('grand'); root.classList.add('poste-grand');
@@ -728,7 +746,9 @@
   window.VERRE = { sortir: f => { if (mac.grand || tel.grand) grandir(null); f(); }, focus: ecrire };
   window.POSTES = { mac, tel, taille, grandir, montre, touches,
     get lueur() { return LUEURS[mac.app || demo.p?.id] || LUEURS.nuit; },
+    get lueurTel() { return LUEURS[tel.app || montree?.id]; },   /* rien : l'iPhone est verrouillé */
     get attente() { return attente; }, get terminal() { return !!coque && !prefereTel(); },   /* le Terminal est une app du Mac : rien à ouvrir sur un téléphone */
+    demarre,
     affiche() {
       const id = attente; attente = null;
       const d = prefereTel() ? tel : mac; d.ouvre(id); grandir(d, true);

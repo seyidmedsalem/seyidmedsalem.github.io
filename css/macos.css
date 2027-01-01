@@ -103,3 +103,5 @@
 /* ce que le Mac et l'iPhone partagent : le doigt fait défiler les listes, le clavier voit où il est */
 .poste-grand .postes :is(.apj-page.longue,.apj-page.longue *,.fi-g,.fi-g *,.sp-l,.sp-l *,.tw,.tw *){touch-action:pan-y pinch-zoom}
 .po-ui .po-i button:focus-visible{outline:0!important}.po-ui .po-i button:focus-visible .po-ic,.po-dock>:is(button,a):focus-visible>:first-child{outline:2.500px solid #fff;outline-offset:2px}
+/* posé sur le sable, le Mac est une image parmi d'autres : aucun flou à recalculer à chaque image. Ouvert, il retrouve son verre. */
+html:not(.nogl) .mac:not(.grand) .po-dock{background:#1b1b1ee0;-webkit-backdrop-filter:none;backdrop-filter:none}html:not(.nogl) .mac:not(.grand) .po-dock *{filter:none}html:not(.nogl) .mac:not(.grand) .mo-fond i{display:none}
